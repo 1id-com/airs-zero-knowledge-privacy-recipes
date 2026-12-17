@@ -16,8 +16,7 @@ Equivalent mutants that were looked at and are NOT planted (so that nobody plant
     the verifier of the `cryptography` package with the same reason code); the `ValueError` of `except (InvalidSignature, ValueError)` (raised only for a key of the wrong length, which the guard refuses first);
     the upper limit of the expiry in the check of `verify_the_use_of_a_threshold_approval` (the message maker repeats it with the same reason code); the roots of roles outside the rule that `__init__` drops
     (a role outside the rule is refused before the roots are looked at); the lock (the gate is single threaded); `minimum_participants` of `sign_a_message_with_the_given_signers_in_one_process` (the refusal
-    for too few signers then comes from the aggregate, with the same reason code, and no share is published); `get_the_counts_by_role` returns a copy (the adapter of the gate copies it again, and
-    through the Node session aliasing cannot be seen); the verdict of an accepted use returns `result.nickname`, which equals the claimed one when it is accepted; the `TypeError` of the two clauses
+    for too few signers then comes from the aggregate, with the same reason code, and no share is published); the verdict of an accepted use returns `result.nickname`, which equals the claimed one when it is accepted; the `TypeError` of the two clauses
     `except (ValueError, TypeError)` of `make_the_message_that_the_approvers_sign` (found by the calibration run: SURVIVED; `canonicalize_origin_text` and `decode_field_element_from_wire_text` test
     `isinstance(..., str)` themselves and raise ValueError for every malformed input, so a TypeError cannot come out of them; the clause is a guard against a future change of the callees).
   - FROST: the checks inside `derive_the_interpolating_value_of_one_participant` (its callers have checked the identifiers); the second `nonces_already_used` test of `take_both_nonces...` (round two has
@@ -26,6 +25,10 @@ Equivalent mutants that were looked at and are NOT planted (so that nobody plant
     cancel after hashing: not constructible); the lower bound `response >= L` as `>` (a response of exactly L is S = 0 and verifies only for R = -[c]PK, which no one can construct, c depends on R); the
     length test of the key in the cofactored equation (the decoder repeats it); the negative-scalar refusal of the multiplication (no caller passes one); `decode_32_little_endian_octets_as_a_canonical_scalar_or_refuse`
     (defined in both languages and exported, called by nothing: dead code that the removal step of the project should drop).
+  - FROST, mutants that the Python module does not survive IMPORTING (found by the calibration run: NOT_CLEAN, could_not_run, in 0.2 s): the exponent of the square root `(prime + 3) // 8` changed to
+    `// 4`, and the y coordinate of the base point `4/5` changed to `4/7`. The module builds its base point when it is imported, with the same decoding function; with either defect that function
+    answers nothing and the import ends with a TypeError in `_build_the_base_point`, so no check of any gate can start (the machinery of the meta-test sees the damaged copy fail to run, which is not a
+    failure of a check). The module detects both defects itself, at the first line that uses it. The JavaScript twins stay planted: the Node session reports the failed load as a failure of check 1.
 """
 from __future__ import annotations
 
@@ -157,6 +160,16 @@ DEFINITIONS_OF_R12_PYTHON: List[Mutation] = [
         (('participation_registry=self._participation_registry,', 'participation_registry=self._participation_registries_by_role[role_name],'),)),
   plant("r12_python_the_counts_start_at_one", "the counts of the roles start at 1: every rule is met too early",
         R12_PYTHON_FILE, 'self._counts_by_role: Dict[str, int] = {role_name: 0 for role_name in required_approvals_by_role}', 'self._counts_by_role: Dict[str, int] = {role_name: 1 for role_name in required_approvals_by_role}', CHECK_FORM_ONE_FLOW),
+
+  plant("r12_python_the_collector_hands_out_its_own_counts", "the counts that the collector hands out are its own: a caller that changes them changes the counts of the collector and meets its rule",
+        R12_PYTHON_FILE, '      return dict(self._counts_by_role)\n', '      return self._counts_by_role  # MUTATION\n', CHECK_FORM_ONE_FLOW),
+  plant("r12_python_the_collector_looks_up_and_spends_a_fresh_challenge_without_its_lock", "the collector looks up and removes a fresh challenge without its lock: two calls with one challenge that arrive together can both pass (an approval counted twice)",
+        R12_PYTHON_FILE,
+        '    with self._lock:\n'
+        '      challenge_was_issued = fresh_challenge_wire_text in self._outstanding_fresh_challenges\n'
+        '      self._outstanding_fresh_challenges.discard(fresh_challenge_wire_text)\n',
+        '    challenge_was_issued = fresh_challenge_wire_text in self._outstanding_fresh_challenges  # MUTATION: no lock\n'
+        '    self._outstanding_fresh_challenges.discard(fresh_challenge_wire_text)\n', CHECK_FORM_ONE_FLOW),
 
   # ----- the collector of form 1: the challenges, the order of the checks and the count
   plant("r12_python_a_fresh_challenge_is_not_remembered", "the collector forgets the challenges that it issues: every approval is refused as unknown",
@@ -300,14 +313,10 @@ DEFINITIONS_OF_R12_PYTHON: List[Mutation] = [
         FROST_PYTHON_FILE, '  prime = _FIELD_PRIME\n  if y_coordinate >= prime:\n    return None\n', '  prime = _FIELD_PRIME\n', CHECK_THRESHOLD_REFUSALS),
   plant("r12_python_frost_x_zero_with_the_sign_bit_is_decoded", "the encoding of x = 0 with the sign bit set (a negative zero) is decoded",
         FROST_PYTHON_FILE, '    return None if sign_bit_of_x else 0\n', '    return 0  # MUTATION\n', CHECK_THRESHOLD_REFUSALS),
-  plant("r12_python_frost_the_square_root_exponent_is_wrong", "the exponent of the square root is (p + 3) / 4 instead of (p + 3) / 8",
-        FROST_PYTHON_FILE, 'x_coordinate = pow(x_squared, (prime + 3) // 8, prime)', 'x_coordinate = pow(x_squared, (prime + 3) // 4, prime)', CHECK_ORACLES),
   plant("r12_python_frost_the_sign_of_x_is_not_applied", "the sign bit of an encoding is ignored: half of the points are decoded as their negatives",
         FROST_PYTHON_FILE, '  if (x_coordinate & 1) != sign_bit_of_x:\n    x_coordinate = prime - x_coordinate\n', '', CHECK_ORACLES),
   plant("r12_python_frost_a_y_without_an_x_is_decoded", "a y coordinate that has no x on the curve is decoded as a point that is not on the curve",
         FROST_PYTHON_FILE, '  if (x_coordinate * x_coordinate - x_squared) % prime != 0:\n    return None\n', '', CHECK_THRESHOLD_REFUSALS),
-  plant("r12_python_frost_the_base_point_is_another_point", "the base point is built from another y coordinate",
-        FROST_PYTHON_FILE, '  y_coordinate = 4 * pow(5, _FIELD_PRIME - 2, _FIELD_PRIME) % _FIELD_PRIME\n', '  y_coordinate = 4 * pow(7, _FIELD_PRIME - 2, _FIELD_PRIME) % _FIELD_PRIME  # MUTATION\n', CHECK_ORACLES),
   plant("r12_python_frost_the_sign_bit_is_written_in_bit_254", "the sign bit of x is written in bit 254 of the encoding instead of 255",
         FROST_PYTHON_FILE, 'return (y_coordinate | ((x_coordinate & 1) << 255)).to_bytes(32, "little")', 'return (y_coordinate | ((x_coordinate & 1) << 254)).to_bytes(32, "little")', CHECK_ORACLES),
   plant("r12_python_frost_an_encoded_point_may_have_any_length", "the length of an encoded point is not checked: 33 octets with a zero at the end decode as the base point",
@@ -402,7 +411,7 @@ DEFINITIONS_OF_R12_PYTHON: List[Mutation] = [
   plant("r12_python_frost_a_list_need_not_be_sorted", "a commitment list need not be sorted by identifier (the participants would hash different lists)",
         FROST_PYTHON_FILE, '  if identifiers_in_order != sorted(identifiers_in_order):\n    raise FrostRefused("commitment_list_not_sorted_by_identifier", "the list of commitments must be sorted in ascending order by identifier")\n', '', CHECK_THRESHOLD_REFUSALS),
   plant("r12_python_frost_exactly_the_threshold_is_not_enough", "a list of exactly t commitments is refused as fewer than the threshold (off by one)",
-        FROST_PYTHON_FILE, 'if minimum_participants is not None and len(commitments) < minimum_participants:', 'if minimum_participants is not None and len(commitments) <= minimum_participants:', CHECK_HONEST_THRESHOLD),
+        FROST_PYTHON_FILE, 'if minimum_participants is not None and len(commitments) < minimum_participants:', 'if minimum_participants is not None and len(commitments) <= minimum_participants:', {CHECK_ORACLES, CHECK_HONEST_THRESHOLD}),
   plant("r12_python_frost_fewer_than_the_threshold_are_not_refused", "a list of fewer than t commitments is not refused as such",
         FROST_PYTHON_FILE, '  if minimum_participants is not None and len(commitments) < minimum_participants:\n    raise FrostRefused("fewer_participants_than_the_threshold", "fewer commitments than the threshold: no valid signature can result")\n', '', CHECK_THRESHOLD_REFUSALS),
   plant("r12_python_frost_a_hiding_commitment_of_small_order_is_accepted", "the hiding commitments of a list are decoded without the subgroup and identity checks",
@@ -430,7 +439,7 @@ DEFINITIONS_OF_R12_PYTHON: List[Mutation] = [
         FROST_PYTHON_FILE, '  if identifier not in checked_list.identifiers_in_order:\n    raise FrostRefused("own_commitment_missing"',
         '  own_commitment_octets_before_the_nonces_are_taken = secret_nonces.compute_the_commitment_octets_of_these_nonces_without_using_them_up()\n'
         '  hiding_nonce_scalar, binding_nonce_scalar = secret_nonces.take_both_nonces_for_exactly_one_signing_or_refuse()\n  if identifier not in checked_list.identifiers_in_order:\n    raise FrostRefused("own_commitment_missing"',
-        CHECK_THRESHOLD_REFUSALS,
+        {CHECK_ORACLES, CHECK_THRESHOLD_REFUSALS},
         (('  hiding_nonce_scalar, binding_nonce_scalar = secret_nonces.take_both_nonces_for_exactly_one_signing_or_refuse()\n  interpolating_value = ', '  interpolating_value = '),
          ('!= secret_nonces.compute_the_commitment_octets_of_these_nonces_without_using_them_up():', '!= own_commitment_octets_before_the_nonces_are_taken:'))),
   plant("r12_python_frost_the_signature_share_does_not_use_the_interpolating_value", "the signature share is not scaled by the Lagrange coefficient of the participant",
@@ -442,7 +451,7 @@ DEFINITIONS_OF_R12_PYTHON: List[Mutation] = [
   plant("r12_python_frost_a_key_of_small_order_is_accepted_by_the_share_check", "the public key of a participant is decoded without the subgroup and identity checks in the share check",
         FROST_PYTHON_FILE, '  public_point = decode_32_octets_as_a_frost_group_element_or_refuse(public_key_octets_of_this_participant)\n', '  public_point = decode_32_octets_as_an_edwards25519_point_or_refuse(public_key_octets_of_this_participant)\n', CHECK_THRESHOLD_REFUSALS),
   plant("r12_python_frost_the_share_check_leaves_out_the_interpolating_value", "the share check does not use the Lagrange coefficient: honest shares are called wrong",
-        FROST_PYTHON_FILE, 'multiply_an_edwards25519_point_by_a_scalar(public_point, challenge * interpolating_value % _GROUP_ORDER)', 'multiply_an_edwards25519_point_by_a_scalar(public_point, challenge % _GROUP_ORDER)', CHECK_THRESHOLD_REFUSALS),
+        FROST_PYTHON_FILE, 'multiply_an_edwards25519_point_by_a_scalar(public_point, challenge * interpolating_value % _GROUP_ORDER)', 'multiply_an_edwards25519_point_by_a_scalar(public_point, challenge % _GROUP_ORDER)', {CHECK_ORACLES, CHECK_THRESHOLD_REFUSALS}),
   plant("r12_python_frost_the_culprits_are_not_sorted", "the participants whose shares are wrong are named in the order in which the shares were given",
         FROST_PYTHON_FILE, 'for identifier in sorted(signature_shares_by_identifier)\n', 'for identifier in signature_shares_by_identifier\n', CHECK_THRESHOLD_REFUSALS),
   plant("r12_python_frost_the_honest_participants_are_named_as_culprits", "the participants whose shares are RIGHT are named",

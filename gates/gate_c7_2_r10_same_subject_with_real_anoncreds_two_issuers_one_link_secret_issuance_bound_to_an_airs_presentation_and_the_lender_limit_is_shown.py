@@ -29,8 +29,18 @@ Checks (all GATED):
   6. WHAT IT DOES NOT DO, SHOWN: a lender (wallet A) that lets a borrower (the agent at position 20, which holds no credential) use its credentials and its link secret passes: the presentation is ACCEPTED
      under the borrower's own nickname; with the borrower's OWN link secret and the lender's credentials the proof is refused (`credential_proof_invalid`): the only tie is the link secret, and
      nothing ties the link secret to the AIRS secret after issuance.
-  7. negative controls: the issuance challenge changes with the fresh challenge, the offer's nonce and the request and is this file's formula; it is refused for an offer nonce that is not a decimal text and
-     for an empty request; the requirement of two credentials is refused for one slot, for three slots and for slots that trust one definition.
+  7. negative controls: the issuance challenge changes with the fresh challenge, the offer's nonce and the request and is this file's formula; it is refused for an offer nonce that is not a decimal text
+     (also one of the digits that `str.isdigit` accepts and ASCII does not: a superscript two, Arabic-Indic digits) and for an empty request and a request that cannot be written as UTF-8 (a lone surrogate);
+     the requirement of two credentials is refused for one slot, for three slots and for slots that trust one definition.
+  8. THE REFUSALS THAT THE MODULE PASSES ON AND THE LIMITS OF THE ISSUER (added after the mutation calibration of this gate on 2026-12-17 showed four holes): the wallet function of R10 turns a refusal of
+     R9 (a fresh challenge that is not a challenge, a credential of no trusted issuer, no credential at all, an agent that is not on the list) into a refusal of R10 with the code and the message of R9; a wallet
+     given an offer or a credential that is not JSON is refused; the size of a request is limited in OCTETS (40000 accepted, 40001 refused, 20000 two-octet characters accepted, 20001 refused), an empty request,
+     a lone surrogate and a request that is not a text are refused with a verdict and never an exception, and a malformed request spends its offer; a fresh challenge of any type is `offer_unknown`; an issuer whose
+     library cannot read the nonce of its own offer (a library double of one method) answers `credential_request_malformed`; TWO REQUESTS OF ONE AGENT THAT ARRIVE TOGETHER ARE ISSUED ONCE (the first is held
+     inside the issuance of an issuer double, the other must wait at the lock and is then refused: "Thread-safe" is a claim of the module); an issuer is not made for an origin that is not an origin
+     (four rows); the text of an issuer shows its origin and the count only.
+     This check and check 7 found two defects of the module: `str.isdigit` let a superscript two and the digits of other scripts through to an `encode("ascii")` that raised a UnicodeEncodeError, and a
+     request that holds a lone surrogate made the issuer raise a UnicodeEncodeError instead of answering `credential_request_malformed`.
 
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_7_gates.py) runs them against private copies of the libraries with one planted defect each.
 
@@ -44,6 +54,7 @@ import hashlib
 import importlib.metadata
 import json
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -58,7 +69,7 @@ from phase2_test_world_builder import load_or_build_test_world  # noqa: E402
 from airs_zero_knowledge_privacy_recipes.core.single_use_challenge_registry import SingleUseChallengeRegistryHeldInProcessMemory  # noqa: E402
 from airs_zero_knowledge_privacy_recipes.recipe_modules_locator import load_recipe_module  # noqa: E402
 
-NUMBER_OF_CHECKS = 7
+NUMBER_OF_CHECKS = 8
 R9 = anoncreds_helpers.HIDDEN_QUALIFICATION_RECIPE
 ADAPTER = anoncreds_helpers.CREDENTIAL_LIBRARY_MODULE
 R10 = load_recipe_module("r10-same-subject", "same_subject")
@@ -185,6 +196,20 @@ def verify_a_same_subject_presentation(verifier: Any, presentation: Dict[str, An
 
 def make_the_verifier(world: Any) -> Any:
   return R9.HiddenQualificationVerifier(requirement=make_the_requirement(world), issuer_public_records=world.public_records(), verifier_origin=VERIFIER_ORIGIN, trusted_signed_list_roots=world.trusted_roots)
+
+
+def expect_this_refusal_of_r10(call: Any, expected_reason_code: str, description: str, words_that_the_message_must_contain: Tuple[str, ...] = ()) -> Any:
+  """Runs `call` and requires that it raises EXACTLY the refusal of R10 (not the refusal of R9, not another kind of exception such as a UnicodeEncodeError) with this reason code; returns the refusal."""
+  try:
+    call()
+  except R10.SameSubjectRefused as problem:
+    require_that(type(problem) is R10.SameSubjectRefused and problem.reason_code == expected_reason_code, f"{description}: the reason code", f"{problem.reason_code}: {problem.safe_message}")
+    for word in words_that_the_message_must_contain:
+      require_that(word in problem.safe_message, f"{description}: the message says {word!r}", problem.safe_message)
+    return problem
+  except Exception as other_problem:  # noqa: BLE001  (any other kind of exception is a failure of this row, said with its type)
+    raise AssertionError(f"{description}: expected the refusal {expected_reason_code!r} of R10, got {type(other_problem).__name__}: {str(other_problem)[:200]}") from other_problem
+  raise AssertionError(f"{description}: nothing was refused (expected {expected_reason_code!r})")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------ check 1
@@ -472,14 +497,14 @@ def run_check_7_negative_controls(evidence: Dict[str, Any]) -> None:
   variants = {base, R10.make_the_challenge_that_covers_a_credential_request(fresh_b, "123456", "request text"), R10.make_the_challenge_that_covers_a_credential_request(fresh_a, "123457", "request text"),
               R10.make_the_challenge_that_covers_a_credential_request(fresh_a, "123456", "request text2")}
   require_that(len(variants) == 4, "the issuance challenge changes with the fresh challenge, the offer's nonce and the request")
-  for description, arguments in (("an offer nonce that is not a decimal text", (fresh_a, "12a", "request text")), ("an empty request", (fresh_a, "123456", "")), ("a request that is not a text", (fresh_a, "123456", None)),
-                                 ("an offer nonce that is not a text", (fresh_a, 123456, "request text"))):
-    try:
-      R10.make_the_challenge_that_covers_a_credential_request(*arguments)
-    except R10.SameSubjectRefused as problem:
-      require_that(problem.reason_code == "credential_request_malformed", f"{description}: the reason code", problem.reason_code)
-    else:
-      raise AssertionError(f"{description}: accepted")
+  # The three rows after the first four were added by the strengthening of this gate (2026-12-17): `str.isdigit` is true for a superscript two and for the digits of other scripts, and a text that holds a
+  # lone surrogate cannot be written as UTF-8; the module of R10 let both raise a UnicodeEncodeError instead of refusing them (a hostile request reaches an issuer as text out of a JSON document).
+  rows_of_the_negative_controls_of_the_challenge = (
+    ("an offer nonce that is not a decimal text", (fresh_a, "12a", "request text")), ("an empty request", (fresh_a, "123456", "")), ("a request that is not a text", (fresh_a, "123456", None)),
+    ("an offer nonce that is not a text", (fresh_a, 123456, "request text")), ("an offer nonce of a superscript two (a digit for `str.isdigit`, not a decimal digit)", (fresh_a, "\u00b2", "request text")),
+    ("an offer nonce of Arabic-Indic digits", (fresh_a, "\u0661\u0662\u0663", "request text")), ("a request that holds a lone surrogate", (fresh_a, "123456", "\ud800")))
+  for description, arguments in rows_of_the_negative_controls_of_the_challenge:
+    expect_this_refusal_of_r10(lambda arguments=arguments: R10.make_the_challenge_that_covers_a_credential_request(*arguments), "credential_request_malformed", description)
   slot_one = R9.CredentialSlotRequirement("first", ("id-1",), (("coverage_amount", 5),), None, False)
   slot_two = R9.CredentialSlotRequirement("second", ("id-2",), (("licence_number", 5),), None, False)
   slot_three = R9.CredentialSlotRequirement("third", ("id-3",), (("something", 5),), None, False)
@@ -503,7 +528,230 @@ def run_check_7_negative_controls(evidence: Dict[str, Any]) -> None:
     require_that(problem.reason_code == "requirement_is_not_about_two_credentials", "a three-slot requirement is refused by the R10 wallet function", problem.reason_code)
   else:
     raise AssertionError("a three-slot requirement was accepted by the R10 wallet function")
-  evidence["check_7"] = {"negative_controls": 4 + 3 + 1}
+  evidence["check_7"] = {"negative_controls": len(rows_of_the_negative_controls_of_the_challenge) + 3 + 1}
+  print("      PASS")
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------ check 8
+
+# The limit of an issuer on the text of a credential request, in OCTETS: typed here, never read from the module that is tested
+MAXIMUM_OCTETS_OF_A_CREDENTIAL_REQUEST_TEXT_AS_TYPED_BY_THIS_GATE = 40000
+
+
+def run_check_8_the_refusals_that_the_module_passes_on_and_the_limits_of_the_issuer(evidence: Dict[str, Any]) -> None:
+  print_check_banner(8, "every refusal that the module passes on, the limits of a request in octets, a library that cannot read the nonce, the text of the issuer")
+  world = get_the_world()
+  if "insurance of A" not in world.credentials:
+    run_check_2_issuance_bound_to_an_airs_presentation({})
+  gate, origin, issuer = world.insurer_gate, INSURER_ORIGIN, world.insurer
+  issued_before = gate.get_the_number_of_credentials_issued()
+  link_secret_of_the_refusals = world.library.create_a_link_secret()
+  attributes_that_must_never_be_issued = {"coverage_amount": "9000000", "valid_until": "20271231", "license_number": "LIC-NEVER"}
+
+  # (a) the wallet function of R10 passes on each refusal of R9 as a refusal of R10 with the reason code AND the message of R9 (three refusals that the wallet makes before any zero-knowledge proof)
+  verifier = make_the_verifier(world)
+  both_credentials = [world.credentials["insurance of A"], world.credentials["licence of A"]]
+  secret_that_is_not_on_the_list = phase7_helpers.derive_the_test_secrets_of_a_group_of_people("phase7-r10-not-on-the-list", 1)[0]
+  fresh_challenge_of_the_verifier = verifier.issue_a_fresh_challenge_for_one_request()
+  arguments_of_every_row_of_the_wallet = dict(requirement=verifier.requirement, issuer_public_records=verifier.get_the_issuer_public_records(), link_secret_text=world.link_secret_of_a,
+                                              form_of_the_agent_presentation="scoped-nickname", verifier_origin=VERIFIER_ORIGIN)
+  rows_of_the_wallet = (
+    ("a fresh challenge that is not a challenge", "fresh_challenge_malformed",
+     dict(credential_texts_of_the_wallet=both_credentials, fresh_challenge_wire_text_of_the_verifier="not a challenge", **agent_arguments(world.agents_world, POSITION_OF_A))),
+    ("a wallet that holds the insurance and no licence (no credential of the issuer that the licence slot trusts)", "issuer_not_trusted",
+     dict(credential_texts_of_the_wallet=[world.credentials["insurance of A"]], fresh_challenge_wire_text_of_the_verifier=fresh_challenge_of_the_verifier, **agent_arguments(world.agents_world, POSITION_OF_A))),
+    ("a wallet that holds no credential at all", "no_credential_in_the_wallet",
+     dict(credential_texts_of_the_wallet=[], fresh_challenge_wire_text_of_the_verifier=fresh_challenge_of_the_verifier, **agent_arguments(world.agents_world, POSITION_OF_A))),
+    ("an agent whose secret is not on the list", "entry_not_on_the_list",
+     dict(credential_texts_of_the_wallet=both_credentials, fresh_challenge_wire_text_of_the_verifier=fresh_challenge_of_the_verifier, **{**agent_arguments(world.agents_world, 0), "secret_scalar": secret_that_is_not_on_the_list})))
+  for description, expected_reason_code, arguments_of_the_row in rows_of_the_wallet:
+    try:
+      R9.create_a_hidden_qualification_presentation(**arguments_of_every_row_of_the_wallet, **arguments_of_the_row)
+    except R9.HiddenQualificationRefused as refusal_of_r9:
+      reason_code_of_r9, message_of_r9 = refusal_of_r9.reason_code, refusal_of_r9.safe_message   # (the name of an `except` clause does not outlive the clause)
+    else:
+      raise AssertionError(f"{description}: R9 did not refuse, so the row proves nothing about R10")
+    require_that(reason_code_of_r9 == expected_reason_code, f"{description}: R9 itself refuses with {expected_reason_code}", reason_code_of_r9)
+    refusal_of_r10 = expect_this_refusal_of_r10(lambda arguments_of_the_row=arguments_of_the_row: R10.create_a_same_subject_presentation(**arguments_of_every_row_of_the_wallet, **arguments_of_the_row),
+                                                expected_reason_code, f"{description}: the wallet function of R10")
+    require_that(refusal_of_r10.safe_message == message_of_r9 and message_of_r9 != "", f"{description}: the message of R9 is passed on", refusal_of_r10.safe_message)
+
+  # (b) the wallet function that asks for a credential: a library that cannot read the offer is a refusal of R10 with the code of the library; the unlisted agent is a refusal with the code of R1
+  covered_offer = gate.make_a_credential_offer_for_one_agent()
+  broken_offer = R10.IssuanceOffer("this is not a JSON text", covered_offer.fresh_challenge_wire_text)
+  expect_this_refusal_of_r10(lambda: R10.create_the_request_and_the_presentation_that_ask_for_a_credential(
+    offer=broken_offer, issuer_public_record=issuer.current_public_record(), link_secret_text=link_secret_of_the_refusals, entropy_text="broken-offer", issuer_origin=origin,
+    **agent_arguments(world.agents_world, POSITION_OF_AN_AGENT_FOR_THE_REFUSALS)), "input_malformed", "a wallet that is given an offer that is not a JSON text")
+  expect_this_refusal_of_r10(lambda: R10.process_an_issued_credential_in_the_wallet(
+    credential_text="this is not a JSON text", credential_request_metadata_text="{}", link_secret_text=link_secret_of_the_refusals, issuer_public_record=issuer.current_public_record()),
+    "credential_library_refused", "a wallet that is given a credential that is not a JSON text (the library refuses it, measured: the adapter does not read it first)", ("linked library",))
+
+  # (c) the issuer and the size of a request, in octets: one real presentation that covers another request is used for every row, so a request that passes the size check is refused LATER, as
+  # `challenge_mismatch` (a presentation that covers another request), and a request that does not pass is refused as `credential_request_malformed`, before the presentation is looked at
+  asked = R10.create_the_request_and_the_presentation_that_ask_for_a_credential(
+    offer=covered_offer, issuer_public_record=issuer.current_public_record(), link_secret_text=link_secret_of_the_refusals, entropy_text="covered", issuer_origin=origin,
+    **agent_arguments(world.agents_world, POSITION_OF_AN_AGENT_FOR_THE_REFUSALS))
+  verdict_of_a_malformed_request = R10.IssuanceVerdict(False, "credential_request_malformed", None, None)
+  verdict_of_a_request_that_is_not_the_one_covered = R10.IssuanceVerdict(False, "challenge_mismatch", None, None)
+  maximum_octets = MAXIMUM_OCTETS_OF_A_CREDENTIAL_REQUEST_TEXT_AS_TYPED_BY_THIS_GATE
+  rows_of_the_size_of_a_request = (
+    ("one octet", "a", verdict_of_a_request_that_is_not_the_one_covered),
+    ("the longest request: 40000 octets of ASCII", "a" * maximum_octets, verdict_of_a_request_that_is_not_the_one_covered),
+    ("one octet too many: 40001 octets of ASCII", "a" * (maximum_octets + 1), verdict_of_a_malformed_request),
+    ("20000 characters of 2 octets each: exactly 40000 octets", "\u00e9" * (maximum_octets // 2), verdict_of_a_request_that_is_not_the_one_covered),
+    ("20001 characters of 2 octets each: 40002 octets (fewer characters than the limit: the limit is in octets)", "\u00e9" * (maximum_octets // 2 + 1), verdict_of_a_malformed_request),
+    ("an empty request", "", verdict_of_a_malformed_request),
+    ("a request that holds a lone surrogate (a JSON text can carry one and it cannot be written as UTF-8)", "\ud800", verdict_of_a_malformed_request),
+    ("a request of bytes", b"abc", verdict_of_a_malformed_request), ("a request that is a number", 5, verdict_of_a_malformed_request), ("a request that is None", None, verdict_of_a_malformed_request))
+  for description, request_text, expected_verdict in rows_of_the_size_of_a_request:
+    offer = gate.make_a_credential_offer_for_one_agent()
+    try:
+      verdict = gate.issue_a_credential_if_the_request_is_covered(fresh_challenge_wire_text=offer.fresh_challenge_wire_text, credential_request_text=request_text, presentation=asked.presentation,
+                                                                  attribute_raw_values=attributes_that_must_never_be_issued, challenge_registry=SingleUseChallengeRegistryHeldInProcessMemory(), now_unix_seconds=NOW)
+    except Exception as other_problem:  # noqa: BLE001  (the issuer must answer with a verdict, whatever the text)
+      raise AssertionError(f"{description}: the issuer raised {type(other_problem).__name__} instead of giving a verdict: {str(other_problem)[:200]}") from other_problem
+    require_that(verdict == expected_verdict, f"{description}: the verdict", str(verdict))
+  # a malformed request spends its offer, like every other try
+  offer = gate.make_a_credential_offer_for_one_agent()
+  gate.issue_a_credential_if_the_request_is_covered(fresh_challenge_wire_text=offer.fresh_challenge_wire_text, credential_request_text="", presentation=asked.presentation,
+                                                    attribute_raw_values=attributes_that_must_never_be_issued, challenge_registry=SingleUseChallengeRegistryHeldInProcessMemory(), now_unix_seconds=NOW)
+  verdict = gate.issue_a_credential_if_the_request_is_covered(fresh_challenge_wire_text=offer.fresh_challenge_wire_text, credential_request_text="a", presentation=asked.presentation,
+                                                              attribute_raw_values=attributes_that_must_never_be_issued, challenge_registry=SingleUseChallengeRegistryHeldInProcessMemory(), now_unix_seconds=NOW)
+  require_that(verdict == R10.IssuanceVerdict(False, "offer_unknown", None, None), "an offer that a malformed request used is spent", str(verdict))
+  # a fresh challenge that is not a text of a known offer, of any type, is `offer_unknown` and never an exception
+  rows_of_the_odd_fresh_challenges = (("a list (it cannot be a key of a dictionary)", ["a"]), ("None", None), ("a number", 12345), ("an empty text", ""), ("bytes", b"abc"))
+  for description, odd_fresh_challenge in rows_of_the_odd_fresh_challenges:
+    try:
+      verdict = gate.issue_a_credential_if_the_request_is_covered(fresh_challenge_wire_text=odd_fresh_challenge, credential_request_text=asked.credential_request_text, presentation=asked.presentation,
+                                                                  attribute_raw_values=attributes_that_must_never_be_issued, challenge_registry=SingleUseChallengeRegistryHeldInProcessMemory(), now_unix_seconds=NOW)
+    except Exception as other_problem:  # noqa: BLE001
+      raise AssertionError(f"{description}: the issuer raised {type(other_problem).__name__} instead of giving a verdict: {str(other_problem)[:200]}") from other_problem
+    require_that(verdict == R10.IssuanceVerdict(False, "offer_unknown", None, None), f"a fresh challenge that is {description}: `offer_unknown`", str(verdict))
+
+  # (d) an issuer whose library cannot read the nonce of its own offer: no issuer reaches this branch with the real library, whose offers are always readable, so ONE read-only method is replaced
+  class LibraryThatCannotReadTheNonceOfAnOffer(ADAPTER.AnonCredsVersion_0_2_3_CredentialLibrary):
+    """A test double of ONE read-only method: the library refuses to read the nonce of the offer."""
+
+    def read_the_nonce_of_a_credential_offer(self, credential_offer_text: str) -> str:
+      raise ADAPTER.CredentialLibraryRefused("input_malformed", "this test double refuses")
+
+  def make_a_library_that_gives_this_nonce(nonce: Any) -> Any:
+    class LibraryThatGivesAChosenNonce(ADAPTER.AnonCredsVersion_0_2_3_CredentialLibrary):
+      """A test double of ONE read-only method: the library reads the nonce that the test chose, whatever the offer."""
+
+      def read_the_nonce_of_a_credential_offer(self, credential_offer_text: str) -> Any:
+        return nonce
+
+    return LibraryThatGivesAChosenNonce()
+
+  rows_of_the_libraries_that_cannot_give_a_nonce = (
+    ("a library that refuses to read the nonce", LibraryThatCannotReadTheNonceOfAnOffer()), ("a library that gives a nonce with a letter", make_a_library_that_gives_this_nonce("12a")),
+    ("a library that gives a nonce of a superscript two", make_a_library_that_gives_this_nonce("\u00b2")), ("a library that gives a nonce that is a number", make_a_library_that_gives_this_nonce(12345)),
+    ("a library that gives an empty nonce", make_a_library_that_gives_this_nonce("")))
+  for description, library_double in rows_of_the_libraries_that_cannot_give_a_nonce:
+    gate_with_the_double = R10.IssuerThatBindsIssuanceToAnAgentsListPresentation(issuer=issuer, issuer_origin=origin, trusted_signed_list_roots=world.trusted_roots, credential_library=library_double)
+    offer = gate_with_the_double.make_a_credential_offer_for_one_agent()
+    try:
+      verdict = gate_with_the_double.issue_a_credential_if_the_request_is_covered(
+        fresh_challenge_wire_text=offer.fresh_challenge_wire_text, credential_request_text="a request", presentation=asked.presentation, attribute_raw_values=attributes_that_must_never_be_issued,
+        challenge_registry=SingleUseChallengeRegistryHeldInProcessMemory(), now_unix_seconds=NOW)
+    except Exception as other_problem:  # noqa: BLE001
+      raise AssertionError(f"{description}: the issuer raised {type(other_problem).__name__} instead of giving a verdict: {str(other_problem)[:200]}") from other_problem
+    require_that(verdict == verdict_of_a_malformed_request, f"{description}: the verdict", str(verdict))
+    require_that(gate_with_the_double.get_the_number_of_credentials_issued() == 0, f"{description}: nothing was issued")
+    verdict_with_the_spent_offer = gate_with_the_double.issue_a_credential_if_the_request_is_covered(
+      fresh_challenge_wire_text=offer.fresh_challenge_wire_text, credential_request_text="a request", presentation=asked.presentation, attribute_raw_values=attributes_that_must_never_be_issued,
+      challenge_registry=SingleUseChallengeRegistryHeldInProcessMemory(), now_unix_seconds=NOW)
+    require_that(verdict_with_the_spent_offer == R10.IssuanceVerdict(False, "offer_unknown", None, None), f"{description}: the offer is spent", str(verdict_with_the_spent_offer))
+
+  # (e) THE RULE "ONE CREDENTIAL FOR EACH NICKNAME" HOLDS WHEN TWO REQUESTS OF ONE AGENT ARRIVE TOGETHER ("Thread-safe" is a claim of the module). The agent at position 9 makes two requests for two offers of
+  # one issuer (the same wallet, the same nickname); the first request that reaches the issuance of the library is held there (an issuer double that waits), and the other request, which has verified its
+  # presentation in the meantime, must wait at the lock of the issuer and then be refused as `credential_already_issued_to_this_agent`; the library must have been asked to issue ONCE
+  class IssuerThatWaitsInsideTheIssuance:
+    """A test double of the issuer behind a gate: it makes its offers with the real issuer and, when it is asked to issue, says that it is inside, counts, and waits until it is let go (then issues for real)."""
+
+    def __init__(self, real_issuer: Any) -> None:
+      self._real_issuer = real_issuer
+      self._counter_lock = threading.Lock()
+      self.number_of_calls_to_issue = 0
+      self.largest_number_of_calls_inside_at_one_time = 0
+      self._number_of_calls_inside_now = 0
+      self.somebody_is_inside = threading.Event()
+      self.let_go = threading.Event()
+
+    def make_a_credential_offer(self) -> str:
+      return self._real_issuer.make_a_credential_offer()
+
+    def issue_a_credential(self, **arguments: Any) -> str:
+      with self._counter_lock:
+        self.number_of_calls_to_issue += 1
+        self._number_of_calls_inside_now += 1
+        self.largest_number_of_calls_inside_at_one_time = max(self.largest_number_of_calls_inside_at_one_time, self._number_of_calls_inside_now)
+      self.somebody_is_inside.set()
+      self.let_go.wait(timeout=120)
+      try:
+        return self._real_issuer.issue_a_credential(**arguments)
+      finally:
+        with self._counter_lock:
+          self._number_of_calls_inside_now -= 1
+
+  waiting_issuer = IssuerThatWaitsInsideTheIssuance(issuer)
+  gate_of_the_race = R10.IssuerThatBindsIssuanceToAnAgentsListPresentation(issuer=waiting_issuer, issuer_origin=origin, trusted_signed_list_roots=world.trusted_roots)
+  offers_of_the_race = [gate_of_the_race.make_a_credential_offer_for_one_agent() for _ in range(2)]
+  requests_of_the_race = [R10.create_the_request_and_the_presentation_that_ask_for_a_credential(
+    offer=offer_of_the_race, issuer_public_record=issuer.current_public_record(), link_secret_text=link_secret_of_the_refusals, entropy_text=f"race-{number}", issuer_origin=origin,
+    **agent_arguments(world.agents_world, POSITION_OF_AN_AGENT_THAT_ASKS_TWICE)) for number, offer_of_the_race in enumerate(offers_of_the_race)]
+  require_that(requests_of_the_race[0].presentation["nickname"] == requests_of_the_race[1].presentation["nickname"], "the two requests of the race are of one nickname")
+  verdicts_of_the_race: List[Any] = [None, None]
+  problems_of_the_threads: List[Any] = []
+
+  def ask_for_the_credential_in_a_thread(number: int) -> None:
+    try:
+      verdicts_of_the_race[number] = gate_of_the_race.issue_a_credential_if_the_request_is_covered(
+        fresh_challenge_wire_text=offers_of_the_race[number].fresh_challenge_wire_text, credential_request_text=requests_of_the_race[number].credential_request_text,
+        presentation=requests_of_the_race[number].presentation, attribute_raw_values={"coverage_amount": "1000000", "valid_until": "20271231", "license_number": "LIC-RACE"},
+        challenge_registry=SingleUseChallengeRegistryHeldInProcessMemory(), now_unix_seconds=NOW)
+    except BaseException as problem_in_the_thread:  # noqa: BLE001  (said by the gate below, with the type)
+      problems_of_the_threads.append(f"{type(problem_in_the_thread).__name__}: {str(problem_in_the_thread)[:200]}")
+
+  threads_of_the_race = [threading.Thread(target=ask_for_the_credential_in_a_thread, args=(number,), daemon=True) for number in (0, 1)]
+  try:
+    for thread_of_the_race in threads_of_the_race:
+      thread_of_the_race.start()
+    require_that(waiting_issuer.somebody_is_inside.wait(timeout=180), "one of the two requests of the race reached the issuance")
+    time.sleep(8)   # the other request verifies its presentation (about 1.5 s, more on a loaded machine) and must then wait at the lock of the issuer while the first one is inside the issuance
+  finally:
+    waiting_issuer.let_go.set()
+  for thread_of_the_race in threads_of_the_race:
+    thread_of_the_race.join(timeout=180)
+  require_that(problems_of_the_threads == [] and all(verdict is not None for verdict in verdicts_of_the_race), "both requests of the race ended with a verdict", str(problems_of_the_threads))
+  reasons_of_the_race = sorted(str(verdict.reason_code) for verdict in verdicts_of_the_race)
+  require_that(sum(1 for verdict in verdicts_of_the_race if verdict.is_issued) == 1 and reasons_of_the_race == ["None", "credential_already_issued_to_this_agent"],
+               "of two requests of one nickname that arrive together one is issued and the other is refused as `credential_already_issued_to_this_agent`", str(reasons_of_the_race))
+  require_that(waiting_issuer.number_of_calls_to_issue == 1 and waiting_issuer.largest_number_of_calls_inside_at_one_time == 1,
+               "the library was asked to issue once (the check and the record of the nickname and the issuance are one step under the lock)",
+               f"{waiting_issuer.number_of_calls_to_issue} calls, {waiting_issuer.largest_number_of_calls_inside_at_one_time} inside at one time")
+  require_that(gate_of_the_race.get_the_number_of_credentials_issued() == 1, "the issuer of the race counts one credential")
+
+  # (f) an issuer is not made for something that is not an origin (the nickname of an agent at this issuer is made from the origin, so a wrong text would make a scope that no wallet can reach)
+  for description, malformed_origin in (("an origin with a path", "https://insurer.example/path"), ("an origin that is not a text", None), ("an origin with another scheme", "ftp://insurer.example"),
+                                        ("an empty origin", "")):
+    try:
+      R10.IssuerThatBindsIssuanceToAnAgentsListPresentation(issuer=issuer, issuer_origin=malformed_origin, trusted_signed_list_roots=world.trusted_roots)
+    except ValueError:
+      pass
+    except Exception as other_problem:  # noqa: BLE001
+      raise AssertionError(f"{description}: expected a ValueError, got {type(other_problem).__name__}: {str(other_problem)[:200]}") from other_problem
+    else:
+      raise AssertionError(f"{description}: an issuer was made for it")
+
+  # (g) the text of the issuer shows its origin and the count and nothing else (an object that holds unspent offers and an issuer that holds keys)
+  expected_text = f"IssuerThatBindsIssuanceToAnAgentsListPresentation(origin={origin!r}, credentials_issued={gate.get_the_number_of_credentials_issued()})"
+  require_that(repr(gate) == expected_text, "the text of an issuer is its origin and the number of credentials issued", repr(gate))
+  require_that(gate.get_the_number_of_credentials_issued() == issued_before, "no refusal of this check issued a credential", f"{issued_before} then {gate.get_the_number_of_credentials_issued()}")
+  evidence["check_8"] = {"rows_of_the_wallet": len(rows_of_the_wallet), "rows_of_the_size_of_a_request": len(rows_of_the_size_of_a_request), "rows_of_the_odd_fresh_challenges": len(rows_of_the_odd_fresh_challenges),
+                         "rows_of_the_libraries_that_cannot_give_a_nonce": len(rows_of_the_libraries_that_cannot_give_a_nonce), "malformed_origins_refused": 4,
+                         "calls_to_issue_of_the_race_of_two_requests_of_one_agent": waiting_issuer.number_of_calls_to_issue}
   print("      PASS")
 
 
@@ -515,6 +763,7 @@ CHECKS = [
   ("nothing_private_in_the_text", lambda evidence: run_check_5_nothing_private_in_the_text(evidence)),
   ("what_it_does_not_do_a_lender_can_answer_for_a_borrower", lambda evidence: run_check_6_what_it_does_not_do_a_lender_can_answer_for_a_borrower(evidence)),
   ("negative_controls", lambda evidence: run_check_7_negative_controls(evidence)),
+  ("the_refusals_that_the_module_passes_on_and_the_limits_of_the_issuer", lambda evidence: run_check_8_the_refusals_that_the_module_passes_on_and_the_limits_of_the_issuer(evidence)),
 ]
 
 

@@ -181,6 +181,23 @@ DEFINITIONS_OF_R15_PYTHON: List[Mutation] = [
         R15_PYTHON_FILE, '[0 if position is None else position.entry for position in capability_list.positions]', '[position.entry for position in capability_list.positions if position is not None]', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
   plant("r15_python_the_registrar_hands_out_its_own_signed_root_record", "the signed root record that the registrar hands out is its own: a caller that changes it changes what the registrar publishes next",
         R15_PYTHON_FILE, 'return capability_list.published_list_text, dict(capability_list.signed_root_record)', 'return capability_list.published_list_text, capability_list.signed_root_record  # MUTATION', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
+  plant("r15_python_the_registrar_enrols_without_its_lock", "the registrar looks for the entry, appends it and publishes the next version without its lock: two enrolments that arrive together can both pass the test for a duplicate (an entry twice), or publish a list that lacks an entry that was enrolled",
+        R15_PYTHON_FILE,
+        '    with self._lock:\n'
+        '      capability_list = self._capability_lists_by_action.setdefault(action, _CapabilityList())\n'
+        '      if any(position is not None and position.entry == entry for position in capability_list.positions):\n'
+        '        return EnrolmentVerdict(False, "entry_already_on_the_list", None)\n'
+        '      capability_list.positions.append(_EntryOfACapabilityList(\n'
+        '        entry, tuple(link["serial_hexadecimal"] for link in chain), min(link["not_after_unix_seconds"] for link in chain)))\n'
+        '      self._publish_the_next_version_of_a_list(action, capability_list, current_time)\n'
+        '      return EnrolmentVerdict(True, None, capability_list.version)\n',
+        '    capability_list = self._capability_lists_by_action.setdefault(action, _CapabilityList())  # MUTATION: no lock\n'
+        '    if any(position is not None and position.entry == entry for position in capability_list.positions):\n'
+        '      return EnrolmentVerdict(False, "entry_already_on_the_list", None)\n'
+        '    capability_list.positions.append(_EntryOfACapabilityList(\n'
+        '      entry, tuple(link["serial_hexadecimal"] for link in chain), min(link["not_after_unix_seconds"] for link in chain)))\n'
+        '    self._publish_the_next_version_of_a_list(action, capability_list, current_time)\n'
+        '    return EnrolmentVerdict(True, None, capability_list.version)\n', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
   plant("r15_python_revoking_a_link_removes_nobody", "a revoked link keeps its delegates on the capability list",
         R15_PYTHON_FILE, 'return self._remove_entries_where(lambda held: serial_hexadecimal in held.serials_of_the_chain_hexadecimal, current_time)', 'return 0  # MUTATION', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
   plant("r15_python_revoking_a_link_removes_only_the_entries_whose_last_link_it_is", "revoking a link in the middle of a chain keeps the delegate on the list",

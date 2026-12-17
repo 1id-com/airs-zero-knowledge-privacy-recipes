@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import threading
-from typing import Any, Dict, Mapping, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Mapping, NamedTuple, Optional, Sequence, Set
 
 from airs_zero_knowledge_privacy_recipes.core.challenges_that_cover_the_message_of_a_composition import derive_a_challenge_wire_text_that_covers_the_message_of_a_composition
 from airs_zero_knowledge_privacy_recipes.core.protocol_conventions_and_encodings import (
@@ -55,6 +55,17 @@ class SameSubjectRefused(Exception):
 
 def _refuse(reason_code: str, safe_message: str) -> SameSubjectRefused:
   return SameSubjectRefused(reason_code, safe_message)
+
+
+def _write_a_text_as_utf8_octets_or_return_none_when_it_is_not_a_text_or_holds_a_lone_surrogate(text: Any) -> Optional[bytes]:
+  """The octets of a text, or None for something that is not a text or a text that cannot be written as UTF-8 (a text that holds a lone surrogate: a JSON document can carry one, `"\\ud800"`, and the
+  request of a wallet reaches an issuer as such a text). Found by checks 7 and 8 of gate C7.2 (2026-12-17): the module let `encode` raise a UnicodeEncodeError out of the issuer instead of refusing."""
+  if not isinstance(text, str):
+    return None
+  try:
+    return text.encode("utf-8")
+  except UnicodeEncodeError:
+    return None
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------ one subject behind two credentials
@@ -93,11 +104,14 @@ def verify_a_same_subject_presentation(*, requirement: Any, **arguments: Any) ->
 def make_the_challenge_that_covers_a_credential_request(fresh_challenge_wire_text_of_the_issuer: str, offer_nonce_text: str, credential_request_text: str) -> str:
   """The challenge of the R1 presentation that accompanies a credential request: it covers the offer's nonce and the digest of the request (so a presentation made for one request cannot be used
   for another)."""
-  if not isinstance(offer_nonce_text, str) or not offer_nonce_text.isdigit() or not isinstance(credential_request_text, str) or not credential_request_text:
-    raise _refuse("credential_request_malformed", "an offer nonce is a decimal text and a request is a non-empty text")
+  octets_of_the_request = _write_a_text_as_utf8_octets_or_return_none_when_it_is_not_a_text_or_holds_a_lone_surrogate(credential_request_text)
+  # `isascii` before `isdigit`: `str.isdigit` is also true for a superscript two and for the digits of other scripts, which cannot be written as ASCII (found by check 7 of gate C7.2, 2026-12-17: the
+  # `encode("ascii")` below raised a UnicodeEncodeError instead of the refusal)
+  if not isinstance(offer_nonce_text, str) or not offer_nonce_text.isascii() or not offer_nonce_text.isdigit() or not octets_of_the_request:
+    raise _refuse("credential_request_malformed", "an offer nonce is a text of ASCII decimal digits and a request is a non-empty text that can be written as UTF-8")
   return derive_a_challenge_wire_text_that_covers_the_message_of_a_composition(
     COMPOSITION_NAME_FOR_CREDENTIAL_ISSUANCE, fresh_challenge_wire_text_of_the_issuer,
-    MESSAGE_LABEL_OCTETS_OF_AN_ISSUANCE + hashlib.sha256(offer_nonce_text.encode("ascii")).digest() + hashlib.sha256(credential_request_text.encode("utf-8")).digest())
+    MESSAGE_LABEL_OCTETS_OF_AN_ISSUANCE + hashlib.sha256(offer_nonce_text.encode("ascii")).digest() + hashlib.sha256(octets_of_the_request).digest())
 
 
 class IssuanceOffer(NamedTuple):
@@ -185,7 +199,8 @@ class IssuerThatBindsIssuanceToAnAgentsListPresentation:
       offer_text = self._unspent_offers_by_fresh_challenge.pop(fresh_challenge_wire_text, None) if isinstance(fresh_challenge_wire_text, str) else None
     if offer_text is None:
       return IssuanceVerdict(False, "offer_unknown", None, None)
-    if not (isinstance(credential_request_text, str) and 0 < len(credential_request_text.encode("utf-8")) <= MAXIMUM_OCTETS_OF_A_CREDENTIAL_REQUEST_TEXT):
+    octets_of_the_request = _write_a_text_as_utf8_octets_or_return_none_when_it_is_not_a_text_or_holds_a_lone_surrogate(credential_request_text)
+    if octets_of_the_request is None or not 0 < len(octets_of_the_request) <= MAXIMUM_OCTETS_OF_A_CREDENTIAL_REQUEST_TEXT:
       return IssuanceVerdict(False, "credential_request_malformed", None, None)
     try:
       offer_nonce_text = self._credential_library.read_the_nonce_of_a_credential_offer(offer_text)

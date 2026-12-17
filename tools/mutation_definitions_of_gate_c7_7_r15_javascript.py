@@ -5,10 +5,15 @@ line never ends with a comment (a `//` would hide the rest of the line); a repla
 
 Equivalent mutants that were looked at and are NOT planted (so that nobody plants them again): the test `text.length % 4 !== 0` and the pattern STANDARD_BASE64_PATTERN in decode_canonical_standard_base64_or_null
 (the comparison of the octets encoded again with the text refuses everything that they refuse: `Buffer.from(text, "base64")` ignores bad characters and the encoding of what it decoded then differs); the
-JavaScript pattern for a coordinate allowing 44 characters (the length of the decoded octets, 33, is refused by the next test with the same reason code); the copy `{ ...signed_root_record }` in
-get_the_capability_list (the gate reaches the JavaScript registrar through JSON, which copies by itself: the aliasing of the Python registrar is tested in Python, where it can be seen); the test
+JavaScript pattern for a coordinate allowing 44 characters (the length of the decoded octets, 33, is refused by the next test with the same reason code); the test
 `octets.toString("base64url") !== text` in read_a_canonical_jwk_as_octets_or_refuse (calibration run 2026-12-17: SURVIVED, because load_public_key_from_jwk of the core, called a few lines later, makes the
 same test and the library turns its refusal into the same reason code; the Python module has no such second test, so its twin, r15_python_a_coordinate_need_not_be_canonical, IS planted and is caught).
+
+The copy `{ ...signed_root_record }` in get_the_capability_list IS planted (r15_javascript_the_registrar_hands_out_its_own_signed_root_record): the first version of this list called it equivalent
+because "the gate reaches the JavaScript registrar through JSON, which copies by itself", which was a statement about the gate and not about the library; the gate now keeps the record in the Node process
+and changes it there (session operations `set` and `push`, ENVIRONMENT T49 (ag)). The other copies of this module (`{ ...link.delegator_public_jwk }` and its like in the link normalizer, `{ ...delegate_public_jwk }`
+of the link maker, `chain.map((link) => ({ ...link }))` of the request maker) are NOT planted and are OPEN: whether a caller could see their absence was not examined (each would need an object kept in
+the Node process).
 """
 from __future__ import annotations
 
@@ -181,6 +186,8 @@ DEFINITIONS_OF_R15_JAVASCRIPT: List[Mutation] = [
         R15_JAVASCRIPT_FILE, 'published_list.list_version, published_list.number_of_live_entries, now_unix_seconds,', 'published_list.list_version, capability_list.positions.length, now_unix_seconds,', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
   plant("r15_javascript_a_removed_position_is_dropped_not_zeroed", "a removal shifts every later entry to another position",
         R15_JAVASCRIPT_FILE, 'capability_list.positions.map((position) => (position === null ? 0n : position.entry))', 'capability_list.positions.filter((position) => position !== null).map((position) => position.entry)', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
+  plant("r15_javascript_the_registrar_hands_out_its_own_signed_root_record", "the signed root record that the registrar hands out is its own: a caller that changes it changes what the registrar publishes next",
+        R15_JAVASCRIPT_FILE, 'signed_root_record: { ...capability_list.signed_root_record } };', 'signed_root_record: capability_list.signed_root_record }; // MUTATION', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
   plant("r15_javascript_revoking_a_link_removes_nobody", "a revoked link keeps its delegates on the capability list",
         R15_JAVASCRIPT_FILE, 'return this.#remove_entries_where((held) => held.serials_of_the_chain_hexadecimal.includes(serial_hexadecimal), current_time);', 'return 0;', CHECK_REVOCATION_EXPIRY_AND_VERSIONS),
   plant("r15_javascript_revoking_a_link_removes_only_the_entries_whose_last_link_it_is", "revoking a link in the middle of a chain keeps the delegate on the list",

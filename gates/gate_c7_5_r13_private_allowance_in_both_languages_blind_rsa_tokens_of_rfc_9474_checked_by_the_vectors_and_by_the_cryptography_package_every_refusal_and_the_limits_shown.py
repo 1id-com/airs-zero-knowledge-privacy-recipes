@@ -17,32 +17,40 @@ Checks (all GATED; the JavaScript library is driven through one Node session, so
      campaign equal the gate's own for both libraries; neither R13 file imports a third-party library (own code; the only import is `cryptography` for the key generation of Python and `node:crypto` for that of
      JavaScript); THE FOUR VECTORS OF RFC 9474 APPENDIX A are reproduced by BOTH libraries (prepared message, encoded message, blinded message, blind signature, finished signature) and each signature verifies under
      the `cryptography` package; a changed message and a changed signature are refused by both libraries and by `cryptography`; the refusals of the RFC (size, range, invalid signature) carry the same reason in both
-     languages; each library makes an RSA-2048 key with the public exponent 65537 that signs.
+     languages; each library makes an RSA-2048 key with the public exponent 65537 that signs. The gate also makes every refusal that the vectors cannot show (each reason code of the blind signature core: variant,
+     prefix, salt, public key, a modulus with a small factor, encoding size, size and range of a blinded message, a faulty private exponent) and every damage to an encoding that it signs itself (the strict
+     EMSA-PSS verification must refuse it, as `cryptography` does); runs the protocol 28 times with RSA keys of 1024, 1025, 1031, 1033, 2047, 2050 and 2056 bits (all four variants; each result accepted by the
+     library and by `cryptography`; the salt, the prefix and the blinding factor are fresh in every call; an exponent of 1 forges nothing); and refuses the largest amount (2 ** 31 - 1, which needs 134 million
+     pieces) within two seconds in both libraries.
   2. THE HONEST RUN IN ONE LANGUAGE (Python mint with Python wallet, JavaScript mint with JavaScript wallet): a REAL R3 presentation whose challenge covers the request (the gate's own challenge and scope), the
      mint's answer is the gate's own RSA private operation, grant 21 gives 16, 4 and 1, spending 5, then 7, then 9 leaves 0 (the tokens, the change and the balance after each step typed here), every token
      (the grant's and the change's) verifies under the `cryptography` package, the nullifiers and request digests in the mint's log equal the gate's own.
   3. THE HONEST RUN ACROSS THE LANGUAGES (Python wallet with a JavaScript mint, JavaScript wallet with a Python mint): the same sequence; the tokens that a language blinded and the other signed verify under `cryptography`.
   4. GRANT REFUSALS in each language: malformed requests, an unknown denomination, a wrong amount, a fresh challenge that this mint never issued, every shape of bad presentation, a presentation for another period,
      another mint or another request or another fresh challenge, a changed nickname (each with its own reason code; none of the refusals before the presentation uses up the fresh challenge); then the honest
-     grant, its replay, a second grant for the same unit and period, a grant for the next period and a grant for another unit.
+     grant, its replay, a second grant for the same unit and period, a grant for the next period and a grant for another unit. Two mints that keep their own memories grant the same unit for the same
+     period, and the registries that the caller gives are the ones that the verifier fills and consults (not the process-wide default registries of the R3 verifier).
   5. SPEND REFUSALS in each language (the same reason in both): spending more than the sum, change that does not add up (too little, none, too much), an unknown denomination of a token or of the change, a token whose
      value was changed (a 16 signature presented as 1), a signature, a serial or a prefix that is not the signed one, a token of another mint with other keys, a token of a mint with the same keys and another
      identifier, a token twice in one request, and every malformed shape; no refusal changes the mint's log.
   6. DOUBLE SPENDING in each language: the answer that was lost is repeated (the same answer, one log entry) and the wallet can finish it once; the same tokens in another request and a copy of the tokens made before
-     the first spend are refused for ever; 8 simultaneous spends of one token (Python threads) or 8 in a row (JavaScript, whose spend has no await) give exactly one acceptance; a wallet refuses damaged answers (an answer
-     the gate made itself is accepted) and an answer twice.
+     the first spend are refused for ever; 8 simultaneous spends of one token (Python threads) or 8 in a row (JavaScript, whose spend has no await) give exactly one acceptance; and, for the Python mint
+     only, the race made CERTAIN (the mutation run of 2026-12-17 showed that the 8 threads leave a mint without its lock unseen on some runs): the mint holds keys that make their signing wait, a first spend
+     is held INSIDE the signing of its change, a second spend of the same token is started, and the two must never be inside the signing at once (for 5 s the second is kept out by the lock; then the first
+     is let go: exactly one acceptance, the other `token_already_spent`); a wallet refuses damaged answers (an answer the gate made itself is accepted) and an answer twice.
   7. WHAT THE MINT CAN AND CANNOT LINK, AND WHAT IT DOES NOT DO (shown): no value that the mint saw at the grant (the blinded messages, the blind signatures, the nickname, the challenge, the proof) appears in what
      it saw at the spends and the other way round (unlinkability is NOT proved: the gate checks only that no value is shared, and the scan is shown to find a planted one); the mint SEES every denomination, so it ties a later
      spend to the earlier spend whose change it presents, and the anonymity set of a denomination shrinks as tokens are spent; the record of spent tokens lives in the mint object (a second mint object with the same keys
      accepts a token that the first accepted); a copy of a wallet's tokens spends them first (bearer tokens).
   8. NOTHING PRIVATE IN THE TEXT AND THE NEGATIVE CONTROLS: every request, answer, presentation, log and representation of the run is scanned for the agents' secrets, the mint's private exponents and the wallets' blinding
-     inverses (decimal and hexadecimal forms); damaged mints, wallet calls and periods are refused with the same reason by both libraries; the oracles change with every input and the standard verifier and the
-     scan are not vacuous.
+     inverses (decimal and hexadecimal forms); damaged mints (every limit of the identifier, the keys and the grant amount, at its edge), wallet calls (amounts, balances, periods, the largest amount) and
+     periods are refused with the same reason by both libraries and the longest periods are accepted; the serials, the salts, the message prefixes and the blinding inverses of the whole run are all different;
+     the oracles change with every input and the standard verifier and the scan are not vacuous.
 
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_7_gates.py) runs them against private copies of the libraries with one planted defect each.
 
 Artifact: evidence/phase_c7_5_r13_private_allowance.json
-Approximate runtime: a few minutes.
+Approximate runtime: 2 to 3 minutes (151.6 s on the shared machine on 2026-12-17, see `total_seconds` in the evidence file; this line used to say 118 s on the development machine).
 """
 from __future__ import annotations
 
@@ -87,11 +95,22 @@ SALT_LENGTH_IN_OCTETS_BY_VARIANT_NAME = {
 # TEST DATA: the position in the agents' world of the agent of each role of this gate; the Python mint's agent has the number, the JavaScript mint's agent the number plus one
 POSITION_BASE_OF_THE_AGENT_BY_ROLE = {
   "honest_run_in_one_language": 30, "honest_run_across_the_languages": 40, "grant_refusals_first_agent": 50, "grant_refusals_second_agent": 52, "spend_refusals_agent": 54,
-  "mint_with_other_keys_agent": 56, "mint_with_other_identifier_agent": 58, "linkage_first_agent": 60, "linkage_second_agent": 62}
+  "mint_with_other_keys_agent": 56, "mint_with_other_identifier_agent": 58, "linkage_first_agent": 60, "linkage_second_agent": 62, "registries_scenario_agent": 64}
 
 # What the honest run does, step by step (typed here; from the documented rule of the wallet: the smallest tokens first until their value covers the amount):
 # (amount, denominations of the tokens handed over, denominations of the change, balance afterwards)
 EXPECTED_SPENDS_OF_THE_HONEST_RUN: List[Tuple[int, List[int], List[int], int]] = [(5, [1, 4], [], 16), (7, [16], [8, 1], 9), (9, [1, 8], [], 0)]
+
+# The sizes in bits of the other RSA test keys with which the core of RFC 9474 is run (the four vectors and the recipe use 2048 bits only). The encoded message has (bits - 1) / 8 octets rounded up, and
+# RSASSA-PSS clears the bits of its first octet that the rounding added: 1025 and 1033 clear none (the encoded message is whole octets, and a signature can then raise to a number that does not fit it),
+# 1024 and 2056 clear 1 bit, 1031 and 2047 clear 2, 2050 clears 7; 2050 and 2056 make an encoded message of 257 octets, one more than 2048 bits do. Together they separate every way of rounding.
+# (Found by the first run of the sweep: the `cryptography` package cannot make a key of 2049 bits, OpenSSL rounds an odd size from 2048 up down to the even one, so 1025 and 1033 stand for the sizes
+# whose encoded message is whole octets; the gate checks the size of every key that it makes.)
+SIZES_IN_BITS_OF_THE_OTHER_TEST_KEYS = (1024, 1025, 1031, 1033, 2047, 2050, 2056)
+
+# How many refusal texts the scan of check 8 must have seen (the main-tree run of 2026-12-17 07:5x counted 344: the number is the bound that makes the scan not vacuous, with a margin of about a quarter
+# for the rows that a change of the gate may merge)
+MINIMUM_NUMBER_OF_REFUSAL_TEXTS_THAT_THE_SCAN_MUST_SEE = 250
 
 _STATE: Dict[str, Any] = {}
 
@@ -122,7 +141,11 @@ def get_the_libraries_and_worlds() -> Dict[str, Any]:
     # TEST DATA: two sets of RSA-2048 keys, made here with the `cryptography` package (they protect nothing). The first set is the mint's; the second set is another mint's.
     _STATE["key_numbers"] = {denomination: allowance_helpers.make_the_rsa_2048_key_numbers_for_a_denomination_with_the_cryptography_package(denomination) for denomination in DENOMINATIONS}
     _STATE["other_key_numbers"] = {denomination: allowance_helpers.make_the_rsa_2048_key_numbers_for_a_denomination_with_the_cryptography_package(denomination) for denomination in DENOMINATIONS}
+    # TEST DATA: one key of each of the other sizes (the core of RFC 9474 is run with them in check 1; they protect nothing)
+    _STATE["keys_of_other_sizes"] = {bits: allowance_helpers.make_rsa_key_numbers_of_any_size_with_the_cryptography_package(bits) for bits in SIZES_IN_BITS_OF_THE_OTHER_TEST_KEYS}
     _STATE["texts_to_scan"] = []
+    # the text of every refusal that a row of any check saw (see `describe_what_the_call_does`): check 8 scans them for the secrets and for long hexadecimal runs
+    _STATE["texts_of_the_refusals_seen"] = []
     _STATE["secrets_to_scan_for"] = {}
     for set_name, key_numbers in (("first set", _STATE["key_numbers"]), ("second set", _STATE["other_key_numbers"])):
       for denomination, numbers in key_numbers.items():
@@ -132,7 +155,7 @@ def get_the_libraries_and_worlds() -> Dict[str, Any]:
     _STATE["number_of_tokens_verified_by_cryptography"] = 0
     _STATE["salts_of_the_tokens_by_serial"] = {}
     _STATE["spend_fixtures"] = {}
-    print(f"      (the Node session, the world of the agents and 10 RSA-2048 keys were ready in {time.time() - began:.1f} s)")
+    print(f"      (the Node session, the world of the agents, 10 RSA-2048 keys and {len(SIZES_IN_BITS_OF_THE_OTHER_TEST_KEYS)} keys of other sizes were ready in {time.time() - began:.1f} s)")
   return _STATE
 
 
@@ -216,11 +239,16 @@ def ask_for_a_grant(libraries: Dict[str, Any], mint_library: Any, wallet_library
 
 
 def spend_from_a_wallet(libraries: Dict[str, Any], mint_library: Any, wallet_library: Any, mint: allowance_helpers.MintHandle, wallet: allowance_helpers.WalletHandle, amount: int, memo: str,
-                        accept_the_answer: bool = True) -> SpendRecord:
+                        accept_the_answer: bool = True, damage_the_answer_that_the_mint_handed_out: bool = False) -> SpendRecord:
+  """With `damage_the_answer_that_the_mint_handed_out` the very list of signatures that the mint handed out is damaged in place right after the mint gave it (the verdict of the record holds a copy made before the
+  damage): the rows that repeat the request then show whether the mint kept that list as its own memory."""
   pending = wallet_library.make_a_spend_request(wallet, amount, memo)
   remember_a_text_for_the_secret_scan(libraries, pending.request)
   remember_the_blinding_secrets_of_a_pending_request(libraries, wallet_library, pending, "spend request")
-  verdict = mint_library.spend(mint, pending.request)
+  if damage_the_answer_that_the_mint_handed_out:
+    verdict = mint_library.spend_and_then_damage_the_answer_that_the_mint_handed_out(mint, pending.request)
+  else:
+    verdict = mint_library.spend(mint, pending.request)
   remember_a_text_for_the_secret_scan(libraries, list(verdict.change_blind_signatures_hexadecimal or []))
   balance_after = None
   if verdict.is_accepted and accept_the_answer:
@@ -241,6 +269,7 @@ def verify_every_token_with_the_cryptography_package(libraries: Dict[str, Any], 
     salt_octets = extract_the_salt_of_a_finished_signature_in_the_way_of_the_gate(numbers.modulus_n, numbers.public_exponent_e, bytes.fromhex(token["signature_hexadecimal"]), 48)
     require_that(salt_octets != bytes(48), f"{description}: the 48 octets of salt of the token of denomination {token['denomination']} are not all zero (the variant says they are random)")
     libraries["salts_of_the_tokens_by_serial"][token["serial_hexadecimal"]] = salt_octets
+    libraries.setdefault("prefixes_of_the_tokens_by_serial", {})[token["serial_hexadecimal"]] = token["message_prefix_hexadecimal"]
     libraries["number_of_tokens_verified_by_cryptography"] += 1
 
 
@@ -256,6 +285,8 @@ def describe_what_the_call_does(call: Callable[[], Any]) -> Tuple[str, Any]:
   try:
     return ("ok", call())
   except allowance_helpers.LibraryRefusal as refusal:
+    # (the first version of this function kept the reason code only, so no row ever saw a message: a refusal that echoed the field that it refused went unseen, in both languages)
+    _STATE["texts_of_the_refusals_seen"].append(refusal.text_of_the_refusal)
     return ("refused", refusal.reason_code)
 
 
@@ -296,6 +327,12 @@ def run_check_1_the_oracles_the_imports_the_vectors_of_rfc_9474_and_the_keys(lib
       number_of_comparisons += 1
     require_that(library.decompose_an_amount_into_denominations(21, DENOMINATIONS) == [16, 4, 1] and library.decompose_an_amount_into_denominations(40, DENOMINATIONS) == [16, 16, 8],
                  f"{library.language_name}: 21 is 16, 4 and 1; 40 is 16, 16 and 8")
+    # the list of denominations that the caller hands over is left as the caller made it: a decomposition that sorted it in place changed the caller's list (found by the mutation meta-test of 2026-12-17:
+    # `r13_javascript_the_decomposition_sorts_the_array_that_it_was_given` survived, because the adapter handed over a fresh copy of the list at each call and the sorting could not be seen)
+    for denominations_in_the_order_of_the_caller in ([1, 2, 4, 8, 16], [4, 16, 1, 8, 2]):
+      pieces_of_the_caller, denominations_after_the_call = library.decompose_an_amount_and_return_the_denominations_as_the_call_left_them(21, denominations_in_the_order_of_the_caller)
+      require_that(pieces_of_the_caller == [16, 4, 1] and denominations_after_the_call == denominations_in_the_order_of_the_caller,
+                   f"{library.language_name}: the decomposition of 21 leaves the list of denominations {denominations_in_the_order_of_the_caller} as the caller made it", f"{pieces_of_the_caller}, {denominations_after_the_call}")
     for amount in range(0, 31):
       expected_pieces = allowance_helpers.oracle_greedy_decomposition_of_an_amount(amount, (3, 5))
       if expected_pieces is not None:
@@ -303,8 +340,15 @@ def run_check_1_the_oracles_the_imports_the_vectors_of_rfc_9474_and_the_keys(lib
       else:
         require_the_refusal(lambda: library.decompose_an_amount_into_denominations(amount, (3, 5)), "amount_invalid", f"{library.language_name}: {amount} cannot be made of 3 and 5")
       number_of_comparisons += 1
-    for bad_amount in (-1, True, "5", None, 2 ** 31):
+    for bad_amount in (-1, True, "5", None, 2 ** 31, 1.5, 0.5):
       require_the_refusal(lambda: library.decompose_an_amount_into_denominations(bad_amount, DENOMINATIONS), "amount_invalid", f"{library.language_name}: the amount {bad_amount!r} is refused")
+    # the largest amount that passes the range test is a valid number that needs 134 million pieces of 16; it must be refused at once (found by reading while the mutation checks of this gate were written:
+    # the list of pieces was built first, which took 11 seconds and 1.6 GB in Python and ended the process in JavaScript, and no row asked for this amount)
+    began_the_decomposition_of_the_largest_amount = time.time()
+    require_the_refusal(lambda: library.decompose_an_amount_into_denominations(2 ** 31 - 1, DENOMINATIONS), "amount_invalid",
+                        f"{library.language_name}: the largest amount that passes the range test (2 ** 31 - 1) needs far more than 64 pieces and is refused")
+    require_that(time.time() - began_the_decomposition_of_the_largest_amount < 2.0, f"{library.language_name}: the largest amount is refused within two seconds (the pieces are not all built first)",
+                 f"{time.time() - began_the_decomposition_of_the_largest_amount:.1f} s")
     for mint_identifier, denomination, serial_octets in ((MINT_IDENTIFIER, 16, secrets.token_bytes(32)), ("m", 1, bytes(32)), ("a" * 60, 65535, bytes(range(32)))):
       expected_message = allowance_helpers.oracle_signed_message_octets_of_a_token(mint_identifier, denomination, serial_octets)
       require_that(library.compute_the_signed_message_octets_of_a_token(mint_identifier, denomination, serial_octets) == expected_message, f"{library.language_name}: the message of a token equals the gate's own",
@@ -330,6 +374,14 @@ def run_check_1_the_oracles_the_imports_the_vectors_of_rfc_9474_and_the_keys(lib
       require_that(library.compute_the_digest_octets_of_a_spend_request(spend_request) == allowance_helpers.oracle_digest_octets_of_a_spend_request(spend_request),
                    f"{library.language_name}: the digest of a spend request equals the gate's own", f"{amount} {number_of_tokens} {number_of_change_pieces}")
       number_of_comparisons += 1
+    # the pure functions refuse what is not a well-formed request: the wallet and the agent call them before the mint sees anything (found by reading the recipe while the mutation checks of this gate
+    # were written: no row passed them a malformed request, so a library that forgot the check there would have been accepted)
+    require_the_refusal(lambda: library.compute_the_digest_octets_of_a_grant_request({"period": "x"}), "grant_request_malformed", f"{library.language_name}: the digest of a grant request without pieces is refused")
+    require_the_refusal(lambda: library.make_the_challenge_that_covers_a_grant_request(make_a_random_fresh_challenge_wire_text(), {"period": "x"}), "grant_request_malformed",
+                        f"{library.language_name}: the challenge that covers a grant request without pieces is refused")
+    require_the_refusal(lambda: library.make_the_campaign_identifier_of_a_grant("2026|12"), "grant_request_malformed", f"{library.language_name}: the campaign of a period with the character | is refused")
+    require_the_refusal(lambda: library.compute_the_digest_octets_of_a_spend_request({"amount": 1}), "spend_request_malformed", f"{library.language_name}: the digest of a spend request without tokens is refused")
+    number_of_comparisons += 4
   print(f"      {number_of_comparisons} comparisons (decompositions, token messages, nullifiers, request digests, covering challenges, campaigns) of both libraries equal the gate's own definitions")
 
   python_tree = ast.parse((PROJECT_ROOT / "recipes" / "r13-private-allowance" / "python" / "private_allowance.py").read_text(encoding="utf-8"))
@@ -356,6 +408,10 @@ def run_check_1_the_oracles_the_imports_the_vectors_of_rfc_9474_and_the_keys(lib
       require_the_refusals_of_the_core_and_its_strict_verification_with_one_vector(library, vector)
     print(f"      {library.language_name}: prepared message, encoded message, blinded message, blind signature and finished signature equal the RFC's for all four variants; each signature verifies under `cryptography`")
     print(f"      {library.language_name}: the refusals that the vectors cannot show (variant, prefix, salt, public key, weak modulus, encoding size, faulty private exponent) and a verification that refuses every damaged encoding")
+    number_of_round_trips_with_other_key_sizes = require_the_core_to_work_for_keys_of_the_other_sizes_with_one_library(libraries, library)
+    print(f"      {library.language_name}: {number_of_round_trips_with_other_key_sizes} whole runs of the protocol with keys of {', '.join(str(bits) for bits in SIZES_IN_BITS_OF_THE_OTHER_TEST_KEYS)} bits (all four variants), "
+          f"each accepted by the library and by `cryptography`")
+    evidence.setdefault("number_of_round_trips_with_keys_of_other_sizes", {})[library.language_name] = number_of_round_trips_with_other_key_sizes
   evidence["rfc_9474_appendix_a_reproduced_by_both_libraries"] = True
 
   for library in (python_library, javascript_library):
@@ -466,6 +522,10 @@ def require_the_refusals_of_the_core_and_its_strict_verification_with_one_vector
   inverse = int(vector["inv"], 16)
   # the variant, the prefix and the salt
   require_the_refusal(lambda: library.blind_core_look_up_variant(vector["variant_name"] + "-x"), "variant_unknown", f"{name}: a variant name that RFC 9474 does not define is refused")
+  # the names that every JavaScript object has (a look-up with `in` finds them in the prototype of the table of variants and hands out a function as a variant: found by the mutation check
+  # `r13_javascript_rsa_a_variant_name_of_the_prototype_is_known`, which no row refused); in Python the same rows are plain unknown names
+  for prototype_name in ("constructor", "toString", "__proto__", "hasOwnProperty", "valueOf"):
+    require_the_refusal(lambda: library.blind_core_look_up_variant(prototype_name), "variant_unknown", f"{name}: the name `{prototype_name}`, which every JavaScript object has, is not a variant")
   if vector["msg_prefix"]:
     prefix_octets = bytes.fromhex(vector["msg_prefix"])
     for description, damaged_prefix in (("one octet too short", prefix_octets[:-1]), ("one octet too long", prefix_octets + b"\x00"), ("empty", b"")):
@@ -485,8 +545,26 @@ def require_the_refusals_of_the_core_and_its_strict_verification_with_one_vector
   require_the_refusal(lambda: library.blind_core_blind(modulus_n + 1, public_exponent_e, variant, prepared_message, salt_octets, inverse), "public_key_invalid", f"{name}: blinding with an even modulus is refused as an invalid public key")
   require_the_refusal(lambda: library.blind_core_finalize(modulus_n + 1, public_exponent_e, variant, prepared_message, bytes.fromhex(vector["blind_sig"]), inverse), "public_key_invalid",
                       f"{name}: finalizing with an even modulus is refused as an invalid public key")
+  # the size and the range of what the mint is given and what the wallet is given back (found by reading the core while the mutation checks of this gate were written: the recipe never hands the core a
+  # message of the wrong size, so no row had named these refusals): one octet too short or too long, and a number that is not below the modulus
+  blinded_message_of_the_vector = bytes.fromhex(vector["blinded_msg"])
+  blind_signature_of_the_vector = bytes.fromhex(vector["blind_sig"])
+  for description, damaged_blinded_message in (("one octet too short", blinded_message_of_the_vector[:-1]), ("one octet too long", b"\x00" + blinded_message_of_the_vector)):
+    require_the_refusal(lambda: library.blind_core_sign(modulus_n, public_exponent_e, private_exponent_d, damaged_blinded_message), "unexpected_input_size", f"{name}: signing a blinded message that is {description} is refused for its size")
+  for description, number_that_is_not_below_the_modulus in (("equals the modulus", modulus_n), ("is the modulus plus one", modulus_n + 1)):
+    require_the_refusal(lambda: library.blind_core_sign(modulus_n, public_exponent_e, private_exponent_d, number_that_is_not_below_the_modulus.to_bytes(modulus_octet_count, "big")), "message_representative_out_of_range",
+                        f"{name}: signing a blinded message that {description} is refused as out of range")
+  for description, damaged_blind_signature in (("one octet too short", blind_signature_of_the_vector[:-1]), ("one octet too long", b"\x00" + blind_signature_of_the_vector)):
+    require_the_refusal(lambda: library.blind_core_finalize(modulus_n, public_exponent_e, variant, prepared_message, damaged_blind_signature, inverse), "unexpected_input_size",
+                        f"{name}: finalizing a blind signature that is {description} is refused for its size")
   require_that(not library.blind_core_verify(modulus_n + 1, public_exponent_e, variant, prepared_message, bytes.fromhex(vector["sig"])) and
                not library.blind_core_verify(modulus_n, 65536, variant, prepared_message, bytes.fromhex(vector["sig"])), f"{name}: verifying with an invalid public key gives false (it does not raise)")
+  # a public exponent of 1 makes every number its own signature: the encoded message, which anyone can make, would then be a signature "by" the key. A verifier that took such a key would accept a forgery
+  # that needs no private key (found by the mutation meta-test: the two rows above cannot tell a verifier that checks the key from one that does not, because the even exponent and the even modulus fail
+  # the verification anyway; `cryptography` cannot be asked, it refuses to make a key with the exponent 1)
+  forged_signature_of_a_key_with_the_public_exponent_1 = encode_a_message_with_emsa_pss_in_the_way_of_the_gate(prepared_message, modulus_n.bit_length() - 1, salt_octets).rjust(modulus_octet_count, b"\x00")
+  require_that(not library.blind_core_verify(modulus_n, 1, variant, prepared_message, forged_signature_of_a_key_with_the_public_exponent_1),
+               f"{name}: a key with the public exponent 1 gives false for the encoded message itself taken as the signature (a forgery that needs no private key)")
   # a modulus with a small factor: the encoded message has the factor 3, so it is not coprime with the modulus (RFC 9474 Section 4.2: invalid input)
   weak_modulus = 3 * ((1 << 1022) + 1)
   for attempt in range(600):
@@ -545,6 +623,67 @@ def require_the_refusals_of_the_core_and_its_strict_verification_with_one_vector
   signature_plus_the_modulus = (int.from_bytes(signature_below_the_modulus, "big") + modulus_n).to_bytes(modulus_octet_count, "big")
   require_that(is_accepted_by_the_library_and_by_cryptography(message_for_the_verifier, signature_plus_the_modulus) == (False, False),
                f"{name}: the signature plus the modulus (the same value modulo the modulus) is refused by the library and by `cryptography`")
+
+
+def require_the_core_to_work_for_keys_of_the_other_sizes_with_one_library(libraries: Dict[str, Any], library: Any) -> int:
+  """Found by reading the core while the mutation checks of this gate were written: the four vectors and the recipe use RSA keys of 2048 bits only, so every piece of arithmetic that depends on the length of
+  the modulus (the length of the encoded message, the bits that RSASSA-PSS clears in its first octet, the length of a signature) was only ever run for one length, and a rounding that is wrong for the
+  others was not seen. For each of seven key sizes and each of the four variants the library runs the whole protocol (prepare, blind, sign, finalize) and the finished signature must be accepted by the
+  library and by `cryptography` and refused with one bit changed; for the sizes whose encoded message is whole octets the gate also makes a signature that raises to a number that does not fit the encoded
+  message, which both must refuse. Returns the number of round trips."""
+  number_of_round_trips = 0
+  for modulus_bit_length, (modulus_n, public_exponent_e, private_exponent_d) in libraries["keys_of_other_sizes"].items():
+    name = f"{library.language_name} with a key of {modulus_bit_length} bits"
+    require_that(modulus_n.bit_length() == modulus_bit_length, f"{name}: the gate's key has the bits that it was made with", f"{modulus_n.bit_length()}")
+    modulus_octet_count = (modulus_bit_length + 7) // 8
+    for variant_name, salt_length in SALT_LENGTH_IN_OCTETS_BY_VARIANT_NAME.items():
+      variant = library.blind_core_look_up_variant(variant_name)
+      message_octets_of_the_sweep = f"a message for a key of {modulus_bit_length} bits".encode("ascii")
+      prepared_message = library.blind_core_prepare(variant, message_octets_of_the_sweep, None)
+      # the prefix of a Randomized variant is 32 fresh octets in every call (RFC 9474 Section 4.1: the signer cannot know what the client has it sign), a Deterministic variant adds nothing
+      second_preparation_of_the_message = library.blind_core_prepare(variant, message_octets_of_the_sweep, None)
+      if "-Randomized" in variant_name:
+        require_that(len(prepared_message) == 32 + len(message_octets_of_the_sweep) and prepared_message[32:] == message_octets_of_the_sweep and prepared_message[:32] != bytes(32) and
+                     second_preparation_of_the_message != prepared_message, f"{name}, {variant_name}: a prepared message is a fresh non-zero prefix of 32 octets and the message, and two preparations differ")
+      else:
+        require_that(prepared_message == message_octets_of_the_sweep and second_preparation_of_the_message == prepared_message, f"{name}, {variant_name}: a prepared message of a Deterministic variant is the message itself")
+      blinded_message, inverse_of_the_blinding_factor = library.blind_core_blind(modulus_n, public_exponent_e, variant, prepared_message, None, None)
+      blind_signature = library.blind_core_sign(modulus_n, public_exponent_e, private_exponent_d, blinded_message)
+      signature = library.blind_core_finalize(modulus_n, public_exponent_e, variant, prepared_message, blind_signature, inverse_of_the_blinding_factor)
+      require_that(len(blinded_message) == modulus_octet_count and len(blind_signature) == modulus_octet_count and len(signature) == modulus_octet_count,
+                   f"{name}, {variant_name}: the blinded message, the blind signature and the signature each have the length of the modulus ({modulus_octet_count} octets)",
+                   f"{len(blinded_message)} {len(blind_signature)} {len(signature)}")
+      require_that(library.blind_core_verify(modulus_n, public_exponent_e, variant, prepared_message, signature) and
+                   allowance_helpers.verify_a_signature_with_the_cryptography_package(modulus_n, public_exponent_e, prepared_message, signature, salt_length),
+                   f"{name}, {variant_name}: the finished signature is accepted by the library and by `cryptography`")
+      damaged_signature = flip_one_bit_of_an_octet_string(signature, 20)
+      require_that(not library.blind_core_verify(modulus_n, public_exponent_e, variant, prepared_message, damaged_signature) and
+                   not allowance_helpers.verify_a_signature_with_the_cryptography_package(modulus_n, public_exponent_e, prepared_message, damaged_signature, salt_length),
+                   f"{name}, {variant_name}: the signature with one bit changed is refused by the library and by `cryptography`")
+      # a second blinding of the same message: the blinding factor is fresh in every call (a constant one would let the mint match each blinded message with the token that it became) and so is the salt
+      # of the variants that have one; the variants with no salt give the same signature however the message was blinded (found by the mutation meta-test: no row made two blindings of one message)
+      second_blinded_message, second_inverse_of_the_blinding_factor = library.blind_core_blind(modulus_n, public_exponent_e, variant, prepared_message, None, None)
+      require_that(second_blinded_message != blinded_message and second_inverse_of_the_blinding_factor != inverse_of_the_blinding_factor,
+                   f"{name}, {variant_name}: two blindings of one message have two blinded messages and two blinding factors (the blinding factor is fresh in every call)")
+      second_signature = library.blind_core_finalize(modulus_n, public_exponent_e, variant, prepared_message,
+                                                     library.blind_core_sign(modulus_n, public_exponent_e, private_exponent_d, second_blinded_message), second_inverse_of_the_blinding_factor)
+      if salt_length > 0:
+        salts_of_the_two_signatures = [extract_the_salt_of_a_finished_signature_in_the_way_of_the_gate(modulus_n, public_exponent_e, one_signature, salt_length) for one_signature in (signature, second_signature)]
+        require_that(salts_of_the_two_signatures[0] != salts_of_the_two_signatures[1] and bytes(salt_length) not in salts_of_the_two_signatures,
+                     f"{name}, {variant_name}: two signatures of one message have two different salts and neither is all zero (the salt is fresh in every call)")
+      else:
+        require_that(second_signature == signature, f"{name}, {variant_name}: a variant without a salt gives the same signature of one message however the message was blinded")
+      number_of_round_trips += 1
+    if (modulus_bit_length - 1) % 8 == 0:
+      # the encoded message is whole octets (the first octet is not cleared) and the modulus has one bit more: n - 1 does not fit the encoded message, so the signature of it is not a signature
+      number_that_does_not_fit_the_encoded_message = modulus_n - 1
+      require_that(number_that_does_not_fit_the_encoded_message >= 1 << (modulus_bit_length - 1), f"{name}: the gate's number is too large for an encoded message of {(modulus_bit_length - 1) // 8} octets")
+      signature_of_that_number = pow(number_that_does_not_fit_the_encoded_message, private_exponent_d, modulus_n).to_bytes(modulus_octet_count, "big")
+      variant = library.blind_core_look_up_variant("RSABSSA-SHA384-PSS-Randomized")
+      require_that(not library.blind_core_verify(modulus_n, public_exponent_e, variant, bytes(40), signature_of_that_number) and
+                   not allowance_helpers.verify_a_signature_with_the_cryptography_package(modulus_n, public_exponent_e, bytes(40), signature_of_that_number, 48),
+                   f"{name}: a signature that raises to a number that does not fit the encoded message is refused by the library and by `cryptography`")
+  return number_of_round_trips
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------ checks 2 and 3: the honest runs
@@ -700,6 +839,18 @@ def run_the_grant_refusals_against_one_mint(libraries: Dict[str, Any], mint_libr
     change(damaged)
     return damaged
   refused("a request that is not an object", "grant_request_malformed", None, presentation, fresh)
+  # the members that a request must have and the kinds of value that they hold (found by reading the validators while the mutation checks of this gate were written: no row removed a member or put
+  # another kind of value in its place)
+  refused("a request without its period", "grant_request_malformed", request_with(lambda damaged: damaged.pop("period")), presentation, fresh)
+  refused("a request without its blinded messages", "grant_request_malformed", request_with(lambda damaged: damaged.pop("blinded_messages")), presentation, fresh)
+  refused("a request whose blinded messages are a text", "grant_request_malformed", request_with(lambda damaged: damaged.update(blinded_messages="none")), presentation, fresh)
+  # nothing and a number are the two values for which the test "is a list" decides alone (a text has its first character refused as a piece, with the same reason; an object has no length): found by the
+  # first calibration of the mutation checks, which could remove the test in the Python mint without any row noticing
+  refused("a request whose blinded messages are nothing", "grant_request_malformed", request_with(lambda damaged: damaged.update(blinded_messages=None)), presentation, fresh)
+  refused("a request whose blinded messages are a number", "grant_request_malformed", request_with(lambda damaged: damaged.update(blinded_messages=5)), presentation, fresh)
+  refused("a piece that is not an object", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"].__setitem__(0, "a piece")), presentation, fresh)
+  refused("a piece without its denomination", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"][0].pop("denomination")), presentation, fresh)
+  refused("a piece without its blinded message", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"][0].pop("blinded_message_hexadecimal")), presentation, fresh)
   refused("a request with an extra field", "grant_request_malformed", request_with(lambda damaged: damaged.update(note="x")), presentation, fresh)
   refused("a request without any piece", "grant_request_malformed", request_with(lambda damaged: damaged.update(blinded_messages=[])), presentation, fresh)
   refused("a period with the character |", "grant_request_malformed", request_with(lambda damaged: damaged.update(period="2026|12")), presentation, fresh)
@@ -717,6 +868,7 @@ def run_the_grant_refusals_against_one_mint(libraries: Dict[str, Any], mint_libr
   refused("a piece of the denomination 65536", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"][0].update(denomination=65536)), presentation, fresh)
   refused("a piece of the denomination 0", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"][0].update(denomination=0)), presentation, fresh)
   refused("a piece whose denomination is true", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"][0].update(denomination=True)), presentation, fresh)
+  refused("a piece whose denomination is a fraction (1.5)", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"][0].update(denomination=1.5)), presentation, fresh)
   refused("a blinded message that equals the modulus of its denomination", "grant_request_malformed",
           request_with(lambda damaged: damaged["blinded_messages"][0].update(blinded_message_hexadecimal=key_numbers[damaged["blinded_messages"][0]["denomination"]].modulus_n.to_bytes(256, "big").hex())), presentation, fresh)
   refused("a blinded message that is a number", "grant_request_malformed", request_with(lambda damaged: damaged["blinded_messages"][0].update(blinded_message_hexadecimal=5)), presentation, fresh)
@@ -731,6 +883,8 @@ def run_the_grant_refusals_against_one_mint(libraries: Dict[str, Any], mint_libr
   refused("a fresh challenge that this mint never issued", "fresh_challenge_unknown", request, presentation, make_a_random_fresh_challenge_wire_text())
   refused("a fresh challenge that is nothing", "fresh_challenge_unknown", request, presentation, None)
   refused("a fresh challenge that is an empty text", "fresh_challenge_unknown", request, presentation, "")
+  # a list cannot be looked up in a set (Python raises TypeError for an unhashable key): the mint tests the type first (found by the mutation meta-test: no row gave it anything that is not a text or nothing)
+  refused("a fresh challenge that is a list", "fresh_challenge_unknown", request, presentation, ["a"])
   # (c) the shapes of a bad presentation (each with a fresh challenge of its own: the format of the presentation is judged after the fresh challenge)
   refused("a presentation that is nothing", "presentation_not_an_object", request, None, mint_library.issue_a_fresh_challenge_for_one_grant(mint))
   refused("a presentation without any member", "presentation_wrong_recipe", request, {}, mint_library.issue_a_fresh_challenge_for_one_grant(mint))
@@ -780,6 +934,38 @@ def run_the_grant_refusals_against_one_mint(libraries: Dict[str, Any], mint_libr
   return {"language_pair": language_pair, "number_of_refusals": len(refusals_seen), "refusals": refusals_seen}
 
 
+def run_the_mints_that_keep_their_own_memories_and_use_the_registries_of_the_caller(libraries: Dict[str, Any], mint_library: Any) -> int:
+  """Found by the mutation meta-test of the sister gate C7.4 (a collector that did not give its registries to the verifier of R3 was not seen: the verifier then uses registries of the whole process, and no
+  row had two collectors of one action or looked into the registry that the caller gave) and applied here before this gate's own mutation run: (a) two mints of one language, each with registries of its own,
+  grant the same unit for the same period; (b) the challenge registry that the caller gave holds the covering challenge of a granted request (the verifier recorded it there); (c) a challenge registry that
+  already holds the covering challenge makes the grant refused as challenge_already_used, and nothing is logged. Returns the number of real presentations that it made."""
+  wallet_library = the_other_language(libraries, mint_library)
+  language_name = mint_library.language_name
+  position = position_of_the_agent("registries_scenario_agent", language_name)
+  number_of_presentations = 0
+  for mint_number in (1, 2):
+    mint = build_a_mint(libraries, mint_library, MINT_IDENTIFIER, MINT_ORIGIN, libraries["key_numbers"])
+    wallet = wallet_library.new_wallet(MINT_IDENTIFIER, mint.public_keys_by_denomination)
+    require_that(mint_library.number_of_challenges_in_the_registry_of_a_mint(mint) == 0, f"mint {language_name}: the challenge registry that the gate gives to mint {mint_number} is empty before its first grant")
+    record = ask_for_a_grant(libraries, mint_library, wallet_library, mint, wallet, position, FIRST_PERIOD)
+    number_of_presentations += 1
+    require_that(record.verdict.is_granted and record.balance_after == GRANT_AMOUNT,
+                 f"mint {language_name}: mint {mint_number} grants the same unit for the same period (the memory of participations is that of the registry that the caller gave, not that of the process)", f"{record.verdict.reason_code}")
+    covering_challenge = allowance_helpers.oracle_challenge_that_covers_a_grant_request(record.fresh_challenge, record.request)
+    require_that(mint_library.number_of_challenges_in_the_registry_of_a_mint(mint) == 1 and mint_library.record_a_challenge_in_the_registry_of_a_mint(mint, covering_challenge) is False,
+                 f"mint {language_name}: the challenge registry that the caller gave to mint {mint_number} holds the covering challenge of the granted request (the verifier recorded it there)")
+  mint = build_a_mint(libraries, mint_library, MINT_IDENTIFIER, MINT_ORIGIN, libraries["key_numbers"])
+  wallet = wallet_library.new_wallet(MINT_IDENTIFIER, mint.public_keys_by_denomination)
+  pending, presentation, fresh = make_a_grant_request_and_its_presentation(libraries, mint_library, wallet_library, mint, wallet, position, FIRST_PERIOD)
+  number_of_presentations += 1
+  covering_challenge = allowance_helpers.oracle_challenge_that_covers_a_grant_request(fresh, pending.request)
+  require_that(mint_library.record_a_challenge_in_the_registry_of_a_mint(mint, covering_challenge) is True, f"mint {language_name}: the gate records the covering challenge in the registry that it gave (the control: it was not there)")
+  verdict = mint_library.grant(mint, pending.request, presentation, fresh, libraries["agents_world"], NOW)
+  require_that(not verdict.is_granted and verdict.reason_code == "challenge_already_used" and verdict.blind_signatures_hexadecimal is None and mint_library.grant_log_of_a_mint(mint) == [],
+               f"mint {language_name}: a request whose covering challenge the caller's registry already holds is refused as challenge_already_used and nothing is logged (the verifier uses the registry that the caller gave)", f"{verdict}")
+  return number_of_presentations
+
+
 def run_check_4_the_grant_refusals(libraries: Dict[str, Any], evidence: Dict[str, Any]) -> None:
   print_check_banner(4, "grant refusals in each language: every shape of bad request and presentation with its own reason, real presentations made for something else, then the honest grant, its replay, a second grant and the next period")
   evidence["grant_refusals"] = {}
@@ -788,6 +974,9 @@ def run_check_4_the_grant_refusals(libraries: Dict[str, Any], evidence: Dict[str
     result = run_the_grant_refusals_against_one_mint(libraries, mint_library)
     evidence["grant_refusals"][mint_library.language_name] = result
     print(f"      {result['language_pair']}: {result['number_of_refusals']} refusals each with its own reason, then 3 grants (honest, next period, other unit) and the replay and the second grant refused ({time.time() - began:.1f} s)")
+    began = time.time()
+    result["number_of_presentations_of_the_registry_scenario"] = run_the_mints_that_keep_their_own_memories_and_use_the_registries_of_the_caller(libraries, mint_library)
+    print(f"      mint {mint_library.language_name}: two mints grant the same unit for the same period, the registry that the caller gives is the one that the verifier fills and consults ({result['number_of_presentations_of_the_registry_scenario']} more real presentations, {time.time() - began:.1f} s)")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------ check 5: the spend refusals
@@ -870,7 +1059,9 @@ def run_the_spend_refusals_against_one_mint(libraries: Dict[str, Any], mint_libr
   # the shapes
   case("a request with an extra field", "spend_request_malformed", lambda damaged: damaged.update(note="x"))
   case("a request without a memo", "spend_request_malformed", lambda damaged: damaged.pop("memo"))
-  for bad_amount in (0, -1, True, "7", 2 ** 31):
+  # 1.5 is a number that is not a whole number (found while the mutation checks of this gate were written: no row of any check gave a library a fraction, so a test that let one through, in either language,
+  # would have gone unseen; 21.0 is not used because Python writes it as a float and JavaScript reads it as the whole number 21)
+  for bad_amount in (0, -1, True, "7", 2 ** 31, 1.5):
     case(f"the amount {bad_amount!r}", "spend_request_malformed", lambda damaged, bad_amount=bad_amount: damaged.update(amount=bad_amount))
   case("the largest amount that a request may carry, 2 ** 31 - 1, with tokens worth 21", "amount_exceeds_tokens", lambda damaged: damaged.update(amount=2 ** 31 - 1))
   case("a memo that is a number", "spend_request_malformed", lambda damaged: damaged.update(memo=7))
@@ -892,6 +1083,8 @@ def run_the_spend_refusals_against_one_mint(libraries: Dict[str, Any], mint_libr
   case("a token of the denomination 65536", "spend_request_malformed", lambda damaged: damaged["tokens"][0].update(denomination=65536))
   case("a token of the denomination 0", "spend_request_malformed", lambda damaged: damaged["tokens"][0].update(denomination=0))
   case("a token whose denomination is true", "spend_request_malformed", lambda damaged: damaged["tokens"][0].update(denomination=True))
+  case("a token whose denomination is a fraction (1.5)", "spend_request_malformed", lambda damaged: damaged["tokens"][0].update(denomination=1.5))
+  case("a change piece whose denomination is a fraction (1.5)", "spend_request_malformed", lambda damaged: damaged["change"][0].update(denomination=1.5))
   case("a token field that is a number", "spend_request_malformed", lambda damaged: damaged["tokens"][0].update(serial_hexadecimal=5))
   case("a change piece of the denomination 65535 (the mint has no key for it)", "change_denomination_unknown", lambda damaged: damaged["change"][0].update(denomination=65535))
   case("a change piece of the denomination 65536", "spend_request_malformed", lambda damaged: damaged["change"][0].update(denomination=65536))
@@ -900,6 +1093,31 @@ def run_the_spend_refusals_against_one_mint(libraries: Dict[str, Any], mint_libr
   case("65 change pieces", "spend_request_malformed", lambda damaged: damaged.update(change=[copy.deepcopy(damaged["change"][0]) for _index in range(65)]))
   case("change that is not a list", "spend_request_malformed", lambda damaged: damaged.update(change="none"))
   case("tokens that are not a list", "spend_request_malformed", lambda damaged: damaged.update(tokens="all"))
+  # nothing and a number: see the same two rows in check 4 (the test "is a list" decides alone for these values)
+  case("tokens that are nothing", "spend_request_malformed", lambda damaged: damaged.update(tokens=None))
+  case("tokens that are a number", "spend_request_malformed", lambda damaged: damaged.update(tokens=5))
+  case("change that is nothing", "spend_request_malformed", lambda damaged: damaged.update(change=None))
+  case("change that is a number", "spend_request_malformed", lambda damaged: damaged.update(change=5))
+  # the members that a request must have, the length of a memo counted in octets, and the limit of 64 itself (found by reading the validators while the mutation checks of this gate were written: no row
+  # removed a member, nothing was refused for being more than 200 octets of fewer than 200 characters, and exactly 64 pieces was never shown to be well formed)
+  cases.append(("a request that is nothing", "spend_request_malformed", None))
+  case("a request without its amount", "spend_request_malformed", lambda damaged: damaged.pop("amount"))
+  case("a request without its tokens", "spend_request_malformed", lambda damaged: damaged.pop("tokens"))
+  case("a request without its change", "spend_request_malformed", lambda damaged: damaged.pop("change"))
+  case("a memo of 101 characters of 2 octets each (202 octets)", "spend_request_malformed", lambda damaged: damaged.update(memo="\u00e9" * 101))
+  case("change that is an empty object", "spend_request_malformed", lambda damaged: damaged.update(change={}))
+  case("a token without its signature", "spend_request_malformed", lambda damaged: damaged["tokens"][0].pop("signature_hexadecimal"))
+  case("a change piece that is not an object", "spend_request_malformed", lambda damaged: damaged["change"].__setitem__(0, "a piece"))
+  case("a change piece without its denomination", "spend_request_malformed", lambda damaged: damaged["change"][0].pop("denomination"))
+  # a blinded message that is a number or nothing (found by the mutation check `r13_javascript_the_blinded_message_of_a_piece_may_not_be_a_text`: the digest of a request reads the blinded message
+  # before any decoding, and a test that let a number through made the digest throw instead of the request being refused; a text of the wrong length was refused in every version)
+  case("a change piece whose blinded message is a number", "spend_request_malformed", lambda damaged: damaged["change"][0].update(blinded_message_hexadecimal=5))
+  case("a change piece whose blinded message is nothing", "spend_request_malformed", lambda damaged: damaged["change"][0].update(blinded_message_hexadecimal=None))
+  case("a change piece without its blinded message", "spend_request_malformed", lambda damaged: damaged["change"][0].pop("blinded_message_hexadecimal"))
+  case("64 copies of one token (the limit is 64: well formed, then refused because the token is repeated)", "token_repeated_in_one_request",
+       lambda damaged: damaged.update(tokens=[copy.deepcopy(damaged["tokens"][0]) for _index in range(64)]))
+  case("64 change pieces (the limit is 64: well formed, then refused because they do not add up)", "change_does_not_add_up",
+       lambda damaged: damaged.update(change=[copy.deepcopy(damaged["change"][0]) for _index in range(64)]))
   number_of_log_entries_before = len(mint_library.spend_log_of_a_mint(fixture.mint))
   for description, expected_reason_code, damaged_request in cases:
     verdict = mint_library.spend(fixture.mint, damaged_request)
@@ -943,6 +1161,66 @@ def make_an_answer_of_the_gate_for_the_pieces_of_a_request(key_numbers_by_denomi
   return signatures
 
 
+def run_the_two_spends_of_one_token_that_meet_inside_the_signing_of_a_python_mint(libraries: Dict[str, Any], mint_library: Any, wallet_library: Any, wallet: Any, language_pair: str) -> None:
+  """The documented claim of the mint: "Thread-safe: the check of the nullifiers, their recording and the signing of the change happen under one lock". Eight threads and a tiny switch interval give a mint
+  without its lock only a CHANCE to accept two spends (the mutation `r13_python_the_lock_of_the_mint_protects_nothing` was seen on one run and not on the next), so here the window is held open: a new mint
+  with the gate's own key numbers whose keys WAIT inside the signing of the change. A first spend enters the signing and waits there; a second spend of the same token is started; a mint with its lock keeps
+  the second spend out (it waits for the lock, so no second signing starts), a mint without it lets the second spend in at once. Then the first spend is let go: exactly one of the two is accepted."""
+  numbers_of_the_signing_calls = {"entered_in_all": 0, "inside_now": 0, "most_at_once": 0}
+  counter_lock = threading.Lock()
+  somebody_is_inside_the_signing = threading.Event()
+  two_are_inside_the_signing_at_once = threading.Event()
+  let_the_signing_go = threading.Event()
+
+  class KeyThatMakesItsSigningWaitUntilTheGateLetsItGo(mint_library.recipe.DenominationKeyOfTheMint):
+    """A key of the mint (the gate's own key numbers) that counts how many signings are inside it at once and waits before it signs."""
+
+    def sign_a_blinded_message(self, blinded_message_octets: bytes) -> bytes:
+      with counter_lock:
+        numbers_of_the_signing_calls["entered_in_all"] += 1
+        numbers_of_the_signing_calls["inside_now"] += 1
+        numbers_of_the_signing_calls["most_at_once"] = max(numbers_of_the_signing_calls["most_at_once"], numbers_of_the_signing_calls["inside_now"])
+        if numbers_of_the_signing_calls["inside_now"] >= 2:
+          two_are_inside_the_signing_at_once.set()
+      somebody_is_inside_the_signing.set()
+      try:
+        let_the_signing_go.wait(timeout=300)
+        return super().sign_a_blinded_message(blinded_message_octets)
+      finally:
+        with counter_lock:
+          numbers_of_the_signing_calls["inside_now"] -= 1
+
+  waiting_keys = {denomination: KeyThatMakesItsSigningWaitUntilTheGateLetsItGo(numbers.denomination, numbers.modulus_n, numbers.public_exponent_e, numbers.private_exponent_d)
+                  for denomination, numbers in libraries["key_numbers"].items()}
+  race_mint = mint_library.new_mint(MINT_IDENTIFIER, MINT_ORIGIN, waiting_keys, GRANT_AMOUNT)
+  # the wallet holds the tokens 1 and 4 (after the race above): a spend of 2 hands over both and asks for change of 3, so the mint has pieces to sign; both requests hand over the same two tokens
+  pendings_of_the_race = [wallet_library.make_a_spend_request(wallet, 2, f"the race that is made certain, {name}") for name in ("first", "second")]
+  require_that(all([token["denomination"] for token in pending.request["tokens"]] == [1, 4] and sum(piece["denomination"] for piece in pending.request["change"]) == 3 for pending in pendings_of_the_race),
+               f"{language_pair}: both requests of the race that is made certain hand over the tokens 1 and 4 and ask for change of 3", f"{pendings_of_the_race[0].request['change']}"[:200])
+  verdicts_of_the_race: Dict[str, Any] = {}
+
+  def spend_in_a_thread(name: str, request: Any) -> None:
+    verdicts_of_the_race[name] = mint_library.spend(race_mint, request)
+
+  first_thread = threading.Thread(target=spend_in_a_thread, args=("first", pendings_of_the_race[0].request))
+  second_thread = threading.Thread(target=spend_in_a_thread, args=("second", pendings_of_the_race[1].request))
+  try:
+    first_thread.start()
+    require_that(somebody_is_inside_the_signing.wait(timeout=300), f"{language_pair}: the first spend of the race that is made certain reaches the signing of its change")
+    second_thread.start()
+    two_spends_were_inside_the_signing_at_once = two_are_inside_the_signing_at_once.wait(timeout=5.0)
+  finally:
+    let_the_signing_go.set()
+  first_thread.join(timeout=300)
+  second_thread.join(timeout=300)
+  require_that(not two_spends_were_inside_the_signing_at_once and numbers_of_the_signing_calls["most_at_once"] == 1,
+               f"{language_pair}: two spends of one token are never inside the signing of the change at once (the second waits for the lock of the mint while the first is inside)", f"{numbers_of_the_signing_calls}")
+  require_that(sorted(verdicts_of_the_race) == ["first", "second"], f"{language_pair}: both spends of the race that is made certain finished", f"{sorted(verdicts_of_the_race)}")
+  require_that(verdicts_of_the_race["first"].is_accepted and not verdicts_of_the_race["second"].is_accepted and verdicts_of_the_race["second"].reason_code == "token_already_spent",
+               f"{language_pair}: the spend that was inside the signing first is accepted and the second is refused as token_already_spent", f"{verdicts_of_the_race['first']}, {verdicts_of_the_race['second']}")
+  require_that(len(mint_library.spend_log_of_a_mint(race_mint)) == 1, f"{language_pair}: the log of the mint of the race holds one spend")
+
+
 def run_the_double_spending_scenarios_against_one_mint(libraries: Dict[str, Any], mint_library: Any) -> Dict[str, Any]:
   fixture = get_the_spend_fixture(libraries, mint_library)
   wallet_library = fixture.wallet_library
@@ -950,13 +1228,31 @@ def run_the_double_spending_scenarios_against_one_mint(libraries: Dict[str, Any]
   language_pair = f"mint {mint_library.language_name}, wallet {wallet_library.language_name}"
   key_numbers = libraries["key_numbers"]
   copy_of_the_tokens = copy.deepcopy(require_the_balance_and_the_denominations_of_a_wallet(wallet_library, wallet, [16, 4, 1], f"{language_pair}: the tokens of the spend fixture, after the refusals of check 5"))
-  # (a) the lost answer: the mint accepts, the answer never arrives, the wallet asks again with the identical request and gets the identical answer
-  lost_answer_spend = spend_from_a_wallet(libraries, mint_library, wallet_library, mint, wallet, 7, "the answer is lost", accept_the_answer=False)
+  # the wallet hands out copies, never the objects that it holds: the gate damages, in place, a request that the wallet made and the list that the wallet hands out for a copy test, and the wallet still holds its
+  # tokens as they were (found by the mutation meta-test of 2026-12-17: `r13_python_the_request_of_a_wallet_holds_the_tokens_of_the_wallet_themselves`, `r13_python_the_wallet_hands_out_its_own_tokens` and
+  # their JavaScript twins survived, because the adapters read copies only). The request that is damaged is thrown away: a wallet that makes a request does not give up its tokens before the answer comes.
+  tokens_before_the_damage = copy.deepcopy(wallet_library.tokens_of_a_wallet(wallet))
+  request_to_be_damaged = wallet_library.make_a_spend_request(wallet, 7, "a request that the caller damages")
+  wallet_library.damage_the_request_that_a_wallet_made_for_a_spend(request_to_be_damaged)
+  require_that(wallet_library.tokens_of_a_wallet(wallet) == tokens_before_the_damage, f"{language_pair}: the tokens of the wallet are as they were after the caller damaged, in place, the request that the wallet made",
+               f"{wallet_library.tokens_of_a_wallet(wallet)}"[:200])
+  wallet_library.damage_the_tokens_that_a_wallet_handed_out_for_a_copy_test(wallet)
+  require_that(wallet_library.tokens_of_a_wallet(wallet) == tokens_before_the_damage, f"{language_pair}: the tokens of the wallet are as they were after the caller damaged, in place, the list that the wallet handed out",
+               f"{wallet_library.tokens_of_a_wallet(wallet)}"[:200])
+  # (a) the lost answer: the mint accepts, the answer never arrives, the wallet asks again with the identical request and gets the identical answer. The list of signatures that the mint hands out is damaged
+  # in place by the gate right after the mint gave it (the record holds a copy made before): the answer to a repeat must not change (found by the mutation meta-test of 2026-12-17:
+  # `r13_python_the_mint_remembers_the_list_that_it_handed_out` and its twin survived, because the adapters copied the answer at once)
+  lost_answer_spend = spend_from_a_wallet(libraries, mint_library, wallet_library, mint, wallet, 7, "the answer is lost", accept_the_answer=False, damage_the_answer_that_the_mint_handed_out=True)
   require_that(lost_answer_spend.verdict.is_accepted and [piece["denomination"] for piece in lost_answer_spend.request["change"]] == [8, 4, 2],
                f"{language_pair}: the mint accepts a spend of 7 with the tokens 1, 4 and 16 (every token of the wallet is still good after the refusals of check 5)", f"{lost_answer_spend.verdict}")
-  repeated_verdict = mint_library.spend(mint, copy.deepcopy(lost_answer_spend.request))
+  repeated_verdict = mint_library.spend_and_then_damage_the_answer_that_the_mint_handed_out(mint, copy.deepcopy(lost_answer_spend.request))
   require_that(repeated_verdict.is_accepted and repeated_verdict.change_blind_signatures_hexadecimal == lost_answer_spend.verdict.change_blind_signatures_hexadecimal,
-               f"{language_pair}: an identical request that is repeated gets the identical answer (so a lost answer is not a lost change)", f"{repeated_verdict.reason_code}")
+               f"{language_pair}: an identical request that is repeated gets the identical answer (so a lost answer is not a lost change), although the caller damaged, in place, the answer to the first request",
+               f"{repeated_verdict.reason_code}")
+  # the answer to that repeat was damaged in place too (the verdict holds a copy made before): a second repeat still gets the identical answer, so the mint hands out copies of its memory
+  second_repeated_verdict = mint_library.spend(mint, copy.deepcopy(lost_answer_spend.request))
+  require_that(second_repeated_verdict.is_accepted and second_repeated_verdict.change_blind_signatures_hexadecimal == lost_answer_spend.verdict.change_blind_signatures_hexadecimal,
+               f"{language_pair}: a second repeat gets the identical answer too, although the caller damaged, in place, the answer to the first repeat", f"{second_repeated_verdict.reason_code}")
   require_that(len(mint_library.spend_log_of_a_mint(mint)) == 1, f"{language_pair}: the repeat added nothing to the mint's log")
   require_that(wallet_library.accept_the_answer_to_a_spend(wallet, lost_answer_spend.pending, repeated_verdict.change_blind_signatures_hexadecimal) == 14,
                f"{language_pair}: the wallet finishes the spend with the repeated answer and holds 14")
@@ -974,9 +1270,21 @@ def run_the_double_spending_scenarios_against_one_mint(libraries: Dict[str, Any]
     require_that(not verdict.is_accepted and verdict.reason_code == "token_already_spent", f"{language_pair}: a copy of the token of denomination {token['denomination']} is refused for ever", f"{verdict}")
   verdict = mint_library.spend(mint, {"amount": 21, "memo": "all the copies", "tokens": copy.deepcopy(copy_of_the_tokens), "change": []})
   require_that(not verdict.is_accepted and verdict.reason_code == "token_already_spent", f"{language_pair}: all three copies together are refused", f"{verdict}")
+  # one token that was spent together with one that was not (the three tokens of the change are fresh): the whole request is refused, in either order (a test that asked for ALL of the tokens to
+  # have been spent accepted it: found by the mutation checks `..._a_token_that_was_spent_in_a_request_with_a_fresh_one_is_accepted`), and nothing of it is recorded (the race below spends the fresh tokens)
+  fresh_tokens_of_the_change = copy.deepcopy(tokens_after_the_lost_answer)
+  spent_token_of_value_one = [token for token in copy_of_the_tokens if token["denomination"] == 1][0]
+  for order_name, tokens_of_the_mixed_request in (("the spent token first", [copy.deepcopy(spent_token_of_value_one), copy.deepcopy(fresh_tokens_of_the_change[0])]),
+                                                  ("the fresh token first", [copy.deepcopy(fresh_tokens_of_the_change[0]), copy.deepcopy(spent_token_of_value_one)])):
+    verdict = mint_library.spend(mint, {"amount": sum(token["denomination"] for token in tokens_of_the_mixed_request), "memo": f"a spent token and a fresh one, {order_name}", "tokens": tokens_of_the_mixed_request, "change": []})
+    require_that(not verdict.is_accepted and verdict.reason_code == "token_already_spent", f"{language_pair}: a request of one spent token and one fresh token ({order_name}) is refused", f"{verdict}")
   require_that(len(mint_library.spend_log_of_a_mint(mint)) == 1, f"{language_pair}: none of the refusals added anything to the mint's log")
-  # (c) eight spends of one set of tokens at the same time (Python: threads; JavaScript: in a row, its spend has no await)
-  pendings = [wallet_library.make_a_spend_request(wallet, 14, f"race {index}") for index in range(8)]
+  # (c) eight spends of one set of tokens at the same time (Python: threads; JavaScript: in a row, its spend has no await). The spend is of 9 with the three tokens 2, 4 and 8 (worth 14), so that the mint
+  # has change of 5 to sign (two RSA signatures) between its check of the spent tokens and its record of them: that is the window in which a mint without its lock accepts a second spend (the first
+  # version of this row spent 14 with no change, there was no window, and the mutation check `r13_python_the_lock_of_the_mint_protects_nothing` was not seen)
+  pendings = [wallet_library.make_a_spend_request(wallet, 9, f"race {index}") for index in range(8)]
+  require_that(all([token["denomination"] for token in pending.request["tokens"]] == [2, 4, 8] and [piece["denomination"] for piece in pending.request["change"]] == [4, 1] for pending in pendings),
+               f"{language_pair}: each of the eight requests of the race hands over the tokens 2, 4 and 8 and asks for the change 4 and 1", f"{pendings[0].request['change']}"[:200])
   verdicts: List[Optional[allowance_helpers.SpendVerdictOfOneLanguage]] = [None] * 8
   if mint_library.language_name == "python":
     barrier = threading.Barrier(8)
@@ -1003,10 +1311,14 @@ def run_the_double_spending_scenarios_against_one_mint(libraries: Dict[str, Any]
   require_that(len(accepted_indexes) == 1, f"{language_pair}: of eight spends of the same tokens exactly one is accepted", f"accepted: {accepted_indexes}")
   require_that(all(verdict.reason_code == "token_already_spent" for index, verdict in enumerate(verdicts) if index not in accepted_indexes),
                f"{language_pair}: the seven others are refused as token_already_spent", f"{[verdict.reason_code for verdict in verdicts if verdict is not None]}")
-  require_that(wallet_library.accept_the_answer_to_a_spend(wallet, pendings[accepted_indexes[0]], verdicts[accepted_indexes[0]].change_blind_signatures_hexadecimal) == 0,
-               f"{language_pair}: the wallet finishes the winning spend (14 spent, no change) and holds nothing")
+  require_that(wallet_library.accept_the_answer_to_a_spend(wallet, pendings[accepted_indexes[0]], verdicts[accepted_indexes[0]].change_blind_signatures_hexadecimal) == 5,
+               f"{language_pair}: the wallet finishes the winning spend (the tokens worth 14 leave, the change of 5 arrives) and holds 5")
+  require_the_balance_and_the_denominations_of_a_wallet(wallet_library, wallet, [1, 4], f"{language_pair}: after the winning spend of the race")
   require_that(len(mint_library.spend_log_of_a_mint(mint)) == 2, f"{language_pair}: the mint's log holds the spend of 7 and the winner of the race and nothing else")
-  return {"language_pair": language_pair, "winner_of_the_race": accepted_indexes[0]}
+  # (d) the same race made certain (Python mint only: the lock is a Python thread lock; the JavaScript spend has no await, so two spends cannot interleave there)
+  if mint_library.language_name == "python":
+    run_the_two_spends_of_one_token_that_meet_inside_the_signing_of_a_python_mint(libraries, mint_library, wallet_library, wallet, language_pair)
+  return {"language_pair": language_pair, "winner_of_the_race": accepted_indexes[0], "the_race_made_certain_was_run": mint_library.language_name == "python"}
 
 
 def run_the_wallet_refusals_with_answers_made_by_the_gate(libraries: Dict[str, Any], wallet_library: Any) -> int:
@@ -1024,6 +1336,9 @@ def run_the_wallet_refusals_with_answers_made_by_the_gate(libraries: Dict[str, A
     ("an answer with too few signatures", "answer_malformed", right_answer[:2]),
     ("an answer with too many signatures", "answer_malformed", right_answer + [right_answer[0]]),
     ("an answer that is a text", "answer_malformed", "not a list"),
+    # nothing and a number: the test "is a list" decides alone for these (a text of the right length has its first character refused with the same reason; see the same rows in checks 4 and 5)
+    ("an answer that is nothing", "answer_malformed", None),
+    ("an answer that is a number", "answer_malformed", 5),
     ("a signature two characters too short", "answer_malformed", [right_answer[0][:-2]] + right_answer[1:]),
     ("a signature in capital letters", "answer_malformed", [right_answer[0].upper()] + right_answer[1:]),
     ("a signature with one hexadecimal digit changed", "answer_invalid", [right_answer[0], flip_one_hexadecimal_digit(right_answer[1], 100), right_answer[2]]),
@@ -1037,6 +1352,20 @@ def run_the_wallet_refusals_with_answers_made_by_the_gate(libraries: Dict[str, A
   verify_every_token_with_the_cryptography_package(libraries, wallet_library.tokens_of_a_wallet(wallet), MINT_IDENTIFIER, key_numbers, f"{language}: the tokens made from the gate's answer")
   require_the_refusal(lambda: wallet_library.accept_the_answer_to_a_grant(wallet, pending, right_answer), "request_already_finished", f"{language}: the wallet refuses the right answer a second time")
   require_that(wallet_library.balance_of_a_wallet(wallet) == GRANT_AMOUNT, f"{language}: the second attempt did not add a second 21")
+  # a wallet that holds two tokens of ONE denomination hands over one of them and keeps the other (a removal by denomination alone, or by serial alone, took both or the wrong one: found by the mutation
+  # checks `..._the_wallet_removes_the_tokens_of_a_denomination_by_...`, which no row of the gate had seen because every wallet of the gate held each denomination once)
+  twin_wallet = wallet_library.new_wallet(MINT_IDENTIFIER, {denomination: (numbers.modulus_n, numbers.public_exponent_e) for denomination, numbers in key_numbers.items()})
+  twin_pending = wallet_library.make_a_grant_request(twin_wallet, 32, "2030-02")
+  remember_the_blinding_secrets_of_a_pending_request(libraries, wallet_library, twin_pending, "grant request of the wallet with two tokens of one denomination")
+  require_that(wallet_library.accept_the_answer_to_a_grant(twin_wallet, twin_pending, make_an_answer_of_the_gate_for_the_pieces_of_a_request(key_numbers, twin_pending.request, "blinded_messages")) == 32,
+               f"{language}: the wallet that asked for 32 holds 32")
+  tokens_of_the_twin_wallet = require_the_balance_and_the_denominations_of_a_wallet(wallet_library, twin_wallet, [16, 16], f"{language}: the wallet that asked for 32")
+  require_that(len({token["serial_hexadecimal"] for token in tokens_of_the_twin_wallet}) == 2, f"{language}: the two tokens of 16 have two serials")
+  twin_spend = wallet_library.make_a_spend_request(twin_wallet, 16, "one of two tokens of one denomination")
+  require_that([token["denomination"] for token in twin_spend.request["tokens"]] == [16] and twin_spend.request["change"] == [], f"{language}: a spend of 16 hands over one token of 16 and asks for no change", f"{twin_spend.request}"[:200])
+  require_that(wallet_library.accept_the_answer_to_a_spend(twin_wallet, twin_spend, []) == 16, f"{language}: the wallet that handed over one of its two tokens of 16 holds 16")
+  tokens_that_stayed = require_the_balance_and_the_denominations_of_a_wallet(wallet_library, twin_wallet, [16], f"{language}: after the spend of one of two tokens of 16")
+  require_that(tokens_that_stayed[0]["serial_hexadecimal"] != twin_spend.request["tokens"][0]["serial_hexadecimal"], f"{language}: the token that stayed is the one that was not handed over")
   return len(damaged_answers)
 
 
@@ -1231,6 +1560,12 @@ def the_written_forms_of_a_secret(secret_value: int) -> List[str]:
   forms = [str(secret_value), format(secret_value, "x"), format(secret_value, "064x"), format(secret_value, "0512x")]
   if secret_value < 2 ** 256:
     forms.append(secret_value.to_bytes(32, "little").hex())
+    # how `util.inspect` of Node writes a Buffer of 32 octets (the serial and the prefix of a token): `<Buffer 92 7e 5c ...>`, every octet as two digits and a space between (found by the first
+    # version of the rows that show the pieces of a pending request: the JavaScript piece showed its serial in this form, and no written form of the scan matched it)
+    forms.append(" ".join(f"{octet:02x}" for octet in secret_value.to_bytes(32, "big")))
+  if secret_value < 2 ** 2048:
+    # a Buffer of more than 50 octets (the signature of a token): `util.inspect` shows the first 50 octets in the same way and then `... N more bytes`
+    forms.append(" ".join(f"{octet:02x}" for octet in secret_value.to_bytes(256, "big")[:50]))
   return forms
 
 
@@ -1278,7 +1613,29 @@ def run_check_8_nothing_private_in_the_text_and_the_negative_controls(libraries:
       require_that(len(representation) > 0, f"{library.language_name}: the representation of {what_it_is} is not empty")
       remember_a_text_for_the_secret_scan(libraries, representation)
       number_of_representations += 1
-  lowercase_texts_to_scan = [text.lower() for text in libraries["texts_to_scan"]]
+    # the pieces that wait for their answer (the text of a request does not reach them: a piece holds the serial and the prefix of a token that is not spent yet, and the blinding inverse), and a request
+    # that SPENDS tokens (it holds the tokens themselves, bearer instruments, until the mint has recorded them). Found while the mutation checks of this gate were written: no row showed either, and
+    # the JavaScript piece and the JavaScript request showed their serials, prefixes and tokens to `util.inspect` (what `console.log` prints) for as long as nobody looked.
+    pending_spend_request = library.make_a_spend_request(funded.wallet, 2, "a spend request that waits for its answer")
+    remember_the_blinding_secrets_of_a_pending_request(libraries, library, pending_spend_request, "spend request of check 8")
+    require_that(len(pending_spend_request.request["tokens"]) == 2 and len(pending_spend_request.request["change"]) == 2, f"{library.language_name}: the spend request of check 8 hands over two tokens and asks for two change pieces", f"{pending_spend_request.request}"[:200])
+    texts_of_the_pending_requests_and_their_pieces = (library.represent_the_pieces_of_a_pending_request_as_texts(funded.pending) + [library.represent_as_text(pending_spend_request.pending)]
+                                                      + library.represent_the_pieces_of_a_pending_request_as_texts(pending_spend_request))
+    require_that(len(texts_of_the_pending_requests_and_their_pieces) == 3 + 1 + 2 and all(len(text) > 0 for text in texts_of_the_pending_requests_and_their_pieces),
+                 f"{library.language_name}: the gate shows the 3 pieces of the grant request, the spend request and its 2 pieces", f"{len(texts_of_the_pending_requests_and_their_pieces)} texts")
+    for representation in texts_of_the_pending_requests_and_their_pieces:
+      remember_a_text_for_the_secret_scan(libraries, representation)
+      number_of_representations += 1
+  # the text of every refusal that the rows of checks 1 to 7 saw: a refusal that shows the field that it refused would show a serial, a signature or a blinded message in every log (found while the
+  # mutation checks of this gate were written: the gate kept the reason code of a refusal and threw its text away, in both languages)
+  texts_of_the_refusals = list(libraries["texts_of_the_refusals_seen"])
+  require_that(len(texts_of_the_refusals) >= MINIMUM_NUMBER_OF_REFUSAL_TEXTS_THAT_THE_SCAN_MUST_SEE, f"the rows of checks 1 to 7 saw at least {MINIMUM_NUMBER_OF_REFUSAL_TEXTS_THAT_THE_SCAN_MUST_SEE} refusals of the libraries (the scan of their texts is not vacuous)", f"{len(texts_of_the_refusals)} seen")
+  texts_of_refusals_with_a_long_run_of_hexadecimal_digits = [text for text in texts_of_the_refusals if re.search(r"[0-9a-fA-F]{16}", text) is not None]
+  require_that(not texts_of_refusals_with_a_long_run_of_hexadecimal_digits, "no refusal of a library shows a run of 16 hexadecimal digits (a refusal that shows the field that it refused would show a serial, a signature or a blinded message)",
+               f"{len(texts_of_refusals_with_a_long_run_of_hexadecimal_digits)} texts, for example {texts_of_refusals_with_a_long_run_of_hexadecimal_digits[:1]}")
+  require_that(max(len(text) for text in texts_of_the_refusals) <= 300, "no refusal text is longer than 300 characters (a message is a short sentence)", f"longest: {max(len(text) for text in texts_of_the_refusals)}")
+  evidence["number_of_refusal_texts_scanned"] = len(texts_of_the_refusals)
+  lowercase_texts_to_scan = [text.lower() for text in libraries["texts_to_scan"] + texts_of_the_refusals]
   secrets_found = []
   for what_it_is, secret_value in libraries["secrets_to_scan_for"].items():
     for written_form in the_written_forms_of_a_secret(secret_value):
@@ -1287,7 +1644,7 @@ def run_check_8_nothing_private_in_the_text_and_the_negative_controls(libraries:
       if any(written_form.lower() in text for text in lowercase_texts_to_scan):
         secrets_found.append(f"{what_it_is}: a written form of length {len(written_form)}")
   require_that(not secrets_found, "no request, answer, presentation, log or representation contains a written form of a private exponent, a blinding inverse, an agent secret or an unsent token", f"{secrets_found}")
-  print(f"      {len(lowercase_texts_to_scan)} texts (every request, answer, presentation, log and representation of the run) scanned for {len(libraries['secrets_to_scan_for'])} secrets in up to five written forms each: none found")
+  print(f"      {len(lowercase_texts_to_scan)} texts (every request, answer, presentation, log and representation of the run, and {len(texts_of_the_refusals)} refusal texts) scanned for {len(libraries['secrets_to_scan_for'])} secrets in up to five written forms each: none found")
   evidence["number_of_texts_scanned"] = len(lowercase_texts_to_scan)
   evidence["number_of_secrets_scanned_for"] = len(libraries["secrets_to_scan_for"])
   evidence["number_of_representations_scanned"] = number_of_representations
@@ -1299,6 +1656,11 @@ def run_check_8_nothing_private_in_the_text_and_the_negative_controls(libraries:
   salts_of_the_whole_run = list(libraries["salts_of_the_tokens_by_serial"].values())
   require_that(len(salts_of_the_whole_run) >= 20 and len(set(salts_of_the_whole_run)) == len(salts_of_the_whole_run),
                f"the {len(salts_of_the_whole_run)} salts of the tokens that the gate verified are all different", f"{len(set(salts_of_the_whole_run))} different")
+  # the prefix of a token (32 fresh octets, RFC 9474 Section 4.1) is different for every token and never all zero (found by the mutation meta-test: a wallet whose prefixes were constant went unseen,
+  # because the serial and the salt of a token already make its nullifier different)
+  prefixes_of_the_whole_run = list(libraries["prefixes_of_the_tokens_by_serial"].values())
+  require_that(len(prefixes_of_the_whole_run) >= 20 and len(set(prefixes_of_the_whole_run)) == len(prefixes_of_the_whole_run) and "00" * 32 not in prefixes_of_the_whole_run,
+               f"the {len(prefixes_of_the_whole_run)} message prefixes of the tokens that the gate verified are all different and none is all zero", f"{len(set(prefixes_of_the_whole_run))} different")
   evidence["number_of_blinding_inverses_compared"] = len(blinding_inverses_of_the_whole_run)
   evidence["number_of_salts_compared"] = len(salts_of_the_whole_run)
   # the scan is not vacuous: a private exponent written into a log line is found
@@ -1317,23 +1679,37 @@ def run_check_8_nothing_private_in_the_text_and_the_negative_controls(libraries:
     ("an identifier with a capital letter", {"mint_identifier": "Gate-Mint"}), ("an empty identifier", {"mint_identifier": ""}), ("an identifier of 61 octets", {"mint_identifier": "m" * 61}),
     ("an identifier that is not ASCII", {"mint_identifier": "g\u00e4te-mint"}), ("an identifier that is a number", {"mint_identifier": 7}), ("a grant amount of zero", {"grant_amount": 0}),
     ("a negative grant amount", {"grant_amount": -1}), ("a grant amount that is true", {"grant_amount": True}), ("a grant amount that is a text", {"grant_amount": "21"}),
-    ("a grant amount above the maximum", {"grant_amount": 2 ** 31}), ("an odd grant amount for keys of 2 and 4 only", {"denominations_of_the_keys": (2, 4)}), ("no key at all", {"denominations_of_the_keys": ()}),
-    ("a key filed under another denomination", {"key_filing_swapped": True})]
+    ("a grant amount that is a fraction", {"grant_amount": 1.5}), ("a grant amount above the maximum", {"grant_amount": 2 ** 31}), ("an odd grant amount for keys of 2 and 4 only", {"denominations_of_the_keys": (2, 4)}), ("no key at all", {"denominations_of_the_keys": ()}),
+    ("a key filed under another denomination", {"key_filing_swapped": True}), ("an identifier with an underscore", {"mint_identifier": "gate_mint"}),
+    ("an identifier with a space", {"mint_identifier": "gate mint"}), ("an identifier with a dot", {"mint_identifier": "gate.mint"}), ("a grant amount that needs 65 pieces", {"grant_amount": 1040}),
+    ("a grant amount of 2 ** 31 - 1 (a valid number that needs 134 million pieces)", {"grant_amount": 2 ** 31 - 1})]
   for description, changes in damaged_mints:
     for library in (libraries["python"], libraries["javascript"]):
       require_the_refusal(lambda: try_to_build_a_mint_with(libraries, library, **changes), "mint_malformed", f"{library.language_name}: a mint with {description} is refused")
   print(f"      {len(damaged_mints)} damaged mints refused as mint_malformed by both libraries")
+  # the edges that are allowed (found by reading the constructor while the mutation checks of this gate were written: only refusals were shown, so a constructor that refused the smallest or the largest
+  # good value would have been accepted): the shortest and the longest identifier, every kind of character that an identifier may hold, the smallest grant and the largest that fits 64 pieces
+  for description, good_changes in (("an identifier of 1 octet", {"mint_identifier": "m"}), ("an identifier of exactly 60 octets", {"mint_identifier": "m" * 60}),
+                                    ("an identifier of lowercase letters, digits and hyphens", {"mint_identifier": "a1-b2-c3"}), ("a grant amount of 1", {"grant_amount": 1}),
+                                    ("a grant amount of 1024 (exactly 64 pieces of 16)", {"grant_amount": 1024})):
+    for library in (libraries["python"], libraries["javascript"]):
+      built_mint = try_to_build_a_mint_with(libraries, library, **good_changes)
+      require_that(built_mint is not None and built_mint.mint_identifier == good_changes.get("mint_identifier", MINT_IDENTIFIER), f"{library.language_name}: a mint with {description} is accepted")
   evidence["number_of_damaged_mints_refused"] = len(damaged_mints)
 
   number_of_damaged_wallet_calls = 0
   for library in (libraries["python"], libraries["javascript"]):
     empty_wallet = library.new_wallet(MINT_IDENTIFIER, {denomination: (numbers.modulus_n, numbers.public_exponent_e) for denomination, numbers in key_numbers.items()})
-    for bad_amount in (0, -1, True, "5", 2 ** 31):
+    for bad_amount in (0, -1, True, "5", 2 ** 31, 1.5):
       require_the_refusal(lambda: library.make_a_spend_request(empty_wallet, bad_amount, "x"), "amount_invalid", f"{library.language_name}: a spend of {bad_amount!r} is refused")
       require_the_refusal(lambda: library.make_a_grant_request(empty_wallet, bad_amount, "2030-01"), "amount_invalid", f"{library.language_name}: a grant request for {bad_amount!r} is refused")
       number_of_damaged_wallet_calls += 2
     require_the_refusal(lambda: library.make_a_spend_request(empty_wallet, 5, "x"), "balance_too_low", f"{library.language_name}: a spend of 5 from an empty wallet is refused")
     require_the_refusal(lambda: library.make_a_grant_request(empty_wallet, 1040, "2030-01"), "amount_invalid", f"{library.language_name}: a grant request that needs 65 pieces is refused")
+    began_the_request_for_the_largest_amount = time.time()
+    require_the_refusal(lambda: library.make_a_grant_request(empty_wallet, 2 ** 31 - 1, "2030-01"), "amount_invalid", f"{library.language_name}: a grant request for the largest amount (134 million pieces) is refused")
+    require_that(time.time() - began_the_request_for_the_largest_amount < 2.0, f"{library.language_name}: the grant request for the largest amount is refused within two seconds",
+                 f"{time.time() - began_the_request_for_the_largest_amount:.1f} s")
     require_the_refusal(lambda: library.make_a_spend_request(funded_wallets[library.language_name].wallet, 22, "x"), "balance_too_low", f"{library.language_name}: a spend of 22 from a wallet that holds 21 is refused")
     for description, period_text in (("a period with the character |", "a|b"), ("an empty period", ""), ("a period of 41 octets", "x" * 41), ("a period with a control character", "tab\there"),
                                      ("a period that is not well-formed Unicode", "pay \ud800"), ("a period of 21 characters of 2 octets each (42 octets)", "\u00e9" * 21),

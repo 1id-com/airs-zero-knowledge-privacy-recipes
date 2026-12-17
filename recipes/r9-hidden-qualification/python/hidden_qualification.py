@@ -62,8 +62,10 @@ LARGEST_PREDICATE_VALUE_OF_THE_LINKED_LIBRARY = 2147483647
 MAXIMUM_NUMBER_OF_SLOTS_IN_A_REQUIREMENT = 4
 MAXIMUM_OCTETS_OF_A_CREDENTIAL_PRESENTATION_TEXT = 400000
 MAXIMUM_OCTETS_OF_A_PRESENTATION_REQUEST_TEXT = 40000
-SLOT_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9-]{0,39}$")
-ATTRIBUTE_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
+# `\Z`, not `$`: in Python `$` also matches just before a line end that ends the text, so a name that is followed by a line end (for example "insurance\n") would be accepted. Found by the gate
+# of R9 (check 8, 2026-12-17); the other patterns of this repository already end in `\Z`.
+SLOT_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9-]{0,39}\Z")
+ATTRIBUTE_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,39}\Z")
 EXPECTED_KEYS_OF_A_PRESENTATION = frozenset({"composition", "form_of_the_agent_presentation", "claimed_nickname_wire_text", "request_answered_text", "credential_presentation_text", "agent_presentation"})
 
 
@@ -428,7 +430,10 @@ def _compare_the_claims_of_a_credential_presentation_with_the_requirement(*, cla
         return "status_list_too_old"
       if sub_proof.status_list_timestamp != held_timestamp:
         return "status_list_used_by_the_presenter_is_not_the_requested_one"
-    elif sub_proof.revocation_registry_identifier is not None or sub_proof.status_list_timestamp is not None:
+    elif sub_proof.status_list_timestamp is not None:
+      # Only a timestamp is a claim of non-revocation. The linked library names the registry of a credential that HAS one in every presentation of it (`rev_reg_id`, with `timestamp` null when no
+      # non-revocation proof is made), so an honest presentation of such a credential for a slot that does not ask for non-revocation carries the registry and no timestamp. An earlier version of
+      # this line refused the registry too, and so refused every credential of an issuer with a revocation registry in a slot without the demand (found by check 8 of gate C7.1, 2026-12-17).
       return "credential_presentation_does_not_answer_the_request"
     asked = list_the_predicates_that_a_slot_asks_for(slot, today_number)
     for referent_name, _predicate in asked:

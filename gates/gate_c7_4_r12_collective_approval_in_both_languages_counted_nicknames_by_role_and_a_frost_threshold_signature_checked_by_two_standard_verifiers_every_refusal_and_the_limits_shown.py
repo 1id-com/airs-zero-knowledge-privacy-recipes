@@ -52,7 +52,7 @@ Checks (all GATED; the JavaScript library is driven through one Node session, so
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_7_gates.py) runs them against private copies of the libraries with one planted defect each.
 
 Artifact: evidence/phase_c7_4_r12_collective_approval.json
-Approximate runtime: about 90 seconds.
+Approximate runtime: about 2 minutes (125.0 s on the shared machine on 2026-12-17, see `total_seconds` in the evidence file).
 """
 from __future__ import annotations
 
@@ -61,6 +61,7 @@ import itertools
 import json
 import re
 import secrets
+import signal
 import sys
 import time
 from pathlib import Path
@@ -132,7 +133,9 @@ def print_check_banner(check_index: int, description: str) -> None:
 def get_the_libraries_and_worlds() -> Dict[str, Any]:
   if "session" not in _STATE:
     began = time.time()
-    session = NodeSessionDrivingTheJavascriptRecipes(approval_helpers.MODULE_PATHS_OF_THE_JAVASCRIPT_SESSION_OF_R12)
+    # 240 seconds for one request (the session's default is 1200): the slowest honest request of this gate takes seconds, and a call that does not return (a mutant of the dealer that does not refuse
+    # "2^32 participants" goes on to make four billion shares) must end the run with a failure well before the 630 seconds after which the mutation tool calls a run hung
+    session = NodeSessionDrivingTheJavascriptRecipes(approval_helpers.MODULE_PATHS_OF_THE_JAVASCRIPT_SESSION_OF_R12, timeout_seconds_for_one_request=240.0)
     _STATE["session"] = session
     _STATE["python"] = approval_helpers.CollectiveApprovalInPython()
     _STATE["javascript"] = approval_helpers.CollectiveApprovalInJavascript(session)
@@ -384,6 +387,14 @@ def run_the_scenario_of_form_one_in_one_collector(libraries: Dict[str, Any], col
   require_that(presentation_of_the_first_approver["challenge"] == approval_helpers.oracle_challenge_that_covers_an_approval(fresh_of_the_first_approver, ACTION_TEXT, "finance"),
                "the presentation answers the challenge that covers the action and the role (the oracle's value)")
   submit_and_record(EXPECTED_STEPS_OF_FORM_ONE[2][0], "finance", fresh_of_the_first_approver, presentation_of_the_first_approver)
+  # The counts that the collector hands out are a copy: the gate changes them in place (the count of every role of the rule to 1000, and one role that the rule does not have) and the collector still holds the
+  # count of the one approval and does not meet its rule (the rule is not met yet: it needs two finance approvals and one security approval). The first version of this gate copied the counts again in its
+  # adapters, so a collector that handed out its own counts could not be seen; the mutants `r12_python_the_collector_hands_out_its_own_counts` and `r12_javascript_the_collector_hands_out_its_own_counts` were planted on 2026-12-17.
+  counts_of_the_one_approval = dict(collector_library.get_the_counts_by_role(handle))
+  collector_library.damage_the_counts_that_the_collector_handed_out(handle, list(THE_RULE_OF_THE_APPROVERS))
+  require_that(collector_library.get_the_counts_by_role(handle) == counts_of_the_one_approval and not collector_library.is_the_rule_met(handle),
+               f"{collector_library.language_name}: after the caller changed, in place, the counts that the collector handed out, the collector still holds the count of one approval and does not meet its rule",
+               f"{collector_library.get_the_counts_by_role(handle)}")
 
   # 4: the same approver again, with a new fresh challenge, made by the collector's own language
   fresh_of_the_repeat = collector_library.issue_a_fresh_challenge_for_one_approver(handle)
@@ -442,8 +453,54 @@ def run_the_scenario_of_form_one_in_one_collector(libraries: Dict[str, Any], col
   return outcomes
 
 
+def run_the_collectors_that_keep_their_own_memories_and_use_the_registry_of_the_caller(libraries: Dict[str, Any], collector_library: Any) -> int:
+  """Found by the mutation meta-test (two mutants survived: a collector that did not give the participation registry, and one that did not give the challenge registry, to the verifier of R3; the verifier
+  then uses a registry of the whole process, and no row had two collectors for one action or looked into the registry that the caller gave): (a) two collectors of the same action each count the same
+  approver once (the memory of nicknames belongs to the collector, not to the process); (b) the registry that the caller gave holds the covering challenge of an accepted approval (the verifier recorded it
+  there); (c) a registry that already holds the covering challenge makes the approval refused as challenge_already_used, and nothing is counted; (d) a fresh challenge that another collector issued is unknown
+  to this one. Returns the number of real presentations that it made."""
+  name = collector_library.language_name
+  other_library = the_other_language(libraries, collector_library)
+  finance_world = libraries["finance_world"]
+  number_of_presentations = 0
+  nicknames_of_the_approver_at_the_two_collectors: List[str] = []
+  handles_of_the_two_collectors = []
+  for collector_number, creator in ((1, other_library), (2, collector_library)):
+    handle = collector_library.new_collector(ACTION_TEXT, {"finance": 1}, VERIFIER_ORIGIN, {"finance": finance_world})
+    fresh = collector_library.issue_a_fresh_challenge_for_one_approver(handle)
+    presentation = make_one_approval_presentation_or_describe_the_refusal(creator, finance_world, POSITION_ON_THE_FINANCE_LIST_OF_THE_FIRST_HONEST_APPROVER, ACTION_TEXT, "finance", fresh)
+    number_of_presentations += 1
+    remember_a_text_for_the_secret_scan(libraries, presentation)
+    require_that(collector_library.number_of_challenges_in_a_registry(handle.challenge_registry) == 0, f"{name}: the registry that the gate gives to collector {collector_number} is empty before its first approval")
+    verdict = collector_library.submit_an_approval(handle, "finance", fresh, presentation, NOW)
+    require_that(verdict.is_counted and verdict.reason_code is None and collector_library.get_the_counts_by_role(handle) == {"finance": 1},
+                 f"{name}: collector {collector_number} of the same action counts the same approver (the memory of nicknames belongs to the collector, not to the process)", f"{verdict}")
+    nicknames_of_the_approver_at_the_two_collectors.append(presentation["nickname"])
+    covering_challenge = approval_helpers.oracle_challenge_that_covers_an_approval(fresh, ACTION_TEXT, "finance")
+    require_that(collector_library.number_of_challenges_in_a_registry(handle.challenge_registry) == 1 and collector_library.record_a_challenge_in_a_registry(handle.challenge_registry, covering_challenge) is False,
+                 f"{name}: the registry that the caller gave to collector {collector_number} holds the covering challenge of its accepted approval (the verifier recorded it there)")
+    handles_of_the_two_collectors.append(handle)
+  require_that(nicknames_of_the_approver_at_the_two_collectors[0] == nicknames_of_the_approver_at_the_two_collectors[1], f"{name}: the same approver has the same nickname at the two collectors of one action")
+  # (c) a registry that already holds the covering challenge: the real approval is refused by the verifier of R3 for that reason, and nothing is counted
+  handle = collector_library.new_collector(ACTION_TEXT, {"finance": 1}, VERIFIER_ORIGIN, {"finance": finance_world})
+  fresh = collector_library.issue_a_fresh_challenge_for_one_approver(handle)
+  presentation = make_one_approval_presentation_or_describe_the_refusal(other_library, finance_world, POSITION_ON_THE_FINANCE_LIST_OF_THE_APPROVER_WHO_IS_ON_BOTH_LISTS, ACTION_TEXT, "finance", fresh)
+  number_of_presentations += 1
+  remember_a_text_for_the_secret_scan(libraries, presentation)
+  covering_challenge = approval_helpers.oracle_challenge_that_covers_an_approval(fresh, ACTION_TEXT, "finance")
+  require_that(collector_library.record_a_challenge_in_a_registry(handle.challenge_registry, covering_challenge) is True, f"{name}: the gate records the covering challenge in the registry that it gave (the control: it was not there)")
+  verdict = collector_library.submit_an_approval(handle, "finance", fresh, presentation, NOW)
+  require_that(not verdict.is_counted and verdict.reason_code == "challenge_already_used" and verdict.number_counted_for_the_role is None and collector_library.get_the_counts_by_role(handle) == {"finance": 0},
+               f"{name}: an approval whose covering challenge the caller's registry already holds is refused as challenge_already_used and nothing is counted (the verifier uses the registry that the caller gave)", f"{verdict}")
+  # (d) a fresh challenge that one collector issued is unknown to another (the refusal comes before the presentation is looked at, so nothing needs to be proved)
+  fresh_of_the_first_collector = collector_library.issue_a_fresh_challenge_for_one_approver(handles_of_the_two_collectors[0])
+  verdict = collector_library.submit_an_approval(handles_of_the_two_collectors[1], "finance", fresh_of_the_first_collector, {}, NOW)
+  require_that(not verdict.is_counted and verdict.reason_code == "fresh_challenge_unknown", f"{name}: a fresh challenge that another collector issued is unknown to this one", f"{verdict}")
+  return number_of_presentations
+
+
 def run_check_2_form_one_with_real_presentations_and_every_refusal(libraries: Dict[str, Any], evidence: Dict[str, Any]) -> None:
-  print_check_banner(2, "form 1: a rule of 2 of finance and 1 of security counted from real R3 presentations by a collector in each language, with every refusal on the way (own reason, no count changes)")
+  print_check_banner(2, "form 1: a rule of 2 of finance and 1 of security counted from real R3 presentations by a collector in each language, with every refusal on the way (own reason, no count changes), and two collectors of one action that keep their own memories and use the registry that the caller gives")
   outcomes_by_language: Dict[str, List[Any]] = {}
   for collector_library in (libraries["python"], libraries["javascript"]):
     began = time.time()
@@ -457,7 +514,28 @@ def run_check_2_form_one_with_real_presentations_and_every_refusal(libraries: Di
       require_that(rule_met == expected_rule_met, f"{collector_library.language_name}: whether the rule is met after '{step_name}'", f"got {rule_met}, expected {expected_rule_met}")
     print(f"      the collector in {collector_library.language_name}: {len(outcomes)} steps as typed ({sum(1 for outcome in outcomes if outcome[1] is None)} approvals counted, "
           f"{sum(1 for outcome in outcomes if outcome[1] is not None)} refused, each with its own reason) in {time.time() - began:.0f} s")
+    began = time.time()
+    number_of_presentations_of_the_registry_scenario = run_the_collectors_that_keep_their_own_memories_and_use_the_registry_of_the_caller(libraries, collector_library)
+    print(f"      the collectors in {collector_library.language_name}: two collectors of one action each count the same approver, the registry that the caller gives is the one that the verifier fills and consults, "
+          f"and a fresh challenge of another collector is unknown to this one ({number_of_presentations_of_the_registry_scenario} more real presentations, {time.time() - began:.0f} s)")
   require_that(outcomes_by_language["python"] == outcomes_by_language["javascript"], "the two collectors give the same verdicts, counts and rule state at every step")
+  # TWO CALLS WITH ONE FRESH CHALLENGE THAT ARRIVE TOGETHER ("Thread-safe" is a claim of the module's text; found by reading the module in the calibration of 2026-12-17: no row held a call inside the lock of
+  # the collector, so a collector without its lock was not seen). Python only: a JavaScript collector has no threads that share it. The first call is held inside the lock (the text of its fresh challenge
+  # waits when the collector asks for its hash, which is a thing that a caller may hand over); the second call must wait at the lock; when the first is let go the first reaches the checks of the
+  # presentation (a presentation that is nothing is refused by the verifier of R3 as `presentation_wrong_recipe`: MEASURED on 2026-12-17, the first typed expectation `presentation_malformed` was wrong)
+  # and the second is refused as `fresh_challenge_unknown`. Nothing is proved, so the row costs the seconds of the wait only.
+  python_library_of_the_race = libraries["python"]
+  handle_of_the_race = python_library_of_the_race.new_collector(ACTION_TEXT, {"finance": 1}, VERIFIER_ORIGIN, {"finance": libraries["finance_world"]})
+  challenge_of_the_race = python_library_of_the_race.issue_a_fresh_challenge_for_one_approver(handle_of_the_race)
+  waiting_challenge, first_call_is_inside, let_the_first_call_go = phase7_helpers.make_a_text_that_waits_when_a_set_or_a_dictionary_first_asks_for_its_hash(challenge_of_the_race)
+  first_result, second_result, second_call_was_held_at_the_lock = phase7_helpers.run_two_calls_so_that_the_second_call_starts_while_the_first_call_is_held_inside_its_critical_section(
+    lambda: python_library_of_the_race.submit_an_approval(handle_of_the_race, "finance", waiting_challenge, {}, NOW),
+    lambda: python_library_of_the_race.submit_an_approval(handle_of_the_race, "finance", challenge_of_the_race, {}, NOW), first_call_is_inside, let_the_first_call_go)
+  require_that(second_call_was_held_at_the_lock, "python collector: while one call is inside the check of a fresh challenge, a second call waits at the lock of the collector")
+  require_that(not isinstance(first_result, BaseException) and not isinstance(second_result, BaseException)
+               and (first_result.reason_code, second_result.reason_code) == ("presentation_wrong_recipe", "fresh_challenge_unknown"),
+               "python collector: of two calls with one fresh challenge that arrive together the first reaches the checks of the presentation and the second is refused as `fresh_challenge_unknown`",
+               f"{first_result!r} and {second_result!r}")
   evidence["form_one_steps_by_language"] = {language: [{"step": step, "reason_code": reason, "counts": counts, "rule_met": met} for step, reason, counts, met in outcomes]
                                             for language, outcomes in outcomes_by_language.items()}
 
@@ -565,6 +643,36 @@ def require_the_refusal(call: Callable[[], Any], expected_reason_code: str, desc
   require_that(outcome == ("refused", expected_reason_code), description, f"got {outcome}, expected ('refused', {expected_reason_code!r})")
 
 
+class TheCallOfTheGateDidNotReturnInTime(BaseException):
+  """Raised inside a call of the Python library by the alarm of `describe_what_the_call_does_within_seconds`. It is a BaseException so that no `except Exception` of the library can swallow it."""
+
+
+def describe_what_the_call_does_within_seconds(language_name_of_the_library: str, call: Callable[[], Any], seconds_that_the_call_may_take: float) -> Tuple[str, Any]:
+  """Like describe_what_the_call_does, for a call whose refusal comes before work that has no end: found by the mutation meta-test (a dealer whose limit of participants was 2^32 and not 2^32 - 1
+  began to make four billion shares and held 47 GB after ten minutes, the run was called hung). In Python an alarm ends the call after the given time and the outcome is ("did_not_return_in_time", seconds).
+  In JavaScript the call goes to the Node session and NO alarm is used (an alarm that fired while the session waits would leave the answer of the call unread and put the session out of step): the session's
+  own limit for one request (240 seconds in this gate, see get_the_libraries_and_worlds) ends a call that does not return, with an AssertionError."""
+  if language_name_of_the_library != "python":
+    return describe_what_the_call_does(call)
+
+  def raise_when_the_time_is_over(signal_number: int, frame: Any) -> None:
+    raise TheCallOfTheGateDidNotReturnInTime()
+  previous_handler = signal.signal(signal.SIGALRM, raise_when_the_time_is_over)
+  signal.setitimer(signal.ITIMER_REAL, seconds_that_the_call_may_take)
+  try:
+    return describe_what_the_call_does(call)
+  except TheCallOfTheGateDidNotReturnInTime:
+    return ("did_not_return_in_time", seconds_that_the_call_may_take)
+  finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+    signal.signal(signal.SIGALRM, previous_handler)
+
+
+def require_the_refusal_within_seconds(language_name_of_the_library: str, call: Callable[[], Any], expected_reason_code: str, description: str, seconds_that_the_call_may_take: float) -> None:
+  outcome = describe_what_the_call_does_within_seconds(language_name_of_the_library, call, seconds_that_the_call_may_take)
+  require_that(outcome == ("refused", expected_reason_code), description, f"got {outcome}, expected ('refused', {expected_reason_code!r}) within {seconds_that_the_call_may_take} s")
+
+
 def describe_whether_the_call_raised_a_type_error(call: Callable[[], Any]) -> bool:
   """True when the call raised a TypeError (Python) or the JavaScript library threw one; False for a refusal with a reason code and for a call that went through."""
   try:
@@ -600,7 +708,8 @@ def run_the_validation_cases_of_the_frost_core(libraries: Dict[str, Any], core: 
     ("one coefficient for a threshold of 3", (3, 5, 5, [1]), "polynomial_coefficients_invalid"),
     ("a polynomial that gives participant 1 the share 0 (its public key would be the identity)", (2, 3, 5, [group_order - 5]), "group_element_is_the_identity")]
   for description, arguments, expected_reason in dealer_refusals:
-    require_the_refusal(lambda: core.deal(*arguments), expected_reason, f"{name}: the dealer refuses {description}")
+    # (within 20 seconds: the refusal of "more than 2^32 - 1 participants" must come BEFORE the shares are made, a dealer that did not refuse would go on to make four billion of them)
+    require_the_refusal_within_seconds(core.language_name, lambda: core.deal(*arguments), expected_reason, f"{name}: the dealer refuses {description}", 20.0)
   for description, arguments in (("the boolean True as the threshold", (True, 3)), ("a fraction as the number of participants", (2, 3.5)), ("the boolean True as the number of participants", (2, True))):
     require_that(describe_whether_the_call_raised_a_type_error(lambda: core.deal(*arguments)), f"{name}: the dealer raises a TypeError for {description}")
   cases += len(dealer_refusals) + 3
@@ -642,9 +751,14 @@ def run_the_validation_cases_of_the_frost_core(libraries: Dict[str, Any], core: 
                f"{name}: the coefficient above the constant term of the polynomial is fresh in every deal")
   _handle_of_the_first_round_one, first_round_one_commitment = core.make_round_one(1, shares[1])
   _handle_of_the_second_round_one, second_round_one_commitment = core.make_round_one(1, shares[1])
-  require_that(first_round_one_commitment != second_round_one_commitment, f"{name}: two round ones of one participant make two different commitments (the nonces are fresh)")
+  # The hiding and the binding commitment are compared ONE BY ONE: comparing the whole commitments let a constant hiding randomness pass (the binding nonce alone made the commitments differ; found by the
+  # mutation meta-test, `frost_the_hiding_randomness_is_a_constant`), and a hiding nonce that repeats is a nonce reuse
+  require_that(first_round_one_commitment.hiding_nonce_commitment_octets != second_round_one_commitment.hiding_nonce_commitment_octets,
+               f"{name}: two round ones of one participant make two different hiding commitments (the hiding nonce is fresh)")
+  require_that(first_round_one_commitment.binding_nonce_commitment_octets != second_round_one_commitment.binding_nonce_commitment_octets,
+               f"{name}: two round ones of one participant make two different binding commitments (the binding nonce is fresh)")
   require_that(first_round_one_commitment.hiding_nonce_commitment_octets != first_round_one_commitment.binding_nonce_commitment_octets, f"{name}: the hiding and the binding commitment of one round one differ")
-  cases += 5
+  cases += 6
 
   # ---- round two and the share check with a list that is malformed
   fresh_nonce_handle_1, fresh_commitment_1 = core.make_round_one(1, shares[1])
@@ -819,6 +933,10 @@ def run_check_5_refusals_of_the_threshold_signature_in_both_languages(libraries:
                         "commitment_list_not_sorted_by_identifier", f"{name}: a commitment list that is not sorted by identifier is refused")
     require_the_refusal(lambda: core.make_round_two_signature_share(1, shares[1], group_information.group_public_key_octets, nonce_handle_1b, message_octets, [commitment_1b, commitment_3, commitment_3], 3),
                         "participants_not_distinct", f"{name}: a commitment list with a repeated identifier is refused")
+    # Both refusals above must come BEFORE the nonces are used up (the library says so): the same nonces then sign once with a right list. Without this row a repeated identifier that the list check misses is
+    # still refused later by the interpolation (same reason code) but AFTER the nonces were taken, and nothing showed it (found by the mutation meta-test, `frost_a_list_may_repeat_a_participant`)
+    require_that(isinstance(core.make_round_two_signature_share(1, shares[1], group_information.group_public_key_octets, nonce_handle_1b, message_octets, [commitment_1b, commitment_3, commitment_5], 3), int),
+                 f"{name}: the signer whose lists were refused (not sorted, a repeated identifier) signs once with a right list: a refused list does not use up the nonces")
     cases_run += 1
 
     # (i) the shares of two different dealers mixed: participant 2's share comes from the other group; the culprit is named

@@ -8,8 +8,9 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import threading
 from pathlib import Path
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Sequence, Tuple
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "python"))
@@ -72,3 +73,99 @@ def make_the_world_of_the_approvers_with_two_roles(number_of_people_of_each_role
   finance_world = load_or_build_a_world_from_given_secrets("r12_finance", finance_secrets, "r12-finance-approvers", 1, PHASE_7_WORLD_CLOCK_UNIX_SECONDS - 3600, "phase7-r12-publisher")
   security_world = load_or_build_a_world_from_given_secrets("r12_security", security_secrets, "r12-security-approvers", 1, PHASE_7_WORLD_CLOCK_UNIX_SECONDS - 3600, "phase7-r12-publisher")
   return finance_world, security_world
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------------ a call that is held inside the critical section of a module
+
+def make_a_text_that_waits_when_a_set_or_a_dictionary_first_asks_for_its_hash(text: str) -> Tuple[str, threading.Event, threading.Event]:
+  """Returns (the text, the event that says that something asked for the hash, the event that lets the asker go).
+
+  The text is a `str` (a subclass of it): it is equal to `text`, has the hash of `text`, passes `isinstance(value, str)` and is in every other way the text. The FIRST time that its hash is asked for (a
+  test `text in some_set`, a dictionary lookup) it sets the first event and waits until the gate sets the second event (for 120 seconds at most); every later request is answered at once. A module that
+  holds a lock while it looks the text up in its own registry is therefore held INSIDE the lock for as long as the gate wishes, which makes a race deterministic (a probabilistic row with several
+  threads missed a mint without its lock once, ENVIRONMENT T49 (ae)). It uses only what a caller may hand over: nothing of the module is replaced or read."""
+  something_asked_for_the_hash = threading.Event()
+  let_the_asker_go = threading.Event()
+  requests_for_the_hash_so_far: List[bool] = []
+
+  class TextThatWaitsWhenItsHashIsFirstAskedFor(str):
+    def __hash__(self) -> int:
+      if not requests_for_the_hash_so_far:
+        requests_for_the_hash_so_far.append(True)
+        something_asked_for_the_hash.set()
+        let_the_asker_go.wait(timeout=120)
+      return str.__hash__(self)
+
+  return TextThatWaitsWhenItsHashIsFirstAskedFor(text), something_asked_for_the_hash, let_the_asker_go
+
+
+def run_two_calls_so_that_the_second_call_starts_while_the_first_call_is_held_inside_its_critical_section(
+    first_call: Callable[[], Any], second_call: Callable[[], Any], the_first_call_is_inside: threading.Event, let_the_first_call_go: threading.Event,
+    seconds_to_give_the_second_call_while_the_first_is_held: float = 3.0) -> Tuple[Any, Any, bool]:
+  """Starts `first_call` in a thread and waits until it is inside (`the_first_call_is_inside`, set by the text of make_a_text_that_waits_when_a_set_or_a_dictionary_first_asks_for_its_hash), starts
+  `second_call` in another thread and gives it `seconds_to_give_the_second_call_while_the_first_is_held` seconds, then lets the first call go and waits for both.
+
+  Returns (the result of the first call, the result of the second call, True when the second call was STILL RUNNING at the end of those seconds). That last value is what a lock does to a second caller:
+  it waits. A module without the lock lets the second call finish while the first is held. An exception of a call is returned in the place of its result (the gate reads it); a call that does not
+  end within 180 seconds after the release is an AssertionError."""
+  results: List[Any] = [None, None]
+
+  def run_one_call(position: int, call: Callable[[], Any]) -> None:
+    try:
+      results[position] = call()
+    except BaseException as problem_in_the_call:  # noqa: BLE001  (returned to the gate, which says it)
+      results[position] = problem_in_the_call
+
+  first_thread = threading.Thread(target=run_one_call, args=(0, first_call), daemon=True)
+  second_thread = threading.Thread(target=run_one_call, args=(1, second_call), daemon=True)
+  try:
+    first_thread.start()
+    if not the_first_call_is_inside.wait(timeout=120):
+      raise AssertionError("the first call did not reach the point at which it is held (nothing asked for the hash of the text within 120 seconds)")
+    second_thread.start()
+    second_thread.join(timeout=seconds_to_give_the_second_call_while_the_first_is_held)
+    the_second_call_was_still_running = second_thread.is_alive()
+  finally:
+    let_the_first_call_go.set()
+  first_thread.join(timeout=180)
+  second_thread.join(timeout=180)
+  if first_thread.is_alive() or second_thread.is_alive():
+    raise AssertionError("a call did not end within 180 seconds after the first call was let go")
+  return results[0], results[1], the_second_call_was_still_running
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------------ a stress row: many calls at once
+
+def run_calls_in_threads_that_start_together_while_the_interpreter_switches_threads_every_microsecond(
+    calls: Sequence[Callable[[], Any]], seconds_to_wait_for_the_threads_to_end: float = 300.0) -> Tuple[List[Any], List[BaseException]]:
+  """A STRESS ROW helper (ENVIRONMENT T49 (al)) for a "Thread-safe" claim whose critical section has no hook that a caller can hold it at (the module takes plain data and nothing of the caller runs
+  while it holds the lock). Every call runs in a thread of its own; the threads wait at a barrier and start together; the interpreter is asked to switch threads every microsecond (sys.setswitchinterval)
+  and is put back afterwards, so that two calls that are inside a critical section without its lock interleave. IT IS PROBABILISTIC IN PRINCIPLE: a module that has its lock never fails it, a module without
+  the lock fails it when two calls interleave, and the gate that uses it says how often that was seen (measured when the row was written).
+
+  Returns (the results of the calls in the order of the calls, the exceptions that calls raised: a call that raised has None as its result). A thread that does not end within the given seconds is an
+  AssertionError."""
+  barrier_at_which_the_threads_start_together = threading.Barrier(len(calls))
+  results: List[Any] = [None] * len(calls)
+  problems_raised_by_calls: List[BaseException] = []
+
+  def run_one_call(position: int) -> None:
+    try:
+      barrier_at_which_the_threads_start_together.wait(timeout=60)
+      results[position] = calls[position]()
+    except BaseException as problem_in_the_call:  # noqa: BLE001  (returned to the gate, which says it)
+      problems_raised_by_calls.append(problem_in_the_call)
+
+  threads = [threading.Thread(target=run_one_call, args=(position,), daemon=True) for position in range(len(calls))]
+  switch_interval_before_the_row = sys.getswitchinterval()
+  sys.setswitchinterval(1e-6)
+  try:
+    for one_thread in threads:
+      one_thread.start()
+    for one_thread in threads:
+      one_thread.join(timeout=seconds_to_wait_for_the_threads_to_end)
+  finally:
+    sys.setswitchinterval(switch_interval_before_the_row)
+  if any(one_thread.is_alive() for one_thread in threads):
+    raise AssertionError(f"a thread of the stress row did not end within {seconds_to_wait_for_the_threads_to_end} seconds")
+  return results, problems_raised_by_calls

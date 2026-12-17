@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 import struct
-from typing import Any, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
@@ -285,6 +285,12 @@ class PrivateDelegationInPython:
     held = self._translating_refusals(registrar.get_the_capability_list, action)
     return None if held is None else CapabilityListOfOneLanguage(held[0], dict(held[1]))
 
+  def damage_the_signed_root_record_that_the_registrar_handed_out(self, registrar: Any, action: Any) -> None:
+    """Changes, in place, the very record that the registrar handed out (ENVIRONMENT T49 (ag)): a registrar that hands out the record that it also holds has then changed what it publishes next."""
+    record_handed_out = registrar.get_the_capability_list(action)[1]
+    record_handed_out["list_version"] = 0
+    record_handed_out["root"] = "0x" + "00" * 32
+
   def get_the_text_that_describes_the_registrar(self, registrar: Any) -> str:
     return repr(registrar)
 
@@ -408,6 +414,14 @@ class PrivateDelegationInJavascript:
   def get_the_capability_list(self, registrar: Any, action: Any) -> Optional[CapabilityListOfOneLanguage]:
     held = self._method(registrar, "get_the_capability_list", arguments=[action])
     return None if held is None else CapabilityListOfOneLanguage(held["published_list_text"], dict(held["signed_root_record"]))
+
+  def damage_the_signed_root_record_that_the_registrar_handed_out(self, registrar: Any, action: Any) -> None:
+    """Changes, in place and inside the Node process, the very record that the registrar handed out (ENVIRONMENT T49 (ag)): the gate would not see the aliasing of a registrar that hands out the record that it
+    also holds through the JSON pipe of the other methods, which copies everything that crosses it."""
+    held_reference = self._translating_refusals(self.session.method, registrar, "get_the_capability_list", arguments=[action], keep_the_object_result_in_node_and_return_its_reference=True)
+    record_reference = self.session.get(held_reference, "signed_root_record", keep_the_object_result_in_node_and_return_its_reference=True)
+    self.session.assign_a_property_of_an_object_kept_in_node(record_reference, "list_version", 0)
+    self.session.assign_a_property_of_an_object_kept_in_node(record_reference, "root", "0x" + "00" * 32)
 
   def get_the_text_that_describes_the_registrar(self, registrar: Any) -> str:
     return json.dumps(self._method(registrar, "toJSON", arguments=[]), sort_keys=True)

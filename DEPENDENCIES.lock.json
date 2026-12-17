@@ -1204,7 +1204,7 @@
  },
  "pip": {
   "python3_12": {
-   "package_count": 15,
+   "package_count": 17,
    "packages": [
     {
      "declared_license": "MIT",
@@ -1221,6 +1221,30 @@
       }
      ],
      "version": "0.8.0"
+    },
+    {
+     "declared_license": "UNKNOWN",
+     "installed_record_sha256": "24c81778a2d0aefea612482fa4f4f620fbfcadb27d12ea25161dfb93b450228c",
+     "name": "anoncreds",
+     "published_release_files_sha256": [
+      {
+       "filename": "anoncreds-0.2.3-py3-none-macosx_10_9_universal2.whl",
+       "sha256": "9bc5d6f4404f611e8ad74801fcf1aa05bf4307831edf18bfd9438d811df053fc"
+      },
+      {
+       "filename": "anoncreds-0.2.3-py3-none-manylinux2014_aarch64.whl",
+       "sha256": "079040da7346fcdd4e70e7103a5644692460c4e88d1d845f6918f9a3e0a6c475"
+      },
+      {
+       "filename": "anoncreds-0.2.3-py3-none-manylinux2014_x86_64.whl",
+       "sha256": "5fe3172d37a88640a0af65e16a1f6da74f9dbac9d962e77b288dcacbb1c10cfc"
+      },
+      {
+       "filename": "anoncreds-0.2.3-py3-none-win_amd64.whl",
+       "sha256": "cd9c747eeff5dc3d975f99671f6e79b1d287c5fb625abf4dafadeaa69bdfc739"
+      }
+     ],
+     "version": "0.2.3"
     },
     {
      "declared_license": "MIT-0",
@@ -2775,20 +2799,36 @@
      "version": "6.0.0"
     },
     {
+     "declared_license": "Apache-2.0",
+     "installed_record_sha256": "0fad7c1c66aab8913952f7a9e011cb683678e5386ea045b737e34a4a63e46a01",
+     "name": "oneid",
+     "published_release_files_sha256": [
+      {
+       "filename": "oneid-4.0.0-py3-none-any.whl",
+       "sha256": "927bad0260b195de0ed5027e912c84f6b3803b847517b7cb1967bb2c01e7ab3e"
+      },
+      {
+       "filename": "oneid-4.0.0.tar.gz",
+       "sha256": "75e0c7020f53e7e6f815a3da042834003db3f8b3e3837ea48e6c66b06f30ef2a"
+      }
+     ],
+     "version": "4.0.0"
+    },
+    {
      "declared_license": "MIT",
-     "installed_record_sha256": "d726ba76852164299e1c3542e031d6e30c3454a9ca1a1339986735d603d4068f",
+     "installed_record_sha256": "b3a9294f4b87c2c237916b7153726efa6e54a8858497aaf054bffa39c4d3d937",
      "name": "pip",
      "published_release_files_sha256": [
       {
-       "filename": "pip-23.2.1-py3-none-any.whl",
-       "sha256": "7ccf472345f20d35bdc9d1841ff5f313260c2c33fe417f48c30ac46cccabf5be"
+       "filename": "pip-26.3.1-py3-none-any.whl",
+       "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
       },
       {
-       "filename": "pip-23.2.1.tar.gz",
-       "sha256": "fb0bd5435b3200c602b5bf61d2d43c2f13c02e29c1707567ae7fbc514eb9faf2"
+       "filename": "pip-26.3.1.tar.gz",
+       "sha256": "ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79"
       }
      ],
-     "version": "23.2.1"
+     "version": "26.3.1"
     },
     {
      "declared_license": "MIT",
@@ -3457,13 +3497,15 @@
    ],
    "pip_freeze_all": [
     "annotated-types==0.8.0",
+    "anoncreds==0.2.3",
     "cffi==2.1.1",
     "cryptography==51.0.1",
     "cytoolz==1.2.0",
     "eth-hash==0.8.0",
     "eth-typing==6.0.0",
     "eth-utils==6.0.0",
-    "pip==23.2.1",
+    "oneid==4.0.0",
+    "pip==26.3.1",
     "py-ecc==8.0.0",
     "pycparser==3.12",
     "pydantic==2.14.4",
@@ -3475,7 +3517,7 @@
    "python_version": "3.12.5"
   },
   "python3_9": {
-   "package_count": 16,
+   "package_count": 18,
    "packages": [
     {
      "declared_license": "License :: OSI Approved :: MIT License",
@@ -3492,6 +3534,30 @@
       }
      ],
      "version": "0.7.0"
+    },
+    {
+     "declared_license": "UNKNOWN",
+     "installed_record_sha256": "cbe682079976c41d3ee30869b7d82e6734bf52491a78bc6230d356182cff4758",
+     "name": "anoncreds",
+     "published_release_files_sha256": [
+      {
+       "filename": "anoncreds-0.2.3-py3-none-macosx_10_9_universal2.whl",
+       "sha256": "9bc5d6f4404f611e8ad74801fcf1aa05bf4307831edf18bfd9438d811df053fc"
+      },
+      {
+       "filename": "anoncreds-0.2.3-py3-none-manylinux2014_aarch64.whl",
+       "sha256": "079040da7346fcdd4e70e7103a5644692460c4e88d1d845f6918f9a3e0a6c475"
+      },
+      {
+       "filename": "anoncreds-0.2.3-py3-none-manylinux2014_x86_64.whl",
+       "sha256": "5fe3172d37a88640a0af65e16a1f6da74f9dbac9d962e77b288dcacbb1c10cfc"
+      },
+      {
+       "filename": "anoncreds-0.2.3-py3-none-win_amd64.whl",
+       "sha256": "cd9c747eeff5dc3d975f99671f6e79b1d287c5fb625abf4dafadeaa69bdfc739"
+      }
+     ],
+     "version": "0.2.3"
     },
     {
      "declared_license": "MIT",
@@ -4982,6 +5048,22 @@
      "version": "5.3.1"
     },
     {
+     "declared_license": "Apache-2.0",
+     "installed_record_sha256": "22c43d9e6d4ce9c5b9189b4d40edae5998d182df2ec27057bf64262a13319f57",
+     "name": "oneid",
+     "published_release_files_sha256": [
+      {
+       "filename": "oneid-4.0.0-py3-none-any.whl",
+       "sha256": "927bad0260b195de0ed5027e912c84f6b3803b847517b7cb1967bb2c01e7ab3e"
+      },
+      {
+       "filename": "oneid-4.0.0.tar.gz",
+       "sha256": "75e0c7020f53e7e6f815a3da042834003db3f8b3e3837ea48e6c66b06f30ef2a"
+      }
+     ],
+     "version": "4.0.0"
+    },
+    {
      "declared_license": "MIT",
      "installed_record_sha256": "c5dc28dd7680bf19018c1297fdac6d697e68721a48624d0b38700d063423d48b",
      "name": "pip",
@@ -5600,12 +5682,14 @@
    ],
    "pip_freeze_all": [
     "annotated-types==0.7.0",
+    "anoncreds==0.2.3",
     "cffi==2.0.0",
     "cryptography==51.0.1",
     "cytoolz==1.2.0",
     "eth-hash==0.7.1",
     "eth-typing==5.2.1",
     "eth-utils==5.3.1",
+    "oneid==4.0.0",
     "pip==26.0.1",
     "py-ecc==8.0.0",
     "pycparser==2.23",
@@ -5620,6 +5704,11 @@
   }
  },
  "powers_of_tau_downloaded_files": {
+  "powersOfTau28_hez_final_21.ptau": {
+   "blake2b_512": "9aef0573cef4ded9c4a75f148709056bf989f80dad96876aadeb6f1c6d062391f07a394a9e756d16f7eb233198d5b69407cca44594c763ab4a5b67ae73254678",
+   "bytes": 2416002200,
+   "sha256": "cdc7c94a6635bc91466d8c7d96faefe1d17ecc98a3596a748ca1e6c895f8c2b4"
+  },
   "ppot_0080_12.ptau": {
    "blake2b_512": "3ee85ae13672d1d742117566126f31d678cf72d480f0df8e2aec78d77771433392ae01bb2b11c4ea0e60b244415be0a12a02e51d3f7a4a8b5c1c982fa208c4cd",
    "bytes": 4811922,
@@ -5630,6 +5719,11 @@
    "bytes": 9530514,
    "sha256": "ccee28086e4b81d81a6e16fdee054d1dbd5276362e2662d4205d31de45cb930f"
   },
+  "ppot_0080_14.ptau": {
+   "blake2b_512": "a91842802f01b33fd42f5f69c3e49879ae03f0ae1f448b0c151244c9957024bd30bf5e3cc999ff2aeb02ebb959124a3a6a3cc20691cb4843a1234a02232072f3",
+   "bytes": 18967698,
+   "sha256": "3ca1149e9349b22b0ee0649399cfb787677129b7b1189d1899fc0d615d9583db"
+  },
   "ppot_0080_15.ptau": {
    "blake2b_512": "a6dd3adcf80f6716c4d082be2626e790af1f5ed3d760814dc439a07d91e93421382c91d4f705abe8cd90ef1956e4b7eaf58db29d81be5abe624dab4dae827f24",
    "bytes": 37842066,
@@ -5639,6 +5733,11 @@
    "blake2b_512": "3010cec42bdd1583bb4477dfa1b11853a67e8611feaa39cd7b3311a353b3e1d8b3f318509d75208078dc6887500b61f3f46bc72c61abbb624bec3bad5ef16012",
    "bytes": 151088274,
    "sha256": "f807e065fde53f72f4bf4d57140fab85b26daa6cc95bdfec7cce93622b3a367c"
+  },
+  "ppot_0080_18.ptau": {
+   "blake2b_512": "6355b8e57582568e1b11efb56719bf20193ce92154c52edb3825e89d47e4c32364134020bca8232671ede0722635e59f528fddfeb24bf95450450fd964142d70",
+   "bytes": 302083218,
+   "sha256": "9693220206afab749e3d88d4ab5fdf5d36120ea102e7e587ccea0e7a5208e711"
   }
  },
  "tools": {

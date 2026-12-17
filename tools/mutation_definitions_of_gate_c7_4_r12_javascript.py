@@ -8,10 +8,12 @@ defect could be seen first by two checks (the second is reached only when the fi
 
 Equivalent mutants that were looked at and are NOT planted (so that nobody plants them again):
   - R12: the guard `approval_signature_octets instanceof Uint8Array && ...length === 64 && group_public_key_octets instanceof Uint8Array && ...length === 32` before the Ed25519 verification of
-    `verify_the_use_of_a_threshold_approval` (Node's verification, which sits in a try block, answers false for a text, for the wrong length and for a key that is not a key: the same reason code);
+    `verify_the_use_of_a_threshold_approval` (Node's verification, which sits in a try block, answers false for a text, for the wrong length and for a key that is not a key: the same reason code); the `return false` of the catch of
+    `verify_an_ed25519_signature_with_the_standard_library_of_node` changed to `return true`, ALONE (behind that guard the catch cannot be reached: probed with Node 20.19.2, the verification answers false
+    for a key of 32 octets that is all 0xff, all zeros or no point and for a signature of 65 octets, and throws only for a key that is not 32 octets, which the guard refuses first; its first calibration
+    SURVIVED; the two changes TOGETHER are planted, and the gate has the rows `a_group_key_of_31_octets` and `a_group_key_that_is_a_text_of_32_characters` that see them);
     `MAXIMUM_OCTETS_OF_A_ROLE_NAME` and `MAXIMUM_SAFE_INTEGER_OF_BOTH_LANGUAGES` (exported, used by nothing: the role regular expression and `Number.isSafeInteger` hold the limits; the regular expression and
-    the check are mutated instead); the roots of roles outside the rule that the constructor drops (a role outside the rule is refused before the roots are looked at); `get_the_counts_by_role` builds a new
-    object (through the Node session aliasing cannot be seen); `minimum_participants` of `sign_a_message_with_the_given_signers_in_one_process` (the refusal for too few signers then comes from the
+    the check are mutated instead); the roots of roles outside the rule that the constructor drops (a role outside the rule is refused before the roots are looked at); `minimum_participants` of `sign_a_message_with_the_given_signers_in_one_process` (the refusal for too few signers then comes from the
     aggregate, with the same reason code, and no share is published); the ASCII test `/^[\\x00-\\x7f]+$/` of the canonical origin in `make_the_message_that_the_approvers_sign` (probed: `canonicalize_origin_text`
     itself refuses a host that is not ASCII, in both languages, with a RangeError / ValueError that the catch turns into the same refusal; the test is a guard against a future change of the canonicalization);
     the `Number.isSafeInteger` test of the expiry in `verify_the_use_of_a_threshold_approval` when it is loosened to `Number.isInteger` (a Number above 2^53 - 1 is then refused by the message maker with the
@@ -146,6 +148,9 @@ DEFINITIONS_OF_R12_JAVASCRIPT: List[Mutation] = [
   plant("r12_javascript_the_counts_start_at_one", "the counts of the roles start at 1: every rule is met too early",
         R12_JAVASCRIPT_FILE, 'for (const role_name of required_map.keys()) { this.#counts_by_role.set(role_name, 0); }', 'for (const role_name of required_map.keys()) { this.#counts_by_role.set(role_name, 1); }', CHECK_FORM_ONE_FLOW),
 
+  plant("r12_javascript_the_collector_hands_out_its_own_counts", "the counts that the collector hands out are the Map that it holds: a caller that changes it changes the counts of the collector and meets its rule",
+        R12_JAVASCRIPT_FILE, '  get_the_counts_by_role() { return Object.fromEntries(this.#counts_by_role); }\n', '  get_the_counts_by_role() { return this.#counts_by_role; } // MUTATION\n', CHECK_FORM_ONE_FLOW),
+
   # ----- the collector of form 1: the challenges, the order of the checks and the count
   plant("r12_javascript_a_fresh_challenge_is_not_remembered", "the collector forgets the challenges that it issues: every approval is refused as unknown",
         R12_JAVASCRIPT_FILE, '    this.#outstanding_fresh_challenges.add(fresh_challenge);\n', '', CHECK_FORM_ONE_FLOW),
@@ -231,8 +236,10 @@ DEFINITIONS_OF_R12_JAVASCRIPT: List[Mutation] = [
         R12_JAVASCRIPT_FILE, 'if (current_time > not_after_unix_seconds) {', 'if (current_time >= not_after_unix_seconds) {', CHECK_USE_OF_AN_APPROVAL),
   plant("r12_javascript_an_approval_expires_before_it_is_valid", "the expiry test is the wrong way round: an approval is expired until its time comes",
         R12_JAVASCRIPT_FILE, 'if (current_time > not_after_unix_seconds) {', 'if (current_time < not_after_unix_seconds) {', CHECK_USE_OF_AN_APPROVAL),
-  plant("r12_javascript_a_forged_signature_is_accepted_when_the_verifier_fails", "an error inside the standard verification is taken for a good signature",
-        R12_JAVASCRIPT_FILE, '  } catch (problem) {\n    return false;\n  }\n}\n\nexport async function verify_the_use_of_a_threshold_approval', '  } catch (problem) {\n    return true;\n  }\n}\n\nexport async function verify_the_use_of_a_threshold_approval', CHECK_USE_OF_AN_APPROVAL),
+  plant("r12_javascript_a_key_that_is_not_a_key_is_accepted_when_the_guard_and_the_catch_both_fail", "an error inside the standard verification is taken for a good signature AND the length test of the key and of the signature is gone: a group key of 31 octets then 'verifies' anything",
+        R12_JAVASCRIPT_FILE, '  } catch (problem) {\n    return false;\n  }\n}\n\nexport async function verify_the_use_of_a_threshold_approval', '  } catch (problem) {\n    return true;\n  }\n}\n\nexport async function verify_the_use_of_a_threshold_approval', CHECK_USE_OF_AN_APPROVAL,
+        (('    if (!(approval_signature_octets instanceof Uint8Array && approval_signature_octets.length === 64 && group_public_key_octets instanceof Uint8Array && group_public_key_octets.length === 32)) {\n',
+          '    if (false) {  // MUTATION\n'),)),
   plant("r12_javascript_the_signature_is_not_verified", "the Ed25519 verification is skipped: every approval is accepted whoever signed it",
         R12_JAVASCRIPT_FILE, '    if (!verify_an_ed25519_signature_with_the_standard_library_of_node(group_public_key_octets, message_octets, approval_signature_octets)) {', '    if (false) {', CHECK_USE_OF_AN_APPROVAL),
   plant("r12_javascript_the_service_expects_a_signature_of_zeros", "the service's expected challenge covers a signature of zeros: an honest presentation is refused",
@@ -382,7 +389,7 @@ DEFINITIONS_OF_R12_JAVASCRIPT: List[Mutation] = [
   plant("r12_javascript_frost_a_list_need_not_be_sorted", "a commitment list need not be sorted by identifier (the participants would hash different lists)",
         FROST_JAVASCRIPT_FILE, '    if (identifiers_in_order[position - 1] > identifiers_in_order[position]) {', '    if (false) {', CHECK_THRESHOLD_REFUSALS),
   plant("r12_javascript_frost_exactly_the_threshold_is_not_enough", "a list of exactly t commitments is refused as fewer than the threshold (off by one)",
-        FROST_JAVASCRIPT_FILE, 'if (minimum_participants !== null && commitments.length < minimum_participants) {', 'if (minimum_participants !== null && commitments.length <= minimum_participants) {', CHECK_HONEST_THRESHOLD),
+        FROST_JAVASCRIPT_FILE, 'if (minimum_participants !== null && commitments.length < minimum_participants) {', 'if (minimum_participants !== null && commitments.length <= minimum_participants) {', {CHECK_ORACLES, CHECK_HONEST_THRESHOLD}),
   plant("r12_javascript_frost_fewer_than_the_threshold_are_not_refused", "a list of fewer than t commitments is not refused as such",
         FROST_JAVASCRIPT_FILE, 'if (minimum_participants !== null && commitments.length < minimum_participants) {', 'if (false) {', CHECK_THRESHOLD_REFUSALS),
   plant("r12_javascript_frost_a_hiding_commitment_of_small_order_is_accepted", "the hiding commitments of a list are decoded without the subgroup and identity checks",
@@ -429,7 +436,7 @@ DEFINITIONS_OF_R12_JAVASCRIPT: List[Mutation] = [
   plant("r12_javascript_frost_a_key_of_small_order_is_accepted_by_the_share_check", "the public key of a participant is decoded without the subgroup and identity checks in the share check",
         FROST_JAVASCRIPT_FILE, 'const public_point = decode_32_octets_as_a_frost_group_element_or_refuse(public_key_octets_of_this_participant);', 'const public_point = decode_32_octets_as_an_edwards25519_point_or_refuse(public_key_octets_of_this_participant);', CHECK_THRESHOLD_REFUSALS),
   plant("r12_javascript_frost_the_share_check_leaves_out_the_interpolating_value", "the share check does not use the Lagrange coefficient: honest shares are called wrong",
-        FROST_JAVASCRIPT_FILE, 'multiply_an_edwards25519_point_by_a_scalar(public_point, modulo(challenge * interpolating_value, GROUP_ORDER))', 'multiply_an_edwards25519_point_by_a_scalar(public_point, modulo(challenge, GROUP_ORDER))', CHECK_THRESHOLD_REFUSALS),
+        FROST_JAVASCRIPT_FILE, 'multiply_an_edwards25519_point_by_a_scalar(public_point, modulo(challenge * interpolating_value, GROUP_ORDER))', 'multiply_an_edwards25519_point_by_a_scalar(public_point, modulo(challenge, GROUP_ORDER))', {CHECK_ORACLES, CHECK_THRESHOLD_REFUSALS}),
   plant("r12_javascript_frost_the_culprits_are_not_sorted", "the participants whose shares are wrong are named in the order in which the shares were given",
         FROST_JAVASCRIPT_FILE, 'const identifiers = [...signature_shares_by_identifier.keys()].sort((first, second) => first - second);', 'const identifiers = [...signature_shares_by_identifier.keys()];', CHECK_THRESHOLD_REFUSALS),
   plant("r12_javascript_frost_the_honest_participants_are_named_as_culprits", "the participants whose shares are RIGHT are named",

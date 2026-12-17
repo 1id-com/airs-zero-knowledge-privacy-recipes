@@ -219,6 +219,15 @@ DEFINITIONS_OF_R14_PYTHON: List[Mutation] = [
   # ----- the log (the operator's side) and the monitor
   plant("r14_python_an_entry_at_the_index_of_the_size_is_not_refused", "reading an entry at the index of the tree size raises an IndexError instead of a refusal",
         R14_PYTHON_FILE, 'and 0 <= entry_index < len(self._entries)):', 'and 0 <= entry_index <= len(self._entries)):', CHECK_SUBMISSION_AND_LOG),
+  plant("r14_python_the_log_keeps_its_entries_as_changeable_bytes", "the log stores each entry as a bytearray and hands that very object out: a caller that changes the octets changes the entry of the log",
+        R14_PYTHON_FILE, '      self._entries.append(entry_octets)\n', '      self._entries.append(bytearray(entry_octets))  # MUTATION\n', CHECK_SUBMISSION_AND_LOG),
+  plant("r14_python_the_log_appends_without_its_lock", "the log appends to its list of entries and to its tree without its lock: two appends that arrive together can put the entries and the leaves in different orders (an entry that the tree does not prove at its index) or take the same index twice",
+        R14_PYTHON_FILE,
+        '    with self._lock:\n'
+        '      self._entries.append(entry_octets)\n'
+        '      return self._tree.append_the_data_of_one_leaf_and_return_its_index(entry_octets)\n',
+        '    self._entries.append(entry_octets)  # MUTATION: no lock\n'
+        '    return self._tree.append_the_data_of_one_leaf_and_return_its_index(entry_octets)\n', CHECK_SUBMISSION_AND_LOG),
   plant("r14_python_the_reason_of_a_missing_inclusion_proof_is_another_word", "the refusal of an inclusion proof that can not be made has another reason code",
         R14_PYTHON_FILE, '"entry_not_in_the_log", "the log cannot prove this entry for this tree size"', '"entry_not_found", "the log cannot prove this entry for this tree size"', CHECK_SUBMISSION_AND_LOG),
   plant("r14_python_the_reason_of_a_missing_consistency_proof_is_another_word", "the refusal of a consistency proof that can not be made has another reason code",

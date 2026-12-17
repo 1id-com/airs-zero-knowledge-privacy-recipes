@@ -16,7 +16,8 @@ Checks -- GATED vs REPORTED:
      working directory and its TMPDIR stay empty (it writes no file there). REPORTED -- how many observations were made.
   3. clear errors, quickly, with no private value echoed (each case must finish within 30 s):
        a missing Node.js executable; a malformed request (truncated JSON containing the secret) sent straight to the worker; a request lacking a
-       field; a missing circuit file; a witness the circuit refuses (secret = l); a worker timeout (the worker is killed and no process of it remains).
+       field; a missing circuit file; a witness the circuit refuses (secret = l); a worker timeout (the worker is killed and no process of it that this gate started remains; the scan for leftover
+       workers looks only at the descendants of this gate, because other jobs on the machine may run the same worker, and it is shown to find a stand-in that this gate started and to ignore one that it did not).
   4. the same checks hold for the exception text that the Python client raises (searched for the secret, its hexadecimal form and any run of 8+ digits).
 
 Artifact: evidence/phase_m1_7_python_to_node_prover_worker.json
@@ -26,6 +27,7 @@ import json
 import os
 import random
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -92,16 +94,83 @@ def watch_worker_processes_until_stopped(stop_event, observations):
 
 
 def list_worker_process_ids_still_alive():
-  alive = []
+  """The processes that run the worker script AND descend from THIS process. The scan used to look at every process of the machine, so this gate failed (2026-12-17, regression run of milestone 5:
+  eight worker processes, none of them this gate's) whenever another job ran the same worker at the same time, as the other gates and the mutation runs of that queue do. What this gate claims is only
+  that the workers that IT started do not remain after a timeout. The parent of every process is field 4 of /proc/<pid>/stat (after the last ')' of the command name)."""
+  parent_process_id_by_process_id = {}
+  worker_process_ids = []
   for entry in os.listdir("/proc"):
     if entry.isdigit():
       try:
+        with open(f"/proc/{entry}/stat", "rb") as stat_file:
+          stat_text = stat_file.read().decode("utf-8", "replace")
+        parent_process_id_by_process_id[int(entry)] = int(stat_text[stat_text.rindex(")") + 2:].split()[1])
         with open(f"/proc/{entry}/cmdline", "rb") as cmdline_file:
           if b"groth16_prover_worker_for_python.mjs" in cmdline_file.read():
-            alive.append(int(entry))
+            worker_process_ids.append(int(entry))
+      except (OSError, ValueError):
+        continue
+  own_process_id = os.getpid()
+  alive = []
+  for worker_process_id in worker_process_ids:
+    ancestor_process_id = parent_process_id_by_process_id.get(worker_process_id)
+    number_of_steps_up_the_tree = 0
+    while ancestor_process_id is not None and ancestor_process_id > 1 and number_of_steps_up_the_tree < 64:
+      if ancestor_process_id == own_process_id:
+        alive.append(worker_process_id)
+        break
+      ancestor_process_id = parent_process_id_by_process_id.get(ancestor_process_id)
+      number_of_steps_up_the_tree += 1
+  return alive
+
+
+def find_process_ids_whose_command_line_contains(marker_text):
+  found = []
+  for entry in os.listdir("/proc"):
+    if entry.isdigit() and int(entry) != os.getpid():
+      try:
+        with open(f"/proc/{entry}/cmdline", "rb") as cmdline_file:
+          if marker_text.encode() in cmdline_file.read():
+            found.append(int(entry))
       except OSError:
         continue
-  return alive
+  return found
+
+
+def show_that_the_scan_for_leftover_workers_finds_a_descendant_and_ignores_a_stranger():
+  """Returns what is wrong with the scan (an empty list when it does what its text says). Added with the restriction of the scan to the descendants of this process: a stand-in (a process that does nothing
+  for a minute and whose command line names the worker script) that THIS process started must be found, and the same kind of stand-in that does not descend from this process (a shell starts it in the
+  background and exits, so it is adopted by another process) must not be."""
+  problems = []
+  worker_script_name = "groth16_prover_worker_for_python.mjs"
+  marker_of_the_descendant = f"descendant-{random.SystemRandom().getrandbits(64):016x}"
+  marker_of_the_stranger = f"stranger-{random.SystemRandom().getrandbits(64):016x}"
+  standin_arguments = ["-c", "import time; time.sleep(60)", worker_script_name]
+  descendant = subprocess.Popen([sys.executable] + standin_arguments + [marker_of_the_descendant])
+  subprocess.run(["sh", "-c", '"$0" "$@" & exit 0', sys.executable] + standin_arguments + [marker_of_the_stranger], check=True)
+  process_ids_of_the_stranger = []
+  for _ in range(200):
+    process_ids_of_the_stranger = find_process_ids_whose_command_line_contains(marker_of_the_stranger)
+    if process_ids_of_the_stranger:
+      break
+    time.sleep(0.05)
+  try:
+    process_ids_found_by_the_scan = list_worker_process_ids_still_alive()
+    if descendant.pid not in process_ids_found_by_the_scan:
+      problems.append("the scan did not find a stand-in that this process started")
+    if not process_ids_of_the_stranger:
+      problems.append("the stand-in of the stranger could not be found by its marker, so the control did not run")
+    elif any(process_id in process_ids_found_by_the_scan for process_id in process_ids_of_the_stranger):
+      problems.append("the scan found a stand-in that does not descend from this process")
+  finally:
+    descendant.kill()
+    descendant.wait()
+    for process_id in process_ids_of_the_stranger:
+      try:
+        os.kill(process_id, signal.SIGKILL)
+      except OSError:
+        pass
+  return problems
 
 
 def sensitive_text_forms(value):
@@ -243,9 +312,11 @@ def main():
     error_reports[case_name] = {"exit_code": exit_code, "error_kind": reply.get("error_kind"), "stderr_bytes": len(standard_error), "seconds": seconds}
     if not (exit_code == 2 and reply.get("ok") is False and not leaked and standard_error == "" and seconds < MAXIMUM_SECONDS_FOR_AN_ERROR_TO_BE_REPORTED):
       failures.append(case_name)
-  print(f"      worker processes still alive after the timeout case: {worker_processes_left_after_timeout}")
-  if not (failures == [] and worker_processes_left_after_timeout == []):
-    raise AssertionError(f"error-handling failures: {failures}; processes left: {worker_processes_left_after_timeout}")
+  print(f"      worker processes of this gate still alive after the timeout case: {worker_processes_left_after_timeout}")
+  problems_of_the_scan_for_leftover_workers = show_that_the_scan_for_leftover_workers_finds_a_descendant_and_ignores_a_stranger()
+  print(f"      the scan for leftover workers finds a stand-in that this gate started and ignores one that it did not start; problems: {problems_of_the_scan_for_leftover_workers}")
+  if not (failures == [] and worker_processes_left_after_timeout == [] and problems_of_the_scan_for_leftover_workers == []):
+    raise AssertionError(f"error-handling failures: {failures}; processes left: {worker_processes_left_after_timeout}; problems of the scan: {problems_of_the_scan_for_leftover_workers}")
   print("      PASS")
 
   print_check_banner(4, check_count, "kinds of the error cases are the intended ones")

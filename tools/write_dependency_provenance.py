@@ -212,9 +212,20 @@ def build_provenance(skip_network: bool) -> Tuple[Dict[str, object], List[str]]:
   ptau_directory = PROJECT_ROOT / "build" / "ptau"
   ptau_files = {}
   if ptau_directory.exists():
-    for ptau_path in sorted(ptau_directory.glob("ppot_0080_[0-9][0-9].ptau")):
-      data = ptau_path.read_bytes()
-      ptau_files[ptau_path.name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "blake2b_512": hashlib.blake2b(data).hexdigest()}
+    # The files of the Perpetual Powers of Tau ("ppot_0080_NN.ptau") and the Hermez file of power 21 ("powersOfTau28_hez_final_21.ptau", 2.4 GB, the powers of tau of the Level B P-256 parameters:
+    # DECISIONS F55). The Hermez file was left out by the first glob (found when Phase 7 was ported: the lock lacked it, DECISIONS F57 (5)). The files are hashed in blocks because the Hermez file
+    # is too big to read into memory for the two hashes at once.
+    ptau_paths_to_record = list(ptau_directory.glob("ppot_0080_[0-9][0-9].ptau")) + list(ptau_directory.glob("powersOfTau28_hez_final_[0-9][0-9].ptau"))
+    for ptau_path in sorted(ptau_paths_to_record):
+      sha256_of_the_file = hashlib.sha256()
+      blake2b_512_of_the_file = hashlib.blake2b()
+      number_of_bytes_in_the_file = 0
+      with ptau_path.open("rb") as ptau_stream:
+        for block_of_the_file in iter(lambda: ptau_stream.read(16 * 1024 * 1024), b""):
+          sha256_of_the_file.update(block_of_the_file)
+          blake2b_512_of_the_file.update(block_of_the_file)
+          number_of_bytes_in_the_file += len(block_of_the_file)
+      ptau_files[ptau_path.name] = {"bytes": number_of_bytes_in_the_file, "sha256": sha256_of_the_file.hexdigest(), "blake2b_512": blake2b_512_of_the_file.hexdigest()}
 
   copyleft_pattern = re.compile(r"GPL|AGPL|LGPL|MPL|EPL|CDDL", re.IGNORECASE)
   copyleft_packages = [f"npm:{package['name']}@{package['version']} ({package['declared_license']})" for package in npm_packages

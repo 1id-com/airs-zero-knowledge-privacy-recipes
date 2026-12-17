@@ -8,6 +8,9 @@
 //   {"op": "new", "module": "r11", "class": "BallotBox", "options": {...}}  or "arguments": [...]            (the reply holds a reference to the new object)
 //   {"op": "method", "reference": 3, "name": "accept_a_ballot", "options": {...}}  or "arguments": [...]
 //   {"op": "get", "reference": 3, "name": "election_parameters"}
+//   {"op": "make", "value": {...}, "as_reference": true}                                                     (the value is decoded and STAYS in this process: the reply is its reference, so that a gate can hand the object to a recipe and alter it afterwards)
+//   {"op": "set", "reference": 3, "name": "election_identifier", "value": ...}                              (assigns one property of an object that stays in this process; for an array the name is an index such as "0")
+//   {"op": "push", "reference": 3, "value": ...}                                                             (appends to an array that stays in this process)
 //   {"op": "show", "reference": 3}                                                                           (what a log line shows of the object: JSON.stringify, util.inspect and String, as three texts)
 //   {"op": "release", "references": [3, 4]}
 // Values travel as JSON with four tags (the same in both directions): {"$bigint": "123"} a BigInt (decimal text), {"$hex": "ab12"} a Buffer, {"$reference": 7} an object that stays in this process
@@ -120,6 +123,21 @@ async function handle_one_request(request) {
   }
   if (request.op === "get") {
     return get_an_object_or_fail(request.reference)[request.name];
+  }
+  // `make`, `set` and `push` exist for the gates that look for the in-process aliasing defects of a library: a library that keeps the object it was given (instead of its own copy) cannot be caught through a
+  // JSON pipe, because every request makes a fresh copy of what it carries. The gate makes the object here, hands its reference to the library, alters it through `set` or `push`, and looks at the library again.
+  if (request.op === "make") {
+    return decode_a_value_from_the_request(request.value);
+  }
+  if (request.op === "set") {
+    get_an_object_or_fail(request.reference)[request.name] = decode_a_value_from_the_request(request.value);
+    return null;
+  }
+  if (request.op === "push") {
+    const target_array = get_an_object_or_fail(request.reference);
+    if (!Array.isArray(target_array)) { throw new Error(`reference ${request.reference} is not an array`); }
+    target_array.push(decode_a_value_from_the_request(request.value));
+    return null;
   }
   if (request.op === "show") {
     // What a developer or a log line would see of an object that holds a secret (a FROST nonce, a signing share): JSON.stringify (it calls toJSON; a BigInt is written out so that a leaked one shows),

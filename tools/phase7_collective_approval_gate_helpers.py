@@ -466,6 +466,14 @@ class CollectiveApprovalInPython:
   def make_a_challenge_registry(self) -> Any:
     return SingleUseChallengeRegistryHeldInProcessMemory()
 
+  def record_a_challenge_in_a_registry(self, challenge_registry: Any, challenge_wire_text: str) -> bool:
+    """What a verifier does when it accepts a presentation: True if the registry had not seen the challenge (it has now), False if it already held it. The gate uses it to see whether the registry that
+    it gave to a collector is the one that the collector's verifier used."""
+    return bool(challenge_registry.try_to_record_this_challenge_as_accepted_exactly_once(challenge_wire_text))
+
+  def number_of_challenges_in_a_registry(self, challenge_registry: Any) -> int:
+    return int(challenge_registry.number_of_challenges_currently_remembered())
+
   # ---- form 1: the collector
 
   def compute_the_action_digest_octets(self, action_text: str) -> bytes:
@@ -500,6 +508,14 @@ class CollectiveApprovalInPython:
 
   def get_the_counts_by_role(self, handle: CollectorHandle) -> Dict[str, int]:
     return dict(handle.collector.get_the_counts_by_role())
+
+  def damage_the_counts_that_the_collector_handed_out(self, handle: CollectorHandle, role_names: Sequence[str]) -> None:
+    """Changes, in place, the very counts that the collector handed out (ENVIRONMENT T49 (ag)): the count of every given role is set to 1000 and a role that the rule does not have is added. A collector that
+    hands out the counts that it also holds has then changed its own counts, and met its own rule."""
+    counts_handed_out = handle.collector.get_the_counts_by_role()
+    for role_name in role_names:
+      counts_handed_out[role_name] = 1000
+    counts_handed_out["a role that the rule does not have"] = 1000
 
   def is_the_rule_met(self, handle: CollectorHandle) -> bool:
     return bool(handle.collector.is_the_rule_met())
@@ -590,6 +606,13 @@ class CollectiveApprovalInJavascript:
   def make_a_challenge_registry(self) -> Any:
     return self.session.new("registries", "SingleUseChallengeRegistryHeldInProcessMemory", arguments=[])
 
+  def record_a_challenge_in_a_registry(self, challenge_registry: Any, challenge_wire_text: str) -> bool:
+    """The same as in Python: True if the registry had not seen the challenge (it has now), False if it already held it."""
+    return bool(self.session.method(challenge_registry, "try_to_record_this_challenge_as_accepted_exactly_once", arguments=[challenge_wire_text]))
+
+  def number_of_challenges_in_a_registry(self, challenge_registry: Any) -> int:
+    return int(self.session.method(challenge_registry, "number_of_challenges_currently_remembered", arguments=[]))
+
   # ---- form 1: the collector
 
   def compute_the_action_digest_octets(self, action_text: str) -> bytes:
@@ -632,6 +655,16 @@ class CollectiveApprovalInJavascript:
 
   def get_the_counts_by_role(self, handle: CollectorHandle) -> Dict[str, int]:
     return dict(self.session.method(handle.collector, "get_the_counts_by_role", arguments=[]))
+
+  def damage_the_counts_that_the_collector_handed_out(self, handle: CollectorHandle, role_names: Sequence[str]) -> None:
+    """Changes, in place and inside the Node process, the very counts that the collector handed out (see the Python adapter). The collector hands out a plain object, which is changed by assigning properties;
+    a collector that handed out the Map that it holds would be changed through the method `set`, so the gate looks at the class of what it was given."""
+    counts_reference = self.session.method(handle.collector, "get_the_counts_by_role", arguments=[], keep_the_object_result_in_node_and_return_its_reference=True)
+    for role_name in list(role_names) + ["a role that the rule does not have"]:
+      if counts_reference.class_name == "Map":
+        self.session.method(counts_reference, "set", arguments=[role_name, 1000])
+      else:
+        self.session.assign_a_property_of_an_object_kept_in_node(counts_reference, role_name, 1000)
 
   def is_the_rule_met(self, handle: CollectorHandle) -> bool:
     return bool(self.session.method(handle.collector, "is_the_rule_met", arguments=[]))

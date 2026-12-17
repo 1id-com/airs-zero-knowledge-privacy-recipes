@@ -30,7 +30,8 @@ from typing import Any, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tup
 
 NAME_OF_THE_LINKED_LIBRARY_DISTRIBUTION = "anoncreds"
 VERSION_OF_THE_LINKED_LIBRARY_THAT_THIS_INTERFACE_WAS_TESTED_WITH = "0.2.3"
-ISSUER_IDENTIFIER_PATTERN = re.compile(r"^did:[a-z0-9]{1,20}:[A-Za-z0-9._:-]{1,100}$")
+# `\Z`, not `$`: `$` also matches just before a line end that ends the text (an identifier followed by "\n" would be accepted).
+ISSUER_IDENTIFIER_PATTERN = re.compile(r"^did:[a-z0-9]{1,20}:[A-Za-z0-9._:-]{1,100}\Z")
 NAME_OF_THE_PRESENTATION_REQUEST_OF_THIS_REPOSITORY = "airs-zkpr-v1 credential presentation request"
 VERSION_OF_THE_PRESENTATION_REQUEST_OF_THIS_REPOSITORY = "1.0"
 LARGEST_NONCE_OF_THE_LINKED_LIBRARY_EXCLUSIVE = 1 << 80
@@ -246,7 +247,8 @@ class AnonCredsVersion_0_2_3_CredentialLibrary(CredentialLibraryInterfaceOfThisR
   def read_the_nonce_of_a_credential_offer(self, credential_offer_text: str) -> str:
     document = _parse_a_json_object_or_refuse(credential_offer_text, "a credential offer")
     nonce = document.get("nonce")
-    if not isinstance(nonce, str) or not nonce.isdigit():
+    # ASCII digits only: `str.isdigit()` is also true for other digits of Unicode (a superscript two, an Arabic-Indic three) that the linked library refuses later with a vaguer reason.
+    if not isinstance(nonce, str) or re.fullmatch(r"[0-9]+", nonce) is None:
       raise _refuse("input_malformed", "a credential offer must carry a decimal nonce")
     return nonce
 
@@ -343,8 +345,11 @@ class AnonCredsIssuerForTestsAndDemonstrations:
       self._status_list = None
       if supports_revocation:
         self._registry_definition_identifier = f"{issuer_identifier}/anoncreds/v0/REV_REG/{schema_name}/default"
+        # The linked library refuses the index 0 and its status list of size S has the positions 0 to S - 1, so a registry of size S holds only the S - 1 credentials with the indices 1 to S - 1
+        # (measured on 2026-12-17: size 3 issues the indices 1 and 2; index 0 is "outside of valid range", index 3 is "does not have the index 3"). This issuer promises
+        # `maximum_number_of_credentials` credentials (the indices 1 to that number), so the registry is made one larger.
         self._registry_definition, self._registry_definition_private = self._library.RevocationRegistryDefinition.create(
-          self._credential_definition_identifier, self._credential_definition, issuer_identifier, "default", "CL_ACCUM", maximum_number_of_credentials, tails_dir_path=tails_directory_path)
+          self._credential_definition_identifier, self._credential_definition, issuer_identifier, "default", "CL_ACCUM", maximum_number_of_credentials + 1, tails_dir_path=tails_directory_path)
         self._status_list = self._library.RevocationStatusList.create(
           self._credential_definition, self._registry_definition_identifier, self._registry_definition, self._registry_definition_private, issuer_identifier, timestamp=status_list_timestamp)
     except Exception as problem:
@@ -387,6 +392,9 @@ class AnonCredsIssuerForTestsAndDemonstrations:
     with self._lock:
       if not self._supports_revocation:
         raise _refuse("input_malformed", "this issuer has no revocation registry")
+      # The linked library accepts an index that no credential has (it changes nothing and says nothing: measured on 2026-12-17), so a mistyped index would look like a revocation that took effect.
+      if not isinstance(registry_index, int) or isinstance(registry_index, bool) or not 1 <= registry_index < self._next_registry_index:
+        raise _refuse("input_malformed", "the registry index of a revocation is the index of a credential that this issuer has issued")
       try:
         self._status_list = self._status_list.update(self._credential_definition, self._registry_definition, self._registry_definition_private, None, [registry_index], new_status_list_timestamp)
       except Exception as problem:

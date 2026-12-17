@@ -120,6 +120,31 @@
       "tags": ["slow"],
       "estimated_seconds": 114,
       "why_slow": "the pure-Python Groth16 verification of every real proof in the eight vector files (about 96 s) is more than the 100 s that this manifest takes as the limit for a quick gate; measured 114.3 s on 2026-12-16 (evidence/phase_c8_1_test_vectors_run_by_both_libraries.json)"
+    },
+    "gate_c7_1_r9_hidden_qualification_with_real_anoncreds_the_wallet_and_the_cheating_wallet_are_refused_each_with_its_own_reason_and_the_limit_is_shown.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 165,
+      "why_slow": "about 15 real R1 and R2 Groth16 proofs (about 3 s each to make, 1 to 2 s each to check) and the AnonCreds operations of a fresh test world, plus nine checks of limits and refusals: 125 s alone and 165.0 s under load (evidence/phase_c7_1_r9_hidden_qualification.json, 2026-12-17)"
+    },
+    "gate_c7_2_r10_same_subject_with_real_anoncreds_two_issuers_one_link_secret_issuance_bound_to_an_airs_presentation_and_the_lender_limit_is_shown.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 127,
+      "why_slow": "about 20 real R1 and R2 Groth16 proofs (about 3 s each to make) and as many verifications (about 1.5 s each) and the AnonCreds operations of two issuers, with a second test world on the first run; measured 126.7 s on 2026-12-17 (evidence/phase_c7_2_r10_same_subject.json)"
+    },
+    "gate_c7_3_r11_secret_ballot_in_both_languages_with_real_r3_presentations_an_independent_oracle_every_refusal_and_the_limits_shown.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 1654,
+      "why_slow": "honest elections of 20 voters (588.2 s) and of 6 voters (142.6 s), each ballot with a real R3 Groth16 proof, plus a small election of 2 voters and the refusals; measured 1,653.9 s on 2026-12-17 (evidence/phase_c7_3_r11_secret_ballot.json)"
+    },
+    "gate_c7_4_r12_collective_approval_in_both_languages_counted_nicknames_by_role_and_a_frost_threshold_signature_checked_by_two_standard_verifiers_every_refusal_and_the_limits_shown.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 125,
+      "why_slow": "real R3 and R1 Groth16 proofs for the counted nicknames and the use of an approval, FROST signatures over every subset of signers checked by two standard verifiers; measured 125.0 s on 2026-12-17 (evidence/phase_c7_4_r12_collective_approval.json)"
+    },
+    "gate_c7_5_r13_private_allowance_in_both_languages_blind_rsa_tokens_of_rfc_9474_checked_by_the_vectors_and_by_the_cryptography_package_every_refusal_and_the_limits_shown.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 152,
+      "why_slow": "RSA-2048 blind signatures (a key for each denomination, and the core of RFC 9474 run 28 times with RSA keys of 1024 to 2056 bits), real R3 presentations for the grants, the double-spending scenarios and the race of the mint; measured 151.6 s on 2026-12-17 (evidence/phase_c7_5_r13_private_allowance.json)"
     }
   }
 }

@@ -132,10 +132,13 @@ def decompose_an_amount_into_denominations(amount: int, denominations: Sequence[
     while remaining >= denomination:
       pieces.append(denomination)
       remaining -= denomination
+      # Stop at the limit while the list is still short. The largest amount that passes the range test (2 ** 31 - 1) needs 134 million pieces of 16: building that list first took 11 seconds and
+      # 1.6 GB in Python (and ended the process in JavaScript). The reason code is the same as that of an amount that the denominations cannot make, so what a caller sees does not change
+      # (found by reading while the mutation checks of gate C7.5 were written; check 1 of that gate refuses 2 ** 31 - 1 within two seconds).
+      if len(pieces) > MAXIMUM_TOKENS_OR_CHANGE_PIECES_IN_ONE_REQUEST:
+        raise _refuse("amount_invalid", "this amount needs more pieces than one request may hold")
   if remaining != 0:
     raise _refuse("amount_invalid", "the denominations cannot make this amount")
-  if len(pieces) > MAXIMUM_TOKENS_OR_CHANGE_PIECES_IN_ONE_REQUEST:
-    raise _refuse("amount_invalid", "this amount needs more pieces than one request may hold")
   return pieces
 
 

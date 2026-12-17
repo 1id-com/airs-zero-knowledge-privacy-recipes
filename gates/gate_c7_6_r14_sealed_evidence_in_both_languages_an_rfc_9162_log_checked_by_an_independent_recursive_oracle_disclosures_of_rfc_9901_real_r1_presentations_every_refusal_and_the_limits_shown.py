@@ -4,7 +4,7 @@ hash with the 0x00 and 0x01 prefixes, signed tree heads by Ed25519 with a timest
 scope of the log, and later the committer DISCLOSES chosen claims and proves with a second REAL R1 presentation (a Groth16 proof of this repository) that it is the party that logged the record.
 
 RUN PRECONDITIONS: project virtualenv python with `cryptography`; `npm ci` done and the R1 parameters built (`make parameters`); Node 20. No network. About 10 real presentations (3 to 4 s each to make, 1 to 2 s
-each to check): about 1 minute (46 s when it was first run to the end).
+each to check): about 1 to 1.5 minutes (46 s when it was first run to the end, 79.1 s on 2026-12-17).
 
 What this file writes itself (never taken from the library it tests, tools/phase7_sealed_evidence_gate_helpers.py): the Merkle tree hash, the inclusion path and the consistency proof as the RECURSIVE definitions of
 RFC 9162 Section 2.1 (the library works with bit-by-bit iterative steps), the recursive reconstruction that is the gate's own verifier of both proofs, the seven-leaf example of RFC 9162 Section 2.1.5 with its
@@ -45,7 +45,7 @@ Checks (all GATED; the JavaScript library is driven through one Node session, so
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_7_gates.py) runs them against private copies of the libraries with one planted defect each.
 
 Artifact: evidence/phase_c7_6_r14_sealed_evidence.json
-Approximate runtime: about 1 minute (46 s).
+Approximate runtime: about 1 to 1.5 minutes (79.1 s on the shared machine on 2026-12-17 with other jobs running, see `total_seconds` in the evidence file; 46 s when it was first run to the end).
 """
 from __future__ import annotations
 
@@ -59,6 +59,7 @@ import re
 import secrets
 import struct
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
@@ -1017,6 +1018,10 @@ def run_check_5_the_submission_and_the_logs_honesty(libraries: Dict[str, Any], e
     log = library.new_log(LOG_IDENTIFIER, SIGNING_SEED_OF_THE_LOG)
     for index in range(NUMBER_OF_FILLER_ENTRIES_BEFORE_THE_COMMITTERS_ENTRY):
       library.append_an_entry(log, *make_the_filler_entry(index))
+    # the log hands out the octets of an entry and keeps its own (found by reading the JavaScript library for the class of defect that the mutation calibration of R11 had shown, a library that hands out or keeps
+    # its own object: the log handed out the Buffer that it holds, so a caller that changed the octets changed the entry; a Python log hands out `bytes`, which nobody can change)
+    require_that(library.show_that_the_octets_of_an_entry_that_the_log_handed_out_cannot_change_what_the_log_holds(log, 0),
+                 f"{library.language_name}: changing the octets of an entry that the log handed out does not change the entry that the log holds")
     base_arguments: Dict[str, Any] = dict(presentation=presentation, record_commitment_octets=commitment, claim_count=claim_count, fresh_challenge_wire_text_of_the_log=fresh_challenge, log_origin=LOG_ORIGIN,
                                           world_of_the_agents=agents_world, now_unix_seconds=NOW)
     cases = [
@@ -1147,7 +1152,58 @@ def run_check_5_the_submission_and_the_logs_honesty(libraries: Dict[str, Any], e
     require_that(run_the_monitor(library, heads[3], heads[9], honest_proof, now_unix_seconds=NOW - 300 - MAXIMUM_CLOCK_SKEW_IN_SECONDS - 1) == "tree_head_from_the_future", f"{library.language_name}: a monitor whose clock is far behind refuses the heads")
     number_of_monitor_verdicts += 8
   print(f"      {number_of_monitor_verdicts} monitor verdicts in both languages: honest extensions accepted (including from the empty tree); a fork, a forgotten or changed entry, a damaged, empty, extended or missing proof, heads out of order, a damaged signature and another log's head refused")
-  evidence["submission_and_monitor"] = {"submission_verdicts": number_of_verdicts, "monitor_verdicts": number_of_monitor_verdicts, "malformed_entries": len(entry_cases)}
+  # THE LOCK OF THE LOG. The module says "Thread-safe (one lock)"; no row appended from more than one thread, so a log without its lock was not seen (found by reading the module in the mutation
+  # calibration of 2026-12-17). THIS IS A STRESS ROW AND SAYS SO: the honest log never fails it; a log without its lock fails it when two appends interleave between the list of entries and the tree,
+  # which the row makes likely by asking the interpreter to switch threads every microsecond. It has no deterministic form through the public interface: the log takes the entry as octets, and
+  # nothing of the caller runs while it holds the lock. The JavaScript twin has one thread: nothing to test there.
+  # MEASURED on 2026-12-17 (a scratch script, 30 runs of each, the mutant `r14_python_the_log_appends_without_its_lock`): against the log without its lock EVERY run saw entries that were not the leaf of the tree at
+  # their index (12 to 133 of the 200 entries; no run saw a repeated index or an error); against the unchanged log no run saw anything.
+  number_of_threads_of_the_stress_row, appends_per_thread_of_the_stress_row = 8, 25
+  number_of_entries_of_the_stress_row = number_of_threads_of_the_stress_row * appends_per_thread_of_the_stress_row
+  log_of_the_stress_row = python_library.new_log("log-of-the-stress-row", SIGNING_SEED_OF_THE_LOG)
+  indexes_returned_in_each_thread: List[List[int]] = [[] for _ in range(number_of_threads_of_the_stress_row)]
+  problems_raised_in_the_threads: List[BaseException] = []
+
+  def append_the_filler_entries_of_one_thread(thread_number: int) -> None:
+    try:
+      for position_in_the_thread in range(appends_per_thread_of_the_stress_row):
+        entry_number = 1000 + thread_number * appends_per_thread_of_the_stress_row + position_in_the_thread
+        indexes_returned_in_each_thread[thread_number].append(python_library.append_an_entry(log_of_the_stress_row, *make_the_filler_entry(entry_number)))
+    except BaseException as problem:  # the gate must see what a thread raised, so it is kept and shown below
+      problems_raised_in_the_threads.append(problem)
+
+  threads_of_the_stress_row = [threading.Thread(target=append_the_filler_entries_of_one_thread, args=(thread_number,)) for thread_number in range(number_of_threads_of_the_stress_row)]
+  switch_interval_before_the_stress_row = sys.getswitchinterval()
+  sys.setswitchinterval(1e-6)
+  try:
+    for one_thread in threads_of_the_stress_row:
+      one_thread.start()
+    for one_thread in threads_of_the_stress_row:
+      one_thread.join(180)
+  finally:
+    sys.setswitchinterval(switch_interval_before_the_stress_row)
+  require_that(not any(one_thread.is_alive() for one_thread in threads_of_the_stress_row) and not problems_raised_in_the_threads,
+               f"python log: {number_of_threads_of_the_stress_row} threads that append {appends_per_thread_of_the_stress_row} entries each all end without an error (raised: {problems_raised_in_the_threads!r})")
+  require_that(sorted(index for indexes_of_one_thread in indexes_returned_in_each_thread for index in indexes_of_one_thread) == list(range(number_of_entries_of_the_stress_row))
+               and python_library.number_of_entries(log_of_the_stress_row) == number_of_entries_of_the_stress_row,
+               "python log: appends from several threads at once get every index from 0 to the last once and the log holds all of them")
+  head_of_the_stress_row = python_library.sign_a_tree_head(log_of_the_stress_row, NOW)
+  root_of_the_stress_row = bytes.fromhex(head_of_the_stress_row["root_hash_hexadecimal"])
+  entry_numbers_whose_entry_is_not_in_the_tree_at_its_index = []
+  for entry_index in range(number_of_entries_of_the_stress_row):
+    try:
+      python_library.verify_that_an_entry_is_in_a_signed_tree_head(python_library.get_the_entry_octets(log_of_the_stress_row, entry_index), entry_index,
+                                                                   python_library.make_an_inclusion_proof(log_of_the_stress_row, entry_index, number_of_entries_of_the_stress_row), number_of_entries_of_the_stress_row, root_of_the_stress_row)
+    except evidence_helpers.SealedEvidenceLibraryRefusal:
+      entry_numbers_whose_entry_is_not_in_the_tree_at_its_index.append(entry_index)
+  require_that(not entry_numbers_whose_entry_is_not_in_the_tree_at_its_index,
+               f"python log: after appends from several threads at once, every entry of the log is the leaf of the tree at the same index (entries that are not: {entry_numbers_whose_entry_is_not_in_the_tree_at_its_index[:10]})")
+  require_that({python_library.get_the_entry_octets(log_of_the_stress_row, entry_index) for entry_index in range(number_of_entries_of_the_stress_row)} ==
+               {python_library.make_the_log_entry_octets(*make_the_filler_entry(1000 + entry_number)) for entry_number in range(number_of_entries_of_the_stress_row)},
+               "python log: the log holds each of the appended entries exactly once after appends from several threads at once")
+  print(f"      {number_of_entries_of_the_stress_row} entries appended by {number_of_threads_of_the_stress_row} threads at once (switch interval 1 microsecond): every index once, every entry at the leaf of its own index, every entry once (a stress row)")
+  evidence["submission_and_monitor"] = {"submission_verdicts": number_of_verdicts, "monitor_verdicts": number_of_monitor_verdicts, "malformed_entries": len(entry_cases),
+                                        "entries_appended_by_threads_at_once": number_of_entries_of_the_stress_row}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------ check 6: the salts

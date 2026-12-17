@@ -218,6 +218,8 @@ DEFINITIONS_OF_R14_JAVASCRIPT: List[Mutation] = [
   # ----- the log (the operator's side) and the monitor
   plant("r14_javascript_an_entry_at_the_index_of_the_size_is_not_refused", "reading an entry at the index of the tree size gives undefined instead of a refusal",
         R14_JAVASCRIPT_FILE, 'entry_index >= 0 && entry_index < this.#entries.length)) {', 'entry_index >= 0 && entry_index <= this.#entries.length)) {', CHECK_SUBMISSION_AND_LOG),
+  plant("r14_javascript_the_log_hands_out_the_buffer_that_it_holds", "the log hands out the Buffer of an entry that it holds, not a copy: a caller that changes the octets changes the entry of the log",
+        R14_JAVASCRIPT_FILE, '    return Buffer.from(this.#entries[entry_index]);\n', '    return this.#entries[entry_index]; // MUTATION\n', CHECK_SUBMISSION_AND_LOG),
   plant("r14_javascript_the_reason_of_a_missing_inclusion_proof_is_another_word", "the refusal of an inclusion proof that can not be made has another reason code",
         R14_JAVASCRIPT_FILE, '"entry_not_in_the_log", "the log cannot prove this entry for this tree size"', '"entry_not_found", "the log cannot prove this entry for this tree size"', CHECK_SUBMISSION_AND_LOG),
   plant("r14_javascript_the_reason_of_a_missing_consistency_proof_is_another_word", "the refusal of a consistency proof that can not be made has another reason code",

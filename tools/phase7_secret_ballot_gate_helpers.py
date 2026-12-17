@@ -13,6 +13,7 @@ No secret of a real person is involved: every secret here is TEST DATA derived f
 from __future__ import annotations
 
 import hashlib
+import json
 from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from airs_zero_knowledge_privacy_recipes.core import exponential_elgamal_with_zero_knowledge_proofs_on_baby_jubjub as elgamal
@@ -23,7 +24,7 @@ from airs_zero_knowledge_privacy_recipes.core.single_use_challenge_registry impo
 from airs_zero_knowledge_privacy_recipes.presentations.list_membership_presentations import PresentationCannotBeCreated
 from airs_zero_knowledge_privacy_recipes.recipe_modules_locator import load_recipe_module
 
-from phase7_node_session import AsBigInt, JavascriptCallRefused, NodeSessionDrivingTheJavascriptRecipes
+from phase7_node_session import AsBigInt, JavascriptCallRefused, JavascriptReference, NodeSessionDrivingTheJavascriptRecipes
 
 # ------------------------------------------------------------------------------------------------------------------------------------------ the oracle (this file's own arithmetic)
 
@@ -98,23 +99,38 @@ def oracle_encrypt_a_small_message(tally_public_key: Tuple[int, int], message: i
           oracle_add_two_points(oracle_multiply_a_point_of_the_prime_order_subgroup(ORACLE_GENERATOR_BASE8, message), oracle_multiply_a_point_of_the_prime_order_subgroup(tally_public_key, randomness_scalar)))
 
 
+def oracle_the_commitments_that_a_proof_of_equality_of_logarithms_recomputes(
+    first_base: Tuple[int, int], second_base: Tuple[int, int], first_image: Tuple[int, int], second_image: Tuple[int, int], challenge: int, response: int) -> Tuple[Tuple[int, int], Tuple[int, int]]:
+  """The two commitments z B - e I of a Chaum-Pedersen proof, recomputed from the proof (in an honest proof they are the prover's fresh nonce times each base: a repeated one means a repeated nonce)."""
+  first_commitment = oracle_add_two_points(oracle_multiply_a_point_of_the_prime_order_subgroup(first_base, response), oracle_negate_a_point(oracle_multiply_a_point_of_the_prime_order_subgroup(first_image, challenge)))
+  second_commitment = oracle_add_two_points(oracle_multiply_a_point_of_the_prime_order_subgroup(second_base, response), oracle_negate_a_point(oracle_multiply_a_point_of_the_prime_order_subgroup(second_image, challenge)))
+  return first_commitment, second_commitment
+
+
 def oracle_the_proof_of_equality_of_logarithms_holds(
     first_base: Tuple[int, int], second_base: Tuple[int, int], first_image: Tuple[int, int], second_image: Tuple[int, int], challenge: int, response: int, context_octets: bytes) -> bool:
   """Chaum-Pedersen: commitments z B - e I for both pairs, and e must equal the transcript hash."""
-  first_commitment = oracle_add_two_points(oracle_multiply_a_point_of_the_prime_order_subgroup(first_base, response), oracle_negate_a_point(oracle_multiply_a_point_of_the_prime_order_subgroup(first_image, challenge)))
-  second_commitment = oracle_add_two_points(oracle_multiply_a_point_of_the_prime_order_subgroup(second_base, response), oracle_negate_a_point(oracle_multiply_a_point_of_the_prime_order_subgroup(second_image, challenge)))
+  first_commitment, second_commitment = oracle_the_commitments_that_a_proof_of_equality_of_logarithms_recomputes(first_base, second_base, first_image, second_image, challenge, response)
   return challenge == oracle_hash_a_transcript_to_a_scalar(
     "airs-zkpr-v1/elgamal-equality-of-discrete-logarithms-proof", [context_octets] + [oracle_encode_a_point(point) for point in (first_base, second_base, first_image, second_image, first_commitment, second_commitment)])
 
 
-def oracle_the_zero_or_one_proof_holds(
-    tally_public_key: Tuple[int, int], c1: Tuple[int, int], c2: Tuple[int, int], challenge_zero: int, challenge_one: int, response_zero: int, response_one: int, context_octets: bytes) -> bool:
-  """CDS: for each branch b the commitments (z G - e C1, z H - e (C2 - b G)); the two branch challenges must add up to the transcript hash."""
+def oracle_the_commitments_that_a_zero_or_one_proof_recomputes(
+    tally_public_key: Tuple[int, int], c1: Tuple[int, int], c2: Tuple[int, int], challenge_zero: int, challenge_one: int, response_zero: int, response_one: int) -> List[Tuple[int, int]]:
+  """The four commitments of a CDS proof: for each branch b (z G - e C1, z H - e (C2 - b G)). In an honest proof the commitments of the true branch are a fresh nonce times G and H, and those of the simulated
+  branch are fresh because the simulated challenge and response are: a repeated commitment means a repeated random value."""
   commitments: List[Tuple[int, int]] = []
   for branch_bit, challenge, response in ((0, challenge_zero, response_zero), (1, challenge_one, response_one)):
     second_point = c2 if branch_bit == 0 else oracle_add_two_points(c2, oracle_negate_a_point(ORACLE_GENERATOR_BASE8))
     commitments.append(oracle_add_two_points(oracle_multiply_a_point_of_the_prime_order_subgroup(ORACLE_GENERATOR_BASE8, response), oracle_negate_a_point(oracle_multiply_a_point_of_the_prime_order_subgroup(c1, challenge))))
     commitments.append(oracle_add_two_points(oracle_multiply_a_point_of_the_prime_order_subgroup(tally_public_key, response), oracle_negate_a_point(oracle_multiply_a_point_of_the_prime_order_subgroup(second_point, challenge))))
+  return commitments
+
+
+def oracle_the_zero_or_one_proof_holds(
+    tally_public_key: Tuple[int, int], c1: Tuple[int, int], c2: Tuple[int, int], challenge_zero: int, challenge_one: int, response_zero: int, response_one: int, context_octets: bytes) -> bool:
+  """CDS: for each branch b the commitments (z G - e C1, z H - e (C2 - b G)); the two branch challenges must add up to the transcript hash."""
+  commitments = oracle_the_commitments_that_a_zero_or_one_proof_recomputes(tally_public_key, c1, c2, challenge_zero, challenge_one, response_zero, response_one)
   return (challenge_zero + challenge_one) % ORACLE_PRIME_SUBGROUP_ORDER_L == oracle_hash_a_transcript_to_a_scalar(
     "airs-zkpr-v1/elgamal-zero-or-one-proof", [context_octets, oracle_encode_a_point(tally_public_key), oracle_encode_a_point(c1), oracle_encode_a_point(c2)] + [oracle_encode_a_point(point) for point in commitments])
 
@@ -176,6 +192,46 @@ def oracle_a_decryption_share_holds(election_parameters: Dict[str, Any], encrypt
         int(partial["challenge"], 16), int(partial["response"], 16), context_octets):
       return False
   return True
+
+
+def oracle_the_values_that_the_prover_of_a_ballot_chose_at_random(election_parameters: Dict[str, Any], ballot: Dict[str, Any]) -> Dict[str, List[Any]]:
+  """For the freshness scan of check 7. "scalars": the four scalars of every zero-or-one proof and the two of the sum proof (the nonce, the simulated challenge and the simulated response, and what is made
+  from them); "commitments": the commitments that the verification equations recompute for every proof. In honest proofs every one of them is fresh: no two are equal, in one ballot or between ballots."""
+  tally_public_key = oracle_decode_a_point_from_wire_text(election_parameters["tally_public_key"])
+  scalars: List[int] = []
+  commitments: List[Tuple[int, int]] = []
+  summed_c1 = ORACLE_NEUTRAL_POINT
+  summed_c2 = ORACLE_NEUTRAL_POINT
+  for wire_ciphertext, wire_proof in zip(ballot["ciphertexts"], ballot["zero_or_one_proofs"]):
+    c1 = oracle_decode_a_point_from_wire_text(wire_ciphertext["c1"])
+    c2 = oracle_decode_a_point_from_wire_text(wire_ciphertext["c2"])
+    summed_c1 = oracle_add_two_points(summed_c1, c1)
+    summed_c2 = oracle_add_two_points(summed_c2, c2)
+    four_scalars = [int(wire_proof[name], 16) for name in ("challenge_of_the_branch_for_zero", "challenge_of_the_branch_for_one", "response_of_the_branch_for_zero", "response_of_the_branch_for_one")]
+    scalars.extend(four_scalars)
+    commitments.extend(oracle_the_commitments_that_a_zero_or_one_proof_recomputes(tally_public_key, c1, c2, four_scalars[0], four_scalars[1], four_scalars[2], four_scalars[3]))
+  summed_c2_minus_g = oracle_add_two_points(summed_c2, oracle_negate_a_point(ORACLE_GENERATOR_BASE8))
+  sum_challenge = int(ballot["sum_proof"]["challenge"], 16)
+  sum_response = int(ballot["sum_proof"]["response"], 16)
+  scalars.extend([sum_challenge, sum_response])
+  commitments.extend(oracle_the_commitments_that_a_proof_of_equality_of_logarithms_recomputes(ORACLE_GENERATOR_BASE8, tally_public_key, summed_c1, summed_c2_minus_g, sum_challenge, sum_response))
+  return {"scalars": scalars, "commitments": commitments}
+
+
+def oracle_the_values_that_an_authority_chose_at_random_in_a_decryption_share(
+    election_parameters: Dict[str, Any], encrypted_tally: Sequence[Dict[str, str]], decryption_share: Dict[str, Any]) -> Dict[str, List[Any]]:
+  """The same for a decryption share: the challenge and the response of every partial decryption, and the two commitments that its Chaum-Pedersen proof recomputes (a repeated commitment is a repeated
+  nonce, and two proofs with one nonce and two challenges give the key share away)."""
+  public_share_key = oracle_decode_a_point_from_wire_text(election_parameters["authority_public_share_keys"][str(decryption_share["authority_index"])])
+  scalars: List[int] = []
+  commitments: List[Tuple[int, int]] = []
+  for component, partial in zip(encrypted_tally, decryption_share["partial_decryptions"]):
+    challenge = int(partial["challenge"], 16)
+    response = int(partial["response"], 16)
+    scalars.extend([challenge, response])
+    commitments.extend(oracle_the_commitments_that_a_proof_of_equality_of_logarithms_recomputes(
+      ORACLE_GENERATOR_BASE8, oracle_decode_a_point_from_wire_text(component["c1"]), public_share_key, oracle_decode_a_point_from_wire_text(partial["point"]), challenge, response))
+  return {"scalars": scalars, "commitments": commitments}
 
 
 def oracle_lagrange_coefficients_at_zero(indexes: Sequence[int]) -> List[int]:
@@ -348,8 +404,13 @@ class SecretBallotInPython:
       trusted_publisher_public_keys_hexadecimal=[world.publisher_public_key_hexadecimal], verifier_origin=verifier_origin, election_parameters=election_parameters, ballot=ballot,
       fresh_challenge_wire_text_of_the_ballot_box=fresh_challenge_wire_text, now_unix_seconds=now_unix_seconds)
 
-  def new_ballot_box(self, election_parameters: Any, verifier_origin: str, world_of_the_voting_rights: Any) -> BoxHandle:
-    box = self._translating_refusals(self.recipe.BallotBox, election_parameters=election_parameters, verifier_origin=verifier_origin, trusted_signed_list_roots=self.trusted_roots_of(world_of_the_voting_rights))
+  def new_ballot_box(self, election_parameters: Any, verifier_origin: str, world_of_the_voting_rights: Any, minimum_list_size: Optional[int] = None, maximum_root_age_in_seconds: Optional[int] = None) -> BoxHandle:
+    """The two limits are given to the box only when the caller names them (so that a gate can see that the box passes them on to the R3 verifier); otherwise the box uses its own defaults."""
+    limits = {} if minimum_list_size is None else {"minimum_list_size": minimum_list_size}
+    if maximum_root_age_in_seconds is not None:
+      limits["maximum_root_age_in_seconds"] = maximum_root_age_in_seconds
+    box = self._translating_refusals(
+      self.recipe.BallotBox, election_parameters=election_parameters, verifier_origin=verifier_origin, trusted_signed_list_roots=self.trusted_roots_of(world_of_the_voting_rights), **limits)
     return BoxHandle(box, SingleUseChallengeRegistryHeldInProcessMemory())
 
   def issue_a_fresh_challenge_for_one_voter(self, handle: BoxHandle) -> str:
@@ -362,8 +423,29 @@ class SecretBallotInPython:
   def close_the_voting(self, handle: BoxHandle) -> None:
     handle.box.close_the_voting()
 
-  def get_the_bulletin_board(self, handle: BoxHandle) -> List[Dict[str, Any]]:
+  def get_the_bulletin_board(self, handle: BoxHandle, keep_the_board_so_that_the_gate_can_alter_it_afterwards: bool = False) -> List[Dict[str, Any]]:
+    """The flag changes nothing in Python (the list that the box hands out is already an object that the gate holds); it exists so that the gate calls both languages alike."""
     return handle.box.get_the_bulletin_board()
+
+  # The four methods below let a gate hand a library an object, alter that same object afterwards, and see whether the library had kept its own copy (the JavaScript twins keep the object in the Node
+  # process, because a value that travels through the pipe is a copy and altering the Python object would change nothing there).
+  def keep_a_value_so_that_it_can_be_altered_after_a_library_took_it(self, value: Any) -> Any:
+    return value
+
+  def alter_a_property_of_a_kept_value(self, kept_value: Any, path_to_the_property: Sequence[Any], new_value: Any) -> None:
+    holder_of_the_property = kept_value
+    for step in path_to_the_property[:-1]:
+      holder_of_the_property = holder_of_the_property[step]
+    holder_of_the_property[path_to_the_property[-1]] = new_value
+
+  def append_to_a_list_of_a_kept_value(self, kept_value: Any, path_to_the_list: Sequence[Any], new_item: Any) -> None:
+    list_to_append_to = kept_value
+    for step in path_to_the_list:
+      list_to_append_to = list_to_append_to[step]
+    list_to_append_to.append(new_item)
+
+  def read_a_kept_value_as_json_text(self, kept_value: Any) -> str:
+    return json.dumps(kept_value, sort_keys=True)
 
   def compute_the_encrypted_tally(self, election_parameters: Any, ballots: Sequence[Any]) -> List[Dict[str, str]]:
     return self._translating_refusals(self.recipe.compute_the_encrypted_tally, election_parameters=election_parameters, ballots=list(ballots))
@@ -379,14 +461,19 @@ class SecretBallotInPython:
     return self._translating_refusals(self.recipe.combine_the_decryption_shares_into_the_counts, election_parameters=election_parameters, encrypted_tally=encrypted_tally,
                                       decryption_shares=list(decryption_shares), largest_possible_count=largest_possible_count)
 
-  def publish_the_result(self, election_parameters: Any, bulletin_entries: Sequence[Any], decryption_shares: Sequence[Any]) -> Dict[str, Any]:
+  def publish_the_result(self, election_parameters: Any, bulletin_entries: Sequence[Any], decryption_shares: Sequence[Any], keep_the_result_so_that_the_gate_can_read_it_after_altering_the_shares: bool = False) -> Dict[str, Any]:
+    """The flag changes nothing in Python (the result is already an object that the gate holds); it exists so that the gate calls both languages alike."""
     return self._translating_refusals(self.recipe.publish_the_result, election_parameters=election_parameters, bulletin_entries=list(bulletin_entries), decryption_shares=list(decryption_shares))
 
   def audit_the_published_result(self, election_parameters: Any, bulletin_entries: Sequence[Any], published_result: Any, world_of_the_voting_rights: Any = None, verifier_origin: Optional[str] = None,
-                                 now_unix_seconds: Optional[int] = None) -> AuditVerdictOfOneLanguage:
+                                 now_unix_seconds: Optional[int] = None, minimum_list_size: Optional[int] = None, maximum_root_age_in_seconds: Optional[int] = None) -> AuditVerdictOfOneLanguage:
+    """The two limits are given to the audit only when the caller names them (so that a gate can see that the audit passes them on to the R3 verifier)."""
+    limits = {} if minimum_list_size is None else {"minimum_list_size": minimum_list_size}
+    if maximum_root_age_in_seconds is not None:
+      limits["maximum_root_age_in_seconds"] = maximum_root_age_in_seconds
     verdict = self.recipe.audit_the_published_result(
       election_parameters=election_parameters, bulletin_entries=list(bulletin_entries), published_result=published_result,
-      trusted_signed_list_roots=None if world_of_the_voting_rights is None else self.trusted_roots_of(world_of_the_voting_rights), verifier_origin=verifier_origin, now_unix_seconds=now_unix_seconds)
+      trusted_signed_list_roots=None if world_of_the_voting_rights is None else self.trusted_roots_of(world_of_the_voting_rights), verifier_origin=verifier_origin, now_unix_seconds=now_unix_seconds, **limits)
     return AuditVerdictOfOneLanguage(verdict.is_correct, verdict.reason_code, verdict.counts)
 
 
@@ -411,8 +498,9 @@ class SecretBallotInJavascript:
         raise
       raise LibraryRefusal(refusal.reason_code, refusal.error_name) from refusal
 
-  def _call(self, function_name: str, options: Any = None, arguments: Optional[List[Any]] = None) -> Any:
-    return self._translating_refusals(self.session.call, "r11", function_name, options=options, arguments=arguments)
+  def _call(self, function_name: str, options: Any = None, arguments: Optional[List[Any]] = None, keep_the_object_result_in_node_and_return_its_reference: bool = False) -> Any:
+    return self._translating_refusals(self.session.call, "r11", function_name, options=options, arguments=arguments,
+                                      keep_the_object_result_in_node_and_return_its_reference=keep_the_object_result_in_node_and_return_its_reference)
 
   def deal_the_tally_key(self, election_identifier: str, choice_names: Sequence[str], threshold: int, number_of_authorities: int) -> DealtKey:
     dealing = self._call("deal_the_tally_key_to_the_authorities", options={"election_identifier": election_identifier, "choice_names": list(choice_names), "threshold": threshold, "number_of_authorities": number_of_authorities})
@@ -443,9 +531,14 @@ class SecretBallotInJavascript:
       "trusted_publisher_public_keys_hexadecimal": [world.publisher_public_key_hexadecimal], "verifier_origin": verifier_origin, "election_parameters": election_parameters, "ballot": ballot,
       "fresh_challenge_wire_text_of_the_ballot_box": fresh_challenge_wire_text, "now_unix_seconds": now_unix_seconds})
 
-  def new_ballot_box(self, election_parameters: Any, verifier_origin: str, world_of_the_voting_rights: Any) -> BoxHandle:
-    box = self._translating_refusals(self.session.new, "r11", "BallotBox", options={
-      "election_parameters": election_parameters, "verifier_origin": verifier_origin, "trusted_signed_list_roots": self.trusted_roots_of(world_of_the_voting_rights)})
+  def new_ballot_box(self, election_parameters: Any, verifier_origin: str, world_of_the_voting_rights: Any, minimum_list_size: Optional[int] = None, maximum_root_age_in_seconds: Optional[int] = None) -> BoxHandle:
+    """The two limits are given to the box only when the caller names them (so that a gate can see that the box passes them on to the R3 verifier); otherwise the box uses its own defaults."""
+    options: Dict[str, Any] = {"election_parameters": election_parameters, "verifier_origin": verifier_origin, "trusted_signed_list_roots": self.trusted_roots_of(world_of_the_voting_rights)}
+    if minimum_list_size is not None:
+      options["minimum_list_size"] = minimum_list_size
+    if maximum_root_age_in_seconds is not None:
+      options["maximum_root_age_in_seconds"] = maximum_root_age_in_seconds
+    box = self._translating_refusals(self.session.new, "r11", "BallotBox", options=options)
     return BoxHandle(box, self.session.new("registries", "SingleUseChallengeRegistryHeldInProcessMemory", arguments=[]))
 
   def issue_a_fresh_challenge_for_one_voter(self, handle: BoxHandle) -> str:
@@ -459,8 +552,29 @@ class SecretBallotInJavascript:
   def close_the_voting(self, handle: BoxHandle) -> None:
     self.session.method(handle.box, "close_the_voting", arguments=[])
 
-  def get_the_bulletin_board(self, handle: BoxHandle) -> List[Dict[str, Any]]:
-    return self.session.method(handle.box, "get_the_bulletin_board", arguments=[])
+  def get_the_bulletin_board(self, handle: BoxHandle, keep_the_board_so_that_the_gate_can_alter_it_afterwards: bool = False) -> Any:
+    """With the flag the board stays in the Node process and the gate receives a reference to it (alter it with `alter_a_property_of_a_kept_value`); without it the gate receives a copy, as usual."""
+    return self.session.method(handle.box, "get_the_bulletin_board", arguments=[], keep_the_object_result_in_node_and_return_its_reference=keep_the_board_so_that_the_gate_can_alter_it_afterwards)
+
+  # The four methods below are the twins of those of the Python class (see there): the object stays in the Node process, so the gate alters the very object that the library was given.
+  def keep_a_value_so_that_it_can_be_altered_after_a_library_took_it(self, value: Any) -> JavascriptReference:
+    return self.session.keep_a_value_in_node_and_return_its_reference(value)
+
+  def _find_the_object_at_the_end_of_a_path_in_a_kept_value(self, kept_value: JavascriptReference, path: Sequence[Any]) -> JavascriptReference:
+    object_found = kept_value
+    for step in path:
+      object_found = self.session.get(object_found, str(step), keep_the_object_result_in_node_and_return_its_reference=True)
+    return object_found
+
+  def alter_a_property_of_a_kept_value(self, kept_value: JavascriptReference, path_to_the_property: Sequence[Any], new_value: Any) -> None:
+    holder_of_the_property = self._find_the_object_at_the_end_of_a_path_in_a_kept_value(kept_value, path_to_the_property[:-1])
+    self.session.assign_a_property_of_an_object_kept_in_node(holder_of_the_property, str(path_to_the_property[-1]), new_value)
+
+  def append_to_a_list_of_a_kept_value(self, kept_value: JavascriptReference, path_to_the_list: Sequence[Any], new_item: Any) -> None:
+    self.session.append_to_an_array_kept_in_node(self._find_the_object_at_the_end_of_a_path_in_a_kept_value(kept_value, path_to_the_list), new_item)
+
+  def read_a_kept_value_as_json_text(self, kept_value: JavascriptReference) -> str:
+    return self.session.show(kept_value)["json_text"]
 
   def compute_the_encrypted_tally(self, election_parameters: Any, ballots: Sequence[Any]) -> List[Dict[str, str]]:
     return self._call("compute_the_encrypted_tally", options={"election_parameters": election_parameters, "ballots": list(ballots)})
@@ -479,16 +593,24 @@ class SecretBallotInJavascript:
     return self._call("combine_the_decryption_shares_into_the_counts", options={
       "election_parameters": election_parameters, "encrypted_tally": encrypted_tally, "decryption_shares": list(decryption_shares), "largest_possible_count": largest_possible_count})
 
-  def publish_the_result(self, election_parameters: Any, bulletin_entries: Sequence[Any], decryption_shares: Sequence[Any]) -> Dict[str, Any]:
-    return self._call("publish_the_result", options={"election_parameters": election_parameters, "bulletin_entries": list(bulletin_entries), "decryption_shares": list(decryption_shares)})
+  def publish_the_result(self, election_parameters: Any, bulletin_entries: Sequence[Any], decryption_shares: Sequence[Any], keep_the_result_so_that_the_gate_can_read_it_after_altering_the_shares: bool = False) -> Any:
+    """With the flag the result stays in the Node process and the gate receives a reference to it (read it with `read_a_kept_value_as_json_text`); without it the gate receives a copy, as usual.
+    The shares may be references to objects kept in Node (a list of them), which the gate alters after the call."""
+    return self._call("publish_the_result", options={"election_parameters": election_parameters, "bulletin_entries": list(bulletin_entries), "decryption_shares": list(decryption_shares)},
+                      keep_the_object_result_in_node_and_return_its_reference=keep_the_result_so_that_the_gate_can_read_it_after_altering_the_shares)
 
   def audit_the_published_result(self, election_parameters: Any, bulletin_entries: Sequence[Any], published_result: Any, world_of_the_voting_rights: Any = None, verifier_origin: Optional[str] = None,
-                                 now_unix_seconds: Optional[int] = None) -> AuditVerdictOfOneLanguage:
+                                 now_unix_seconds: Optional[int] = None, minimum_list_size: Optional[int] = None, maximum_root_age_in_seconds: Optional[int] = None) -> AuditVerdictOfOneLanguage:
+    """The two limits are given to the audit only when the caller names them (so that a gate can see that the audit passes them on to the R3 verifier)."""
     options: Dict[str, Any] = {"election_parameters": election_parameters, "bulletin_entries": list(bulletin_entries), "published_result": published_result}
     if world_of_the_voting_rights is not None:
       options["trusted_signed_list_roots"] = self.trusted_roots_of(world_of_the_voting_rights)
       options["verifier_origin"] = verifier_origin
       options["now_unix_seconds"] = now_unix_seconds
+    if minimum_list_size is not None:
+      options["minimum_list_size"] = minimum_list_size
+    if maximum_root_age_in_seconds is not None:
+      options["maximum_root_age_in_seconds"] = maximum_root_age_in_seconds
     verdict = self._call("audit_the_published_result", options=options)
     return AuditVerdictOfOneLanguage(verdict["is_correct"], verdict["reason_code"], verdict["counts"])
 

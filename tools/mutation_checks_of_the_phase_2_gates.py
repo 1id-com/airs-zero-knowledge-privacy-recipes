@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -355,20 +356,28 @@ def run_the_checks_against_a_copy_and_report(copy_root: Path, gate: GateUnderMut
   environment.pop("PYTHONPATH", None)
   environment["PYTHONDONTWRITEBYTECODE"] = "1"
   started = time.monotonic()
+  # start_new_session=True: the driver leads a process group of its own, so that a run that is called hung can be ended WITH everything it started. Found 2026-12-17: `subprocess.run(timeout=...)` kills
+  # only the driver; the Node session server that the driver had started kept running at 100 % of a processor for 2 h 10 min (its working folder had been deleted long before) after a mutant that
+  # loops without end in JavaScript was called hung.
+  driver_process = subprocess.Popen([sys.executable, "-u", str(copy_root / "driver_that_runs_the_first_checks_of_a_gate.py"), str(copy_root / "gates" / gate.gate_file_name),
+                                     str(gate.number_of_checks_to_run_against_each_copy), str(copy_root / "scratch_of_the_mutation_run")],
+                                    cwd=str(copy_root), env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                    # errors="replace": a MUTANT can make the gate's output hold octets that are not UTF-8 (found 2026-12-17 by the first run of the mutants of gate C6.9: the mutant that left the output of a
+                                    # helper unread sent the helper's invalid octets to the driver's own standard output, and the strict decoding aborted the whole entry after 32 of 80 mutants). The driver's result
+                                    # line is plain ASCII JSON, so replacing an undecodable octet in the rest of the text changes no verdict.
+                                    errors="replace", start_new_session=True)
   try:
-    finished = subprocess.run([sys.executable, "-u", str(copy_root / "driver_that_runs_the_first_checks_of_a_gate.py"), str(copy_root / "gates" / gate.gate_file_name),
-                               str(gate.number_of_checks_to_run_against_each_copy), str(copy_root / "scratch_of_the_mutation_run")],
-                              cwd=str(copy_root), env=environment, capture_output=True, text=True,
-                              # errors="replace": a MUTANT can make the gate's output hold octets that are not UTF-8 (found 2026-12-17 by the first run of the mutants of gate C6.9: the mutant that left the output of a
-                              # helper unread sent the helper's invalid octets to the driver's own standard output, and the strict decoding aborted the whole entry after 32 of 80 mutants). The driver's result
-                              # line is plain ASCII JSON, so replacing an undecodable octet in the rest of the text changes no verdict.
-                              errors="replace",
-                              timeout=gate.seconds_after_which_a_run_against_one_copy_of_this_gate_is_called_hung)
+    standard_output_text, standard_error_text = driver_process.communicate(timeout=gate.seconds_after_which_a_run_against_one_copy_of_this_gate_is_called_hung)
   except subprocess.TimeoutExpired:
+    try:
+      os.killpg(driver_process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+      pass
+    driver_process.communicate()
     return {"outcome": "hung", "seconds": round(time.monotonic() - started, 1)}
-  result_lines = [line for line in finished.stdout.splitlines() if line.startswith(RESULT_LINE_PREFIX)]
+  result_lines = [line for line in standard_output_text.splitlines() if line.startswith(RESULT_LINE_PREFIX)]
   if len(result_lines) != 1:
-    return {"outcome": "could_not_run", "seconds": round(time.monotonic() - started, 1), "standard_error_tail": finished.stderr[-1500:], "standard_output_tail": finished.stdout[-800:]}
+    return {"outcome": "could_not_run", "seconds": round(time.monotonic() - started, 1), "standard_error_tail": standard_error_text[-1500:], "standard_output_tail": standard_output_text[-800:]}
   report = json.loads(result_lines[0][len(RESULT_LINE_PREFIX):])
   report["outcome"] = "all_checks_passed" if report["failed_check"] is None else "a_check_failed"
   report["seconds"] = round(time.monotonic() - started, 1)

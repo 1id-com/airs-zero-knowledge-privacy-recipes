@@ -12,6 +12,7 @@ No secret of a real person is involved: every agent secret here is TEST DATA der
 from __future__ import annotations
 
 import hashlib
+import json
 from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from cryptography.exceptions import InvalidSignature
@@ -134,15 +135,25 @@ def make_the_rsa_2048_key_numbers_for_a_denomination_with_the_cryptography_packa
   return MintKeyNumbersMadeByTheGate(denomination, private_numbers.public_numbers.n, private_numbers.public_numbers.e, private_numbers.d)
 
 
+def make_rsa_key_numbers_of_any_size_with_the_cryptography_package(modulus_bit_length: int) -> Tuple[int, int, int]:
+  """(modulus n, public exponent e, private exponent d) of a TEST key of exactly this many bits (the gate tests the RFC 9474 core with moduli whose length is not a multiple of 8 and with ones whose length
+  makes the encoded message exactly whole octets, the cases that the 2048-bit keys of the recipe never reach). Protects nothing."""
+  private_numbers = rsa.generate_private_key(public_exponent=65537, key_size=modulus_bit_length).private_numbers()
+  return private_numbers.public_numbers.n, private_numbers.public_numbers.e, private_numbers.d
+
+
 # ------------------------------------------------------------------------------------------------------------------------------------------ what both adapters return
 
 class LibraryRefusal(Exception):
   """A library (the RFC 9474 core or the R13 recipe, in either language) refused with a reason code."""
 
-  def __init__(self, reason_code: str, error_name: str) -> None:
+  def __init__(self, reason_code: str, error_name: str, text_of_the_refusal: str = "") -> None:
     super().__init__(f"{error_name}: {reason_code}")
     self.reason_code = reason_code
     self.error_name = error_name
+    # What a log line would show of the refusal (the text of the exception of the library, `<reason code>: <message>`). The first version of this class dropped it, so that no row of the gate ever
+    # saw a message: a refusal that echoed the field that it refused (a serial, a signature) went unseen (found by the mutation check `..._a_refusal_shows_the_field_that_it_refused`).
+    self.text_of_the_refusal = text_of_the_refusal
 
 
 class GrantVerdictOfOneLanguage(NamedTuple):
@@ -193,7 +204,7 @@ class PrivateAllowanceInPython:
     try:
       return function(*arguments, **options)
     except (self.recipe.AllowanceRefused, self.blind_core.BlindSignatureRefused) as refusal:
-      raise LibraryRefusal(refusal.reason_code, type(refusal).__name__) from refusal
+      raise LibraryRefusal(refusal.reason_code, type(refusal).__name__, str(refusal)) from refusal
 
   def trusted_roots_of(self, world: Any) -> Any:
     if world.world_name not in self._roots_by_world_name:
@@ -229,6 +240,13 @@ class PrivateAllowanceInPython:
   def issue_a_fresh_challenge_for_one_grant(self, handle: MintHandle) -> str:
     return handle.mint.issue_a_fresh_challenge_for_one_grant()
 
+  def record_a_challenge_in_the_registry_of_a_mint(self, handle: MintHandle, challenge_wire_text: str) -> bool:
+    """What a verifier does when it accepts a presentation: True if the challenge registry that the gate gave to the mint had not seen the challenge (it has now), False if it already held it."""
+    return bool(handle.challenge_registry.try_to_record_this_challenge_as_accepted_exactly_once(challenge_wire_text))
+
+  def number_of_challenges_in_the_registry_of_a_mint(self, handle: MintHandle) -> int:
+    return int(handle.challenge_registry.number_of_challenges_currently_remembered())
+
   def grant(self, handle: MintHandle, grant_request: Any, presentation: Any, fresh_challenge_wire_text: Any, world_of_the_agents: Any, now_unix_seconds: int) -> GrantVerdictOfOneLanguage:
     verdict = handle.mint.grant_an_allowance(
       grant_request=grant_request, presentation=presentation, fresh_challenge_wire_text_of_the_mint=fresh_challenge_wire_text, trusted_signed_list_roots=self.trusted_roots_of(world_of_the_agents),
@@ -238,6 +256,41 @@ class PrivateAllowanceInPython:
   def spend(self, handle: MintHandle, spend_request: Any) -> SpendVerdictOfOneLanguage:
     verdict = handle.mint.spend_tokens(spend_request)
     return SpendVerdictOfOneLanguage(verdict.is_accepted, verdict.reason_code, None if verdict.change_blind_signatures_hexadecimal is None else list(verdict.change_blind_signatures_hexadecimal))
+
+  # ---- the in-process alterations (ENVIRONMENT T49 (ag)): every method above copies what a library hands out, so a library that hands out an object that it also keeps could not be seen by a gate that only
+  # reads the copies. The methods below alter, IN PLACE, the very objects that the library handed out, and the gate then looks at what the library holds (found by the mutation meta-test of gate C7.5).
+
+  def spend_and_then_damage_the_answer_that_the_mint_handed_out(self, handle: MintHandle, spend_request: Any) -> SpendVerdictOfOneLanguage:
+    """The same call as `spend`; then the very list of change signatures that the mint handed out is damaged in place (its first item changed, an item added). The verdict that the gate gets holds a copy
+    made BEFORE the damage, so that the gate can compare it with what the mint answers to a later repeat."""
+    verdict = handle.mint.spend_tokens(spend_request)
+    answer_handed_out = verdict.change_blind_signatures_hexadecimal
+    answer_before_the_damage = None if answer_handed_out is None else list(answer_handed_out)
+    if isinstance(answer_handed_out, list):
+      if len(answer_handed_out) > 0:
+        answer_handed_out[0] = "a piece that the caller changed"
+      answer_handed_out.append("a piece that the caller added")
+    return SpendVerdictOfOneLanguage(verdict.is_accepted, verdict.reason_code, answer_before_the_damage)
+
+  def damage_the_request_that_a_wallet_made_for_a_spend(self, pending_handle: PendingHandle) -> None:
+    """Changes, in place, the very request object that the wallet handed out: the serial of every token in it, and one token added to the list of tokens."""
+    request_handed_out = pending_handle.pending.request
+    for token in request_handed_out["tokens"]:
+      token["serial_hexadecimal"] = "damaged by the caller"
+    request_handed_out["tokens"].append({"a token that the caller added": True})
+
+  def damage_the_tokens_that_a_wallet_handed_out_for_a_copy_test(self, wallet_handle: WalletHandle) -> None:
+    """Changes, in place, the very list that the wallet handed out for a copy test: the serial of every token in it, and one token added to the list."""
+    tokens_handed_out = wallet_handle.wallet.list_the_tokens_for_a_copy_test()
+    for token in tokens_handed_out:
+      token["serial_hexadecimal"] = "damaged by the caller"
+    tokens_handed_out.append({"a token that the caller added": True})
+
+  def decompose_an_amount_and_return_the_denominations_as_the_call_left_them(self, amount: Any, denominations: Sequence[int]) -> Tuple[List[int], List[int]]:
+    """The decomposition of an amount, and the list of denominations that the gate handed over as it is after the call (a decomposition that sorts the caller's list in place has changed it)."""
+    denominations_handed_over = list(denominations)
+    pieces = list(self._translating_refusals(self.recipe.decompose_an_amount_into_denominations, amount, denominations_handed_over))
+    return pieces, denominations_handed_over
 
   def spend_log_of_a_mint(self, handle: MintHandle) -> List[Dict[str, Any]]:
     return [dict(entry) for entry in handle.mint.spend_log]
@@ -286,6 +339,10 @@ class PrivateAllowanceInPython:
   def represent_as_text(self, thing: Any) -> str:
     """What a log line, a debugger or an error report would show: the repr (and the str) of the object."""
     return repr(thing) + " " + str(thing)
+
+  def represent_the_pieces_of_a_pending_request_as_texts(self, pending_handle: PendingHandle) -> List[str]:
+    """What a log line would show of each piece that waits for its answer (a piece holds the inverse of its blinding factor and the serial of its token: the repr of the request does not reach them)."""
+    return [self.represent_as_text(piece) for piece in pending_handle.pending.pieces]
 
   # ---- the pure functions
 
@@ -366,14 +423,15 @@ class PrivateAllowanceInJavascript:
     except JavascriptCallRefused as refusal:
       if refusal.reason_code is None:
         raise
-      raise LibraryRefusal(refusal.reason_code, refusal.error_name) from refusal
+      raise LibraryRefusal(refusal.reason_code, refusal.error_name, refusal.message) from refusal
 
   def _call(self, alias: str, function_name: str, options: Any = None, arguments: Optional[List[Any]] = None, keep_the_object_result_in_node_and_return_its_reference: bool = False) -> Any:
     return self._translating_refusals(self.session.call, alias, function_name, options=options, arguments=arguments,
                                       keep_the_object_result_in_node_and_return_its_reference=keep_the_object_result_in_node_and_return_its_reference)
 
-  def _method(self, reference: JavascriptReference, method_name: str, options: Any = None, arguments: Optional[List[Any]] = None) -> Any:
-    return self._translating_refusals(self.session.method, reference, method_name, options=options, arguments=arguments)
+  def _method(self, reference: JavascriptReference, method_name: str, options: Any = None, arguments: Optional[List[Any]] = None, keep_the_object_result_in_node_and_return_its_reference: bool = False) -> Any:
+    return self._translating_refusals(self.session.method, reference, method_name, options=options, arguments=arguments,
+                                      keep_the_object_result_in_node_and_return_its_reference=keep_the_object_result_in_node_and_return_its_reference)
 
   def trusted_roots_of(self, world: Any) -> Any:
     if world.world_name not in self._roots_by_world_name:
@@ -416,6 +474,13 @@ class PrivateAllowanceInJavascript:
   def issue_a_fresh_challenge_for_one_grant(self, handle: MintHandle) -> str:
     return self._method(handle.mint, "issue_a_fresh_challenge_for_one_grant", arguments=[])
 
+  def record_a_challenge_in_the_registry_of_a_mint(self, handle: MintHandle, challenge_wire_text: str) -> bool:
+    """The same as in Python: True if the challenge registry that the gate gave to the mint had not seen the challenge (it has now), False if it already held it."""
+    return bool(self._method(handle.challenge_registry, "try_to_record_this_challenge_as_accepted_exactly_once", arguments=[challenge_wire_text]))
+
+  def number_of_challenges_in_the_registry_of_a_mint(self, handle: MintHandle) -> int:
+    return int(self._method(handle.challenge_registry, "number_of_challenges_currently_remembered", arguments=[]))
+
   def grant(self, handle: MintHandle, grant_request: Any, presentation: Any, fresh_challenge_wire_text: Any, world_of_the_agents: Any, now_unix_seconds: int) -> GrantVerdictOfOneLanguage:
     verdict = self._method(handle.mint, "grant_an_allowance", options={
       "grant_request": grant_request, "presentation": presentation, "fresh_challenge_wire_text_of_the_mint": fresh_challenge_wire_text,
@@ -427,6 +492,44 @@ class PrivateAllowanceInJavascript:
     verdict = self._method(handle.mint, "spend_tokens", arguments=[spend_request])
     return SpendVerdictOfOneLanguage(verdict["is_accepted"], verdict["reason_code"],
                                      None if verdict["change_blind_signatures_hexadecimal"] is None else list(verdict["change_blind_signatures_hexadecimal"]))
+
+  # ---- the in-process alterations (see the same section of the Python adapter): the objects stay in the Node process, and the gate alters them there through the session
+
+  def spend_and_then_damage_the_answer_that_the_mint_handed_out(self, handle: MintHandle, spend_request: Any) -> SpendVerdictOfOneLanguage:
+    """The same call as `spend`; then the very array of change signatures that the mint handed out is damaged in place (its first item changed, an item added). The verdict that the gate gets holds a copy
+    made BEFORE the damage."""
+    verdict_reference = self._method(handle.mint, "spend_tokens", arguments=[spend_request], keep_the_object_result_in_node_and_return_its_reference=True)
+    is_accepted = self.session.get(verdict_reference, "is_accepted")
+    reason_code = self.session.get(verdict_reference, "reason_code")
+    answer_before_the_damage = self.session.get(verdict_reference, "change_blind_signatures_hexadecimal")
+    if answer_before_the_damage is not None:
+      answer_reference = self.session.get(verdict_reference, "change_blind_signatures_hexadecimal", keep_the_object_result_in_node_and_return_its_reference=True)
+      if len(answer_before_the_damage) > 0:
+        self.session.assign_a_property_of_an_object_kept_in_node(answer_reference, "0", "a piece that the caller changed")
+      self.session.append_to_an_array_kept_in_node(answer_reference, "a piece that the caller added")
+      answer_before_the_damage = list(answer_before_the_damage)
+    return SpendVerdictOfOneLanguage(is_accepted, reason_code, answer_before_the_damage)
+
+  def _damage_every_token_of_an_array_kept_in_node(self, tokens_reference: JavascriptReference) -> None:
+    for position in range(int(self.session.get(tokens_reference, "length"))):
+      token_reference = self.session.get(tokens_reference, str(position), keep_the_object_result_in_node_and_return_its_reference=True)
+      self.session.assign_a_property_of_an_object_kept_in_node(token_reference, "serial_hexadecimal", "damaged by the caller")
+    self.session.append_to_an_array_kept_in_node(tokens_reference, {"a token that the caller added": True})
+
+  def damage_the_request_that_a_wallet_made_for_a_spend(self, pending_handle: PendingHandle) -> None:
+    """Changes, in place, the very request object that the wallet handed out: the serial of every token in it, and one token added to the list of tokens."""
+    request_reference = self.session.get(pending_handle.pending, "request", keep_the_object_result_in_node_and_return_its_reference=True)
+    self._damage_every_token_of_an_array_kept_in_node(self.session.get(request_reference, "tokens", keep_the_object_result_in_node_and_return_its_reference=True))
+
+  def damage_the_tokens_that_a_wallet_handed_out_for_a_copy_test(self, wallet_handle: WalletHandle) -> None:
+    """Changes, in place, the very array that the wallet handed out for a copy test: the serial of every token in it, and one token added to the array."""
+    self._damage_every_token_of_an_array_kept_in_node(self._method(wallet_handle.wallet, "list_the_tokens_for_a_copy_test", arguments=[], keep_the_object_result_in_node_and_return_its_reference=True))
+
+  def decompose_an_amount_and_return_the_denominations_as_the_call_left_them(self, amount: Any, denominations: Sequence[int]) -> Tuple[List[int], List[int]]:
+    """The decomposition of an amount, and the array of denominations that the gate handed over as it is after the call (a decomposition that sorts the caller's array in place has changed it)."""
+    denominations_reference = self.session.keep_a_value_in_node_and_return_its_reference(list(denominations))
+    pieces = list(self._call("r13", "decompose_an_amount_into_denominations", arguments=[amount, denominations_reference]))
+    return pieces, json.loads(self.session.show(denominations_reference)["json_text"])
 
   def spend_log_of_a_mint(self, handle: MintHandle) -> List[Dict[str, Any]]:
     return [dict(entry) for entry in self.session.get(handle.mint, "spend_log")]
@@ -486,6 +589,15 @@ class PrivateAllowanceInJavascript:
     (found by reading, while the mutation checks of gate C7.5 were written; the same gap was found in gate C7.4)."""
     shown = self.session.show(thing)
     return shown["json_text"] + " " + shown["inspect_text"] + " " + shown["string_text"]
+
+  def represent_the_pieces_of_a_pending_request_as_texts(self, pending_handle: PendingHandle) -> List[str]:
+    """What a log line would show of each piece that waits for its answer (a piece holds the inverse of its blinding factor and the serial of its token: the text of the request does not reach them)."""
+    pieces = self.session.get(pending_handle.pending, "pieces", keep_the_object_result_in_node_and_return_its_reference=True)
+    texts: List[str] = []
+    for position in range(int(self.session.get(pieces, "length"))):
+      piece = self.session.get(pieces, str(position), keep_the_object_result_in_node_and_return_its_reference=True)
+      texts.append(self.represent_as_text(piece))
+    return texts
 
   # ---- the pure functions
 

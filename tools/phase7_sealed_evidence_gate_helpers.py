@@ -411,6 +411,12 @@ class SealedEvidenceInPython:
   def get_the_entry_octets(self, log_handle: LogHandleOfOneLanguage, entry_index: Any) -> bytes:
     return bytes(self._translating_refusals(log_handle.log.get_the_entry_octets, entry_index))
 
+  def show_that_the_octets_of_an_entry_that_the_log_handed_out_cannot_change_what_the_log_holds(self, log_handle: LogHandleOfOneLanguage, entry_index: Any) -> bool:
+    """The Python log hands out `bytes`, which nobody can change: the method says so by checking the type (a `bytearray` could be changed, and would be a defect) and that a second look gives the same octets.
+    The JavaScript twin changes the octets that the log handed out, inside the Node process, and looks again."""
+    octets_handed_out = log_handle.log.get_the_entry_octets(entry_index)
+    return type(octets_handed_out) is bytes and log_handle.log.get_the_entry_octets(entry_index) == octets_handed_out
+
   def sign_a_tree_head(self, log_handle: LogHandleOfOneLanguage, timestamp_unix_seconds: Optional[int] = None) -> Dict[str, Any]:
     return self._translating_refusals(log_handle.log.sign_a_tree_head_for_the_current_tree, timestamp_unix_seconds)
 
@@ -633,6 +639,14 @@ class SealedEvidenceInJavascript:
 
   def get_the_entry_octets(self, log_handle: LogHandleOfOneLanguage, entry_index: Any) -> bytes:
     return bytes(self._method(log_handle.log, "get_the_entry_octets", arguments=[entry_index]))
+
+  def show_that_the_octets_of_an_entry_that_the_log_handed_out_cannot_change_what_the_log_holds(self, log_handle: LogHandleOfOneLanguage, entry_index: Any) -> bool:
+    """The log hands out a Buffer, which can be changed: the entry is requested as an object that STAYS in the Node process (a value that travels through the pipe is a copy and changing it would prove nothing),
+    its first octet is changed there, and the log is asked again; the answer must be the octets that the log held at first."""
+    octets_before = bytes(self._method(log_handle.log, "get_the_entry_octets", arguments=[entry_index]))
+    octets_handed_out = self._translating_refusals(self.session.method, log_handle.log, "get_the_entry_octets", arguments=[entry_index], keep_the_object_result_in_node_and_return_its_reference=True)
+    self.session.assign_a_property_of_an_object_kept_in_node(octets_handed_out, "0", (octets_before[0] + 1) % 256)
+    return bytes(self._method(log_handle.log, "get_the_entry_octets", arguments=[entry_index])) == octets_before
 
   def sign_a_tree_head(self, log_handle: LogHandleOfOneLanguage, timestamp_unix_seconds: Optional[int] = None) -> Dict[str, Any]:
     return self._method(log_handle.log, "sign_a_tree_head_for_the_current_tree", arguments=[timestamp_unix_seconds])

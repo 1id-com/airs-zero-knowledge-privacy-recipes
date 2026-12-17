@@ -33,7 +33,7 @@ Checks (all GATED):
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_6_gates.py) runs them against private copies of the libraries with one planted defect each.
 
 Artifact: evidence/phase_c6_6_level_b_test_vectors_run_by_both_libraries.json
-Approximate runtime: about 1 minute (measured 52.5 s on 2026-12-16 for 271 cases: the Python runner 30.2 s, the JavaScript runner 3.2 s, the rest is the independent snarkjs checks and the negative controls).
+Approximate runtime: about 1 minute (measured 54.1 s for 326 cases in the evidence file of 2026-12-16: the Python runner 32.4 s, the JavaScript runner 3.0 s, the rest is the independent snarkjs checks and the negative controls; this line used to say 271 cases and 52.5 s).
 """
 import atexit
 import copy

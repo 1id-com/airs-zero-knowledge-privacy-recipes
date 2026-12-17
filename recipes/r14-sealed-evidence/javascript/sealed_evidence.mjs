@@ -304,7 +304,9 @@ export class SealedEvidenceLog {
 
   get_the_entry_octets(entry_index) {
     if (!(is_a_whole_number(entry_index) && entry_index >= 0 && entry_index < this.#entries.length)) { throw new SealedEvidenceRefused("entry_not_in_the_log", "the log has no entry at this index"); }
-    return this.#entries[entry_index];
+    // A COPY: a Buffer can be changed, and a caller that changed the octets that it was handed would change the entry that the log holds (the Python twin hands out `bytes`, which cannot be changed). Found by
+    // reading the accessors of the JavaScript recipes for the class of defect that the mutation calibration of R11 had shown (a library that hands out or keeps its own object); gate C7.6 check 5 has the row.
+    return Buffer.from(this.#entries[entry_index]);
   }
 
   sign_a_tree_head_for_the_current_tree(timestamp_unix_seconds = null) {

@@ -237,6 +237,21 @@ class NodeSessionDrivingTheJavascriptRecipes:
   def get(self, reference: JavascriptReference, property_name: str, keep_the_object_result_in_node_and_return_its_reference: bool = False) -> Any:
     return self._ask({"op": "get", "reference": reference.reference_number, "name": property_name, "as_reference": keep_the_object_result_in_node_and_return_its_reference})
 
+  # The three methods below are for the gates that look for the in-process aliasing defects of a recipe (a box that keeps the object it was given instead of its own copy): every other request makes a fresh
+  # copy of the values it carries, so the gate could never alter "the same object" afterwards. The gate keeps the object in Node, hands the reference to the recipe, alters the object here, and looks again.
+  def keep_a_value_in_node_and_return_its_reference(self, value: Any) -> JavascriptReference:
+    """A list or a dict (with the usual tags inside) becomes an object that stays in the Node process; the reference can be passed wherever the value would be."""
+    if not isinstance(value, (list, tuple, dict)):
+      raise ValueError("only a list or a dict can be kept in Node as an object")
+    return self._ask({"op": "make", "value": _encode_a_value_for_javascript(value), "as_reference": True})
+
+  def assign_a_property_of_an_object_kept_in_node(self, reference: JavascriptReference, property_name: str, value: Any) -> None:
+    """`property_name` of an array is an index written as text, such as "0"."""
+    self._ask({"op": "set", "reference": reference.reference_number, "name": property_name, "value": _encode_a_value_for_javascript(value)})
+
+  def append_to_an_array_kept_in_node(self, reference: JavascriptReference, value: Any) -> None:
+    self._ask({"op": "push", "reference": reference.reference_number, "value": _encode_a_value_for_javascript(value)})
+
   def show(self, reference: JavascriptReference) -> Dict[str, str]:
     """What a log line shows of the object: {"json_text", "inspect_text", "string_text"} (JSON.stringify, util.inspect, String). For the gates that scan every representation of an object that holds a secret."""
     return dict(self._ask({"op": "show", "reference": reference.reference_number}))

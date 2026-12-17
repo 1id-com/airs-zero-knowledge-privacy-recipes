@@ -26,6 +26,11 @@ export const MAXIMUM_DENOMINATION = 65535;
 export const MAXIMUM_AMOUNT = 2 ** 31 - 1;
 export const DEFAULT_PERIOD_TEXT_MAXIMUM_OCTETS = 40;
 
+// What `util.inspect` (and so `console.log`) shows of an object is decided by this symbol (no import is needed: it is a registered symbol). An object that holds a secret in a PUBLIC property would
+// have all of it printed: the pending request and the pending piece did (serials, prefixes and signatures of the tokens that a spend hands over, serials and prefixes of the tokens that a grant
+// blinds), while the Python classes showed only `PendingRequest(piece_count=N)`. Found by the rows of gate C7.5 that show the pending objects to the scan for secrets.
+const INSPECT_CUSTOM = Symbol.for("nodejs.util.inspect.custom");
+
 export class AllowanceRefused extends Error {
   // An input is malformed or an operation was refused. `reason_code` is a short stable word (the same words as in Python); messages never contain a key, a serial or a blinding factor.
   constructor(reason_code, safe_message) {
@@ -117,10 +122,13 @@ export function decompose_an_amount_into_denominations(amount, denominations = D
     while (remaining >= denomination) {
       pieces.push(denomination);
       remaining -= denomination;
+      // Stop at the limit while the list is still short. The largest amount that passes the range test (2 ** 31 - 1) needs 134 million pieces of 16: building that list first took seconds and gigabytes
+      // (in JavaScript it ends the process). The reason code is the same as that of an amount that the denominations cannot make, so what a caller sees does not change (found by reading while the
+      // mutation checks of gate C7.5 were written; check 1 of that gate refuses 2 ** 31 - 1 within two seconds).
+      if (pieces.length > MAXIMUM_TOKENS_OR_CHANGE_PIECES_IN_ONE_REQUEST) { throw new AllowanceRefused("amount_invalid", "this amount needs more pieces than one request may hold"); }
     }
   }
   if (remaining !== 0) { throw new AllowanceRefused("amount_invalid", "the denominations cannot make this amount"); }
-  if (pieces.length > MAXIMUM_TOKENS_OR_CHANGE_PIECES_IN_ONE_REQUEST) { throw new AllowanceRefused("amount_invalid", "this amount needs more pieces than one request may hold"); }
   return pieces;
 }
 
@@ -349,6 +357,8 @@ class PendingPiece {
 
   toJSON() { return { denomination: this.denomination }; }
 
+  [INSPECT_CUSTOM]() { return `PendingPiece(denomination=${this.denomination})`; }
+
   take_the_inverse_of_the_blinding_factor() { return this.#inverse_of_the_blinding_factor; }
 }
 
@@ -363,6 +373,8 @@ export class PendingRequest {
   }
 
   toJSON() { return { piece_count: this.pieces.length }; }
+
+  [INSPECT_CUSTOM]() { return `PendingRequest(piece_count=${this.pieces.length})`; }
 }
 
 export class AllowanceWallet {

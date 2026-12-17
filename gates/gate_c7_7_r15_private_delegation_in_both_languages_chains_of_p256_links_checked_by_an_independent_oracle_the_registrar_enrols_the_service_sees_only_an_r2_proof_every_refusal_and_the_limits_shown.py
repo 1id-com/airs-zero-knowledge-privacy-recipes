@@ -50,7 +50,7 @@ Checks (all GATED):
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_7_gates.py) runs them against private copies of the libraries with one planted defect each.
 
 Artifact: evidence/phase_c7_7_r15_private_delegation.json
-Approximate runtime: about 50 seconds (48 s measured on the shared machine with one other job running).
+Approximate runtime: about 1 to 1.5 minutes (79.7 s on the shared machine on 2026-12-17 with other jobs running, see `total_seconds` in the evidence file; 48 s when it was first run to the end).
 """
 from __future__ import annotations
 
@@ -883,6 +883,58 @@ def run_check_5_the_service_side(libraries: Dict[str, Any], evidence: Dict[str, 
   evidence["service_side"] = {"refusal_cases": len(cases), "texts_the_service_sees": len(_STATE["texts_the_service_sees"]), "strings_looked_for": len(strings_to_look_for), "found_in_the_registrar_request": len(names_found_in_the_registrar_text)}
 
 
+def run_the_stress_rows_of_the_python_registrar(python_library: Any, authority: Dict[str, Any], delegate: Dict[str, Any]) -> Dict[str, int]:
+  """THE LOCK OF THE REGISTRAR. The module says "Thread-safe"; no row enrolled from more than one thread, so a registrar without its lock was not seen (found by reading the module in the mutation
+  calibration of 2026-12-17). THESE ARE STRESS ROWS AND SAY SO (the helper's text has the reason: nothing of the caller runs while the registrar holds its lock, so there is no deterministic form through the
+  public interface): the honest registrar never fails them, a registrar without its lock fails them when two enrolments interleave, which the rows make likely by starting the threads together and asking the
+  interpreter to switch threads every microsecond. A registrar of its own is made for the rows (the registrars of the scenario are compared with the JavaScript ones in the other checks and stay untouched).
+  The JavaScript registrar has one thread: nothing to test there. Returns the numbers for the evidence.
+
+  MEASURED on 2026-12-17 (a scratch script, 12 runs of each, the mutant `r15_python_the_registrar_enrols_without_its_lock` made by the definitions of the mutation meta-test): against the registrar without its
+  lock the SECOND wave saw it in 12 of 12 runs (the versions that came back repeated: 10, 10, 11, ... instead of 2 to 25 once each); the FIRST wave saw it in 0 of 12 runs (the first thread to arrive finishes its
+  enrolment and its publication before another thread tests for the duplicate, so the test for a duplicate is not what a missing lock breaks); against the unchanged registrar neither wave saw anything in
+  12 of 12 runs. The first wave stays as a check that the exactly-once rule holds under load, not as the row that catches the missing lock."""
+  registrar = python_library.new_registrar(authority_public_jwk=authority["public_jwk"], list_publisher_signing_seed_hexadecimal=SEED_OF_THE_REGISTRAR)
+  link = make_a_link_between_parties(python_library, authority, delegate, [ACTION], NOW + 30 * SECONDS_PER_DAY, False)
+  number_of_threads = 8
+  number_of_different_entries_for_each_thread_in_the_second_wave = 3
+  secrets_of_the_entries = phase7_helpers.derive_the_test_secrets_of_a_group_of_people("phase7-r15-stress-row", 1 + number_of_threads * number_of_different_entries_for_each_thread_in_the_second_wave)
+  entry_wire_texts = [make_the_wire_text_of_the_list_entry_of_a_secret(secret) for secret in secrets_of_the_entries]
+  requests = [python_library.make_an_enrolment_request(delegate_private_key_pem_text=delegate["private_key_pem_text"], chain=[link], requested_action=ACTION, list_entry_wire_text=entry_wire_text)
+              for entry_wire_text in entry_wire_texts]
+  # --- the first wave: every thread enrols THE SAME entry; exactly one may succeed, the others are told that the entry is on the list already
+  verdicts_of_the_first_wave, problems_of_the_first_wave = phase7_helpers.run_calls_in_threads_that_start_together_while_the_interpreter_switches_threads_every_microsecond(
+    [(lambda: python_library.enrol_the_final_delegate(registrar, requests[0], NOW)) for _ in range(number_of_threads)])
+  require_that(not problems_of_the_first_wave, "python registrar: threads that enrol the same entry all end without an error", f"{problems_of_the_first_wave!r}")
+  list_after_the_first_wave = python_library.get_the_capability_list(registrar, ACTION)
+  document_after_the_first_wave = json.loads(list_after_the_first_wave.published_list_text)
+  require_that(sorted(str((verdict.is_enrolled, verdict.reason_code)) for verdict in verdicts_of_the_first_wave) == sorted([str((True, None))] + [str((False, "entry_already_on_the_list"))] * (number_of_threads - 1)),
+               f"python registrar: of {number_of_threads} threads that enrol the same entry at once exactly one is enrolled and the others are told that the entry is on the list already",
+               f"{verdicts_of_the_first_wave}")
+  require_that(document_after_the_first_wave["entries"] == [entry_wire_texts[0]] and document_after_the_first_wave["list_version"] == 1 and list_after_the_first_wave.signed_root_record["list_version"] == 1
+               and list_after_the_first_wave.signed_root_record["entry_count"] == 1,
+               "python registrar: the list after the same entry was enrolled by several threads holds that entry once, as version 1, with a signed root that counts one live entry", f"{document_after_the_first_wave}")
+  # --- the second wave: every thread enrols entries of its own; all must be enrolled, each as a version of its own, and the published list must hold every one of them
+  requests_of_each_thread = [requests[1 + thread_number * number_of_different_entries_for_each_thread_in_the_second_wave:1 + (thread_number + 1) * number_of_different_entries_for_each_thread_in_the_second_wave]
+                             for thread_number in range(number_of_threads)]
+  verdict_lists_of_the_second_wave, problems_of_the_second_wave = phase7_helpers.run_calls_in_threads_that_start_together_while_the_interpreter_switches_threads_every_microsecond(
+    [(lambda requests_of_this_thread=requests_of_this_thread: [python_library.enrol_the_final_delegate(registrar, request, NOW) for request in requests_of_this_thread]) for requests_of_this_thread in requests_of_each_thread])
+  require_that(not problems_of_the_second_wave, "python registrar: threads that enrol entries of their own all end without an error", f"{problems_of_the_second_wave!r}")
+  verdicts_of_the_second_wave = [verdict for verdicts_of_one_thread in verdict_lists_of_the_second_wave for verdict in verdicts_of_one_thread]
+  number_of_entries_in_the_second_wave = number_of_threads * number_of_different_entries_for_each_thread_in_the_second_wave
+  require_that(all(verdict.is_enrolled for verdict in verdicts_of_the_second_wave) and sorted(verdict.list_version for verdict in verdicts_of_the_second_wave) == list(range(2, 2 + number_of_entries_in_the_second_wave)),
+               f"python registrar: {number_of_entries_in_the_second_wave} entries enrolled by {number_of_threads} threads at once are all enrolled, each as a version of its own (every version from 2 to {1 + number_of_entries_in_the_second_wave} once)",
+               f"{sorted(str((verdict.is_enrolled, verdict.reason_code, verdict.list_version)) for verdict in verdicts_of_the_second_wave)}")
+  list_after_the_second_wave = python_library.get_the_capability_list(registrar, ACTION)
+  document_after_the_second_wave = json.loads(list_after_the_second_wave.published_list_text)
+  record_after_the_second_wave = list_after_the_second_wave.signed_root_record
+  require_that(sorted(document_after_the_second_wave["entries"]) == sorted(entry_wire_texts) and document_after_the_second_wave["list_version"] == 1 + number_of_entries_in_the_second_wave
+               and record_after_the_second_wave["list_version"] == 1 + number_of_entries_in_the_second_wave and record_after_the_second_wave["entry_count"] == 1 + number_of_entries_in_the_second_wave,
+               "python registrar: after the second wave the published list holds every enrolled entry exactly once and its text and its signed root are of the last version",
+               f"{len(document_after_the_second_wave['entries'])} entries, text version {document_after_the_second_wave['list_version']}, record version {record_after_the_second_wave['list_version']}, record count {record_after_the_second_wave['entry_count']}")
+  return {"threads": number_of_threads, "entries_of_the_first_wave": 1, "entries_of_the_second_wave": number_of_entries_in_the_second_wave}
+
+
 # ------------------------------------------------------------------------------------------------------------------------------------------ check 6
 
 def run_check_6_revocation_expiry_and_the_versions(libraries: Dict[str, Any], evidence: Dict[str, Any]) -> None:
@@ -898,13 +950,18 @@ def run_check_6_revocation_expiry_and_the_versions(libraries: Dict[str, Any], ev
   entries_before = json.loads(list_before.published_list_text)["entries"]
   version_before = list_before.signed_root_record["list_version"]
   clerk_position = entries_before.index(scenario["clerk_entry_wire_text"])
-  # The registrar hands out a COPY of its signed root record: what a caller does to the record that it was given must not change what the registrar holds and publishes next. (Python library only, called
-  # directly: the JavaScript registrar is reached through JSON, which copies by itself.)
-  record_that_python_handed_out = registrars["python"].get_the_capability_list(ACTION)[1]
-  record_that_python_handed_out["list_version"] = 0
-  record_that_python_handed_out["root"] = "0x" + "00" * 32
-  require_that(registrars["python"].get_the_capability_list(ACTION)[1] == list_before.signed_root_record,
-               "a change to the signed root record that the Python registrar handed out does not change the record that it holds")
+  # The registrar hands out a COPY of its signed root record: what a caller does to the record that it was given must not change what the registrar holds and publishes next. Both registrars are tested in
+  # place: the Python one is called directly, and the JavaScript one keeps the record in the Node process, where the gate changes it. (The first version of this row tested the Python registrar only, because
+  # the JavaScript registrar is reached through JSON, which copies by itself, so the copy of the JavaScript registrar was never tested; its mutant `r15_javascript_the_registrar_hands_out_its_own_signed_root_record`
+  # was planted on 2026-12-17.)
+  for library in both:
+    library.damage_the_signed_root_record_that_the_registrar_handed_out(registrars[library.language_name], ACTION)
+    require_that(library.get_the_capability_list(registrars[library.language_name], ACTION).signed_root_record == list_before.signed_root_record,
+                 f"a change to the signed root record that the {library.language_name} registrar handed out does not change the record that it holds")
+  # --- the lock of the registrar (stress rows: see the function; a registrar of its own, so the registrars of the scenario stay as they are)
+  numbers_of_the_stress_rows = run_the_stress_rows_of_the_python_registrar(python_library, scenario["authority"], scenario["second_clerk"])
+  print(f"      {numbers_of_the_stress_rows['threads']} threads enrolled the same entry (exactly one was enrolled) and then {numbers_of_the_stress_rows['entries_of_the_second_wave']} entries of their own (all enrolled, a version each) in a registrar of its own: "
+        "the published list holds every entry once (stress rows)")
   # --- the revocation of the link above the clerk
   time_of_the_revocation = NOW + 120
   for library in both:
@@ -994,7 +1051,7 @@ def run_check_6_revocation_expiry_and_the_versions(libraries: Dict[str, Any], ev
   require_that(record_swept["entry_count"] >= DEFAULT_MINIMUM_LIST_SIZE_OF_THE_SERVICE, "the list that is left is still above the minimum size of the service")
   print(f"      the sweep at the boundary second removes nobody, one second later it removes exactly the {NUMBER_OF_SHORT_LIVED_FILLER_DELEGATES} short-lived delegates (version {record_swept['list_version']}, {record_swept['entry_count']} live entries); a second sweep removes nobody")
   evidence["revocation_and_expiry"] = {"version_before": version_before, "version_after_the_revocation": record_after["list_version"], "version_after_the_new_enrolment": record_again["list_version"],
-                                       "version_after_the_sweep": record_swept["list_version"], "live_entries_at_the_end": record_swept["entry_count"], "proofs": 1}
+                                       "version_after_the_sweep": record_swept["list_version"], "live_entries_at_the_end": record_swept["entry_count"], "proofs": 1, "stress_rows_of_the_python_registrar": numbers_of_the_stress_rows}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------ check 7
