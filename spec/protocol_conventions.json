@@ -1,0 +1,220 @@
+{
+  "specification_name": "protocol_conventions",
+  "specification_version": 1,
+  "protocol_identifier": "airs-zkpr-v1",
+  "status": "FROZEN for release 0.1.0. Existing values never change; a change is a new protocol_identifier. Labels (hash_domain_separation_labels.json) are append-only.",
+  "meaning": "The encodings and conventions that Python, JavaScript and the circuits must all follow, so that independently written implementations interoperate (draft Appendix B). Both libraries read this file; gate H0.4 compares what each derives from it.",
+
+  "field_element_wire_encoding": "the text 0x followed by exactly 64 lowercase hexadecimal digits (big-endian, zero padded). A parser refuses any other form: uppercase digits, a missing or short padding, a missing 0x, and any value greater than or equal to the BN254 scalar field prime.",
+
+  "challenge": {
+    "random_octets": 31,
+    "meaning": "A challenge is 31 octets from a cryptographically secure generator, read as a big-endian integer. 31 octets are always below the field prime, so every challenge is canonical. Zero is refused. Wire form: field_element_wire_encoding."
+  },
+
+  "string_to_field": {
+    "digest": "SHA-256",
+    "input_octets": "the ASCII text prefix_text, then purpose, then one octet 0x00, then the UTF-8 octets of the text",
+    "prefix_text": "airs-zkpr-v1/string-to-field/",
+    "allowed_purposes": ["scope", "issuer", "request", "period"],
+    "result": "the first kept_octets octets of the digest read as a big-endian integer (always below the field prime)",
+    "kept_octets": 31
+  },
+
+  "scope": {
+    "string_format": "airs-ticket-v1|<origin>|<period>",
+    "meaning": "The scope string of a Relying Party is built from its canonical origin and a period text (the period text may be empty, and may not contain the character |). The scope that enters a proof is string_to_field with purpose scope applied to the whole scope string.",
+    "period_text_maximum_octets": 64,
+    "origin_rules": "scheme http or https only (lowercased); host of ASCII letters, digits, hyphens and dots only (lowercased, internationalized names must be given in their ASCII form), no trailing dot; optional port 1..65535 without leading zeros, dropped when it is the default port of the scheme; no userinfo, no path (not even a slash), no query, no fragment; at most 253 octets in total."
+  },
+
+  "merkle_tree": {
+    "default_depth": 20,
+    "maximum_supported_depth": 32,
+    "hash_of_an_internal_node": "H(label tree_node, left, right)",
+    "empty_leaf_value": 0,
+    "empty_leaf_meaning": "An unused or removed position holds 0. A real leaf is never 0 (a publisher refuses it). The root of a completely empty subtree of height h+1 is H(label tree_node, e_h, e_h) with e_0 = 0.",
+    "leaf_position_rule": "Leaves are appended in order; the position of a leaf is its zero-based index. A removed entry is replaced by 0 and later entries keep their positions.",
+    "path_encoding": "sibling_hashes[level] and leaf_index_bits[level], level 0 being the leaf level; bit 1 means that the node on the path is the RIGHT child at that level (the sibling is then the left input of the node hash). The position of the leaf is the sum over levels of bit * 2^level."
+  },
+
+  "signed_root_record": {
+    "format_text": "airs-zkpr-signed-root-v1",
+    "fields_in_signed_order": ["list_name", "list_version", "entry_count", "issued_at", "tree_depth", "root", "publisher_public_key"],
+    "signature_algorithm": "Ed25519 (RFC 8032) over the signed text",
+    "signed_text": "the format_text, then for each field in the order above one line of the form name=value, every line ended by a line feed (0x0A), as UTF-8",
+    "list_name_pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@-]{0,199}$",
+    "integer_fields": "list_version, entry_count, issued_at (seconds since 1970-01-01T00:00:00Z) and tree_depth are decimal integers without sign or leading zeros, at most 9007199254740991",
+    "root_and_key_encodings": "root is field_element_wire_encoding; publisher_public_key and signature are lowercase hexadecimal (64 and 128 digits)"
+  },
+
+  "defaults": {
+    "minimum_list_size": 100,
+    "maximum_root_age_in_seconds": 86400
+  },
+
+  "rotating_tag": {
+    "tag_octets": 16,
+    "minimum_tag_key_octets": 16,
+    "period_number_range": "0 to 2^64 - 1, encoded as 8 octets big-endian",
+    "algorithm": "first 16 octets of HMAC-SHA-256(tag_key, period as 8 octets big-endian)"
+  },
+
+  "bound_fact": {
+    "algorithm": "SHA-256(challenge || nickname), each value encoded as 32 octets big-endian",
+    "binding_wire_encoding": "64 lowercase hexadecimal digits"
+  },
+
+  "agent_secret_vault": {
+    "meaning": "How a reference agent keeps ONE secret PER LIST sealed at rest (draft rule 5 'Use one secret per list' and rule 7 'Protect the secret'). Both libraries read and write the same files.",
+    "sealed_secret_format_text": "airs-zkpr-sealed-secret-v1",
+    "file_name_rule": "the lowercase hexadecimal SHA-256 of the UTF-8 list name, followed by .sealed.json",
+    "file_content": "one JSON object in UTF-8 with the members format, sealing_backend, list_name and then the members of the sealing backend, and no other members",
+    "secret_plaintext": "the secret as exactly 32 octets, big-endian, padded on the left with zero octets; a secret is canonical when 1 <= secret <= l - 1",
+    "secret_generation": "uniformly at random in [1, l - 1] (rejection sampling from a cryptographically secure generator)",
+    "associated_data": "UTF-8 of format_text | sealing_backend | list name, with the three parts joined by the character | (binds a sealed secret to its sealing backend and to its list: moving the file to another list name makes it unopenable)",
+    "software_backend": {
+      "identifier": "software-key-file-aes-256-gcm-v1",
+      "algorithm": "AES-256-GCM",
+      "key_octets": 32,
+      "nonce_octets": 12,
+      "tag_octets": 16,
+      "key_file": "64 lowercase hexadecimal digits and one line feed; created once with permission 0600 (owner only); the key file must not be kept in a backup of the sealed files",
+      "members": "nonce_base64 and ciphertext_and_tag_base64 (standard base64 with padding; the ciphertext is followed by its 16 octet authentication tag)",
+      "honest_limit": "This is the documented FALLBACK for machines without a hardware key: it protects against disclosure through logs, copies and backups of the sealed files, not against an attacker who can read the key file as well. A hardware sealing backend (TPM or PIV) replaces it where one exists."
+    }
+  },
+
+  "speed_limit": {
+    "meaning": "The conventions of recipe R4 (draft Appendix B, 'Speed Limit') that lie OUTSIDE the circuit. The circuit takes e, x and limit as public inputs and enforces the lines of the relation (entry on the path, 0 <= n < limit, k, a1, y, ticket). H is Poseidon over the BN254 scalar field with the label of the line as its first input (hash_domain_separation_labels.json); every field element below is canonical.",
+    "limit_range": "an integer from 1 to 4294967295 (32 bits); the circuit checks that limit and n each fit in 32 bits and that n < limit",
+    "ticket_place_range": "n is an integer from 0 to limit - 1",
+    "entry": "entry = H(label rate_entry, commitment, limit) where commitment = H(label list_entry, Ax, Ay) is the enrollment commitment of recipe R1; the list publisher computes the entry from the commitment the agent enrolled and the limit of the list, so one list holds the entries of one limit",
+    "epoch": "e = H(label rate_epoch, scope, period) with scope = string_to_field(purpose scope, the scope string of the canonical origin with an EMPTY period part, that is airs-ticket-v1|<origin>|) and period = string_to_field(purpose period, the period text); the period text follows scope.period_text_maximum_octets and may be empty",
+    "line_point": "x = H(label rate_x, challenge, request) with the verifier's own fresh challenge (a nonzero field element) and request = string_to_field(purpose request, the request text); x must not be 0: the verifier refuses and uses another challenge, and the circuit has no valid proof for x = 0",
+    "key": "k = H(label rate_key, secret, e)",
+    "slope": "a1 = H(label rate_slope, k, n)",
+    "line": "y = k + a1 * x (modulo the field prime)",
+    "ticket": "ticket = H(label rate_ticket, a1)",
+    "public_signal_order": "list_root, ticket, line_value, epoch, line_point, limit (snarkjs: the three public outputs, then the three public inputs in the order of the main component)",
+    "recovery_from_two_points": "from two accepted presentations with the same ticket and x1 different from x2: a1 = (y1 - y2) / (x1 - x2) and k = y1 - a1 * x1 (modulo the field prime); the result is accepted only if H(label rate_ticket, a1) equals the ticket",
+    "banned_agent_test": "a presentation with ticket t, point x and value y comes from the agent whose recovered key is kb exactly when H(label rate_ticket, (y - kb) / x) equals t; this test needs no list of tickets and costs one hash for each recovered key",
+    "identical_repeat": "two presentations with the same ticket, the same x and the same y are an identical repeat of one request: they give no second point, no key is recovered, and the second one is refused as a ticket already used"
+  },
+
+  "sealed_identifier": {
+    "meaning": "The conventions of recipe R5 (draft Section 5.5 and Appendix B, 'Break-Glass Seal'; EXPERIMENTAL) that lie OUTSIDE the circuit or must be read together with it. The agent proves membership of an R1-style list as in R1 and adds a box that holds its canonical identifier, readable only by the Disclosure Agent whose public key pk the verifier names in its own policy. H is Poseidon over the BN254 scalar field with the label of the line as its first input (hash_domain_separation_labels.json); every field element below is canonical. The circuit takes scope, challenge and pk as public inputs, and enforces: the agent's sealed entry is on the path to list_root; nickname = H(label scoped_nickname, scope, secret); pk is a point of the curve whose x is not 0; box = Enc(pk, v; r) for a private fresh r and the private identifier number v that the entry binds.",
+    "identifier_grammar": "urn:aid:<namespace>:id-ccccc-ccccc-ccccc-ccccc with namespace global or test and each c one of the 19 consonants of consonant_alphabet (draft-drake-agent-identity-registry-06 section 3.1); the longest such identifier has 41 characters (urn:aid:global: and 26 more); a handle is NOT a canonical identifier and is never sealed",
+    "consonant_alphabet": "bcdfghjkmnpqrstvwxz",
+    "number_of_groups": 4,
+    "consonants_per_group": 5,
+    "namespace_codes": {"global": 0, "test": 1},
+    "reserved_namespace_codes": "2 to 7: reserved, never assigned without a new specification version, and refused by the decoder",
+    "identifier_number": "v = 8 * N + namespace_code, where N is the 20 consonants of the four groups, in order and the first one most significant, read as a number in base 19 with each consonant worth its position in consonant_alphabet counted from 0 (b is 0, c is 1, d is 2 and z is 18)",
+    "identifier_number_range": "0 <= v < 8 * 19^20 (below 2^88), so one field element holds it with room to spare; the decoder refuses any v whose remainder modulo 8 is not a defined namespace code, and any v with N >= 19^20",
+    "entry": "entry = H(label sealed_entry, commitment, v) where commitment = H(label list_entry, Ax, Ay) is the enrollment commitment of recipe R1; the list publisher computes the entry from the commitment the agent enrolled and the identifier of the validated access token (its sub claim), so the agent cannot seal another identifier than the one the publisher bound and an R1 proof cannot be made for an R5 list (or the other way round)",
+    "box": "box = (R, c) with R = r * Base8 (the ephemeral public key, r a fresh canonical secret: 1 <= r <= l - 1), S = r * pk, k = H(label seal_key, Sx, Sy), c = (v + H(label seal_stream, k)) modulo the field prime; the box has no authentication tag because the proof binds it: a box that was altered no longer belongs to any proof",
+    "opening": "the Disclosure Agent with the secret d (pk = d * Base8) works out S = d * R, then k, then v = (c - H(label seal_stream, k)) modulo the field prime, and accepts the result only if it is a valid identifier number",
+    "key_of_the_disclosure_agent": "a point of Baby Jubjub in the prime-order subgroup that is not the neutral point. The circuit refuses a point that is not on the curve and a point with x = 0 (circomlib's EscalarMulAny silently replaces such an x by a fixed point); it also has no proof for a point of order 4 or 8 (measured by gate C5.1, an effect of circomlib's internals that nothing relies on), but it does NOT exclude a point that has a part in the prime-order subgroup and a part of small order, so the prover refuses any key that is not in the prime-order subgroup before it proves, and the verifier compares the key of the presentation with the key of its own policy",
+    "public_signal_order": "list_root, nickname, box_ephemeral_public_key_x, box_ephemeral_public_key_y, box_masked_identifier, scope, challenge, disclosure_agent_public_key_x, disclosure_agent_public_key_y (snarkjs: the five public outputs, then the four public inputs in the order of the main component)",
+    "presentation_members": "disclosure_agent_public_key is the array [x, y] of two field elements in wire form; box is the array [R x, R y, c] of three field elements in wire form",
+    "status": "experimental (draft Section 6.3): the library's own tests prove correctness and the hazards named above; they do NOT prove the cryptographic strength of the box, which has not been independently reviewed"
+  },
+
+  "reputation": {
+    "meaning": "The conventions of recipe R8 (draft Section 5.8 and Appendix B, 'Invisible Reputation') that lie OUTSIDE the circuit or must be read together with it. H is Poseidon over the BN254 scalar field with the label of the line as its first input (hash_domain_separation_labels.json); every field element below is canonical. The circuit takes scope, challenge, marks_root, the trusted issuers and refuse_at as public inputs and enforces: the agent's entry is on the list at list_root; ticket = H(label interaction_ticket, scope, secret, challenge); the marks, as the leaves of a tree of 2^marks_tree_depth leaves, have the root marks_root (so no mark can be left out); and the weights of the marks that are the agent's and whose issuer is one of the trusted issuers add up to less than refuse_at.",
+    "number_of_trusted_issuer_slots": 8,
+    "weight_bit_count": 8,
+    "capacity_classes": [
+      {"mark_capacity": 16, "marks_tree_depth": 4, "recipe_name": "invisible-reputation-16-marks"},
+      {"mark_capacity": 64, "marks_tree_depth": 6, "recipe_name": "invisible-reputation-64-marks"}
+    ],
+    "marks_tree": "A complete binary tree of exactly 2^marks_tree_depth leaves taken in list order, then padding leaves; the hash of an internal node is H(label tree_node, left, right), as for merkle_tree. The leaf of a mark is H(label mark_leaf, scope_m, challenge_m, ticket_m, issuer_m, weight_m) with scope_m = string_to_field(purpose scope, the scope string of the mark), challenge_m and ticket_m the field elements of the mark, issuer_m = string_to_field(purpose issuer, the canonical origin of the issuer) and weight_m the weight. The leaf of every unused position is the leaf of the padding mark, whose five numbers are all 0; it is NOT 0 (unlike the empty leaf of merkle_tree).",
+    "ticket_of_a_mark": "ticket_m = H(label interaction_ticket, scope_m, secret, challenge_m): the ticket that the agent was given when it visited the issuer. The circuit recomputes it for every mark with the agent's own secret, and that is how it finds the marks that are the agent's without showing which they are.",
+    "trusted_issuers": "The verifier's own list of at most 8 canonical origins. Each becomes issuer_m = string_to_field(purpose issuer, origin); the list is then padded with 0 up to 8 values; these are the public inputs trusted_issuer_0 to trusted_issuer_7. A list repeats no issuer and holds no origin whose number is 0.",
+    "issuer_zero": "The issuer number 0 is the value of padding and never counts as a trusted issuer, whatever the verifier's list holds in its unused slots (DECISIONS F40).",
+    "weight_range": "a whole number from 0 to 255 (the circuit range-checks every weight to 8 bits); a published mark has a weight of at least 1",
+    "refuse_at_range": "a whole number from 1 to 2^(8 + marks_tree_depth) - 1. The verifier refuses an agent whose marks from trusted issuers add up to refuse_at or more: a proof exists exactly when that total is BELOW refuse_at. The circuit range-checks refuse_at to 8 + marks_tree_depth + 1 bits.",
+    "scope": "the scope string of the verifier's own origin and its period text, as for recipe R1 (scope.string_format); one scope for a whole service, as the draft advises",
+    "public_signal_order": "list_root, ticket, scope, challenge, marks_root, trusted_issuer_0, trusted_issuer_1, trusted_issuer_2, trusted_issuer_3, trusted_issuer_4, trusted_issuer_5, trusted_issuer_6, trusted_issuer_7, refuse_at (snarkjs: the two public outputs, then the public inputs in the order of the main component)",
+    "good_record_policy": "A policy that wants a good record instead (the total of the agent's GOOD marks reaches a required total) is a second circuit; it is not part of this section (DECISIONS F44)."
+  },
+
+  "mark": {
+    "meaning": "A mark is the signed note that a relying party (the issuer) sends to a Mark Publisher about one of its own visits. Its members are those of the draft's Appendix A and no others (there is deliberately no format member).",
+    "member_names": ["ticket", "scope", "challenge", "weight", "reason", "issuer", "expires", "signature"],
+    "member_encodings": "ticket and challenge are field_element_wire_encoding and are not 0; scope is a scope string in canonical form (scope.string_format); weight is a whole number from 0 to 255; reason is an entry of reason_catalogue; issuer is a canonical origin (scope.origin_rules); expires is a date written YYYY-MM-DD; signature is the standard base64 text, with padding, of an ASN.1 DER ECDSA signature of 8 to 72 octets, in its canonical base64 form.",
+    "signed_text_format_text": "airs-zkpr-mark-v1",
+    "signed_text": "the format text, then for each member except signature, in the order of member_names, one line of the form name=value (ticket and challenge in wire form, weight as a decimal integer without sign or leading zeros), every line ended by a line feed (0x0A), as UTF-8",
+    "signature_algorithm": "ECDSA over the curve P-256 with SHA-256 (the signature as ASN.1 DER); the public key of an issuer is a JWK object with kty EC, crv P-256, and x and y of 43 base64url characters each",
+    "identity": "the SHA-256 of the signed text, as 64 lowercase hexadecimal digits; used for duplicates, withdrawals and replays; never a digest of the signature, because an ECDSA signature can be replaced by another valid one without the issuer's help",
+    "expires_meaning": "a UTC date. The mark counts while the moment of the check is before 00:00:00 UTC of that date, so the example 2027-12-16 of the draft counts until 2027-12-15T23:59:59Z. A date before 1970-01-01 is refused.",
+    "reason_catalogue": {
+      "meaning": "Every reason is on exactly one of two lists. A mark is published only on the list of its reason, and the reason is signed, so a signed bad mark cannot be turned into praise. A reason also matches the pattern [a-z][a-z0-9-]{0,39}.",
+      "bad": ["payment-fraud", "abuse-of-service", "spam", "violated-terms", "chargeback"],
+      "good": ["completed-transaction", "good-standing"]
+    },
+    "withdrawal": {
+      "meaning": "An issuer takes back one of its OWN marks (a correction, or a mark made by mistake) by sending a signed withdrawal.",
+      "member_names": ["mark_digest", "issuer", "withdrawn_at", "signature"],
+      "signed_text_format_text": "airs-zkpr-mark-withdrawal-v1",
+      "signed_text": "the format text, then for each member except signature, in the order of member_names, one line of the form name=value (mark_digest is the identity of the mark; withdrawn_at is seconds since 1970-01-01T00:00:00Z as a decimal integer without sign or leading zeros, at most 9007199254740991), every line ended by a line feed (0x0A), as UTF-8",
+      "signature_algorithm": "as for a mark"
+    }
+  },
+
+  "marks_list": {
+    "format_text": "airs-zkpr-published-marks-list-v1",
+    "member_names": ["format", "list_name", "list_version", "marks"],
+    "meaning": "The file that a Mark Publisher serves for one list (the bad list or the good list): compact JSON in UTF-8 with these four members; marks is the array of the marks as received (the eight members of mark.member_names each) in list order, and nothing else is in the file (no agent identifier, no account, no secret). list_name follows signed_root_record.list_name_pattern. The tree of reputation.marks_tree is built from the marks in this order."
+  },
+
+  "signed_marks_root_record": {
+    "format_text": "airs-zkpr-signed-marks-root-v1",
+    "fields_in_signed_order": ["list_name", "list_version", "mark_count", "issued_at", "tree_depth", "root", "publisher_public_key"],
+    "record_members": "format, then the fields above, then signature (no others)",
+    "signature_algorithm": "Ed25519 (RFC 8032) over the signed text",
+    "signed_text": "the format_text, then for each field in the order above one line of the form name=value, every line ended by a line feed (0x0A), as UTF-8",
+    "meaning": "The Mark Publisher's signed root of one marks list. It is NOT the signed root of a list of agents: the format line differs, so a signature on one can never be offered as the other even when one key signs both. mark_count is the number of marks in the list (not counting padding) and is at most 2^tree_depth; tree_depth is the marks_tree_depth of the circuit (reputation.capacity_classes); the other fields and encodings are those of signed_root_record (list_name_pattern, integer_fields, root_and_key_encodings)."
+  },
+
+  "level_b": {
+    "meaning": "The conventions of Level B, the hardware key (draft Section 3.1 and Appendix B, 'The hardware key (Level B), for any recipe built on a secret'; EXPERIMENTAL), as built for recipe R1 with a P-256 key and with an RSA-2048 key. The publisher builds each leaf from the key that AIRS authenticated: leaf = H(label hardware_entry, entry, key_hash), entry being the leaf that R1 would have. The proof adds the private inputs key and signature and shows that the leaf on the path to list_root is this one, and that the signature is valid over the digest of the message below under that key. H is Poseidon with the label of the line as its first input (hash_domain_separation_labels.json).",
+    "signed_message_prefix_text": "airs-zkpr-v1/level-b-challenge",
+    "signed_message": "the ASCII octets of signed_message_prefix_text, one octet 0x00, then the challenge as 32 octets big-endian; the prefix keeps a signature that the same hardware key made for another purpose from being taken for a Level B signature",
+    "digest": "SHA-256 of the signed message (32 octets); the signer signs this message with the ordinary signature scheme of its key (ECDSA with SHA-256, or RSASSA-PKCS1-v1_5 with SHA-256), which is a signature over this digest",
+    "digest_limbs": {
+      "bits_per_limb": 43,
+      "number_of_limbs": 6,
+      "order": "little-endian limbs of the digest read as a 256-bit big-endian number (limb 0 holds the 43 lowest bits; limb 5 holds the highest 41 bits); the same six public inputs serve both key types, and the verifier works them out from its own challenge"
+    },
+    "public_signal_names": ["list_root", "nickname", "scope", "challenge_digest_limb_0", "challenge_digest_limb_1", "challenge_digest_limb_2", "challenge_digest_limb_3", "challenge_digest_limb_4", "challenge_digest_limb_5"],
+    "refusal_reason_codes": ["hardware_key_malformed", "hardware_key_wrong_type", "hardware_key_not_a_valid_p256_point", "hardware_key_not_a_valid_rsa_2048_key", "hardware_signature_malformed", "hardware_signature_does_not_verify", "hardware_key_does_not_match_the_entry"],
+    "refusal_reason_codes_meaning": "The reasons for which a Level B key, a signature or a prover is refused (publisher and prover side; the verifier of a presentation never sees a hardware signature and uses the codes of error_codes.json). malformed: the text of a JSON Web Key or the octets of a signature are not the one accepted form; wrong_type: the key is of another kind than the list or the recipe asks for; not_a_valid_*: well formed but not an acceptable key; does_not_verify: the signature is not valid under the key; does_not_match_the_entry: the key is not the one on the list entry.",
+    "p256": {
+      "curve": "NIST P-256 = secp256r1 (FIPS 186-4 D.1.2.3; SEC 2 section 2.4.2), the curve of the JWK curve name P-256 and of ES256",
+      "field_prime_p_hexadecimal": "ffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+      "group_order_n_hexadecimal": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+      "curve_a_hexadecimal": "ffffffff00000001000000000000000000000000fffffffffffffffffffffffc",
+      "curve_b_hexadecimal": "5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b",
+      "generator_x_hexadecimal": "6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "generator_y_hexadecimal": "4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+      "coordinate_limbs": {"bits_per_limb": 43, "number_of_limbs": 6},
+      "key_hash": "H(label hardware_key, the 6 limbs of x (lowest first), then the 6 limbs of y)",
+      "valid_public_key": "x and y are integers below p, the point is not (0, 0), and y^2 = x^3 + a x + b modulo p (the group has cofactor 1, so every such point is in the group); the circuit does NOT check this, the publisher does (DECISIONS F50 hazard a)",
+      "json_web_key": "kty EC, crv P-256, x and y each the unpadded base64url text of exactly 32 octets (43 characters); no private member",
+      "signature_values": "r and s are integers with 1 <= r < n and 1 <= s < n (a high s is valid: the circuit does not require a low s)",
+      "signature_verification": "ECDSA (FIPS 186-4 6.4) over the 32-octet digest read as a number, which is how the circuit and the platform keys take it"
+    },
+    "rsa_2048": {
+      "modulus_bit_length": 2048,
+      "public_exponent": 65537,
+      "limbs": {"bits_per_limb": 121, "number_of_limbs": 17},
+      "signature_scheme": "RSASSA-PKCS1-v1_5 with SHA-256 (RFC 8017 section 8.2 and 9.2): the encoded message is 0x00 0x01, octets 0xff, 0x00, the DigestInfo prefix of digest_info_prefix_hexadecimal, the 32-octet digest, in 256 octets; the signature is an integer below the modulus",
+      "digest_info_prefix_hexadecimal": "3031300d060960864801650304020105000420",
+      "key_hash": "H(label hardware_key_rsa, H(label hardware_key_rsa, limbs 0 to 14 of the modulus), limb 15, limb 16); limbs lowest first; the exponent is fixed and not hashed (circomlib's Poseidon takes at most 16 inputs)",
+      "valid_public_key": "a modulus of exactly 2048 bits (top bit set), odd, and the exponent 65537; the circuit takes any modulus that fits its 17 limbs, so the publisher enforces this (DECISIONS F55 (6))",
+      "json_web_key": "kty RSA, n the unpadded base64url text of exactly 256 octets (342 characters, top bit set), e = AQAB; no private member"
+    }
+  }
+}

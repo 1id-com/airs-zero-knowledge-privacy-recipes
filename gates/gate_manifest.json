@@ -1,0 +1,125 @@
+{
+  "what_this_file_is": "Tags for gates/. A gate tagged slow is skipped by `make test` and run by `make test-full` (tools/run_all_gates.py --include-slow). Skipped gates are listed and counted separately and are NEVER counted as passed. Rule of thumb used here: a gate that needs more than about 100 s on this shared machine, or big downloads, is tagged slow; estimated_seconds are the measured times of the last full regression run (2026-12-15).",
+  "gates": {
+    "gate_m1_6_r8_marks_sum_capacity.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 1048,
+      "why_slow": "needs prepared public powers of tau 2^15, 2^17 and (optionally) 2^18: about 150 MB and 300 MB of downloads and tens of minutes of preparation on a shared machine"
+    },
+    "gate_c1_2_poseidon_and_baby_jubjub_in_both_languages.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 219,
+      "why_slow": "10,048 Poseidon vectors are also built by the slow circomlibjs reference implementation: about 3 minutes on this shared machine"
+    },
+    "gate_c1_3_merkle_lists_in_both_languages.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 198,
+      "why_slow": "1000 random trees checked against a circomlibjs oracle (32 oracle calls, 28,872 hashes, each call has a fixed start-up cost): about 3 minutes on this shared machine"
+    },
+    "gate_c2_1_r1_and_r2_relation_oracle_against_the_circuits.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 148,
+      "why_slow": "200 valid and 180 tampered R1 cases (6 relation lines x 30) and 100 valid and 80 tampered R2 cases (4 x 20) each go through the compiled circuit's witness calculator and are compared with the independent Python relation"
+    },
+    "gate_c2_5_the_seven_rules_each_with_its_named_test_and_the_agent_secret_vault.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 136,
+      "why_slow": "seven rules, each with its named test and real Groth16 proofs, plus the agent secret vault tests"
+    },
+    "gate_c2_7_r2_shows_no_nickname_and_r3_admits_one_participation_per_unit_and_campaign.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 118,
+      "why_slow": "22 real Groth16 proofs (median 2.7 s each) for R2 and R3 on this shared machine"
+    },
+    "gate_c2_8_free_wires_and_the_assertions_inside_the_compiled_r1_and_r2_constraint_systems.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 105,
+      "why_slow": "probes every wire of the compiled R1 and R2 constraint systems and of the twin circuits that are compiled for comparison"
+    },
+    "gate_c3_1_r4_relation_oracle_against_the_speed_limit_circuit.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 150,
+      "why_slow": "200 valid and 270 tampered R4 cases, 13 refusal cases with their honest twins and one real Groth16 proof with six public signals each changed by one, each through the compiled circuit's witness calculator and compared with the independent Python relation"
+    },
+    "gate_c3_2_r4_rc25_tests_two_shares_reveal_the_key_the_key_makes_no_proof_an_identical_repeat_gives_no_second_point.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 120,
+      "why_slow": "18 real Groth16 proofs (44.5 s in all) and 51 presentations judged by the pure-Python verifier (36.8 s in all) through the R4 recipe functions on this shared machine, plus 800 registry cases in memory and in SQLite and a four-process reservation race; measured 104.6 s on the last full run (evidence/phase_c3_2_rc25_tests.json) and 107.0 s in the baseline of its mutation run"
+    },
+    "gate_c3_3_r4_the_verifier_chooses_x_a_caught_agent_is_refused_everywhere_and_one_ticket_is_granted_once_on_two_servers.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 170,
+      "why_slow": "23 real Groth16 proofs and 38 presentations judged by the pure-Python verifier on this shared machine, plus 24-thread and 4-process races on in-memory and SQLite registries; measured 165.3 s on the last full run (evidence/phase_c3_3_the_verifier_chooses_x_the_ban_and_the_race.json)"
+    },
+    "gate_c3_4_r4_the_python_and_javascript_libraries_agree_on_the_arithmetic_the_registry_the_ticket_book_and_each_others_presentations.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 70,
+      "why_slow": "14 real Groth16 proofs (2 by Python, 12 by JavaScript) and 111 presentations judged (61 by JavaScript, 50 by Python) on this shared machine, after 1,551 arithmetic operations and 190 registry sequences in both languages; measured 59.5 s on the last run (evidence/phase_c3_4_python_and_javascript_agree.json)"
+    },
+    "gate_c3_5_r4_under_the_rules_of_section_6_1_enough_company_a_short_window_what_is_kept_and_the_secret_stays_secret.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 70,
+      "why_slow": "6 real Groth16 proofs (Python and JavaScript provers), 27 judged presentations, two lists enrolled through the real publisher (99 and 100 agents) and scans of every file, process and reply for the secrets of 100 agents; measured 56.3 s on the last full run (evidence/phase_c3_5_r4_under_the_rules_of_section_6_1.json)"
+    },
+    "gate_c4_1_r8_relation_oracle_against_the_invisible_reputation_circuit.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 330,
+      "why_slow": "about 1,000 witness calculations through the compiled R8 circuits of 16 and 64 marks (70 valid cases run at three values of refuse_at, 130 tampered cases, 25 refusal cases with honest twins, 21 counting scenarios and their boundaries), one real Groth16 proof with fourteen public signals each changed by one, and snarkjs r1cs info of both circuits, compared with the independent Python relation; measured 5 minutes once (check 1 alone 116-120 s)"
+    },
+    "gate_c4_2_r8_the_seven_named_tests_of_rc23_with_real_proofs_in_python_and_javascript.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 100,
+      "why_slow": "real Groth16 proofs by the Python prover and by the JavaScript prover (3.9 s and 4.0 s in check 2 for 16 marks) and real pure-Python verifications of the presentations through the R8 recipe functions, with real mark signatures from a Mark Publisher world of 5 bad and 2 good marks; measured 97.2 s on the last full run (evidence/phase_c4_2_r8_rc23_named_tests.json)"
+    },
+    "gate_c4_0_r8_specification_files_frozen_snapshot_and_parameters_of_both_capacity_classes.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 465,
+      "why_slow": "check 4 runs tools/verify_circuit_parameters.py on both R8 parameter sets (it recompiles each circuit from the source tree, derives each verification key from the proving key and runs snarkjs zkey verify: 273.9 s) and check 5 repeats five damage cases of it on scratch copies of the 16-mark set (190.7 s); measured 464.9 s on the last full run (evidence/phase_c4_0_r8_specification_and_parameters.json)"
+    },
+    "gate_c5_0_r5_specification_files_the_grammar_of_the_draft_frozen_snapshot_and_parameters.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 252,
+      "why_slow": "check 5 runs tools/verify_circuit_parameters.py on the R5 parameter set (it recompiles the circuit from the source tree, derives the verification key from the proving key and runs snarkjs zkey verify); measured 43.7 s in the development copy when the machine was quieter, 251.8 s once with seven gates running at the same time on this shared machine, and 46.0 s in the final-tree queue of milestone 3 (evidence/phase_c5_0_r5_specification_grammar_and_parameters.json)"
+    },
+    "gate_c5_1_r5_relation_oracle_against_the_sealed_identifier_circuit.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 303,
+      "why_slow": "200 seeded valid cases (check 1 alone: about 82 to 86 s) and 300 tampered cases through the compiled R5 circuit's witness calculator, 17 refusal cases with their honest twins, one real Groth16 proof whose nine public signals are each changed by one, and a probe of every wire of the constraint system, compared with the independent Python relation; measured 262.6 s once and 303.3 s in the final-tree queue of milestone 3 (evidence/phase_c5_1_r5_relation_oracle.json)"
+    },
+    "gate_c5_2_r5_the_named_tests_a_to_h_with_real_proofs_the_box_the_disclosure_agent_and_the_key_shares.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 175,
+      "why_slow": "real Groth16 proofs (three presentations in check 2, each created in about 3 s and verified in about 1.5 s, and more in checks 3 and 4), 200 presentations made with an engine that stops before proving (37 to 39 s), the small-subgroup attack on 85 crafted boxes, 27 tampered logs and the key share sets of three thresholds; measured 171.1 s once and 175.1 s in the final-tree queue of milestone 3 (evidence/phase_c5_2_r5_named_tests.json)"
+    },
+    "gate_c5_4_r5_the_python_and_javascript_libraries_agree_on_identifiers_boxes_key_shares_each_others_presentations_and_the_order_of_refusals.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 128,
+      "why_slow": "5 real Groth16 proofs by the Python prover and 5 by the JavaScript prover and 107 presentations judged by each language, after 101 verifier variations and 76 prover variations have been run in both languages; measured 126.2 s on the last run (evidence/phase_c5_4_python_and_javascript_agree.json)"
+    },
+    "gate_c2_10_parameter_provenance_of_the_proving_keys_and_their_powers_of_tau.py": {
+      "tags": ["slow"],
+      "timeout_seconds": 21600,
+      "why_slow": "without a stored receipt, `snarkjs powersoftau verify` of the prepared 2^13 file replays the 2^31 SHA-256 steps of the ceremony beacon (single threaded; measured 126 minutes 28.7 s unguarded and 7,816 s guarded on this shared machine). When a receipt for the same file exists, the gate reuses it and is quick"
+    },
+    "gate_c6_2_level_b_circuits_relation_oracle_with_real_rsa_and_p256_signatures_stub_builds_and_planted_circuit_defects.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 1019,
+      "why_slow": "compiles the real P-256 Level B circuit (1,980,454 constraints; about 200 s and 1.4 GB), calculates its witnesses for real signatures (three at a time, about 3 minutes each), compiles the RSA-2048 circuit and the stub builds of both, and runs the splice, alias and unused-input tests on both real circuits; measured 1018.5 s on the shared machine on 2026-12-16 (evidence/phase_c6_2_level_b_circuits_relation_oracle.json)"
+    },
+    "gate_c6_3_level_b_parameters_records_installed_files_verification_keys_provenance_pages_ignore_rules_the_release_refusal_and_the_parameter_tool.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 605,
+      "why_slow": "check 5 runs tools/verify_circuit_parameters.py for both Level B sets, which recompiles each circuit and compares the constraint file (RSA-2048 238 s, P-256 267 s; the P-256 snarkjs zkey verify is skipped in the routine run and its recorded run is only reported), check 6 runs the tool on damaged copies of the RSA set (93 s); measured 605 s in all on 2026-12-16 (checks 1-4 take 7 s)"
+    },
+    "gate_c6_8_level_b_p256_the_prover_and_verifier_in_python_and_javascript_with_real_proofs_both_signature_forms_and_the_p256_refusals.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 988,
+      "why_slow": "three REAL P-256 Groth16 proofs (about 3.5 minutes each: 212.5 s by the Python prover, 227.6 s by the JavaScript prover, 206.8 s for the proof of another list root in check 5) and two refused witnesses of about 3 minutes each, each proof needing about 5 GB of memory (peak 4877 MB measured for the proof stage of prototype P-6.1; the gate's own text asks for 10 GB as a margin); measured 988.2 s on 2026-12-16 (evidence/phase_c6_8_level_b_prover_and_verifier_p256.json). Needs the P-256 parameters (make parameters; about an hour to build)"
+    },
+    "gate_c8_1_test_vectors_for_r1_to_r8_run_by_the_python_and_the_javascript_library.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 114,
+      "why_slow": "the pure-Python Groth16 verification of every real proof in the eight vector files (about 96 s) is more than the 100 s that this manifest takes as the limit for a quick gate; measured 114.3 s on 2026-12-16 (evidence/phase_c8_1_test_vectors_run_by_both_libraries.json)"
+    }
+  }
+}

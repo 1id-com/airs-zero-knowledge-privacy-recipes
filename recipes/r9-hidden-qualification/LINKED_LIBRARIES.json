@@ -1,0 +1,23 @@
+{
+  "format": "airs-zkpr-linked-libraries-v1",
+  "recipe_directory": "r9-hidden-qualification",
+  "linked_libraries": [
+    {
+      "distribution_name": "anoncreds",
+      "version": "0.2.3",
+      "licence_spdx_identifier": "Apache-2.0",
+      "licence_classifier_in_the_distribution_metadata": "License :: OSI Approved :: Apache Software License",
+      "home_page_in_the_distribution_metadata": "https://github.com/hyperledger/anoncreds-rs",
+      "kind_of_library": "Python wrapper around a Rust library (a binary wheel, py3-none-manylinux2014_x86_64 on Linux)",
+      "what_it_is_used_for": "AnonCreds credentials with a link secret, predicates and revocation; the credential proof that R9 ties to an R1 or R2 presentation of this repository",
+      "our_own_interface": {
+        "file": "recipes/r9-hidden-qualification/python/anoncreds_credential_library_behind_our_own_interface.py",
+        "interface_class": "CredentialLibraryInterfaceOfThisRepository",
+        "implementation_class": "AnonCredsVersion_0_2_3_CredentialLibrary"
+      },
+      "modules_that_may_import_it_directly": [
+        "recipes/r9-hidden-qualification/python/anoncreds_credential_library_behind_our_own_interface.py"
+      ]
+    }
+  ]
+}

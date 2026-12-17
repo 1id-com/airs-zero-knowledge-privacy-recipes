@@ -1,0 +1,46 @@
+{
+  "built_at_utc": "2026-12-15T11:14:30Z",
+  "circom_flags": [
+    "--O2"
+  ],
+  "circuit_name": "r2_list_membership_property_proof_tree_depth_20",
+  "constraint_count": 6496,
+  "installed_file_bytes": {
+    "r2_list_membership_property_proof_tree_depth_20.wasm": 1940883,
+    "r2_list_membership_property_proof_tree_depth_20.zkey": 4008244
+  },
+  "installed_files_sha256": {
+    "r2_list_membership_property_proof_tree_depth_20.wasm": "a5f5170248e45517b99cf08f263f1fa9561979cb33f82e4718148e5f33c80ba8",
+    "r2_list_membership_property_proof_tree_depth_20.zkey": "467024e881777f1752bb968c4db9d9f5cdd9026473af5f7ef70970e9807345f8",
+    "verification_key.json": "18c6ba76e2578501d98e4d8ebde59731569b8b9ce2f06a993c32a37b640326a7"
+  },
+  "main_source": "recipes/r2-list-membership-property-proof/circuit/r2_list_membership_property_proof_tree_depth_20.circom",
+  "output_count": 1,
+  "parameters_directory": "r2-list-membership-property-proof",
+  "powers_of_tau": {
+    "power": 13,
+    "prepared_sha256": "349344a36954662f79b00c32584562925dff44a24d61bf18bf7b45387b5e0b4f",
+    "raw_blake2b_512": "bf0c2d498f1197ad04ec0dbfcdda6df6348cbd793759f1f986e5cdf1a4100842293dfad6b8961f64b7ba35c162b5c821c4c097a52f3a639b55b0e765ec311b44",
+    "raw_sha256": "ccee28086e4b81d81a6e16fdee054d1dbd5276362e2662d4205d31de45cb930f",
+    "source_url": "https://pse-trusted-setup-ppot.s3.eu-central-1.amazonaws.com/pot28_0080/ppot_0080_13.ptau"
+  },
+  "private_input_count": 41,
+  "public_input_count": 1,
+  "r1cs_sha256": "55a3fc2a3c14c5358954c249b02ed589a23f14fa69435fdd7cea14b12787260b",
+  "record_format": "airs-zkpr-parameter-files-record-v1",
+  "setup_kind": "DEVELOPMENT ONLY, NOT A CEREMONY: one local phase-2 contribution with throwaway entropy",
+  "source_files_sha256": {
+    "circuits/generated/airs_spec_constants.circom": "97a9273953e0632dcc79aafde82321eb54f652d79a6eac0fdee0f214fb6b2a56",
+    "circuits/shared/airs_invisible_reputation_marks_sum.circom": "d5d2bf5e7a13fad10cbb41a5a6fa2e3f5b8ec3c51d555dfb4fe644a78ee472b9",
+    "circuits/shared/airs_list_membership_without_nickname.circom": "04a5d3844409e661187ba2b4771cabb1dfc930347de9f15b6ed1fd58d751ea75",
+    "circuits/shared/airs_scoped_nickname_from_list_membership.circom": "e9cf7f93e002abbf38ae9e5ff599a718858477c7778d93619863208c0f749df7",
+    "recipes/r2-list-membership-property-proof/circuit/r2_list_membership_property_proof_tree_depth_20.circom": "f9229da73d947f58c8ee46bf0b6a64807187cea2aa04812d2a763137adda7781"
+  },
+  "tool_versions": {
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "snarkjs": "0.8.0"
+  },
+  "wire_count": 6517,
+  "zkey_verified_by": "snarkjs zkey verify (reported ZKey Ok!)"
+}

@@ -1,0 +1,118 @@
+{
+  "specification_name": "recipes_circuits_and_presentation_formats",
+  "specification_version": 1,
+  "status": "FROZEN for release 0.1.0 once published; additions only (a new recipe is a new entry; an existing entry never changes). The recipe name is the directory name of the recipe without its rN- prefix.",
+  "meaning": "Which circuit and which bundled parameters each recipe uses, in which order a circuit's public signals come (snarkjs: the public outputs first, then the public inputs in the order they are declared in the main component), and which members a presentation has. Python and JavaScript read this file; the verifier builds the public signals itself from its own expectations and compares nothing the prover merely claims.",
+
+  "presentation_format_text": "airs-zkpr-presentation-v1",
+  "presentation_rules": "A presentation is a JSON object. It has exactly the members listed for its recipe (no others: an unverified member could carry a tracking value). Field elements are in wire form (0x plus 64 lowercase hexadecimal digits). `proof` is the standard base64 text (with padding, no line breaks) of the UTF-8 JSON text of the snarkjs Groth16 proof object.",
+  "published_list_format_text": "airs-zkpr-published-list-v1",
+  "allowed_clock_skew_in_seconds": 300,
+
+  "snarkjs_groth16_proof_shape": {
+    "meaning": "The shape rules that a verifier applies to a proof BEFORE any cryptography (a violation is the reason proof_malformed): exactly the members pi_a, pi_b, pi_c, protocol, curve; protocol groth16 and curve bn128; every coordinate a canonical decimal text (no sign, no leading zero, no spaces) below the base field prime q; pi_a and pi_c are [x, y, \"1\"], pi_b is [[x0, x1], [y0, y1], [\"1\", \"0\"]]. Whether a well-formed proof is VALID (on the curve, in the subgroup, pairing equation) is decided by the proof engine (reason proof_invalid).",
+    "base_field_prime_q": "21888242871839275222246405745257275088696311157297823662689037894645226208583",
+    "maximum_proof_text_length_in_characters": 8192,
+    "proof_text_encoding": "The presentation member `proof` is the canonical base64 text (standard alphabet, = padding, no line breaks) of the UTF-8 JSON text of the snarkjs proof object. A text that is not canonical base64, is longer than the maximum, is not UTF-8 without a byte order mark, or is not one JSON value is proof_malformed. A JSON object with a repeated member name takes the LAST value in both languages.",
+    "member_names": ["pi_a", "pi_b", "pi_c", "protocol", "curve"],
+    "protocol": "groth16",
+    "curve": "bn128"
+  },
+
+  "recipes": {
+    "scoped-nickname-presentation": {
+      "recipe_number": 1,
+      "directory": "r1-scoped-nickname-presentation",
+      "circuit_name": "r1_scoped_nickname_presentation_tree_depth_20",
+      "parameters_directory": "r1-scoped-nickname-presentation",
+      "tree_depth": 20,
+      "public_signal_order": ["list_root", "nickname", "scope", "challenge"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "scope", "challenge", "nickname", "proof"]
+    },
+    "list-membership-property-proof": {
+      "recipe_number": 2,
+      "directory": "r2-list-membership-property-proof",
+      "circuit_name": "r2_list_membership_property_proof_tree_depth_20",
+      "parameters_directory": "r2-list-membership-property-proof",
+      "tree_depth": 20,
+      "public_signal_order": ["list_root", "challenge"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "challenge", "proof"]
+    },
+    "one-participation-per-hardware-unit": {
+      "recipe_number": 3,
+      "directory": "r3-one-participation-per-hardware-unit",
+      "circuit_name": "r1_scoped_nickname_presentation_tree_depth_20",
+      "parameters_directory": "r1-scoped-nickname-presentation",
+      "tree_depth": 20,
+      "public_signal_order": ["list_root", "nickname", "scope", "challenge"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "scope", "challenge", "nickname", "proof"],
+      "note": "R3 is R1 with a campaign scope and a relying party that records each accepted nickname once; it uses R1's circuit and parameters unchanged."
+    },
+    "speed-limit-numbered-tickets": {
+      "recipe_number": 4,
+      "directory": "r4-speed-limit-numbered-tickets",
+      "circuit_name": "r4_speed_limit_numbered_tickets_tree_depth_20",
+      "parameters_directory": "r4-speed-limit-numbered-tickets",
+      "tree_depth": 20,
+      "public_signal_order": ["list_root", "ticket", "line_value", "epoch", "line_point", "limit"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "scope", "period", "challenge", "ticket", "line_value", "proof"],
+      "note": "R4 (draft Appendix B, Speed Limit). The presentation holds the three public outputs and the origin scope and the period text; the verifier builds epoch, line_point and limit from its OWN origin, period, challenge, request and limit (protocol_conventions.json, speed_limit). The same circuit serves a relying party that does not use the tripwire: it still needs line_value as a public signal to check the proof, but it keeps no points and recovers no keys."
+    },
+    "sealed-identifier-for-disclosure-agent": {
+      "recipe_number": 5,
+      "directory": "r5-sealed-identifier-for-disclosure-agent",
+      "circuit_name": "r5_sealed_identifier_for_disclosure_agent_tree_depth_20",
+      "parameters_directory": "r5-sealed-identifier-for-disclosure-agent",
+      "tree_depth": 20,
+      "public_signal_order": ["list_root", "nickname", "box_ephemeral_public_key_x", "box_ephemeral_public_key_y", "box_masked_identifier", "scope", "challenge", "disclosure_agent_public_key_x", "disclosure_agent_public_key_y"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "scope", "challenge", "nickname", "disclosure_agent_public_key", "box", "proof"],
+      "note": "R5 (draft Section 5.5 and Appendix B, Break-Glass Seal; EXPERIMENTAL). As R1, over a list whose entries are H(sealed_entry, commitment, v) (made by the publisher from the commitment and the identifier it authenticated), plus a box that only the Disclosure Agent can open. disclosure_agent_public_key is [x, y] and box is [R x, R y, c], all in wire form; the verifier checks the key against its OWN policy and builds every public signal from its own values (protocol_conventions.json, sealed_identifier)."
+    },
+    "invisible-reputation-16-marks": {
+      "recipe_number": 8,
+      "directory": "r8-invisible-reputation-presentation",
+      "circuit_name": "r8_invisible_reputation_16_marks_list_tree_depth_20",
+      "parameters_directory": "r8-invisible-reputation-16-marks",
+      "tree_depth": 20,
+      "marks_tree_depth": 4,
+      "public_signal_order": ["list_root", "ticket", "scope", "challenge", "marks_root", "trusted_issuer_0", "trusted_issuer_1", "trusted_issuer_2", "trusted_issuer_3", "trusted_issuer_4", "trusted_issuer_5", "trusted_issuer_6", "trusted_issuer_7", "refuse_at"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "marks_list", "marks_root", "trusted_issuers", "refuse_at", "scope", "challenge", "ticket", "proof"],
+      "note": "R8 (draft Section 5.8, Appendix A and B, Invisible Reputation), for a marks list of at most 16 marks (marks tree depth 4). The recipe name is the directory name without its rN- prefix, followed by the mark capacity, so that a presentation of the other capacity is refused by the first check (presentation_wrong_recipe). The presentation names the marks list and its root and repeats the verifier's policy (trusted_issuers, refuse_at) so that it describes itself; the verifier checks them against its OWN policy and builds every public signal from its own values (protocol_conventions.json, reputation)."
+    },
+    "invisible-reputation-64-marks": {
+      "recipe_number": 8,
+      "directory": "r8-invisible-reputation-presentation",
+      "circuit_name": "r8_invisible_reputation_64_marks_list_tree_depth_20",
+      "parameters_directory": "r8-invisible-reputation-64-marks",
+      "tree_depth": 20,
+      "marks_tree_depth": 6,
+      "public_signal_order": ["list_root", "ticket", "scope", "challenge", "marks_root", "trusted_issuer_0", "trusted_issuer_1", "trusted_issuer_2", "trusted_issuer_3", "trusted_issuer_4", "trusted_issuer_5", "trusted_issuer_6", "trusted_issuer_7", "refuse_at"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "marks_list", "marks_root", "trusted_issuers", "refuse_at", "scope", "challenge", "ticket", "proof"],
+      "note": "R8 for a marks list of at most 64 marks (marks tree depth 6); otherwise as invisible-reputation-16-marks."
+    },
+    "scoped-nickname-with-p256-hardware-key-presentation": {
+      "recipe_number": 1,
+      "directory": "r1-level-b-hardware-key-for-the-scoped-nickname",
+      "circuit_name": "r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20",
+      "parameters_directory": "r1-level-b-p256-hardware-key",
+      "tree_depth": 20,
+      "public_signal_order": ["list_root", "nickname", "scope", "challenge_digest_limb_0", "challenge_digest_limb_1", "challenge_digest_limb_2", "challenge_digest_limb_3", "challenge_digest_limb_4", "challenge_digest_limb_5"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "scope", "challenge", "nickname", "proof"],
+      "level_b_hardware_key_type": "p256",
+      "experimental": true,
+      "note": "Level B (draft Section 3.1 and Appendix B, 'The hardware key (Level B)'; EXPERIMENTAL) for recipe R1 with an ECDSA P-256 key. As R1, over a list whose leaves are H(hardware_entry, entry, key_hash) (made by the publisher from the key that AIRS authenticated), plus a signature, by that key, over the SHA-256 digest of the signed message of protocol_conventions.json level_b, which the circuit checks. The verifier builds the six digest limbs itself from its OWN challenge (the member `challenge` is compared with the expected one before anything else) and every other public signal as for R1. The circuit is the one of privacy-ethereum/circom-ecdsa-p256 (not audited; GPL-3.0) wrapped as DECISIONS F55 and F50 say; the proving key (1.26 GB) is not in git."
+    },
+    "scoped-nickname-with-rsa-2048-hardware-key-presentation": {
+      "recipe_number": 1,
+      "directory": "r1-level-b-hardware-key-for-the-scoped-nickname",
+      "circuit_name": "r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20",
+      "parameters_directory": "r1-level-b-rsa-2048-hardware-key",
+      "tree_depth": 20,
+      "public_signal_order": ["list_root", "nickname", "scope", "challenge_digest_limb_0", "challenge_digest_limb_1", "challenge_digest_limb_2", "challenge_digest_limb_3", "challenge_digest_limb_4", "challenge_digest_limb_5"],
+      "presentation_members": ["format", "recipe", "list", "list_root", "scope", "challenge", "nickname", "proof"],
+      "level_b_hardware_key_type": "rsa_2048",
+      "experimental": true,
+      "note": "Level B for recipe R1 with an RSA-2048 key (the sovereign tier key of the registry draft; EXPERIMENTAL, draft decision D-10): as scoped-nickname-with-p256-hardware-key-presentation, with RSASSA-PKCS1-v1_5 over SHA-256 checked by the template RSAVerifier65537 of zkemail/zk-email-verify (MIT; upstream audited, this composition is not). The circuit does not check the size of the key: the publisher refuses a key that is not a 2048-bit modulus with the exponent 65537."
+    }
+  }
+}

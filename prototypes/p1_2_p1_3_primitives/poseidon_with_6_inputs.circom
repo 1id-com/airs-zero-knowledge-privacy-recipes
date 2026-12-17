@@ -1,0 +1,17 @@
+pragma circom 2.0.0;
+
+// Phase -1 prototype P-1.2: circomlib Poseidon with 6 input(s), all private, one output (the hash).
+// Compared against circomlibjs and against our Python Poseidon by gates/gate_m1_2_poseidon_parity.py.
+include "circomlib/circuits/poseidon.circom";
+
+template PoseidonWithFixedInputCount() {
+  signal input inputs_to_hash[6];
+  signal output poseidon_hash;
+  component hasher = Poseidon(6);
+  for (var position = 0; position < 6; position++) {
+    hasher.inputs[position] <== inputs_to_hash[position];
+  }
+  poseidon_hash <== hasher.out;
+}
+
+component main = PoseidonWithFixedInputCount();

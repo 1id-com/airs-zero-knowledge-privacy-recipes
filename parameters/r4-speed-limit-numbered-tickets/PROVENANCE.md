@@ -1,0 +1,34 @@
+# Provenance of the parameters of `r4_speed_limit_numbered_tickets_tree_depth_20`
+
+**DEVELOPMENT ONLY, NOT A CEREMONY.** The proving key was made by ONE local phase-2 contribution with throwaway entropy that nobody recorded. Anyone who knew that entropy
+could forge proofs. Release 0.1.0 must not be used to protect anything until a public phase-2 ceremony replaces these files (draft Section 8, "Setup and soundness").
+
+## What these files are
+- `r4_speed_limit_numbered_tickets_tree_depth_20.wasm`: the witness calculator compiled by circom 0.2.23 with flags ['--O2'].
+- `r4_speed_limit_numbered_tickets_tree_depth_20.zkey`: the Groth16 proving key (4592352 bytes; not copied by the release tool).
+- `verification_key.json`: the verification key that the verifier libraries bundle.
+- `parameter_files_record.json`: the same facts as this page, as data.
+
+## Where they came from
+- Circuit main source: `recipes/r4-speed-limit-numbered-tickets/circuit/r4_speed_limit_numbered_tickets_tree_depth_20.circom`; 7604 constraints, 7625 wires, 3 public inputs, 3 outputs.
+- Phase 1: the public Perpetual Powers of Tau of the Privacy and Scaling Explorations project, power 13, downloaded from https://pse-trusted-setup-ppot.s3.eu-central-1.amazonaws.com/pot28_0080/ppot_0080_13.ptau.
+  - BLAKE2b-512 of the downloaded file: `bf0c2d498f1197ad04ec0dbfcdda6df6348cbd793759f1f986e5cdf1a4100842293dfad6b8961f64b7ba35c162b5c821c4c097a52f3a639b55b0e765ec311b44`
+  - SHA-256 of the file after `snarkjs powersoftau prepare phase2`: `349344a36954662f79b00c32584562925dff44a24d61bf18bf7b45387b5e0b4f`
+- Phase 2: `snarkjs groth16 setup` followed by one `snarkjs zkey contribute` (snarkjs 0.8.0); then `snarkjs zkey verify` reported `ZKey Ok!`.
+- SHA-256 of the circuit constraint file (`.r1cs`): `0049157584ee6ddb7b9da192959b382b22acce9e0d32e5dafa190a2380e7f03b`
+- Built at 2026-12-15T15:13:03Z.
+
+## What is and is not established about phase 1
+- The PSE project publishes NO hash for this file (its README lists degree, link, number of points and size only; read 2026-12-15). The BLAKE2b-512 above is OUR pin: it was
+  recorded at the first download and is trusted on first use. Nobody else vouches for it.
+- The contribution chain recorded inside this file has NOT been verified and compared with the public ceremony record in this checkout (run gate C2.10, which keeps a receipt).
+- What this does NOT show: whoever could build a whole new chain could copy the published values, so the comparison is provenance, not authentication; and nothing here says that
+  the circuits are sound (gates C2.1, C2.2 and C2.8 and the planned independent review address that).
+- Phase 2 is the single local contribution described at the top of this page: not a ceremony.
+
+## How to check them
+```
+python tools/verify_circuit_parameters.py
+```
+recomputes the SHA-256 of every installed file, recompiles the circuit and compares the constraint file, and (when the powers of tau file is present or can be downloaded)
+runs `snarkjs zkey verify` on the proving key. It prints one line per check and exits non-zero on any failure.

@@ -1,0 +1,47 @@
+{
+  "built_at_utc": "2026-12-15T15:13:03Z",
+  "circom_flags": [
+    "--O2"
+  ],
+  "circuit_name": "r4_speed_limit_numbered_tickets_tree_depth_20",
+  "constraint_count": 7604,
+  "installed_file_bytes": {
+    "r4_speed_limit_numbered_tickets_tree_depth_20.wasm": 2293518,
+    "r4_speed_limit_numbered_tickets_tree_depth_20.zkey": 4592352
+  },
+  "installed_files_sha256": {
+    "r4_speed_limit_numbered_tickets_tree_depth_20.wasm": "e27a5b2f19a4fc84bbed711b5ae29e70d400d10ce35f49345c6920bb2bc5f3ca",
+    "r4_speed_limit_numbered_tickets_tree_depth_20.zkey": "f11c55a80a7237409e841aae7d65dbc2b6d8bf1254857b85202ec3df9c500aad",
+    "verification_key.json": "151a593a7267b4ecdaf9f98f96c2ee82e45db26706a7573a3ae5ee21977aa336"
+  },
+  "main_source": "recipes/r4-speed-limit-numbered-tickets/circuit/r4_speed_limit_numbered_tickets_tree_depth_20.circom",
+  "output_count": 3,
+  "parameters_directory": "r4-speed-limit-numbered-tickets",
+  "powers_of_tau": {
+    "power": 13,
+    "prepared_sha256": "349344a36954662f79b00c32584562925dff44a24d61bf18bf7b45387b5e0b4f",
+    "raw_blake2b_512": "bf0c2d498f1197ad04ec0dbfcdda6df6348cbd793759f1f986e5cdf1a4100842293dfad6b8961f64b7ba35c162b5c821c4c097a52f3a639b55b0e765ec311b44",
+    "raw_sha256": "ccee28086e4b81d81a6e16fdee054d1dbd5276362e2662d4205d31de45cb930f",
+    "source_url": "https://pse-trusted-setup-ppot.s3.eu-central-1.amazonaws.com/pot28_0080/ppot_0080_13.ptau"
+  },
+  "private_input_count": 42,
+  "public_input_count": 3,
+  "r1cs_sha256": "0049157584ee6ddb7b9da192959b382b22acce9e0d32e5dafa190a2380e7f03b",
+  "record_format": "airs-zkpr-parameter-files-record-v1",
+  "setup_kind": "DEVELOPMENT ONLY, NOT A CEREMONY: one local phase-2 contribution with throwaway entropy",
+  "source_files_sha256": {
+    "circuits/generated/airs_spec_constants.circom": "9fae8c05fe6ad12637d502b1c4b3bb50fa31b0d2a7fdf10a7651b0a3abd11bcf",
+    "circuits/shared/airs_invisible_reputation_marks_sum.circom": "d5d2bf5e7a13fad10cbb41a5a6fa2e3f5b8ec3c51d555dfb4fe644a78ee472b9",
+    "circuits/shared/airs_list_membership_without_nickname.circom": "04a5d3844409e661187ba2b4771cabb1dfc930347de9f15b6ed1fd58d751ea75",
+    "circuits/shared/airs_scoped_nickname_from_list_membership.circom": "e9cf7f93e002abbf38ae9e5ff599a718858477c7778d93619863208c0f749df7",
+    "circuits/shared/airs_speed_limit_numbered_tickets.circom": "3bd71ee85584e683eca4314ae080efb141844038612cb743e64a5f70c7ab266c",
+    "recipes/r4-speed-limit-numbered-tickets/circuit/r4_speed_limit_numbered_tickets_tree_depth_20.circom": "a0912d66b3ffce93b67788978051d6d4344e6f7701d00001dbfab5e2db2a0aac"
+  },
+  "tool_versions": {
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "snarkjs": "0.8.0"
+  },
+  "wire_count": 7625,
+  "zkey_verified_by": "snarkjs zkey verify (reported ZKey Ok!)"
+}

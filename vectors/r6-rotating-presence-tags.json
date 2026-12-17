@@ -1,0 +1,479 @@
+{
+ "description": "R6 Rotating Tags: tag(t) is the first 16 octets of HMAC-SHA-256(tag_key, t as 8 octets big-endian). No proof is involved. Expected values are computed with the Python standard library (hmac) and the HMAC primitive is checked against the known answers of RFC 4231.",
+ "function_vectors": [
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7"
+   },
+   "name": "HMAC-SHA-256, RFC 4231 test case 1 (the known answer of the RFC)",
+   "operation": {
+    "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "message_hex": "4869205468657265",
+    "op": "hmac_sha256"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+   },
+   "name": "HMAC-SHA-256, RFC 4231 test case 2 (the known answer of the RFC)",
+   "operation": {
+    "key_hex": "4a656665",
+    "message_hex": "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+    "op": "hmac_sha256"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe"
+   },
+   "name": "HMAC-SHA-256, RFC 4231 test case 3 (the known answer of the RFC)",
+   "operation": {
+    "key_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "message_hex": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "op": "hmac_sha256"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "c6b0c5d1fb6453704bbc7024fa5bca77"
+   },
+   "name": "tag of period 0 with the 16-octet key 000102...0f",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "0"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "0825399ee1cbb62b832ba5c2ac01c026"
+   },
+   "name": "tag of period 1 with the 16-octet key 000102...0f",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "1"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "a5981fc85f1532fcc8341f45d5aca9cc"
+   },
+   "name": "tag of period 2 with the 16-octet key 000102...0f",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "2"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "f67922a4035767fef46ff6548e937e07"
+   },
+   "name": "tag of period 20000 with the 16-octet key 000102...0f",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "20000"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "47cedc80c9f166575fea156818a0b630"
+   },
+   "name": "tag of period 4294967296 with the 16-octet key 000102...0f",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "4294967296"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "2c934ca7eddb02f52a75e1052ce500b1"
+   },
+   "name": "tag of period 9223372036854775808 with the 16-octet key 000102...0f",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "9223372036854775808"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "9d38b4700f4073507e5466aa735861bb"
+   },
+   "name": "tag of period 18446744073709551615 with the 16-octet key 000102...0f",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "18446744073709551615"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "41d7fe145504d9949e983b1dc1f20677"
+   },
+   "name": "tag of period 0 with a 32-octet key (SHA-256 of a test text)",
+   "operation": {
+    "key_hex": "2cd0825a39770717b26d76fd686ba3be787c47bd98a46949ce939a298a53bdca",
+    "op": "tag",
+    "period": "0"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "7a62386c649f31f011dfc5596e0b7592"
+   },
+   "name": "tag of period 1 with a 32-octet key (SHA-256 of a test text)",
+   "operation": {
+    "key_hex": "2cd0825a39770717b26d76fd686ba3be787c47bd98a46949ce939a298a53bdca",
+    "op": "tag",
+    "period": "1"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "d4b8b2b1345eb15569520b354a0e5a62"
+   },
+   "name": "tag of period 2 with a 32-octet key (SHA-256 of a test text)",
+   "operation": {
+    "key_hex": "2cd0825a39770717b26d76fd686ba3be787c47bd98a46949ce939a298a53bdca",
+    "op": "tag",
+    "period": "2"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "ec8f0f099f6b4b5b3c6effdcdeec4a3f"
+   },
+   "name": "tag of period 20000 with a 32-octet key (SHA-256 of a test text)",
+   "operation": {
+    "key_hex": "2cd0825a39770717b26d76fd686ba3be787c47bd98a46949ce939a298a53bdca",
+    "op": "tag",
+    "period": "20000"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "35c535872238c13a67ee8370d8edd6b7"
+   },
+   "name": "tag of period 4294967296 with a 32-octet key (SHA-256 of a test text)",
+   "operation": {
+    "key_hex": "2cd0825a39770717b26d76fd686ba3be787c47bd98a46949ce939a298a53bdca",
+    "op": "tag",
+    "period": "4294967296"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "e793f81957126a77fe887c95421872cc"
+   },
+   "name": "tag of period 9223372036854775808 with a 32-octet key (SHA-256 of a test text)",
+   "operation": {
+    "key_hex": "2cd0825a39770717b26d76fd686ba3be787c47bd98a46949ce939a298a53bdca",
+    "op": "tag",
+    "period": "9223372036854775808"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "c05962342b0e7ba8c6a317482621f8d0"
+   },
+   "name": "tag of period 18446744073709551615 with a 32-octet key (SHA-256 of a test text)",
+   "operation": {
+    "key_hex": "2cd0825a39770717b26d76fd686ba3be787c47bd98a46949ce939a298a53bdca",
+    "op": "tag",
+    "period": "18446744073709551615"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "a key of 15 octets is refused",
+   "operation": {
+    "key_hex": "000000000000000000000000000000",
+    "op": "tag",
+    "period": "1"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "an empty key is refused",
+   "operation": {
+    "key_hex": "",
+    "op": "tag",
+    "period": "1"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "period 2^64 is refused",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "18446744073709551616"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "a negative period is refused",
+   "operation": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "op": "tag",
+    "period": "-1"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "5000"
+   },
+   "name": "recognise the tag of period 5000 at the observer's period 5000 (window 1 before, 1 after)",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "3c459100b424916499bf6fb7873ef32d",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "4999"
+   },
+   "name": "recognise the tag of period 4999 at the observer's period 5000 (window 1 before, 1 after)",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "6de4b366634672cf8e389f7d0560548d",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "5001"
+   },
+   "name": "recognise the tag of period 5001 at the observer's period 5000 (window 1 before, 1 after)",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "45e1f64577d6041d32ba9b71a4118924",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "recognise the tag of period 4998 at the observer's period 5000 (window 1 before, 1 after)",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "6cbadf0e9ef6b7f5b7f72f7c0f25c79c",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "recognise the tag of period 5002 at the observer's period 5000 (window 1 before, 1 after)",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "6c94c17eec95e7d95e5bd63dcbba85aa",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "a tag of another key is not recognised",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "2b75afba36556bea8534ee3f23f0b1e7",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "a tag in upper case is not recognised",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "3C459100B424916499BF6FB7873EF32D",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "a tag of the wrong length is not recognised",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "3c459100b424916499bf6fb7873ef3",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "a window of 0 periods on each side recognises only the current period",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "6de4b366634672cf8e389f7d0560548d",
+    "op": "recognize",
+    "periods_after": 0,
+    "periods_before": 0
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "a window larger than 16 periods is refused",
+   "operation": {
+    "current_period": "5000",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "3c459100b424916499bf6fb7873ef32d",
+    "op": "recognize",
+    "periods_after": 0,
+    "periods_before": 17
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "the window does not wrap around below period 0",
+   "operation": {
+    "current_period": "0",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "9d38b4700f4073507e5466aa735861bb",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "18446744073709551615"
+   },
+   "name": "the tag of the largest period is recognised at the largest period (the window is clipped at 2^64 - 1)",
+   "operation": {
+    "current_period": "18446744073709551615",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "9d38b4700f4073507e5466aa735861bb",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": "18446744073709551614"
+   },
+   "name": "the tag of the period before the largest is recognised at the largest period",
+   "operation": {
+    "current_period": "18446744073709551615",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "b3c26a39a19b1fa31d00b687d4411794",
+    "op": "recognize"
+   }
+  },
+  {
+   "batch_command": "rotating_tag_batch",
+   "expected": {
+    "ok": true,
+    "value": null
+   },
+   "name": "the window does not wrap around above 2^64 - 1",
+   "operation": {
+    "current_period": "18446744073709551615",
+    "key_hex": "000102030405060708090a0b0c0d0e0f",
+    "observed_tag": "c6b0c5d1fb6453704bbc7024fa5bca77",
+    "op": "recognize"
+   }
+  }
+ ],
+ "parameters_directory": null,
+ "recipe_directory": "r6-rotating-presence-tags",
+ "recipe_name": "rotating-presence-tags",
+ "test_data_warning": "TEST DATA ONLY: every secret and every key in this file is derived from a public seed text and can be recomputed by anyone; never use them for anything real. The proofs were made once with the bundled DEVELOPMENT-ONLY proving keys (not the result of a real ceremony).",
+ "vector_file_format": "airs-zkpr-test-vectors-v1",
+ "verification_key_sha256_hexadecimal": null
+}

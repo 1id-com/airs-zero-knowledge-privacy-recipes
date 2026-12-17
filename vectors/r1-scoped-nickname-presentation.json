@@ -1,0 +1,1860 @@
+{
+ "description": "R1 Scoped Nickname: a presentation proves that the agent is on a list and shows its nickname for one origin and period. The verifier world is one list of 100 test members; every case has the presentation, the challenge the verifier sent, the options that differ and the expected verdict.",
+ "function_vectors": [
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": true,
+    "value": "airs-ticket-v1|https://shop.example|2026-12"
+   },
+   "name": "scope string of an origin and a period",
+   "operation": {
+    "op": "scope_string",
+    "origin": "https://shop.example",
+    "period": "2026-12"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": true,
+    "value": "airs-ticket-v1|https://shop.example|"
+   },
+   "name": "scope string of an origin with default port and capital letters (canonicalised) and an empty period",
+   "operation": {
+    "op": "scope_string",
+    "origin": "HTTPS://Shop.Example:443",
+    "period": ""
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": true,
+    "value": "209652905853072162463558966289537570487259154000723552930073424511724905955"
+   },
+   "name": "scope field element of the scope string (first 31 octets of SHA-256, computed here with hashlib)",
+   "operation": {
+    "op": "scope_field",
+    "origin": "https://shop.example",
+    "period": "2026-12"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "origin with a path is refused",
+   "operation": {
+    "op": "canonicalize_origin",
+    "text": "https://shop.example/path"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "origin with a scheme other than http or https is refused",
+   "operation": {
+    "op": "canonicalize_origin",
+    "text": "ftp://shop.example"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "origin with user information is refused",
+   "operation": {
+    "op": "canonicalize_origin",
+    "text": "https://user@shop.example"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "origin that is only a host is refused",
+   "operation": {
+    "op": "canonicalize_origin",
+    "text": "shop.example"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "period containing the bar character is refused",
+   "operation": {
+    "op": "scope_string",
+    "origin": "https://shop.example",
+    "period": "2026|12"
+   }
+  },
+  {
+   "batch_command": "hash_use_batch",
+   "expected": {
+    "ok": true,
+    "value": "21057813121555481195982840164758799049840139753256657431089406033528926503089"
+   },
+   "name": "scoped nickname of the TEST agent (anchored: the circuit computed it in the accepted proofs)",
+   "operation": {
+    "op": "scoped_nickname",
+    "scope": "209652905853072162463558966289537570487259154000723552930073424511724905955",
+    "secret": "1812756395662867366918937670946877189128737399486538498682719581595511806033"
+   }
+  },
+  {
+   "batch_command": "hash_use_batch",
+   "expected": {
+    "ok": true,
+    "value": "48567386754656080876004149796482506005139098265500322697440275986641492659"
+   },
+   "name": "scoped nickname of the other TEST agent",
+   "operation": {
+    "op": "scoped_nickname",
+    "scope": "209652905853072162463558966289537570487259154000723552930073424511724905955",
+    "secret": "1416633733626817089451250712009776609934412967407585265017094481078118593288"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": true,
+    "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "name": "the field element 0 in wire form",
+   "operation": {
+    "op": "encode_field_wire",
+    "value": "0"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "a wire text in upper case is refused",
+   "operation": {
+    "op": "decode_field_wire",
+    "text": "0xABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+   }
+  },
+  {
+   "batch_command": "encoding_batch",
+   "expected": {
+    "ok": false
+   },
+   "name": "a wire text equal to the field prime is refused",
+   "operation": {
+    "op": "decode_field_wire",
+    "text": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001"
+   }
+  }
+ ],
+ "parameters_directory": "r1-scoped-nickname-presentation",
+ "presentation_vectors": {
+  "sequences": [
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "presentation is a string",
+      "presentation": "a string"
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "presentation is a list holding the presentation",
+      "presentation": [
+       {
+        "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+        "format": "airs-zkpr-presentation-v1",
+        "list": "airs-test-list",
+        "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+        "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+        "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+        "recipe": "scoped-nickname-presentation",
+        "scope": "airs-ticket-v1|https://shop.example|2026-12"
+       }
+      ]
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "presentation is null",
+      "presentation": null
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "presentation is a number",
+      "presentation": 7
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_wrong_recipe"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "recipe member names another recipe",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_wrong_recipe"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "recipe member removed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "member format removed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "member list removed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "member list_root removed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "member scope removed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "member challenge removed",
+      "presentation": {
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "member nickname removed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "member proof removed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "an extra member is added",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12",
+       "tracking_value": "abc"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "format text changed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v2",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list is a number",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": 5,
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list name contains a space",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs test list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof is a number",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": 5,
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list_root in upper case",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29A8112E397BA9FEC6E29429555D4B66421FFA2036DE6A9F1845B82BEEC0A584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list_root without the 0x prefix",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list_root too short",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82bee",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list_root equal to the field prime",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list_root is a number",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": 5,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "challenge in upper case",
+      "presentation": {
+       "challenge": "0x00C16627B043596B8AA1890CEB5553431B301CE6DD352DCB72872230B8BB6F89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "challenge without the 0x prefix",
+      "presentation": {
+       "challenge": "00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "challenge too short",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "challenge equal to the field prime",
+      "presentation": {
+       "challenge": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "challenge is a number",
+      "presentation": {
+       "challenge": 5,
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "nickname in upper case",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2E8E4CC3814799DCD2BA23BBD2940D48B03A86CD343B9C08EAF5D82554B400B1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "nickname without the 0x prefix",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "nickname too short",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "nickname equal to the field prime",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "nickname is a number",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": 5,
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "expected_challenge_invalid"
+      },
+      "expected_challenge": "0x1234",
+      "name": "expected challenge is malformed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "expected_challenge_invalid"
+      },
+      "expected_challenge": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "name": "expected challenge is zero",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "challenge_mismatch"
+      },
+      "expected_challenge": "0x00e570ec62a6012fe6933683b5b9b3f5511f0f42936cac793fc98af227d85612",
+      "name": "expected challenge is another valid value",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "challenge_mismatch"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the presentation's challenge was replaced by another valid value",
+      "presentation": {
+       "challenge": "0x00e570ec62a6012fe6933683b5b9b3f5511f0f42936cac793fc98af227d85612",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_not_trusted"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the verifier trusts no roots",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      },
+      "roots_override": {
+       "signed_root_records": []
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "roots_not_verified"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the verifier passes unverified records as roots",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      },
+      "roots_override": {
+       "records_passed_without_verification": true
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_not_trusted"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list name differs from every trusted root",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list-other",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_not_trusted"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "list_root differs from every trusted root",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a585",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_too_old"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the signed root is one second older than the maximum age",
+      "options_override": {
+       "now_unix_seconds": 1800086401
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_too_old"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "maximum root age 0 and one second has passed",
+      "options_override": {
+       "maximum_root_age_in_seconds": 0,
+       "now_unix_seconds": 1800000001
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_issued_in_the_future"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the signed root is issued 301 seconds in the future",
+      "options_override": {
+       "now_unix_seconds": 1799999699
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "list_too_small"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the list has 100 members and the minimum is 101",
+      "options_override": {
+       "minimum_list_size": 101
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_depth_mismatch"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the signed root declares a tree of another depth",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      },
+      "roots_override": {
+       "signed_root_records": [
+        {
+         "entry_count": 100,
+         "format": "airs-zkpr-signed-root-v1",
+         "issued_at": 1800000000,
+         "list_name": "airs-test-list",
+         "list_version": 1,
+         "publisher_public_key": "d05aa10032696963b3673b1e3e5c6956a906ae63237e9f68a0d183eb099831d0",
+         "root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+         "signature": "8f130ee537fcbfa595924719d5c54791e46e98f7afecb92f52a55eb738511376c07a7cfeefcdbe0743725607aa7ccb5c2f6ccd2bd4c6659db988110b8790c006",
+         "tree_depth": 16
+        }
+       ]
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof text is not base64",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "!!!not base64!!!",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof text has a line break inside",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0\nMjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof text lacks its padding",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof text is empty",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof text decodes to something that is not JSON",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "bm90IGpzb24=",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof text decodes to a JSON list",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "WzEsMiwzXQ==",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof protocol changed to plonk",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJwbG9uayIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof curve changed",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibHMxMjM4MSJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof has an extra member",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCIsImV4dHJhIjoieCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof coordinate with a leading zero",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjAxNzUxMTE4NjM5NDE4NzI3MzU4MjcxMTU2NTAzMDMwNTQ3MDY0MTQ1OTE5Mzc3ODIwOTM5Njc1MDEyNTE4MzEzNDIxMTI2MjI4MjY3OSIsIjIwMzM0MzIxODQ5MDUwNzE0NDIyMTM4ODg1MTQ4NDE5OTc1ODU2Mjk5MDczOTg1NjE0MjM3NzQ1Njk1MzYxNzcwMzgxMDY4Nzg2OTQzIiwiMSJdLCJwaV9iIjpbWyI0MTE2MjQyMDc4MTg5MDg1NjkzNzIwNzcwNDkzNjkwNjcxNjYxNDIyMjc4MzA0MzA1MDQyMzkxMjI0ODgyNjgxOTgxMTMwMjk0ODM5IiwiMTY2OTM4MzYxMzM1OTgwMzEwMTI4MDk4MjM1NTU5MTg1MTY2ODI5MjU0NzYzMDAwMDQzNTM5ODI0MDg1NDI4MDU0MDg5OTE2NTQ0MjkiXSxbIjE0MTY0NzA5ODk0MTY0OTQzMDcyNTc2ODA4MDU1MzE2NDA2MDQ0OTE3MDI2MzE5NDg0NTgyODIxNDU2MjEzOTExMjM3NDg0MTQ0MzQ2IiwiMTcyODcwMzk5MDcyODIyMjQ5NTcyOTU5MjU5NTY4MjM2NjcwOTY5NTQyMjc5NDQ0ODY0Njk4ODI2ODU3MDkwOTExNDQ3NTk1MTQ3NTciXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NDM4MzQ1NzY0MTk5NjM5OTU2MzUzNjMwODc3OTA0NDY3NTkyMzY5NjQyMTAyMzAxNDYyMzIwNTA0NzY5MjE2MzMwNDk0MTU0ODU3IiwiMTAxMjA3NTM3NDg5MzQ0ODQ0MTQwNDkyMjMwNTMyMjM5OTYwNzY5NTg0NDAwODYyNDY4ODExNjM2NzgxOTY0NzkxNzk2ODM3NjIxNTIiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof coordinate is a number",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbMTc1MTExODYzOTQxODcyNzM1ODI3MTE1NjUwMzAzMDU0NzA2NDE0NTkxOTM3NzgyMDkzOTY3NTAxMjUxODMxMzQyMTEyNjIyODI2NzksIjIwMzM0MzIxODQ5MDUwNzE0NDIyMTM4ODg1MTQ4NDE5OTc1ODU2Mjk5MDczOTg1NjE0MjM3NzQ1Njk1MzYxNzcwMzgxMDY4Nzg2OTQzIiwiMSJdLCJwaV9iIjpbWyI0MTE2MjQyMDc4MTg5MDg1NjkzNzIwNzcwNDkzNjkwNjcxNjYxNDIyMjc4MzA0MzA1MDQyMzkxMjI0ODgyNjgxOTgxMTMwMjk0ODM5IiwiMTY2OTM4MzYxMzM1OTgwMzEwMTI4MDk4MjM1NTU5MTg1MTY2ODI5MjU0NzYzMDAwMDQzNTM5ODI0MDg1NDI4MDU0MDg5OTE2NTQ0MjkiXSxbIjE0MTY0NzA5ODk0MTY0OTQzMDcyNTc2ODA4MDU1MzE2NDA2MDQ0OTE3MDI2MzE5NDg0NTgyODIxNDU2MjEzOTExMjM3NDg0MTQ0MzQ2IiwiMTcyODcwMzk5MDcyODIyMjQ5NTcyOTU5MjU5NTY4MjM2NjcwOTY5NTQyMjc5NDQ0ODY0Njk4ODI2ODU3MDkwOTExNDQ3NTk1MTQ3NTciXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NDM4MzQ1NzY0MTk5NjM5OTU2MzUzNjMwODc3OTA0NDY3NTkyMzY5NjQyMTAyMzAxNDYyMzIwNTA0NzY5MjE2MzMwNDk0MTU0ODU3IiwiMTAxMjA3NTM3NDg5MzQ0ODQ0MTQwNDkyMjMwNTMyMjM5OTYwNzY5NTg0NDAwODYyNDY4ODExNjM2NzgxOTY0NzkxNzk2ODM3NjIxNTIiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof coordinate is not below the base field prime",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjM5Mzk5NDI5MjY2MDI2NTQ4ODA0OTU3OTcwNzc1NTYyNzQ1NzMwMTU1NTA0OTM1NTA3MjIwNDEyODE0MjIxMDI4ODU2NDg4NDkxMjYyIiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof pi_a is not in affine form",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIyIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof pi_b lacks a pair",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdXSwicGlfYyI6WyIxNzQzODM0NTc2NDE5OTYzOTk1NjM1MzYzMDg3NzkwNDQ2NzU5MjM2OTY0MjEwMjMwMTQ2MjMyMDUwNDc2OTIxNjMzMDQ5NDE1NDg1NyIsIjEwMTIwNzUzNzQ4OTM0NDg0NDE0MDQ5MjIzMDUzMjIzOTk2MDc2OTU4NDQwMDg2MjQ2ODgxMTYzNjc4MTk2NDc5MTc5NjgzNzYyMTUyIiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof text longer than the maximum length",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwYWRkaW5nIjogIkFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEifQ==",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof JSON begins with a byte order mark",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "77u/eyJwaV9hIjogWyIxNzUxMTE4NjM5NDE4NzI3MzU4MjcxMTU2NTAzMDMwNTQ3MDY0MTQ1OTE5Mzc3ODIwOTM5Njc1MDEyNTE4MzEzNDIxMTI2MjI4MjY3OSIsICIyMDMzNDMyMTg0OTA1MDcxNDQyMjEzODg4NTE0ODQxOTk3NTg1NjI5OTA3Mzk4NTYxNDIzNzc0NTY5NTM2MTc3MDM4MTA2ODc4Njk0MyIsICIxIl0sICJwaV9iIjogW1siNDExNjI0MjA3ODE4OTA4NTY5MzcyMDc3MDQ5MzY5MDY3MTY2MTQyMjI3ODMwNDMwNTA0MjM5MTIyNDg4MjY4MTk4MTEzMDI5NDgzOSIsICIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLCBbIjE0MTY0NzA5ODk0MTY0OTQzMDcyNTc2ODA4MDU1MzE2NDA2MDQ0OTE3MDI2MzE5NDg0NTgyODIxNDU2MjEzOTExMjM3NDg0MTQ0MzQ2IiwgIjE3Mjg3MDM5OTA3MjgyMjI0OTU3Mjk1OTI1OTU2ODIzNjY3MDk2OTU0MjI3OTQ0NDg2NDY5ODgyNjg1NzA5MDkxMTQ0NzU5NTE0NzU3Il0sIFsiMSIsICIwIl1dLCAicGlfYyI6IFsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCAiMTAxMjA3NTM3NDg5MzQ0ODQ0MTQwNDkyMjMwNTMyMjM5OTYwNzY5NTg0NDAwODYyNDY4ODExNjM2NzgxOTY0NzkxNzk2ODM3NjIxNTIiLCAiMSJdLCAicHJvdG9jb2wiOiAiZ3JvdGgxNiIsICJjdXJ2ZSI6ICJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof pi_a x coordinate moved off the curve",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjgwIiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "proof pi_c replaced by a copy of pi_a",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc1MTExODYzOTQxODcyNzM1ODI3MTE1NjUwMzAzMDU0NzA2NDE0NTkxOTM3NzgyMDkzOTY3NTAxMjUxODMxMzQyMTEyNjIyODI2NzkiLCIyMDMzNDMyMTg0OTA1MDcxNDQyMjEzODg4NTE0ODQxOTk3NTg1NjI5OTA3Mzk4NTYxNDIzNzc0NTY5NTM2MTc3MDM4MTA2ODc4Njk0MyIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "a valid proof made for another challenge",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjcyMjE3MjgzMDA4ODgwODcwODgyNzg5MzkwOTIwMzA5NDc0MDcwODcyNjE0ODczMTM0NzY5MzA4MzA3NzQ3NjA4NjczODI1Mjc4MjEiLCIxNDc0ODA2Mzc0ODk3ODEyNjIyMjUxNzU5NzY5NTg3NDA5MDI3MjAxNDkwOTg4ODkyOTc2MDg2ODg3ODUwMTMxMjk1NDEzMTc4Mjc1MCIsIjEiXSwicGlfYiI6W1siODU4MDM2MjUwMjk2NTk0ODAwOTUwMzEyNzYxMjA5MTM2MDEwMjY0MzEzODczMzc0NjIyMDM5MTAwNTkwNjU3MTY1NTU5NzcxMjY0MSIsIjY0NDgyNjcxOTE0MzE3NTEyMDY0NzM4MzE2NTIwODUzNzE1OTg1NDYxNjkwMTUzODIwODg2NjA5OTcyNjMzOTAxMzY1NDk0NzQ4OTciXSxbIjExODcxNDE4NDQ0NTgwODAwNDcwMzE2NTgxNzQ3Mzk4MzQ3OTA5MDM1MTg4Mzg2NDQzNzk3NjI4OTgxNzk3NDcwNzYyNDEzMzc4ODA1IiwiMTUyNjI2MTEzMjgyMDI5NjA1MDE5MjQ3NDIxMTkxOTAwODMzMDc1NjEwMDUyNTk0MDcyNjI2MDczMDc3Nzg0MzYzNTg4NTcyNTU5OTEiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjY3MDA1OTgyNDEwODYzOTczMTA3MzY3MDUwNjc1NzQzODQ5NDQ0OTg5NDM0MDc5MTU4MjE4Mjc4MDU5NDY0NDAxOTcxNDI4MDEyNjgiLCIxNjM5NzA0MTg1Nzg1MDcxMzIwNzM1NTQ1MTIwMTI3OTY0Njg5ODkwOTIwMzc4MjI5MjU1NDg2MTE0OTQ1ODUzNzk1NTU2OTUwMzQ0NCIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "nickname replaced by another valid value",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x001b7cf87f29d1907fe2a4a091f3e916dbf29af24dc205e3293b8c473b6a9ab3",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "scope is a number",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": 5
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "scope_mismatch"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "scope of another origin inside the presentation",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://other-shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "scope_mismatch"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "scope of another period inside the presentation",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2027-01"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "scope_mismatch"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the verifier's own origin differs",
+      "options_override": {
+       "relying_party_origin": "https://other-shop.example"
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "scope_mismatch"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the verifier's own period differs",
+      "options_override": {
+       "nickname_period": "2027-01"
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "relying_party_origin_invalid"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the verifier's origin is not an origin",
+      "options_override": {
+       "relying_party_origin": "shop.example/path"
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "nickname_period_invalid"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the verifier's period contains a bar",
+      "options_override": {
+       "nickname_period": "2026|12"
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "the nickname plus one",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b2",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_wrong_recipe"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "a presentation of recipe R3 shown to the R1 verifier",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "control: the unchanged presentation",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "challenge_already_used"
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "replay of the control: control: the unchanged presentation",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     }
+    ],
+    "name": "every refused case, then the control accepted, then the control again (a replay)"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "boundary: the signed root is exactly as old as the maximum age",
+      "options_override": {
+       "now_unix_seconds": 1800086400
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     }
+    ],
+    "name": "alone: boundary: the signed root is exactly as old as the maximum age"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "boundary: the signed root is issued exactly 300 seconds in the future",
+      "options_override": {
+       "now_unix_seconds": 1799999700
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     }
+    ],
+    "name": "alone: boundary: the signed root is issued exactly 300 seconds in the future"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "boundary: the list has 100 members and the minimum is 100",
+      "options_override": {
+       "minimum_list_size": 100
+      },
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     }
+    ],
+    "name": "alone: boundary: the list has 100 members and the minimum is 100"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+      "name": "made by the python library, no. 0",
+      "presentation": {
+       "challenge": "0x00c16627b043596b8aa1890ceb5553431b301ce6dd352dcb72872230b8bb6f89",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE3NTExMTg2Mzk0MTg3MjczNTgyNzExNTY1MDMwMzA1NDcwNjQxNDU5MTkzNzc4MjA5Mzk2NzUwMTI1MTgzMTM0MjExMjYyMjgyNjc5IiwiMjAzMzQzMjE4NDkwNTA3MTQ0MjIxMzg4ODUxNDg0MTk5NzU4NTYyOTkwNzM5ODU2MTQyMzc3NDU2OTUzNjE3NzAzODEwNjg3ODY5NDMiLCIxIl0sInBpX2IiOltbIjQxMTYyNDIwNzgxODkwODU2OTM3MjA3NzA0OTM2OTA2NzE2NjE0MjIyNzgzMDQzMDUwNDIzOTEyMjQ4ODI2ODE5ODExMzAyOTQ4MzkiLCIxNjY5MzgzNjEzMzU5ODAzMTAxMjgwOTgyMzU1NTkxODUxNjY4MjkyNTQ3NjMwMDAwNDM1Mzk4MjQwODU0MjgwNTQwODk5MTY1NDQyOSJdLFsiMTQxNjQ3MDk4OTQxNjQ5NDMwNzI1NzY4MDgwNTUzMTY0MDYwNDQ5MTcwMjYzMTk0ODQ1ODI4MjE0NTYyMTM5MTEyMzc0ODQxNDQzNDYiLCIxNzI4NzAzOTkwNzI4MjIyNDk1NzI5NTkyNTk1NjgyMzY2NzA5Njk1NDIyNzk0NDQ4NjQ2OTg4MjY4NTcwOTA5MTE0NDc1OTUxNDc1NyJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTc0MzgzNDU3NjQxOTk2Mzk5NTYzNTM2MzA4Nzc5MDQ0Njc1OTIzNjk2NDIxMDIzMDE0NjIzMjA1MDQ3NjkyMTYzMzA0OTQxNTQ4NTciLCIxMDEyMDc1Mzc0ODkzNDQ4NDQxNDA0OTIyMzA1MzIyMzk5NjA3Njk1ODQ0MDA4NjI0Njg4MTE2MzY3ODE5NjQ3OTE3OTY4Mzc2MjE1MiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00e570ec62a6012fe6933683b5b9b3f5511f0f42936cac793fc98af227d85612",
+      "name": "made by the python library, no. 1",
+      "presentation": {
+       "challenge": "0x00e570ec62a6012fe6933683b5b9b3f5511f0f42936cac793fc98af227d85612",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjcyMjE3MjgzMDA4ODgwODcwODgyNzg5MzkwOTIwMzA5NDc0MDcwODcyNjE0ODczMTM0NzY5MzA4MzA3NzQ3NjA4NjczODI1Mjc4MjEiLCIxNDc0ODA2Mzc0ODk3ODEyNjIyMjUxNzU5NzY5NTg3NDA5MDI3MjAxNDkwOTg4ODkyOTc2MDg2ODg3ODUwMTMxMjk1NDEzMTc4Mjc1MCIsIjEiXSwicGlfYiI6W1siODU4MDM2MjUwMjk2NTk0ODAwOTUwMzEyNzYxMjA5MTM2MDEwMjY0MzEzODczMzc0NjIyMDM5MTAwNTkwNjU3MTY1NTU5NzcxMjY0MSIsIjY0NDgyNjcxOTE0MzE3NTEyMDY0NzM4MzE2NTIwODUzNzE1OTg1NDYxNjkwMTUzODIwODg2NjA5OTcyNjMzOTAxMzY1NDk0NzQ4OTciXSxbIjExODcxNDE4NDQ0NTgwODAwNDcwMzE2NTgxNzQ3Mzk4MzQ3OTA5MDM1MTg4Mzg2NDQzNzk3NjI4OTgxNzk3NDcwNzYyNDEzMzc4ODA1IiwiMTUyNjI2MTEzMjgyMDI5NjA1MDE5MjQ3NDIxMTkxOTAwODMzMDc1NjEwMDUyNTk0MDcyNjI2MDczMDc3Nzg0MzYzNTg4NTcyNTU5OTEiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjY3MDA1OTgyNDEwODYzOTczMTA3MzY3MDUwNjc1NzQzODQ5NDQ0OTg5NDM0MDc5MTU4MjE4Mjc4MDU5NDY0NDAxOTcxNDI4MDEyNjgiLCIxNjM5NzA0MTg1Nzg1MDcxMzIwNzM1NTQ1MTIwMTI3OTY0Njg5ODkwOTIwMzc4MjI5MjU1NDg2MTE0OTQ1ODUzNzk1NTU2OTUwMzQ0NCIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x0050cfea8410e5a4637faa9cfe36552bc61074413a361b9642df9f71acab11e7",
+      "name": "made by the javascript library, no. 2",
+      "presentation": {
+       "challenge": "0x0050cfea8410e5a4637faa9cfe36552bc61074413a361b9642df9f71acab11e7",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjE5MDg0NjU1ODQ2MTkxMTAwMTk5NTY4NTc4NDA3MzYyMDAwNjI4MDgyNzUwOTAzMjUwOTIyMTE1MzUwOTA5OTE5MjA1NzcwNjc2Njk1IiwiMTg2MDU4ODE2NDk2NjM4MTI5MDYxODk3NTAwNTYxMTI3NzM0NzQzNDE4ODUwNTA4MjkxNzA4NjQwNTMzNzIxMDM2Njc1MzE2ODYyNDgiLCIxIl0sInBpX2IiOltbIjQ3NDA1MjkyNDM0ODY2MjQ3ODA1Nzc2NjAwODk3ODgyNjEyMTkyOTE2MTAwMDIzODQzOTYwNDA2OTUxNDUyMzY3MjE2MjAwMzY1MzciLCI3OTQyODM1MDUyOTg1OTA4MTUxMTI2OTgzMzc2MzUwODcxMTcxNzQwNTM0OTgwODA2Nzc0MDUyNTQxNzYyMTQ1NzEyMTE2OTQ2MzU5Il0sWyIxNjQ0MDQwODQwMTUwNzQ2OTUwOTg1Nzc5Mzk2Mjg3NzgxMTYyMDE1ODE2Mzk4MTMxNjc5MDg0OTcyMzA4NjQ2ODczMzMwNzM0MzAwMCIsIjIxODgwNDYxMDkwODM3MzI5OTcwMTEwMzgzODYyMzIxNTYzOTk1NzA4ODI0MDMzMTUxMTMxMzQ4MjM2MDU0MTI4Mjk5NDkyMzk3Nzg4Il0sWyIxIiwiMCJdXSwicGlfYyI6WyI1ODc0MDQwMDk0ODk3NTgwOTg0ODE5MzUxNzgyNzAwNTA3OTI3Njk0Mjg2MTQwNjI3MjA3NzM5MDc3MTYzNTQzNDIwNzQxMjU4OTEwIiwiMjA3MzA4ODM4OTY4NzU4MjQwMzU3NDkzMzI3NzUwNjI1MjM4MTExNzE3NjY1NjY1MjE5NjIxNDIyMDg0NTE4MTAzOTQyNzQzMzE0NjkiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00cbf8eb25e0276858868b1680ff5c182874031e8e3e8b7c7afcd459153de199",
+      "name": "made by the javascript library, no. 3",
+      "presentation": {
+       "challenge": "0x00cbf8eb25e0276858868b1680ff5c182874031e8e3e8b7c7afcd459153de199",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x2e8e4cc3814799dcd2ba23bbd2940d48b03a86cd343b9c08eaf5d82554b400b1",
+       "proof": "eyJwaV9hIjpbIjQxNDQ5MzE4NjI0MDQ4NjM4OTIwNDkyOTg2MDEwNTQxMDc1OTkyOTM5MDY4MzI2NzU0Nzc2NTgwMTU3NzM1OTIxMTY5MjkyNjAxNDUiLCI4MTUxMjIyNDYzNDM5NzUxOTEyMjA2MzA4ODM3MTYyNDE2MDk5ODA3MzIzMDM2MzAxMTI4NzQzMjk3OTkzOTkxMTI3MDYwNTEwMDMwIiwiMSJdLCJwaV9iIjpbWyIxNjI3MjAyMjIzOTYxOTIzNDQ1MTM1MjQxNjM0ODYyNjE4MzExMDUzOTA3MTYwMzgwNzc5Nzk5OTAxOTkzNzUwNzU3NTM5ODA4MjIyNyIsIjU4ODI3NTg4MzA3OTY4NzAyNjYwMTg0NTc4MzY4NTkxNTMxMDE0Njk2NDE5NDcxOTE4MDQzOTE5OTAwODA4OTE3MDE5MDg5MTk4MzkiXSxbIjkwNDcyODY3NDc5NDg2NDUyOTMyNjM2NzM0MDQ0NDU2NzgwOTQzODUyNTAzNDI0MDY3ODA5MDA2MDQzODM5MDgyNTkxMTg4MDg4NDgiLCIxNTY1NDI5OTA4MTU1NzI3NDgzODIzOTg2Njc5MDk3NjU0MzI1OTg2OTg5MTM5Njk1MDc1NjMwMDUwNzQ2OTIxNzY4NjE3ODUwNjU4OCJdLFsiMSIsIjAiXV0sInBpX2MiOlsiODI4NDUxMTcwMjg5ODExNDMyODIyNTU4MjY3Mjc4NTgwMzUxNjEwMDg4NTY4NzgzMjAxMjQxNDMyNDQ0NjAyMzA3MzE4NzM5MjA5NyIsIjEwMTY4OTQ5MDI0Mzg1MjQ3NDg2NzQzOTk2MTM5Njg0MDg3MzIxNjYyNzU0MzMwNDU4MTEwMDc5OTEwODkyODg2OTcxMjUwMzg5ODAiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x001b7cf87f29d1907fe2a4a091f3e916dbf29af24dc205e3293b8c473b6a9ab3",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x0009ce726c4efd77664471af467080f4235f832964b8bc4e60a70826afba5643",
+      "name": "another agent's presentation: another nickname",
+      "presentation": {
+       "challenge": "0x0009ce726c4efd77664471af467080f4235f832964b8bc4e60a70826afba5643",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x001b7cf87f29d1907fe2a4a091f3e916dbf29af24dc205e3293b8c473b6a9ab3",
+       "proof": "eyJwaV9hIjpbIjg0ODU2OTQzNjIwMTg2NDkyMTA1MTYxODI2MjYzOTI3OTYzMjIzNDY2Njk1MjY5Mzc0MDc2MDkwMDUyODQ0MTkxNDEyOTE3ODIzMDEiLCIyMTY0NTgxNjQ4MzQ0NTY3MjE5OTAyNzA3MjM0MjkyMjc2NTQyNjA2NjMyMzc0OTYxMjMxODEzNTU3Mzg3MDU1OTg4OTg2MTQ4MTY0MyIsIjEiXSwicGlfYiI6W1siNDAyOTM1MzIwNTg3OTE0ODIzMDk4MDQ5Njg2OTQ5MTg3NTU2Mzk2MDc0NTE5Mjg5NTE5OTU0ODM1NTU4MTI2MjM1NjYzNjc4NzY5MSIsIjE2MzgyNDE4MDMxODAwMjQwODUxOTkwNzU5Mzc0MDc0Njk3OTMwMzMzNjE5MzA5NzM5MjQ5MzYwNTY5NjMzNjUyNzUzNDAyNTUxOTQwIl0sWyIxNTY5NzAyNTk0ODMxODkyMTIzODMxOTQwMTYzMTQzMjc5NTkyNTg3MjU5ODg2NjY5MzM3ODk2Mjk3Mzc3MTQ4MzkzMDc1Njk1MjcwOSIsIjE1MDQ0NDA5ODIxNDY2ODc3MTAxNzczMDQwMDM5NzY2OTMwMjQ2NDEzMDA0MjI3ODA3MjcyMjY3NTg3MzM0NTM2OTk0OTUwOTc4Mzc1Il0sWyIxIiwiMCJdXSwicGlfYyI6WyIxMjY2NDE4ODY5NDc4NDQzMzQ3MTY4MTM1NDc4Mjc4NzYxMzk4MzUwNTg5MTY2Njk2NzYyOTk3NzI3NDI4OTE0NTMxNTAyNDMwODMzNCIsIjIxMzExODMxNDYxNTg2MzA5MDczMDU3ODUzMDE0Mjk0MjAyNTQxMzYxOTkwMTE2NTI4MTY3MzE0MDM3MjM0NjA1Mzc5NTI2NTc4NTEwIiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|2026-12"
+      }
+     }
+    ],
+    "name": "four valid presentations (two proved by each library) with distinct challenges, then the other agent"
+   }
+  ],
+  "verifier_world": {
+   "note": "The verifier of these vectors: one list of 100 members, one signed root of it, one trusted publisher key, the options below; the clock is 100 seconds after the root was issued.",
+   "options": {
+    "maximum_root_age_in_seconds": 86400,
+    "minimum_list_size": 100,
+    "nickname_period": "2026-12",
+    "now_unix_seconds": 1800000100,
+    "relying_party_origin": "https://shop.example"
+   },
+   "signed_root_records": [
+    {
+     "entry_count": 100,
+     "format": "airs-zkpr-signed-root-v1",
+     "issued_at": 1800000000,
+     "list_name": "airs-test-list",
+     "list_version": 1,
+     "publisher_public_key": "d05aa10032696963b3673b1e3e5c6956a906ae63237e9f68a0d183eb099831d0",
+     "root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+     "signature": "b6f2b6da7836b7d388895a7a301c48e34a3ee07323f3e6d376343087af6f75bc6df944a4ad191b5aa5907f7aa62ab81b615597f0930f0f00c07331777253ce02",
+     "tree_depth": 20
+    }
+   ],
+   "trusted_publisher_public_keys_hexadecimal": [
+    "d05aa10032696963b3673b1e3e5c6956a906ae63237e9f68a0d183eb099831d0"
+   ]
+  },
+  "verify_function": "verify_scoped_nickname_presentation"
+ },
+ "recipe_directory": "r1-scoped-nickname-presentation",
+ "recipe_name": "scoped-nickname-presentation",
+ "test_data_warning": "TEST DATA ONLY: every secret and every key in this file is derived from a public seed text and can be recomputed by anyone; never use them for anything real. The proofs were made once with the bundled DEVELOPMENT-ONLY proving keys (not the result of a real ceremony).",
+ "vector_file_format": "airs-zkpr-test-vectors-v1",
+ "verification_key_sha256_hexadecimal": "92566dee80fdce81fa4f36f384e34d453f4e653a8753238d16b0454d76ecd5d1"
+}

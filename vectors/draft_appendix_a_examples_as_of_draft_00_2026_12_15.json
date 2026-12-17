@@ -1,0 +1,33 @@
+{
+  "what_this_is": "the two JSON examples of Appendix A of draft-drake-agent-identity-privacy-00, as the author wrote them; gate C4.5 compares them with what the demonstration really prints",
+  "source_file": "rfc/draft-drake-agent-identity-privacy-00.txt (Appendix A. A Worked Example)",
+  "taken_on": "2026-12-15",
+  "examples": {
+    "presentation": {
+      "recipe": "invisible-reputation-presentation",
+      "list": "https://registrar.example/lists/portable-or-better",
+      "list_root": "0x2f9c...e1",
+      "marks_list": "https://registrar.example/marks/shops",
+      "marks_root": "0x5a31...c8",
+      "trusted_issuers": [
+        "https://shop-a.example",
+        "https://shop-b.example"
+      ],
+      "refuse_at": 3,
+      "scope": "airs-ticket-v1|https://shop-a.example|2026-12",
+      "challenge": "0x71d4...5b",
+      "ticket": "0x1b7e...09",
+      "proof": "eyJwaV9hIjpb...(elided)"
+    },
+    "mark": {
+      "ticket": "0x1b7e...09",
+      "scope": "airs-ticket-v1|https://shop-a.example|2026-12",
+      "challenge": "0x71d4...5b",
+      "weight": 3,
+      "reason": "payment-fraud",
+      "issuer": "https://shop-a.example",
+      "expires": "2027-12-16",
+      "signature": "MEUCIQ...(elided)"
+    }
+  }
+}

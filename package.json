@@ -1,0 +1,16 @@
+{
+  "name": "airs-zero-knowledge-privacy-recipes",
+  "version": "0.1.0-dev",
+  "private": true,
+  "description": "AIRS zero-knowledge privacy recipes (working copy). Phase A engines are pinned exactly and are reached only through our own engine interface.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "snarkjs": "0.8.0"
+  },
+  "devDependencies": {
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7"
+  }
+}

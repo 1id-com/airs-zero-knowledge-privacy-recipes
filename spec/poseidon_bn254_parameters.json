@@ -1,0 +1,13 @@
+{
+  "specification_name": "poseidon_bn254_parameters",
+  "specification_version": 1,
+  "meaning": "Poseidon permutation parameters used as the hash H of the recipes: circomlib / circomlibjs parameter set over the BN254 scalar field (state width t = number of inputs + 1, capacity element first, S-box x^5).",
+  "round_constants_and_mds_matrices_file": "poseidon_bn254_round_constants_and_mds_matrices_from_circomlibjs_0_1_7.json",
+  "round_constants_and_mds_matrices_file_origin": "copied unmodified from circomlibjs 0.1.7 src/poseidon_constants.json (generated there by the Grain-LFSR reference script of the Poseidon authors)",
+  "number_of_full_rounds": 8,
+  "number_of_partial_rounds_by_input_count_minus_one": [56, 57, 56, 60, 60, 63, 64, 63, 60, 66, 60, 65, 70, 60, 64, 68],
+  "minimum_input_count": 1,
+  "maximum_input_count": 16,
+  "sbox_exponent": 5,
+  "initial_capacity_element": "0"
+}

@@ -1,0 +1,2229 @@
+{
+ "description": "R4 Speed Limit: numbered tickets. A relying party gives each agent of a list a fixed number of uses per period; using one ticket twice reveals the agent's key and bans it for the period. The verifier world is a rate list of 6 test agents (limit 3).",
+ "function_vectors": [],
+ "parameters_directory": "r4-speed-limit-numbered-tickets",
+ "presentation_vectors": {
+  "sequences": [
+   {
+    "cases": [
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_not_an_object",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "presentation is a string",
+      "presentation": "a string"
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_not_an_object",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "presentation is a list holding the presentation",
+      "presentation": [
+       {
+        "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+        "format": "airs-zkpr-presentation-v1",
+        "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+        "list": "rate-demo-list",
+        "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+        "period": "2026-12-15",
+        "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+        "recipe": "speed-limit-numbered-tickets",
+        "scope": "airs-ticket-v1|https://api.example|",
+        "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+       }
+      ]
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_not_an_object",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "presentation is null",
+      "presentation": null
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_not_an_object",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "presentation is a number",
+      "presentation": 7
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_wrong_recipe",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "recipe member names another recipe",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_wrong_recipe",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "recipe member removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member format removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member list removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member list_root removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member scope removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member period removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member challenge removed",
+      "presentation": {
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member ticket removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member line_value removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_missing",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "member proof removed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "an extra member is added",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415",
+       "tracking_value": "abc"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "format text changed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v2",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": 5,
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list name contains a space",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "airs test list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": 5,
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list_root in upper case",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193F27C819BE64D61FC36C274BA5D4DF6FFB9BA8CFC4D6DE6FA51483FAD5BF91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list_root without the 0x prefix",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list_root too short",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fa",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list_root equal to the field prime",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list_root is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": 5,
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "challenge in upper case",
+      "presentation": {
+       "challenge": "0x003DA03367EF962640D948ECCF252E52AC19CAF840362119C5E1F1BC8BADD1E0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "challenge without the 0x prefix",
+      "presentation": {
+       "challenge": "003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "challenge too short",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8b",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "challenge equal to the field prime",
+      "presentation": {
+       "challenge": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "challenge is a number",
+      "presentation": {
+       "challenge": 5,
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "ticket in upper case",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0DCDDC33318786EA9F195FC8679131D0662E90DDEFBE914C62F79CA6A0CB7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "ticket without the 0x prefix",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "ticket too short",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "ticket equal to the field prime",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "ticket is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": 5
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "line_value in upper case",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326DB9BFB876FD9B7CA243B3173C99DC80D36C77FBA54D14149A580EF12AE8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "line_value without the 0x prefix",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "line_value too short",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580e",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "line_value equal to the field prime",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "line_value is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": 5,
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "expected_challenge_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x1234",
+      "name": "expected challenge is malformed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "expected_challenge_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "name": "expected challenge is zero",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "challenge_mismatch",
+       "ticket": null
+      },
+      "expected_challenge": "0x005c64589648f20079ad1d3eae70a60ab0a191dfbf9743f1a76bf4d444acb546",
+      "name": "expected challenge is another valid value",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "challenge_mismatch",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the presentation's challenge was replaced by another valid value",
+      "presentation": {
+       "challenge": "0x005c64589648f20079ad1d3eae70a60ab0a191dfbf9743f1a76bf4d444acb546",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "root_not_trusted",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier trusts no roots",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "roots_override": {
+       "signed_root_records": []
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "roots_not_verified",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier passes unverified records as roots",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "roots_override": {
+       "records_passed_without_verification": true
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "root_not_trusted",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list name differs from every trusted root",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list-other",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "root_not_trusted",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "list_root differs from every trusted root",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf92",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "root_too_old",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the signed root is one second older than the maximum age",
+      "options_override": {
+       "now_unix_seconds": 1800086401
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "root_too_old",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "maximum root age 0 and one second has passed",
+      "options_override": {
+       "maximum_root_age_in_seconds": 0,
+       "now_unix_seconds": 1800000001
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "root_issued_in_the_future",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the signed root is issued 301 seconds in the future",
+      "options_override": {
+       "now_unix_seconds": 1799999699
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "list_too_small",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the list has 6 members and the minimum is 7",
+      "options_override": {
+       "minimum_list_size": 7
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "root_depth_mismatch",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the signed root declares a tree of another depth",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "roots_override": {
+       "signed_root_records": [
+        {
+         "entry_count": 6,
+         "format": "airs-zkpr-signed-root-v1",
+         "issued_at": 1800000000,
+         "list_name": "rate-demo-list",
+         "list_version": 7,
+         "publisher_public_key": "96c54fb45a8b65c30d3e135d8a959ea6dc23241856ca362bf2287100dc5e6543",
+         "root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+         "signature": "52d95ef750002c632641d190ad4642e68beee7ff1d5ea5bf6ca1d5544735238022d15268bdc2c3c9619eb823179ebbdf2822ebffebd85f0cd873c38c52a86b05",
+         "tree_depth": 16
+        }
+       ]
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof text is not base64",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "!!!not base64!!!",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof text has a line break inside",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2Mjgy\nMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof text lacks its padding",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof text is empty",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof text decodes to something that is not JSON",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "bm90IGpzb24=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof text decodes to a JSON list",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "WzEsMiwzXQ==",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof protocol changed to plonk",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6InBsb25rIiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof curve changed",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJsczEyMzgxIn0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof has an extra member",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4IiwiZXh0cmEiOiJ4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof coordinate with a leading zero",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjAxOTczNjEzNTY5MzYyMzM0OTE1ODQ0ODg5ODIxOTIzODI0NjY4NjM0NTE3MjQ0NjU2NTA2OTA1NDMyMTkzNjI4MjI2ODY1NjQ3Nzc4NyIsIjY1ODQ1MzE1NjMyMDUwNTg2Mzk2NjQ5MTc1NDM2NjY2MTMyNjU5NjIxMjcwNzYzMzcyMDQyODU1NjA1MjM2NDMxOTU4MjA3ODczMjUiLCIxIl0sInBpX2IiOltbIjEwMTQ4MDExMjU3NTEzNDc4NDgyNzQ0NDc2NjI0Mzk1NTgyMTEyNjQ4MjQ5Mjc4NTAwODgwMTU5NjYzMDUzODQ4Mzg0ODY3ODkzNzkzIiwiMTQzMDA5NDMzNTE3ODc4NDkxNTI3MDY1NTA0MDUyODMyOTM0ODQ5OTQ5Njk0NDA2NDk5Mzk0Mzk2ODA5NjAwODc1NDMyMTk4NDMwOTUiXSxbIjExODY5NDc3ODczNzQzNDY3OTkxMjM3MTUyNTM5NTU0MjM5NjY2Mjc0MTg3ODMxOTU2MjAwMjEwODk0MDc1NDIwMzM0NDI3Mjg5MzgwIiwiMTg4MTE1MzA1OTAxMzkzMDUwODY4MTUyMzMxOTg5ODU2NjY3MzQ4ODY5ODM1OTQ4OTUyNDUwODI1NzA0MDYwNTEzMTk1OTQwNjAyNzkiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjY4NTE4Mzc4NTg1NDgwNjY1MjYyMTY4NjA1NjkzNTMzMTQ3MjY2NjQxMDkxODAzMDE3MTI4MjU2MjI5MzY0NTE0MDEyMjcwMTY0NjAiLCIxMzc4MDgyMTg3Mjc4ODE3NDMxMjMxNzExNjA3ODk2OTA2OTg4NDY1MDczMTM1MzU3MDE5NzcwNzI1ODI4NTUyMDgxNTQ0NTM1NzcxOCIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof coordinate is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbMTk3MzYxMzU2OTM2MjMzNDkxNTg0NDg4OTgyMTkyMzgyNDY2ODYzNDUxNzI0NDY1NjUwNjkwNTQzMjE5MzYyODIyNjg2NTY0Nzc3ODcsIjY1ODQ1MzE1NjMyMDUwNTg2Mzk2NjQ5MTc1NDM2NjY2MTMyNjU5NjIxMjcwNzYzMzcyMDQyODU1NjA1MjM2NDMxOTU4MjA3ODczMjUiLCIxIl0sInBpX2IiOltbIjEwMTQ4MDExMjU3NTEzNDc4NDgyNzQ0NDc2NjI0Mzk1NTgyMTEyNjQ4MjQ5Mjc4NTAwODgwMTU5NjYzMDUzODQ4Mzg0ODY3ODkzNzkzIiwiMTQzMDA5NDMzNTE3ODc4NDkxNTI3MDY1NTA0MDUyODMyOTM0ODQ5OTQ5Njk0NDA2NDk5Mzk0Mzk2ODA5NjAwODc1NDMyMTk4NDMwOTUiXSxbIjExODY5NDc3ODczNzQzNDY3OTkxMjM3MTUyNTM5NTU0MjM5NjY2Mjc0MTg3ODMxOTU2MjAwMjEwODk0MDc1NDIwMzM0NDI3Mjg5MzgwIiwiMTg4MTE1MzA1OTAxMzkzMDUwODY4MTUyMzMxOTg5ODU2NjY3MzQ4ODY5ODM1OTQ4OTUyNDUwODI1NzA0MDYwNTEzMTk1OTQwNjAyNzkiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjY4NTE4Mzc4NTg1NDgwNjY1MjYyMTY4NjA1NjkzNTMzMTQ3MjY2NjQxMDkxODAzMDE3MTI4MjU2MjI5MzY0NTE0MDEyMjcwMTY0NjAiLCIxMzc4MDgyMTg3Mjc4ODE3NDMxMjMxNzExNjA3ODk2OTA2OTg4NDY1MDczMTM1MzU3MDE5NzcwNzI1ODI4NTUyMDgxNTQ0NTM1NzcxOCIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof coordinate is not below the base field prime",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjQxNjI0Mzc4NTY1NDYyNjI0MzgwNjk1MzAzOTY0NDk1NTIxNzc1MDQxNDgzNjAzODYyODkyNzE3MDEwOTc0MTc2OTEzODgyNjg2MzcwIiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof pi_a is not in affine form",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjIiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof pi_b lacks a pair",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdXSwicGlfYyI6WyI2ODUxODM3ODU4NTQ4MDY2NTI2MjE2ODYwNTY5MzUzMzE0NzI2NjY0MTA5MTgwMzAxNzEyODI1NjIyOTM2NDUxNDAxMjI3MDE2NDYwIiwiMTM3ODA4MjE4NzI3ODgxNzQzMTIzMTcxMTYwNzg5NjkwNjk4ODQ2NTA3MzEzNTM1NzAxOTc3MDcyNTgyODU1MjA4MTU0NDUzNTc3MTgiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof text longer than the maximum length",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwYWRkaW5nIjogIkFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEifQ==",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof JSON begins with a byte order mark",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "77u/eyJwaV9hIjogWyIxOTczNjEzNTY5MzYyMzM0OTE1ODQ0ODg5ODIxOTIzODI0NjY4NjM0NTE3MjQ0NjU2NTA2OTA1NDMyMTkzNjI4MjI2ODY1NjQ3Nzc4NyIsICI2NTg0NTMxNTYzMjA1MDU4NjM5NjY0OTE3NTQzNjY2NjEzMjY1OTYyMTI3MDc2MzM3MjA0Mjg1NTYwNTIzNjQzMTk1ODIwNzg3MzI1IiwgIjEiXSwgInBpX2IiOiBbWyIxMDE0ODAxMTI1NzUxMzQ3ODQ4Mjc0NDQ3NjYyNDM5NTU4MjExMjY0ODI0OTI3ODUwMDg4MDE1OTY2MzA1Mzg0ODM4NDg2Nzg5Mzc5MyIsICIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLCBbIjExODY5NDc3ODczNzQzNDY3OTkxMjM3MTUyNTM5NTU0MjM5NjY2Mjc0MTg3ODMxOTU2MjAwMjEwODk0MDc1NDIwMzM0NDI3Mjg5MzgwIiwgIjE4ODExNTMwNTkwMTM5MzA1MDg2ODE1MjMzMTk4OTg1NjY2NzM0ODg2OTgzNTk0ODk1MjQ1MDgyNTcwNDA2MDUxMzE5NTk0MDYwMjc5Il0sIFsiMSIsICIwIl1dLCAicGlfYyI6IFsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsICIxMzc4MDgyMTg3Mjc4ODE3NDMxMjMxNzExNjA3ODk2OTA2OTg4NDY1MDczMTM1MzU3MDE5NzcwNzI1ODI4NTUyMDgxNTQ0NTM1NzcxOCIsICIxIl0sICJwcm90b2NvbCI6ICJncm90aDE2IiwgImN1cnZlIjogImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof pi_a x coordinate moved off the curve",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg4IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "proof pi_c replaced by a copy of pi_a",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMTk3MzYxMzU2OTM2MjMzNDkxNTg0NDg4OTgyMTkyMzgyNDY2ODYzNDUxNzI0NDY1NjUwNjkwNTQzMjE5MzYyODIyNjg2NTY0Nzc3ODciLCI2NTg0NTMxNTYzMjA1MDU4NjM5NjY0OTE3NTQzNjY2NjEzMjY1OTYyMTI3MDc2MzM3MjA0Mjg1NTYwNTIzNjQzMTk1ODIwNzg3MzI1IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "a valid proof made for another challenge",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjI4OTc2Nzk0OTI2NjAwMTA5OTAzNzA2NjU5MzIwNjQ1NjE3OTY3NTU3NjExMjUzMjk4NTQ2MjAyNDQzMTUyNTk4NTc0NTUyMDUyNTYiLCIxMDc2OTkwNjcyMzEzNDI1Nzc2NDg4OTUxOTAyODg4MTA5NDI4NTg0MTYxNzA0Mzg2NzMwODIxODIzMjk0MDc1NzM4MDg2NjM1OTQ4OSIsIjEiXSwicGlfYiI6W1siMjYxODgzMTM2OTM1NTM4MDQ3ODQwMjkyMTU5Njg2MDM4NTQyMzA4NjkwMTM4NjgwMDA2OTA4OTM5Nzg3ODYwNTkxNzk1NTMyMjkxMiIsIjU3NzE5Nzc0NzEwNjM5NzQ4NzUzNTE4NTAxNTg4ODM4Njk2MzU3MzcwMTc1MjQxOTczMzcyNDMwMTM2MjUxNDIwNTc1MDk0NTYxMzQiXSxbIjY1NDcxMDIwMDY3NzU1NzY4ODU3NDI1MjYxNTU0MDc2NzY2NDQwNzczOTE1Mzg1ODg3MTcwNzU4Mzg2NzQ5NDM0NTUxNjQxMDE4OTgiLCI3NjQ0MzIyMTM4NTAzNDI2MTk1NTA4MDYxMTc4ODI4NzAyMzIxNTU1MjYxMjk0MzkyMTc0NTQ2MjQ4Njg2NDE4MjczOTU1ODI4MzMzIl0sWyIxIiwiMCJdXSwicGlfYyI6WyIyMDE1NDYyNTM0MjQyMjEwMjM3MjI3NDYyNjA5NjAxMzQ5MTAzODMyMzgzNjUzMzgzMjUyOTE3ODU2OTExNzEwNTUxNTU0MTg3MTQ4NSIsIjY0NTY3MTgyNzUzMDYwNDQ5MTAyMTk4NjQ4NzEwNDg2NjAyOTA0MjE4OTg5MzcxMTA5MDg4MTY3MDI4ODgwMTA4OTMwMzQ2MjI5NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "ticket replaced by another valid value",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x02e2e0dda3cfceb88d701a80552e477819bc126da7d7c4e0266a8ab2566ee0ec"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "line_value replaced by another valid value",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x04cfee1f1c4c260c054d6b9b3240f867f922222270dcee4479760e4e01d8a45a",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "scope is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": 5,
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "presentation_field_malformed",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "period is a number",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": 5,
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "scope_mismatch",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "scope of another origin inside the presentation",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://other-api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "scope_mismatch",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's own origin differs",
+      "options_override": {
+       "relying_party_origin": "https://other-api.example"
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "relying_party_origin_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's origin is not an origin",
+      "options_override": {
+       "relying_party_origin": "api.example/path"
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "speed_limit_period_mismatch",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the period inside the presentation differs from the verifier's period",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-16",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "speed_limit_period_mismatch",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's own period differs",
+      "options_override": {
+       "period_text": "2026-12-16"
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "speed_limit_period_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's period contains a bar",
+      "options_override": {
+       "period_text": "2026-12|15"
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "speed_limit_period_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's period contains a control character",
+      "options_override": {
+       "period_text": "2026-12\n15"
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "speed_limit_request_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's request text is not well-formed Unicode (a lone surrogate)",
+      "options_override": {
+       "request_text": "GET /\ud800"
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's request is another request (another line point)",
+      "options_override": {
+       "request_text": "GET /other"
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the verifier's limit is 4 and the proof was made for 3",
+      "options_override": {
+       "ticket_limit_per_period": 4
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "proof_invalid",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "the ticket of another place of the same agent",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x01c8df1857a1b2fcc8d55ce62a5754ae414f2d8fa9dfe3425bb11a98cf0f298b"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": true,
+       "reason_for_rejection": null,
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "control: the unchanged presentation",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "challenge_already_used",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "replay of the control: control: the unchanged presentation",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     }
+    ],
+    "name": "every refused case, then the control accepted, then the control again (a replay)"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": true,
+       "reason_for_rejection": null,
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "boundary: the signed root is exactly as old as the maximum age",
+      "options_override": {
+       "now_unix_seconds": 1800086400
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     }
+    ],
+    "name": "alone: boundary: the signed root is exactly as old as the maximum age"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": true,
+       "reason_for_rejection": null,
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "boundary: the signed root is issued exactly 300 seconds in the future",
+      "options_override": {
+       "now_unix_seconds": 1799999700
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     }
+    ],
+    "name": "alone: boundary: the signed root is issued exactly 300 seconds in the future"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": true,
+       "reason_for_rejection": null,
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "boundary: the list has 6 members and the minimum is 6",
+      "options_override": {
+       "minimum_list_size": 6
+      },
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     }
+    ],
+    "name": "alone: boundary: the list has 6 members and the minimum is 6"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": true,
+       "reason_for_rejection": null,
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "agent A uses place 0 of its book",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "challenge_already_used",
+       "ticket": null
+      },
+      "expected_challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+      "name": "an identical repeat of the same presentation is refused as a used challenge (the challenge is checked first)",
+      "presentation": {
+       "challenge": "0x003da03367ef962640d948eccf252e52ac19caf840362119c5e1f1bc8badd1e0",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x22326db9bfb876fd9b7ca243b3173c99dc80d36c77fba54d14149a580ef12ae8",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5NzM2MTM1NjkzNjIzMzQ5MTU4NDQ4ODk4MjE5MjM4MjQ2Njg2MzQ1MTcyNDQ2NTY1MDY5MDU0MzIxOTM2MjgyMjY4NjU2NDc3Nzg3IiwiNjU4NDUzMTU2MzIwNTA1ODYzOTY2NDkxNzU0MzY2NjYxMzI2NTk2MjEyNzA3NjMzNzIwNDI4NTU2MDUyMzY0MzE5NTgyMDc4NzMyNSIsIjEiXSwicGlfYiI6W1siMTAxNDgwMTEyNTc1MTM0Nzg0ODI3NDQ0NzY2MjQzOTU1ODIxMTI2NDgyNDkyNzg1MDA4ODAxNTk2NjMwNTM4NDgzODQ4Njc4OTM3OTMiLCIxNDMwMDk0MzM1MTc4Nzg0OTE1MjcwNjU1MDQwNTI4MzI5MzQ4NDk5NDk2OTQ0MDY0OTkzOTQzOTY4MDk2MDA4NzU0MzIxOTg0MzA5NSJdLFsiMTE4Njk0Nzc4NzM3NDM0Njc5OTEyMzcxNTI1Mzk1NTQyMzk2NjYyNzQxODc4MzE5NTYyMDAyMTA4OTQwNzU0MjAzMzQ0MjcyODkzODAiLCIxODgxMTUzMDU5MDEzOTMwNTA4NjgxNTIzMzE5ODk4NTY2NjczNDg4Njk4MzU5NDg5NTI0NTA4MjU3MDQwNjA1MTMxOTU5NDA2MDI3OSJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNjg1MTgzNzg1ODU0ODA2NjUyNjIxNjg2MDU2OTM1MzMxNDcyNjY2NDEwOTE4MDMwMTcxMjgyNTYyMjkzNjQ1MTQwMTIyNzAxNjQ2MCIsIjEzNzgwODIxODcyNzg4MTc0MzEyMzE3MTE2MDc4OTY5MDY5ODg0NjUwNzMxMzUzNTcwMTk3NzA3MjU4Mjg1NTIwODE1NDQ1MzU3NzE4IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": true,
+       "reason_for_rejection": null,
+       "ticket": "0x02e2e0dda3cfceb88d701a80552e477819bc126da7d7c4e0266a8ab2566ee0ec"
+      },
+      "expected_challenge": "0x00c9f687fc7bf36e740b8f43b697ad740eb5c71d0b78ad9614db4ffa8ad7393a",
+      "name": "agent B uses place 0 of its own book (another agent, another ticket)",
+      "presentation": {
+       "challenge": "0x00c9f687fc7bf36e740b8f43b697ad740eb5c71d0b78ad9614db4ffa8ad7393a",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x04cfee1f1c4c260c054d6b9b3240f867f922222270dcee4479760e4e01d8a45a",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjE5Nzg3NjU2NDA4NjI0ODQ2NTIyNDIyOTc2ODkzNDA4MDIwNDg2MzQ2Mjk1OTA0NDM1NTkwMDY1MTYyMTg0Njg4ODcwNDc0NzAwOTUzIiwiNjgxMzk0MjA3MzkwNTE5NTc1MTEyOTU3NjU4OTM3ODE1NzExMTUxMDc0MDg3MjUwMDgyNjQ0ODc4NTczNTAzMjA4NTAwOTY0MzUyMiIsIjEiXSwicGlfYiI6W1siNzM0MzIwNzg2ODk1NjQ4MTA2NTkzNDczMTc4NjY0MDMyMDE4OTM5OTA3MjkxOTI2ODI5OTEwMDEyMjY5MDEyNjUyMDc1OTQ3OTYzMyIsIjYyNTEyMTY4NDg2MjAyNTkxOTM0MDk0NTk3OTU1ODg2NDQyNjIzMTQ0MjAxODc5MzE5OTkxOTUzMDI2Njg1NTcyMjk4MTUwNDgwMzkiXSxbIjgxNjYzMDIxMjAyMjMxMzcxMDk4NDQ2NTEzNDgyMDA1MTI3MzM3ODI0Mjk1Mzk0NTU2MjYxNzk1ODMwNjMwNjQ3Nzc4OTc1OTM2NzkiLCIxODE5MDQ1NTg5NjQ4MjE2ODQwMTE0OTk1MTM4NTA2MDgyNTEwODkyMDQ1NzY0NTU3NTc1NjQ2ODkxNjA1MjU2NzM1NTIyMDk2NDQ5Il0sWyIxIiwiMCJdXSwicGlfYyI6WyI0MDUyOTA2MTYyODM3ODUwNDMyNzg5Mzg4ODA2NTEwOTY3MDU0Njk0MjE2MDQ3NTM4NzMyNzQxMjkyODQ4MjY4NDAyNTMxNzM2NzY4IiwiMjEwMDc1NDgzMDA5OTE2MTEwOTk2NTE1NTI4NTM1MDAxNjI2NTY2MzQ4OTgwMzA2ODM3MzgyOTExOTIyNzEyODE2NTU0NjExNTM1MDkiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x02e2e0dda3cfceb88d701a80552e477819bc126da7d7c4e0266a8ab2566ee0ec"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": "0x1861d85f44e224b0c680c0e387652478beab0825a848339f5f0e526ab41ef8f2",
+       "is_valid": false,
+       "reason_for_rejection": "speed_limit_ticket_already_used",
+       "ticket": null
+      },
+      "expected_challenge": "0x00c6fe16cfbb3f8b1ed7820f1f2d985c4a73cd40790629959b8410291237218b",
+      "name": "agent A uses place 0 AGAIN with a fresh challenge: the second point of the line reveals the key",
+      "presentation": {
+       "challenge": "0x00c6fe16cfbb3f8b1ed7820f1f2d985c4a73cd40790629959b8410291237218b",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x2794bf80b94ea788e90d17af97802c7687e53c7b4d30f1851ca98a1cffbac746",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjEyMjA5ODU5NTIzODgwNDk4NDIwMDY5NTEyODgzMzkxNzM5NDQ1Njc5NTQ1MjYzNTAxNzUxOTU2MDkyOTY5OTAzOTk2MzgwMDk0Njg0IiwiMjE1MDk4MjE4ODg1MzM2ODE4NzAwODc2NDcxMDM1NDU0OTg2MDg4NDQ4Njg1MTcxMTA2MDE1NjExNjU0OTE3ODI4OTYxMDMyMDE0NDQiLCIxIl0sInBpX2IiOltbIjE5NjA1OTk1NDU0NDY3MDQ5MjAyNTUzMDY1NTY5NzY1NTIwNTA0NDIyMTg3ODU0NjMyMTcyMTI3NTEwOTgwODEwMDYzMjc1OTU5NjA2IiwiMTExNzgyMzgwOTgzODI5OTk3OTAwNjE1Njc2Mjc3OTcwMDk2MTEyMjcyODI3NjA5Njk2NjczMDc3ODMwOTAzNDQwNjc4MTcxMTg5OTMiXSxbIjE3NDk5MzQ1MDU3OTgwMTY4MDYzMTc0NDgyNjk1NjE2NDI4MDMyNDM0MTM5OTcyMjY4OTgwMDA4Njk5NjIwOTg5Nzk0NTYzNTI0NDM2IiwiMTYyMzM0MDY3MTEzODE5MTQwMTk3NTk2ODMwNDM1OTc3NzgyNzE3MjAyNzU5MzA5MTA1NzY1NTUwODY4NjMxNTk1OTM5Mzc0MjQ2MzIiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjM5Njc4NzQ2NTA0Mjc3NTM5MDU5Mjc5NjYzNjI2MTAyMjc5MDEwMjM1NjEzMDYzMjg2NzMxMzEyMjUwMjk5MjM0MDY5NTQ3OTM4NjQiLCI2MTU5MDU0ODM0NzMwNjMyMjUzNjU5NjI3MDk4NTQ5NTE1NzM5ODcyMTAxMTYyNTQwMzM1NTY5NzU5NDc0MzEwMjI1OTY3MTQ4NDQiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x0dcddc33318786ea9f195fc8679131d0662e90ddefbe914c62f79ca6a0cb7415"
+      }
+     },
+     {
+      "expected": {
+       "agent_key_recovered_by_this_presentation": null,
+       "is_valid": false,
+       "reason_for_rejection": "speed_limit_agent_banned_for_this_period",
+       "ticket": null
+      },
+      "expected_challenge": "0x005c64589648f20079ad1d3eae70a60ab0a191dfbf9743f1a76bf4d444acb546",
+      "name": "agent A now tries place 1 (a ticket it never used): refused, its key is known",
+      "presentation": {
+       "challenge": "0x005c64589648f20079ad1d3eae70a60ab0a191dfbf9743f1a76bf4d444acb546",
+       "format": "airs-zkpr-presentation-v1",
+       "line_value": "0x1303cbbd5b1a8edd303fc334a3e47b07722c79dc68086306685cbaa8a7b1caff",
+       "list": "rate-demo-list",
+       "list_root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+       "period": "2026-12-15",
+       "proof": "eyJwaV9hIjpbIjI4OTc2Nzk0OTI2NjAwMTA5OTAzNzA2NjU5MzIwNjQ1NjE3OTY3NTU3NjExMjUzMjk4NTQ2MjAyNDQzMTUyNTk4NTc0NTUyMDUyNTYiLCIxMDc2OTkwNjcyMzEzNDI1Nzc2NDg4OTUxOTAyODg4MTA5NDI4NTg0MTYxNzA0Mzg2NzMwODIxODIzMjk0MDc1NzM4MDg2NjM1OTQ4OSIsIjEiXSwicGlfYiI6W1siMjYxODgzMTM2OTM1NTM4MDQ3ODQwMjkyMTU5Njg2MDM4NTQyMzA4NjkwMTM4NjgwMDA2OTA4OTM5Nzg3ODYwNTkxNzk1NTMyMjkxMiIsIjU3NzE5Nzc0NzEwNjM5NzQ4NzUzNTE4NTAxNTg4ODM4Njk2MzU3MzcwMTc1MjQxOTczMzcyNDMwMTM2MjUxNDIwNTc1MDk0NTYxMzQiXSxbIjY1NDcxMDIwMDY3NzU1NzY4ODU3NDI1MjYxNTU0MDc2NzY2NDQwNzczOTE1Mzg1ODg3MTcwNzU4Mzg2NzQ5NDM0NTUxNjQxMDE4OTgiLCI3NjQ0MzIyMTM4NTAzNDI2MTk1NTA4MDYxMTc4ODI4NzAyMzIxNTU1MjYxMjk0MzkyMTc0NTQ2MjQ4Njg2NDE4MjczOTU1ODI4MzMzIl0sWyIxIiwiMCJdXSwicGlfYyI6WyIyMDE1NDYyNTM0MjQyMjEwMjM3MjI3NDYyNjA5NjAxMzQ5MTAzODMyMzgzNjUzMzgzMjUyOTE3ODU2OTExNzEwNTUxNTU0MTg3MTQ4NSIsIjY0NTY3MTgyNzUzMDYwNDQ5MTAyMTk4NjQ4NzEwNDg2NjAyOTA0MjE4OTg5MzcxMTA5MDg4MTY3MDI4ODgwMTA4OTMwMzQ2MjI5NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "speed-limit-numbered-tickets",
+       "scope": "airs-ticket-v1|https://api.example|",
+       "ticket": "0x01c8df1857a1b2fcc8d55ce62a5754ae414f2d8fa9dfe3425bb11a98cf0f298b"
+      }
+     }
+    ],
+    "name": "the tripwire: a second use of one ticket reveals the agent's key and bans the agent for the period"
+   }
+  ],
+  "verifier_world": {
+   "note": "The verifier of these vectors: a real publisher's rate list of 6 agents (a limit of 3 tickets per period), one signed root, one trusted publisher key; the options below; request 'GET /search'.",
+   "options": {
+    "maximum_root_age_in_seconds": 86400,
+    "minimum_list_size": 2,
+    "now_unix_seconds": 1800000100,
+    "period_text": "2026-12-15",
+    "relying_party_origin": "https://api.example",
+    "request_text": "GET /search",
+    "ticket_limit_per_period": 3
+   },
+   "signed_root_records": [
+    {
+     "entry_count": 6,
+     "format": "airs-zkpr-signed-root-v1",
+     "issued_at": 1800000000,
+     "list_name": "rate-demo-list",
+     "list_version": 7,
+     "publisher_public_key": "96c54fb45a8b65c30d3e135d8a959ea6dc23241856ca362bf2287100dc5e6543",
+     "root": "0x193f27c819be64d61fc36c274ba5d4df6ffb9ba8cfc4d6de6fa51483fad5bf91",
+     "signature": "cf85b994ab41485ccc6f86f41a1a048e780353cbefa01000021a5df1043bff043548090dd9ad82095d51af66fae3acfcac79214b0261b4b26ba86424a5e6800f",
+     "tree_depth": 20
+    }
+   ],
+   "trusted_publisher_public_keys_hexadecimal": [
+    "96c54fb45a8b65c30d3e135d8a959ea6dc23241856ca362bf2287100dc5e6543"
+   ]
+  },
+  "verify_function": "verify_speed_limit_presentation"
+ },
+ "recipe_directory": "r4-speed-limit-numbered-tickets",
+ "recipe_name": "speed-limit-numbered-tickets",
+ "test_data_warning": "TEST DATA ONLY: every secret and every key in this file is derived from a public seed text and can be recomputed by anyone; never use them for anything real. The proofs were made once with the bundled DEVELOPMENT-ONLY proving keys (not the result of a real ceremony).",
+ "vector_file_format": "airs-zkpr-test-vectors-v1",
+ "verification_key_sha256_hexadecimal": "151a593a7267b4ecdaf9f98f96c2ee82e45db26706a7573a3ae5ee21977aa336"
+}

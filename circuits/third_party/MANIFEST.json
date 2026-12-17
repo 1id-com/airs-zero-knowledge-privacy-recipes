@@ -1,0 +1,137 @@
+{
+  "manifest_format": "airs-zkpr-vendored-third-party-circuits-v1",
+  "sources": [
+    {
+      "circomlib_includes_resolved_through_the_library_path": [
+        "circomlib/circuits/bitify.circom",
+        "circomlib/circuits/comparators.circom",
+        "circomlib/circuits/gates.circom",
+        "circomlib/circuits/multiplexer.circom"
+      ],
+      "entry_file_relative_to_the_checkout": "circuits/ecdsa.circom",
+      "files_relative_to_the_upstream_checkout": {
+        "circuits/circom-pairing/circuits/bigint.circom": {
+          "changed_by_this_project": true,
+          "sha256_of_the_upstream_file": "74b68595da474734bbbc5c8c113780d03b24368081a78c2bd5bcb1c988df4fba",
+          "sha256_of_the_vendored_file": "b7c071116781fe788f9a1990655ab4873a0ee6c29bc982359e3b68d918a4396f",
+          "the_change": "circomlib include prefix rewritten in include lines only"
+        },
+        "circuits/circom-pairing/circuits/bigint_func.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "33b5d98148912bbd7e50a49dbf91afbc0e350dd48ab1ac1d7a82fe0ddeb18ecc",
+          "sha256_of_the_vendored_file": "33b5d98148912bbd7e50a49dbf91afbc0e350dd48ab1ac1d7a82fe0ddeb18ecc",
+          "the_change": "none, copied byte for byte"
+        },
+        "circuits/circom-pairing/circuits/curve.circom": {
+          "changed_by_this_project": true,
+          "sha256_of_the_upstream_file": "07a33834c3037ab2ffdcce897970a6935d930fa4bfd0d72214edae8a5d6c2e06",
+          "sha256_of_the_vendored_file": "2253a69943a4e920a955c8f483fd6cad45b8991983804b12f22ed5fff4757c01",
+          "the_change": "circomlib include prefix rewritten in include lines only"
+        },
+        "circuits/circom-pairing/circuits/field_elements_func.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "c10778f4c26a7a48740d0c6670269c97fa2bd40614fde4786a0e91efedb40960",
+          "sha256_of_the_vendored_file": "c10778f4c26a7a48740d0c6670269c97fa2bd40614fde4786a0e91efedb40960",
+          "the_change": "none, copied byte for byte"
+        },
+        "circuits/circom-pairing/circuits/fp.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "4aeb0ef9075503801f397f497b3ccff0bcbe99e4fbf7f1706415b2361fff8c2a",
+          "sha256_of_the_vendored_file": "4aeb0ef9075503801f397f497b3ccff0bcbe99e4fbf7f1706415b2361fff8c2a",
+          "the_change": "none, copied byte for byte"
+        },
+        "circuits/circom-pairing/circuits/fp2.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "a906cd9ffd2d07ad1faccac07826a98c243cf56087a6baae6ff31516755f7bca",
+          "sha256_of_the_vendored_file": "a906cd9ffd2d07ad1faccac07826a98c243cf56087a6baae6ff31516755f7bca",
+          "the_change": "none, copied byte for byte"
+        },
+        "circuits/ecdsa.circom": {
+          "changed_by_this_project": true,
+          "sha256_of_the_upstream_file": "4d68b6f91192622b5aa5ce8e33d05bc6ca257632bc31e974a2ab3568b607afba",
+          "sha256_of_the_vendored_file": "fd180323deb3015e4751a657733a85baa4ef02ee5321506e15a959cfa3ddbe36",
+          "the_change": "circomlib include prefix rewritten in include lines only"
+        },
+        "circuits/ecdsa_func.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "f76f1390087c6a3a4de1d3bd152b5b73cc1a19474cfc2db80197d359390a0b4b",
+          "sha256_of_the_vendored_file": "f76f1390087c6a3a4de1d3bd152b5b73cc1a19474cfc2db80197d359390a0b4b",
+          "the_change": "none, copied byte for byte"
+        },
+        "circuits/p256.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "ac603af7f8b098f16507a0cebb153cef6df11a93e3ffe5a12616346734f54832",
+          "sha256_of_the_vendored_file": "ac603af7f8b098f16507a0cebb153cef6df11a93e3ffe5a12616346734f54832",
+          "the_change": "none, copied byte for byte"
+        },
+        "circuits/p256_func.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "fb0303e88fa363a41f5ae4945ca15c28fddaa9de6f9fb5b77dd7ea2ed2599d34",
+          "sha256_of_the_vendored_file": "fb0303e88fa363a41f5ae4945ca15c28fddaa9de6f9fb5b77dd7ea2ed2599d34",
+          "the_change": "none, copied byte for byte"
+        }
+      },
+      "licence_file_in_this_repository": "circuits/third_party/circom-ecdsa-p256/LICENSE",
+      "licence_name_as_stated_by_the_repository": "GNU General Public License version 3 (the repository's LICENSE file; the vendored files carry no per-file licence notice)",
+      "nested_repositories": [
+        {
+          "licence_file_relative_to_that_repository": "LICENSE.md",
+          "licence_name_as_stated_by_the_repository": "GNU General Public License version 3 (the repository's LICENSE.md; byte-identical to the licence text of its parent repository)",
+          "path_relative_to_the_checkout": "circuits/circom-pairing",
+          "sha256_of_its_licence_file": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "upstream_commit": "32d375466837e98c3aa6102d9f53380f66b439bd",
+          "upstream_repository_url": "https://github.com/SleepingShell/circom-pairing.git"
+        }
+      ],
+      "sha256_of_the_licence_file": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "upstream_commit": "5b916ea5241d07c5b5953dd5724d7fb771ad76d8",
+      "upstream_repository_url": "https://github.com/privacy-ethereum/circom-ecdsa-p256",
+      "vendored_directory_name": "circom-ecdsa-p256",
+      "what_it_provides": "ECDSAVerifyNoPubkeyCheck(43, 6): verification of an ECDSA signature over P-256 (does NOT check that the public key is on the curve; the publisher must)"
+    },
+    {
+      "circomlib_includes_resolved_through_the_library_path": [
+        "circomlib/circuits/bitify.circom",
+        "circomlib/circuits/comparators.circom",
+        "circomlib/circuits/gates.circom",
+        "circomlib/circuits/sign.circom"
+      ],
+      "entry_file_relative_to_the_checkout": "packages/circuits/lib/rsa.circom",
+      "files_relative_to_the_upstream_checkout": {
+        "packages/circuits/lib/bigint-func.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "9e5fc81fc3ac71decb351be2d7ad916ba1d18a26bbc99376a5c3520da4cbe650",
+          "sha256_of_the_vendored_file": "9e5fc81fc3ac71decb351be2d7ad916ba1d18a26bbc99376a5c3520da4cbe650",
+          "the_change": "none, copied byte for byte"
+        },
+        "packages/circuits/lib/bigint.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "f3480aa71acf5b357a12e20c3552afdf60e0f565541df61b53833de385ea5a3f",
+          "sha256_of_the_vendored_file": "f3480aa71acf5b357a12e20c3552afdf60e0f565541df61b53833de385ea5a3f",
+          "the_change": "none, copied byte for byte"
+        },
+        "packages/circuits/lib/fp.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "bddda78279fa60dd1ef6e9cc53b3e62724655c2cdab1f6c4f6ab725b8320d44f",
+          "sha256_of_the_vendored_file": "bddda78279fa60dd1ef6e9cc53b3e62724655c2cdab1f6c4f6ab725b8320d44f",
+          "the_change": "none, copied byte for byte"
+        },
+        "packages/circuits/lib/rsa.circom": {
+          "changed_by_this_project": false,
+          "sha256_of_the_upstream_file": "ed5d2d9cc71749caa404951f75ff46eed098c459479e15f9061f7bad186c2ce0",
+          "sha256_of_the_vendored_file": "ed5d2d9cc71749caa404951f75ff46eed098c459479e15f9061f7bad186c2ce0",
+          "the_change": "none, copied byte for byte"
+        }
+      },
+      "licence_file_in_this_repository": "circuits/third_party/zk-email-verify/LICENSE",
+      "licence_name_as_stated_by_the_repository": "MIT (the repository's LICENSE file and the `license` field of packages/circuits/package.json)",
+      "nested_repositories": [],
+      "sha256_of_the_licence_file": "4ba3a56a40961c7bd249e4440a0c8e39806b808278c8183bc5f70c8317a970e9",
+      "upstream_commit": "066c8742a5e60519597697e579333b703ffa6ad2",
+      "upstream_repository_url": "https://github.com/zkemail/zk-email-verify",
+      "vendored_directory_name": "zk-email-verify",
+      "what_it_provides": "RSAVerifier65537(121, 17): verification of an RSASSA-PKCS1-v1_5 signature with public exponent 65537 over a 2048-bit modulus"
+    }
+  ],
+  "what_this_file_is": "Record of the third-party circuit sources copied into circuits/third_party by tools/vendor_the_third_party_circuits_for_level_b.py. Only files reached by the include closure of the entry files are copied; the one change allowed is described in that tool's header."
+}

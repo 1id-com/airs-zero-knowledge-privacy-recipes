@@ -1,0 +1,72 @@
+{
+  "built_at_utc": "2026-12-16T06:20:56Z",
+  "circom_flags": [
+    "--O2",
+    "-l",
+    "circuits/level_b"
+  ],
+  "circuit_name": "r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20",
+  "constraint_count": 1980454,
+  "installed_file_bytes": {
+    "r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20.wasm": 18232630,
+    "r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20.zkey": 1255791404
+  },
+  "installed_files_sha256": {
+    "r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20.wasm": "7dc3625981b893c17fa30a85026df71fa0ccb3429f64c25d34bc72245b536415",
+    "r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20.zkey": "d9cd6cf8b164040948dcf5fb1a4fed3dd892bacc8bbafb54ff18575899d10f6a",
+    "verification_key.json": "342f4cf64d05343959f7156e72a69e5ac9ba8a3e0d8d0145151d928b28b17b9c"
+  },
+  "main_source": "recipes/r1-level-b-hardware-key-for-the-scoped-nickname/circuit/r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20.circom",
+  "output_count": 2,
+  "parameters_directory": "r1-level-b-p256-hardware-key",
+  "powers_of_tau": {
+    "power": 21,
+    "prepared_sha256": "cdc7c94a6635bc91466d8c7d96faefe1d17ecc98a3596a748ca1e6c895f8c2b4",
+    "raw_blake2b_512": "9aef0573cef4ded9c4a75f148709056bf989f80dad96876aadeb6f1c6d062391f07a394a9e756d16f7eb233198d5b69407cca44594c763ab4a5b67ae73254678",
+    "raw_sha256": "cdc7c94a6635bc91466d8c7d96faefe1d17ecc98a3596a748ca1e6c895f8c2b4",
+    "source_url": "https://storage.googleapis.com/zkevm/ptau/powersOfTau28_hez_final_21.ptau"
+  },
+  "powers_of_tau_kind": "hermez_final_used_as_it_is_already_prepared_for_phase_2",
+  "private_input_count": 65,
+  "public_input_count": 7,
+  "r1cs_sha256": "aa31c5ef8ad1ab38a9f3afd4707222f0ad2ea02f19a9682299b361ce3d4a8f44",
+  "reason_the_routine_verification_skips_zkey_verify": "snarkjs zkey verify of this circuit (1,980,454 constraints) takes about 34 minutes and 9 GB (the builder measured 2023.8 s and 8849 MB), too much for a routine run.",
+  "record_format": "airs-zkpr-parameter-files-record-v1",
+  "routine_verification_runs_zkey_verify": false,
+  "setup_kind": "DEVELOPMENT ONLY, NOT A CEREMONY: one local phase-2 contribution with throwaway entropy",
+  "source_files_sha256": {
+    "circuits/generated/airs_spec_constants.circom": "c92dcfeede5b2702c09ab7c869f95638a67df05afe4cc8b027125c42f0d7d8d0",
+    "circuits/level_b/airs_level_b_p256_scoped_nickname.circom": "be71d48d1e716e430428205e3dabcb40881e215c9577235e5062579e0b2efcc6",
+    "circuits/level_b/airs_level_b_rsa_2048_scoped_nickname.circom": "62754a0ade31db29c416a83d451970b24432eca79c0f909b888035b0beeb5baa",
+    "circuits/level_b/airs_level_b_scoped_nickname_core.circom": "e0194cb0a6e243307163e4ff69610b42578e428892eec978355de1aa7499d38a",
+    "circuits/shared/airs_invisible_reputation_marks_sum.circom": "8555c4741e93dee019f3273e4ef127ea421ef9263782eb002f5af66e241a236f",
+    "circuits/shared/airs_list_membership_without_nickname.circom": "04a5d3844409e661187ba2b4771cabb1dfc930347de9f15b6ed1fd58d751ea75",
+    "circuits/shared/airs_scoped_nickname_from_list_membership.circom": "e9cf7f93e002abbf38ae9e5ff599a718858477c7778d93619863208c0f749df7",
+    "circuits/shared/airs_sealed_identifier_for_disclosure_agent.circom": "3f04ea77c57e6e1d2f8182d48929d953033f11b99310954fb1553eb329cc0093",
+    "circuits/shared/airs_speed_limit_numbered_tickets.circom": "3bd71ee85584e683eca4314ae080efb141844038612cb743e64a5f70c7ab266c",
+    "circuits/third_party/circom-ecdsa-p256/circuits/circom-pairing/circuits/bigint.circom": "b7c071116781fe788f9a1990655ab4873a0ee6c29bc982359e3b68d918a4396f",
+    "circuits/third_party/circom-ecdsa-p256/circuits/circom-pairing/circuits/bigint_func.circom": "33b5d98148912bbd7e50a49dbf91afbc0e350dd48ab1ac1d7a82fe0ddeb18ecc",
+    "circuits/third_party/circom-ecdsa-p256/circuits/circom-pairing/circuits/curve.circom": "2253a69943a4e920a955c8f483fd6cad45b8991983804b12f22ed5fff4757c01",
+    "circuits/third_party/circom-ecdsa-p256/circuits/circom-pairing/circuits/field_elements_func.circom": "c10778f4c26a7a48740d0c6670269c97fa2bd40614fde4786a0e91efedb40960",
+    "circuits/third_party/circom-ecdsa-p256/circuits/circom-pairing/circuits/fp.circom": "4aeb0ef9075503801f397f497b3ccff0bcbe99e4fbf7f1706415b2361fff8c2a",
+    "circuits/third_party/circom-ecdsa-p256/circuits/circom-pairing/circuits/fp2.circom": "a906cd9ffd2d07ad1faccac07826a98c243cf56087a6baae6ff31516755f7bca",
+    "circuits/third_party/circom-ecdsa-p256/circuits/ecdsa.circom": "fd180323deb3015e4751a657733a85baa4ef02ee5321506e15a959cfa3ddbe36",
+    "circuits/third_party/circom-ecdsa-p256/circuits/ecdsa_func.circom": "f76f1390087c6a3a4de1d3bd152b5b73cc1a19474cfc2db80197d359390a0b4b",
+    "circuits/third_party/circom-ecdsa-p256/circuits/p256.circom": "ac603af7f8b098f16507a0cebb153cef6df11a93e3ffe5a12616346734f54832",
+    "circuits/third_party/circom-ecdsa-p256/circuits/p256_func.circom": "fb0303e88fa363a41f5ae4945ca15c28fddaa9de6f9fb5b77dd7ea2ed2599d34",
+    "circuits/third_party/zk-email-verify/packages/circuits/lib/bigint-func.circom": "9e5fc81fc3ac71decb351be2d7ad916ba1d18a26bbc99376a5c3520da4cbe650",
+    "circuits/third_party/zk-email-verify/packages/circuits/lib/bigint.circom": "f3480aa71acf5b357a12e20c3552afdf60e0f565541df61b53833de385ea5a3f",
+    "circuits/third_party/zk-email-verify/packages/circuits/lib/fp.circom": "bddda78279fa60dd1ef6e9cc53b3e62724655c2cdab1f6c4f6ab725b8320d44f",
+    "circuits/third_party/zk-email-verify/packages/circuits/lib/rsa.circom": "ed5d2d9cc71749caa404951f75ff46eed098c459479e15f9061f7bad186c2ce0",
+    "recipes/r1-level-b-hardware-key-for-the-scoped-nickname/circuit/r1_level_b_p256_hardware_key_scoped_nickname_tree_depth_20.circom": "dee14140afc01e7847dad494e875b2f4c04c4c4a73db3cb56636f323479dc061"
+  },
+  "tool_versions": {
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "snarkjs": "0.8.0"
+  },
+  "wire_count": 1965991,
+  "zkey_verified_by": "snarkjs zkey verify (reported ZKey Ok!)",
+  "zkey_verify_run_by_the_builder_peak_resident_memory_megabytes": 8849,
+  "zkey_verify_run_by_the_builder_wall_seconds": 2023.8
+}

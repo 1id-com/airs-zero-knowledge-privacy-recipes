@@ -1,0 +1,17 @@
+{
+  "specification_name": "bn254_scalar_field_and_baby_jubjub_constants",
+  "specification_version": 1,
+  "meaning": "Constants of the BN254 (alt_bn128) scalar field and of the Baby Jubjub twisted Edwards curve embedded in it (ERC-2494 / circomlib). All numbers are decimal strings so that every language reads them without loss.",
+  "source_and_how_it_is_checked": "Values were read from circomlibjs 0.1.7 (src/babyjub.js) and are re-checked at test time against circomlibjs AND against the constants written in circomlib 2.0.5 circuits/babyjub.circom (gate P-1.3).",
+  "bn254_scalar_field_prime_p": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+  "baby_jubjub_curve_equation": "a*x^2 + y^2 = 1 + d*x^2*y^2 over the field of prime p",
+  "baby_jubjub_a": "168700",
+  "baby_jubjub_d": "168696",
+  "baby_jubjub_full_group_order": "21888242871839275222246405745257275088614511777268538073601725287587578984328",
+  "baby_jubjub_prime_subgroup_order_l": "2736030358979909402780800718157159386076813972158567259200215660948447373041",
+  "baby_jubjub_cofactor": "8",
+  "baby_jubjub_base8_generator_of_the_prime_subgroup": [
+    "5299619240641551281634865583518297030282874472190772894086521144482721001553",
+    "16950150798460657717958625567821834550301663161624707787222815936182638968203"
+  ]
+}

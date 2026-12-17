@@ -8,7 +8,9 @@ The Agent Identity Registry System (AIRS) gives an agent or robot an enduring id
 
 For the people who use those agents, that means fewer places where their activities can be linked. For a service, a document that stays with its owner is one less document an intruder can steal.
 
-**Source preview** &middot; [Run R6 in Python or JavaScript](#try-the-source-preview) &middot; [See how private reputation works](#how-private-reputation-works) &middot; [Read the companion draft](https://github.com/1id-com/draft-drake-agent-identity-privacy)
+> **Alpha.** Reference code for all fifteen recipes is built and tested, in Python and JavaScript (R9 and R10 in Python only). It has not yet been independently reviewed, and its proving parameters are for development only. [Status and details](#status).
+
+[Status](#status) &middot; [See how private reputation works](#how-private-reputation-works) &middot; [Read the companion draft](https://github.com/1id-com/draft-drake-agent-identity-privacy)
 
 ## Application directory
 
@@ -50,6 +52,8 @@ Start with the decision your service needs to make. If you only need to know whe
 
 ## Recipe guide
 
+Each recipe can start from one of two levels of proof. **Level A** shows that the agent knows a secret registered on a list that the service trusts. **Level B** also shows that the identity's hardware key signed the challenge, so a copied secret is useless without the device; it costs much more to prove. Level B is built for R1.
+
 ### R1
 
 **Nickname.** Recognise the same agent at your service for an agreed period. A different service gets a different nickname.
@@ -72,7 +76,7 @@ Start with the decision your service needs to make. If you only need to know whe
 
 ### R6
 
-**Rotating Tags.** Let authorised observers recognise a robot while its broadcast tag changes periodically. [Run the example](#try-the-source-preview).
+**Rotating Tags.** Let authorised observers recognise a robot while its broadcast tag changes periodically.
 
 ### R7
 
@@ -84,11 +88,11 @@ Start with the decision your service needs to make. If you only need to know whe
 
 ### R9
 
-**Hidden Qualification.** Check that a current credential from an accepted issuer satisfies a requirement, such as sufficient insurance for a delivery.
+**Hidden Qualification.** Check that a current credential from an accepted issuer satisfies a requirement, such as sufficient insurance for a delivery. Python only, using the AnonCreds library.
 
 ### R10
 
-**Same Subject.** Check that credentials refer to the same certified subject as the agent's entry without disclosing a common subject identifier.
+**Same Subject.** Check that credentials from different issuers belong to the same holder, and were issued to a listed agent, without disclosing a common subject identifier. Python only, using the AnonCreds library.
 
 ### R11
 
@@ -110,20 +114,40 @@ Start with the decision your service needs to make. If you only need to know whe
 
 **Private Delegation.** Check that each link in a delegation chain permits the requested action while keeping unrelated grants private.
 
+## How private reputation works
+
+R8 shows the whole idea in one story: two shops, a robot that misbehaves at the first, and no identity shared anywhere. The demonstration program of the reference code runs this story for real on one computer, with real proofs (Groth16 over BN254; about 30 seconds and 3 proofs in all), and prints what every party received.
+
+1. A Registrar's *List Publisher* keeps a public list of eligible agents. The list holds no names and no identifiers: each entry is only a *commitment*, a scrambled value made from a secret that the robot keeps on its own machine and never sends anywhere. A robot joins by sending the Publisher that commitment. A *Mark Publisher* keeps a second public list, of marks.
+2. Robot 1 visits shop A. It sends a fresh *ticket* and a proof that some entry on the list stands behind the ticket and that the marks of that entry add up to less than 3. Shop A lets it in and keeps the ticket. It does not learn who the robot is.
+3. Robot 1 later commits payment fraud at shop A. Shop A signs a *mark* against the ticket it holds (weight 3, reason "payment-fraud") and gives it to the Mark Publisher, which adds it to the public marks list. The Mark Publisher knows a ticket number, not a robot.
+4. Robot 1 visits shop B. It reads the public marks list and sees which marks are its own: they add up to 3, the weight at which shop B refuses. So it cannot make the proof. Shop B receives nothing and refuses, and never hears of robot 1, shop A or the mark.
+5. Robot 2 has no marks. It visits both shops and is let in at both. The two shops compare everything they received: the scope, challenge, ticket and proof all differ, and they share only public values.
+
+At the end shop A holds one ticket for each visit, shop B holds one ticket (from robot 2), the List Publisher has seen no visit, no shop and no mark, and the Mark Publisher has seen one signed mark against a ticket number and no agent identifier. Appendix A of the [companion draft](https://github.com/1id-com/draft-drake-agent-identity-privacy) follows the same exchange.
+
+## Status
+
+- **What exists.** Libraries for R1 to R8 and R11 to R15 in Python and in JavaScript, and for R9 and R10 in Python. A List Publisher and a Mark Publisher, in Python. Level B (R1 with a hardware key) for ECDSA P-256 and RSA-2048 keys.
+- **How it is tested.** More than sixty automated gates. Both languages run the same JSON test vectors, 690 cases for R1 to R8 and 326 for Level B, including presentations that must be refused, and give the same verdict on every case. 31 of the gates are themselves tested: a separate tool plants defects in a copy of the code, and a gate is accepted only if it fails on every planted defect (more than 1,500 so far, every one caught). A real laptop TPM key has signed a Level B challenge, and the proofs that both libraries made from that signature were accepted by both verifiers.
+- **Cost.** A Level A proof takes a few seconds. A Level B proof takes about 12 seconds for an RSA-2048 key, and about 4 minutes and 10 GB of memory for a P-256 key.
+- **Before you rely on it.** The proving parameters come from a single local setup contribution, not a public ceremony, so they are for development only. The cryptography has not been independently reviewed. R5 and Level B are marked experimental. For now, use it to study and trial the recipes, not to protect anything real.
+- **Not yet done.** Publishing the code in this repository, packages on npm and PyPI, testing in browsers, a public parameter ceremony and an independent review.
+
 ## Building a Relying Party
 
 Choose the publishers and issuers you trust. Publish your scope, the oldest signed list root you accept and the minimum number of entries you require on a membership list. Give the agent a fresh, single-use challenge bound to the session and operation.
 
 Decide what to keep **before** you implement logging. For a one-time offer, the service needs to remember that a ticket was spent. For a returning customer, it may need a local nickname. Check what your access logs, error reports and analytics retain as well.
 
-The planned Python and JavaScript/TypeScript releases will share test vectors and ship together. Each recipe will have its own entry point. Services can embed the verifier for the decisions they make. Agents generate proofs locally. The List Publisher and Mark Publisher can run independently and publish signed snapshots for local verification.
+The Python and JavaScript libraries are tested against each other and give the same verdict on every case; R9 and R10 are Python only. Each recipe has its own module and entry point, and a service embeds only the verifier for the decisions it makes. Agents generate proofs locally. The List Publisher and Mark Publisher run independently and publish signed snapshots for local verification. The verifier call shown in Section 6.2 of the companion draft runs as printed, and the tests check that a replayed request, another audience, an expired root and a changed root are each refused.
 
 ## Companion document
 
 [Privacy Recipes for the Agent Identity Registry System: Zero-Knowledge Techniques for Relying Parties](https://github.com/1id-com/draft-drake-agent-identity-privacy)
 
-Section 5 walks through the recipes. Section 6 describes the reference implementations. Appendix A follows a complete exchange, Appendix B gives the proof requirements and Appendix C explains what each application can keep private.
+Section 5 walks through the recipes. Section 6 describes the reference implementations. Appendix A follows a complete exchange, Appendix B states what each proof shows, Appendix C is the application directory above and Appendix D points to starting recipes by the attribute that needs protecting.
 
 ## License
 
-Apache-2.0 for this source preview. See [LICENSE](LICENSE).
+Apache-2.0. Third-party components keep their own licences. The LICENSE file and a licence report for the third-party components arrive with the first code release.

@@ -1,0 +1,14 @@
+# Phase A pins (exact). py_ecc: pure-Python BN254 pairing used ONLY behind engines/ (DECISIONS F2, F13).
+# cryptography: Ed25519 / ECDSA / HMAC reference for the signed-root and RFC 9421 code paths.
+py_ecc==8.0.0
+cryptography==51.0.1
+# oneid: the 1id identity SDK (Apache-2.0; its only requirement is cryptography>=41.0). A DEVELOPMENT dependency: gate C6.9 runs the real SDK code
+# (credentials, signing purpose guard, software-key signing) to test the 1id identity signer adapter (DECISIONS F58). The wheel sha256 is
+# 927bad0260b195de0ed5027e912c84f6b3803b847517b7cb1967bb2c01e7ab3e and DEPENDENCIES.lock.json records the published release files.
+# The library itself imports it only inside functions, in one module (checked by gate C6.9).
+oneid==4.0.0
+# anoncreds: the Hyperledger AnonCreds implementation (Apache-2.0; its wheel bundles the Rust library libanoncreds and has no Python requirement). It is the LINKED library of R9 and R10
+# (DECISIONS F57): the recipes use it only behind one interface of our own, in one module (checked by gates C7.1 and C7.2), and keep the upstream behaviour as a permanent oracle.
+# The wheel (anoncreds-0.2.3-py3-none-manylinux2014_x86_64.whl: any Python 3 on Linux x86-64, the native library is inside it) has the sha256
+# 5fe3172d37a88640a0af65e16a1f6da74f9dbac9d962e77b288dcacbb1c10cfc and DEPENDENCIES.lock.json records the published release files.
+anoncreds==0.2.3

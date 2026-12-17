@@ -1,0 +1,1593 @@
+{
+ "description": "R3 One Participation per Hardware Unit: R1's circuit with a campaign scope, and a verifier that records each accepted nickname once. The verifier world is the list of 100 test members of the R1 vectors.",
+ "function_vectors": [],
+ "parameters_directory": "r1-scoped-nickname-presentation",
+ "presentation_vectors": {
+  "sequences": [
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "presentation is a string",
+      "presentation": "a string"
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "presentation is a list holding the presentation",
+      "presentation": [
+       {
+        "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+        "format": "airs-zkpr-presentation-v1",
+        "list": "airs-test-list",
+        "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+        "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+        "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+        "recipe": "one-participation-per-hardware-unit",
+        "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+       }
+      ]
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "presentation is null",
+      "presentation": null
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_not_an_object"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "presentation is a number",
+      "presentation": 7
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_wrong_recipe"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "recipe member names another recipe",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "scoped-nickname-presentation",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_wrong_recipe"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "recipe member removed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "member format removed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "member list removed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "member list_root removed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "member scope removed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "member challenge removed",
+      "presentation": {
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "member nickname removed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_missing"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "member proof removed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "an extra member is added",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring",
+       "tracking_value": "abc"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "format text changed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v2",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list is a number",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": 5,
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list name contains a space",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs test list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof is a number",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": 5,
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list_root in upper case",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29A8112E397BA9FEC6E29429555D4B66421FFA2036DE6A9F1845B82BEEC0A584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list_root without the 0x prefix",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list_root too short",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82bee",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list_root equal to the field prime",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list_root is a number",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": 5,
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "challenge in upper case",
+      "presentation": {
+       "challenge": "0x004A7D7CFD77CEAAD27943C00BFBD986AD93AB9E7C3E177FAFB25435DA6A12AF",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "challenge without the 0x prefix",
+      "presentation": {
+       "challenge": "004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "challenge too short",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "challenge equal to the field prime",
+      "presentation": {
+       "challenge": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "challenge is a number",
+      "presentation": {
+       "challenge": 5,
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "nickname in upper case",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303C39077A7A3208DC85AC09A766355C1208AE09C323C211ED860E280507A802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "nickname without the 0x prefix",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "nickname too short",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e2805",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "nickname equal to the field prime",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "presentation_field_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "nickname is a number",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": 5,
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "expected_challenge_invalid"
+      },
+      "expected_challenge": "0x1234",
+      "name": "expected challenge is malformed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "expected_challenge_invalid"
+      },
+      "expected_challenge": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "name": "expected challenge is zero",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "challenge_mismatch"
+      },
+      "expected_challenge": "0x006147a1133e828835fe73ca347cb5aa5ec900cd154e761f60024441fca3567d",
+      "name": "expected challenge is another valid value",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "challenge_mismatch"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the presentation's challenge was replaced by another valid value",
+      "presentation": {
+       "challenge": "0x006147a1133e828835fe73ca347cb5aa5ec900cd154e761f60024441fca3567d",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_not_trusted"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the verifier trusts no roots",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      },
+      "roots_override": {
+       "signed_root_records": []
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "roots_not_verified"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the verifier passes unverified records as roots",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      },
+      "roots_override": {
+       "records_passed_without_verification": true
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_not_trusted"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list name differs from every trusted root",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list-other",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_not_trusted"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "list_root differs from every trusted root",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a585",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_too_old"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the signed root is one second older than the maximum age",
+      "options_override": {
+       "now_unix_seconds": 1800086401
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_too_old"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "maximum root age 0 and one second has passed",
+      "options_override": {
+       "maximum_root_age_in_seconds": 0,
+       "now_unix_seconds": 1800000001
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_issued_in_the_future"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the signed root is issued 301 seconds in the future",
+      "options_override": {
+       "now_unix_seconds": 1799999699
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "list_too_small"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the list has 100 members and the minimum is 101",
+      "options_override": {
+       "minimum_list_size": 101
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "root_depth_mismatch"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the signed root declares a tree of another depth",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      },
+      "roots_override": {
+       "signed_root_records": [
+        {
+         "entry_count": 100,
+         "format": "airs-zkpr-signed-root-v1",
+         "issued_at": 1800000000,
+         "list_name": "airs-test-list",
+         "list_version": 1,
+         "publisher_public_key": "d05aa10032696963b3673b1e3e5c6956a906ae63237e9f68a0d183eb099831d0",
+         "root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+         "signature": "8f130ee537fcbfa595924719d5c54791e46e98f7afecb92f52a55eb738511376c07a7cfeefcdbe0743725607aa7ccb5c2f6ccd2bd4c6659db988110b8790c006",
+         "tree_depth": 16
+        }
+       ]
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof text is not base64",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "!!!not base64!!!",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof text has a line break inside",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0\nMTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof text lacks its padding",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof text is empty",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof text decodes to something that is not JSON",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "bm90IGpzb24=",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof text decodes to a JSON list",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "WzEsMiwzXQ==",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof protocol changed to plonk",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJwbG9uayIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof curve changed",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibHMxMjM4MSJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof has an extra member",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCIsImV4dHJhIjoieCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof coordinate with a leading zero",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjAxNjM1MDc3Mzc0NTM1ODQxMDIxODE2MjAzNTM1NzMzMTg3ODI1Njc0OTMyNDc0OTc0MjMwNTQyMjM3NTcxNjMyNDE2NDk4Mzc1MTkyNiIsIjE0NTY5NDMyNTE3MDY3ODg1OTA1Njg3ODcxNzM2NTM2NDIzNjEwMzAwNjcxOTE3MTA1MTQ0MDQ2NDI3MjAxOTgwMTcwMzY2NjMxMTMwIiwiMSJdLCJwaV9iIjpbWyIxMjQ3NjI2NDQxMzgxNTI0NDYyNDIxNzY2ODI1MDExMzY4NzUwNzE3NTk2MjI4NDk5MzU3ODA5NzMyNDY1MjYxODc0MDM3MjkzODM1MSIsIjk1NzY4NTgwNjI5OTA2NTYwMjkwMDUzNzQ4NDYwMzU5MzU0MzA2NTA2MDEwMjE3ODA0Njg2ODk2ODg1MTQ4NzE2NjI3NDY3MzkyMjAiXSxbIjcwNDEzMTMyMjk2MDg1NzQ3NTY1MTMxNTI4Mjk3MTU5OTYwNTEzMDU5MTI4Nzg1NTAwMDg0NDgwMDYxODA0MjMwOTYwNzk0NDE3ODUiLCI4ODE1NzQ4MzI2ODUxMzkzODUwMzgwNjQ3ODAwMjQyNzMxOTY2MzMzNTU3NDIxOTA2NDU0MDc2MjAzOTgwOTU1NDMyNTEwMzkxOTE0Il0sWyIxIiwiMCJdXSwicGlfYyI6WyIxNzUxMzc3ODEzMzAzNzg2OTc5NDY2MTI0MDM0MjE1ODAyMjYwNjg5OTAxNzE0NjQyODQwNTI1NDQzNDE5MjAxMzQwMTAxOTk0NTg5MSIsIjEyMDg3NzY4MTc2OTgxNzk0OTgwODQxMzEwMTIyMTY1NDk3NDg1NDI1NjA0ODI2OTk1NjE2NjI3MjU3Nzg2MTkyOTk2MjcxNjI3NzYiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof coordinate is a number",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbMTYzNTA3NzM3NDUzNTg0MTAyMTgxNjIwMzUzNTczMzE4NzgyNTY3NDkzMjQ3NDk3NDIzMDU0MjIzNzU3MTYzMjQxNjQ5ODM3NTE5MjYsIjE0NTY5NDMyNTE3MDY3ODg1OTA1Njg3ODcxNzM2NTM2NDIzNjEwMzAwNjcxOTE3MTA1MTQ0MDQ2NDI3MjAxOTgwMTcwMzY2NjMxMTMwIiwiMSJdLCJwaV9iIjpbWyIxMjQ3NjI2NDQxMzgxNTI0NDYyNDIxNzY2ODI1MDExMzY4NzUwNzE3NTk2MjI4NDk5MzU3ODA5NzMyNDY1MjYxODc0MDM3MjkzODM1MSIsIjk1NzY4NTgwNjI5OTA2NTYwMjkwMDUzNzQ4NDYwMzU5MzU0MzA2NTA2MDEwMjE3ODA0Njg2ODk2ODg1MTQ4NzE2NjI3NDY3MzkyMjAiXSxbIjcwNDEzMTMyMjk2MDg1NzQ3NTY1MTMxNTI4Mjk3MTU5OTYwNTEzMDU5MTI4Nzg1NTAwMDg0NDgwMDYxODA0MjMwOTYwNzk0NDE3ODUiLCI4ODE1NzQ4MzI2ODUxMzkzODUwMzgwNjQ3ODAwMjQyNzMxOTY2MzMzNTU3NDIxOTA2NDU0MDc2MjAzOTgwOTU1NDMyNTEwMzkxOTE0Il0sWyIxIiwiMCJdXSwicGlfYyI6WyIxNzUxMzc3ODEzMzAzNzg2OTc5NDY2MTI0MDM0MjE1ODAyMjYwNjg5OTAxNzE0NjQyODQwNTI1NDQzNDE5MjAxMzQwMTAxOTk0NTg5MSIsIjEyMDg3NzY4MTc2OTgxNzk0OTgwODQxMzEwMTIyMTY1NDk3NDg1NDI1NjA0ODI2OTk1NjE2NjI3MjU3Nzg2MTkyOTk2MjcxNjI3NzYiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof coordinate is not below the base field prime",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjM4MjM5MDE2NjE3MTk3Njg1NDQwNDA4NDQxMTAyNTg5MTUzMzQ1NDQ1NjM1OTA3MDQwMTI5MDg1MDY0NzU0MjE4ODEwMjA5OTYwNTA5IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof pi_a is not in affine form",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIyIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof pi_b lacks a pair",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXV0sInBpX2MiOlsiMTc1MTM3NzgxMzMwMzc4Njk3OTQ2NjEyNDAzNDIxNTgwMjI2MDY4OTkwMTcxNDY0Mjg0MDUyNTQ0MzQxOTIwMTM0MDEwMTk5NDU4OTEiLCIxMjA4Nzc2ODE3Njk4MTc5NDk4MDg0MTMxMDEyMjE2NTQ5NzQ4NTQyNTYwNDgyNjk5NTYxNjYyNzI1Nzc4NjE5Mjk5NjI3MTYyNzc2IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof text longer than the maximum length",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwYWRkaW5nIjogIkFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEifQ==",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_malformed"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof JSON begins with a byte order mark",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "77u/eyJwaV9hIjogWyIxNjM1MDc3Mzc0NTM1ODQxMDIxODE2MjAzNTM1NzMzMTg3ODI1Njc0OTMyNDc0OTc0MjMwNTQyMjM3NTcxNjMyNDE2NDk4Mzc1MTkyNiIsICIxNDU2OTQzMjUxNzA2Nzg4NTkwNTY4Nzg3MTczNjUzNjQyMzYxMDMwMDY3MTkxNzEwNTE0NDA0NjQyNzIwMTk4MDE3MDM2NjYzMTEzMCIsICIxIl0sICJwaV9iIjogW1siMTI0NzYyNjQ0MTM4MTUyNDQ2MjQyMTc2NjgyNTAxMTM2ODc1MDcxNzU5NjIyODQ5OTM1NzgwOTczMjQ2NTI2MTg3NDAzNzI5MzgzNTEiLCAiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLCBbIjcwNDEzMTMyMjk2MDg1NzQ3NTY1MTMxNTI4Mjk3MTU5OTYwNTEzMDU5MTI4Nzg1NTAwMDg0NDgwMDYxODA0MjMwOTYwNzk0NDE3ODUiLCAiODgxNTc0ODMyNjg1MTM5Mzg1MDM4MDY0NzgwMDI0MjczMTk2NjMzMzU1NzQyMTkwNjQ1NDA3NjIwMzk4MDk1NTQzMjUxMDM5MTkxNCJdLCBbIjEiLCAiMCJdXSwgInBpX2MiOiBbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwgIjEyMDg3NzY4MTc2OTgxNzk0OTgwODQxMzEwMTIyMTY1NDk3NDg1NDI1NjA0ODI2OTk1NjE2NjI3MjU3Nzg2MTkyOTk2MjcxNjI3NzYiLCAiMSJdLCAicHJvdG9jb2wiOiAiZ3JvdGgxNiIsICJjdXJ2ZSI6ICJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof pi_a x coordinate moved off the curve",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI3IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "proof pi_c replaced by a copy of pi_a",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "a valid proof made for another challenge",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjYzNDcyNDc2MzAwNDcxODYzNzUyMjg5MjkwODcwNjYzNTc0NDE1Nzg2NTAxMDAxMjM2MDY5MTE1NDMwMzMxNjMzMzUwOTEyNjYwMTgiLCIxMzkyMDEzOTkwMzk4NDIwMTIyMjE3MjQ5MTQyNDg5OTgxMzY1NjQ2MTc1MDc1MDQ5MDQxNzI0Mzk3NjU0Mjc2OTA3MjM2MzI4MjU4OSIsIjEiXSwicGlfYiI6W1siMTg4NTU4NjY4NTczNDUxMDIzNDQ4OTUzNjQ3OTIzNTM5OTE2NTI3Nzc1MTczMzA3MTIxNDk0NjYyNTcyNzMwMzIwMzIxMzQxNTYwNSIsIjQ5MDcwNjY4MTY1MTc3NDU1MzkzMTgzMzYxNDMyODcxNDM2Mzk1NjEzODM3Mjc4OTI3MDg2MTg0MzcwNDkzOTU4NDYxMjIxMzA4MTQiXSxbIjE0MjY0NjM2NjIzNzM1NTk5OTg0OTkyNjUzODc4MzQxMDU5Njk5MjUyNTIzNTM1NTc0NzE0MTgxMDIyMjUxNDg1NTMyNTM1MzA5MzQxIiwiMjA3ODQ4NDE0NTE3Nzg5NjE3NTAzMDc2ODc1NDU1NTUyNjc2NjMzOTgyNDc4NDg1NjY2ODM1MzYxMDI1ODU4ODUxMjc1ODk2NjA4MTIiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjc1NjAyMzExNzA2NzUxMTI3MTE2MzcwOTQ1MTYwMjQ0MjUxMTc3ODg5MTIwOTMyNjEwNTIwMzIxNDQ4NDM0NTA3OTQzNTA3MDUyNDUiLCIxODY0NzQwODE5MzA3NTIyMDYwMDg4NjY0MTY0NDY5NTU4MDMzOTk2MTA0NjExMDEzODAxNjg4Mzg5ODY2NTM1NTcxMTA2MjEyNjI4OSIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "proof_invalid"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "nickname replaced by another valid value",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x08429fc01cadc2c97159f072ba0e8dca1492c947fc4fa712a3b8fa05b9574590",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "scope_mismatch"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the verifier's campaign differs from the campaign of the presentation",
+      "options_override": {
+       "campaign_identifier": "campaign-2026-autumn"
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "nickname_period_invalid"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the campaign identifier contains a bar",
+      "options_override": {
+       "campaign_identifier": "spring|2026"
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "scope_mismatch"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the verifier's own origin differs",
+      "options_override": {
+       "relying_party_origin": "https://other-shop.example"
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "relying_party_origin_invalid"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "the verifier's origin is not an origin",
+      "options_override": {
+       "relying_party_origin": "shop.example/path"
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "control: the unchanged presentation",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "challenge_already_used"
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "replay of the control: control: the unchanged presentation",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     }
+    ],
+    "name": "every refused case, then the control accepted, then the control again (a replay)"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "boundary: the signed root is exactly as old as the maximum age",
+      "options_override": {
+       "now_unix_seconds": 1800086400
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     }
+    ],
+    "name": "alone: boundary: the signed root is exactly as old as the maximum age"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "boundary: the signed root is issued exactly 300 seconds in the future",
+      "options_override": {
+       "now_unix_seconds": 1799999700
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     }
+    ],
+    "name": "alone: boundary: the signed root is issued exactly 300 seconds in the future"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "boundary: the list has 100 members and the minimum is 100",
+      "options_override": {
+       "minimum_list_size": 100
+      },
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     }
+    ],
+    "name": "alone: boundary: the list has 100 members and the minimum is 100"
+   },
+   {
+    "cases": [
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+      "name": "unit A takes part in the campaign",
+      "presentation": {
+       "challenge": "0x004a7d7cfd77ceaad27943c00bfbd986ad93ab9e7c3e177fafb25435da6a12af",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjE2MzUwNzczNzQ1MzU4NDEwMjE4MTYyMDM1MzU3MzMxODc4MjU2NzQ5MzI0NzQ5NzQyMzA1NDIyMzc1NzE2MzI0MTY0OTgzNzUxOTI2IiwiMTQ1Njk0MzI1MTcwNjc4ODU5MDU2ODc4NzE3MzY1MzY0MjM2MTAzMDA2NzE5MTcxMDUxNDQwNDY0MjcyMDE5ODAxNzAzNjY2MzExMzAiLCIxIl0sInBpX2IiOltbIjEyNDc2MjY0NDEzODE1MjQ0NjI0MjE3NjY4MjUwMTEzNjg3NTA3MTc1OTYyMjg0OTkzNTc4MDk3MzI0NjUyNjE4NzQwMzcyOTM4MzUxIiwiOTU3Njg1ODA2Mjk5MDY1NjAyOTAwNTM3NDg0NjAzNTkzNTQzMDY1MDYwMTAyMTc4MDQ2ODY4OTY4ODUxNDg3MTY2Mjc0NjczOTIyMCJdLFsiNzA0MTMxMzIyOTYwODU3NDc1NjUxMzE1MjgyOTcxNTk5NjA1MTMwNTkxMjg3ODU1MDAwODQ0ODAwNjE4MDQyMzA5NjA3OTQ0MTc4NSIsIjg4MTU3NDgzMjY4NTEzOTM4NTAzODA2NDc4MDAyNDI3MzE5NjYzMzM1NTc0MjE5MDY0NTQwNzYyMDM5ODA5NTU0MzI1MTAzOTE5MTQiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjE3NTEzNzc4MTMzMDM3ODY5Nzk0NjYxMjQwMzQyMTU4MDIyNjA2ODk5MDE3MTQ2NDI4NDA1MjU0NDM0MTkyMDEzNDAxMDE5OTQ1ODkxIiwiMTIwODc3NjgxNzY5ODE3OTQ5ODA4NDEzMTAxMjIxNjU0OTc0ODU0MjU2MDQ4MjY5OTU2MTY2MjcyNTc3ODYxOTI5OTYyNzE2Mjc3NiIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": false,
+       "nickname": null,
+       "reason_for_rejection": "participation_already_recorded"
+      },
+      "expected_challenge": "0x006147a1133e828835fe73ca347cb5aa5ec900cd154e761f60024441fca3567d",
+      "name": "unit A tries again in the same campaign with a fresh challenge and a fresh proof",
+      "presentation": {
+       "challenge": "0x006147a1133e828835fe73ca347cb5aa5ec900cd154e761f60024441fca3567d",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x303c39077a7a3208dc85ac09a766355c1208ae09c323c211ed860e280507a802",
+       "proof": "eyJwaV9hIjpbIjYzNDcyNDc2MzAwNDcxODYzNzUyMjg5MjkwODcwNjYzNTc0NDE1Nzg2NTAxMDAxMjM2MDY5MTE1NDMwMzMxNjMzMzUwOTEyNjYwMTgiLCIxMzkyMDEzOTkwMzk4NDIwMTIyMjE3MjQ5MTQyNDg5OTgxMzY1NjQ2MTc1MDc1MDQ5MDQxNzI0Mzk3NjU0Mjc2OTA3MjM2MzI4MjU4OSIsIjEiXSwicGlfYiI6W1siMTg4NTU4NjY4NTczNDUxMDIzNDQ4OTUzNjQ3OTIzNTM5OTE2NTI3Nzc1MTczMzA3MTIxNDk0NjYyNTcyNzMwMzIwMzIxMzQxNTYwNSIsIjQ5MDcwNjY4MTY1MTc3NDU1MzkzMTgzMzYxNDMyODcxNDM2Mzk1NjEzODM3Mjc4OTI3MDg2MTg0MzcwNDkzOTU4NDYxMjIxMzA4MTQiXSxbIjE0MjY0NjM2NjIzNzM1NTk5OTg0OTkyNjUzODc4MzQxMDU5Njk5MjUyNTIzNTM1NTc0NzE0MTgxMDIyMjUxNDg1NTMyNTM1MzA5MzQxIiwiMjA3ODQ4NDE0NTE3Nzg5NjE3NTAzMDc2ODc1NDU1NTUyNjc2NjMzOTgyNDc4NDg1NjY2ODM1MzYxMDI1ODU4ODUxMjc1ODk2NjA4MTIiXSxbIjEiLCIwIl1dLCJwaV9jIjpbIjc1NjAyMzExNzA2NzUxMTI3MTE2MzcwOTQ1MTYwMjQ0MjUxMTc3ODg5MTIwOTMyNjEwNTIwMzIxNDQ4NDM0NTA3OTQzNTA3MDUyNDUiLCIxODY0NzQwODE5MzA3NTIyMDYwMDg4NjY0MTY0NDY5NTU4MDMzOTk2MTA0NjExMDEzODAxNjg4Mzg5ODY2NTM1NTcxMTA2MjEyNjI4OSIsIjEiXSwicHJvdG9jb2wiOiJncm90aDE2IiwiY3VydmUiOiJibjEyOCJ9",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x08429fc01cadc2c97159f072ba0e8dca1492c947fc4fa712a3b8fa05b9574590",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x001fc015cd444f3d0844aaa110a384aabb37a5be6d80ac61d01527ae9bd61849",
+      "name": "unit B takes part in the same campaign",
+      "presentation": {
+       "challenge": "0x001fc015cd444f3d0844aaa110a384aabb37a5be6d80ac61d01527ae9bd61849",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x08429fc01cadc2c97159f072ba0e8dca1492c947fc4fa712a3b8fa05b9574590",
+       "proof": "eyJwaV9hIjpbIjE1OTA3MzY4NzY0Njk3NTczNTk4NTUyMzI4OTU4Mzg1ODI5ODEyOTcwODQ2MzAzMTA1MTQyOTUzNTc5NTA0MjM3ODE4NTI0MzYwNjIzIiwiMTU3MDk4MDM4MzE4Mzg4MjIzNTc0OTIxMTc5MzkxMTQ1OTMzMzA5MDMxODA3MTcwNzE0MjQ2MjU2NDQ3ODQ1MTQzODExNDM2Njk5NDMiLCIxIl0sInBpX2IiOltbIjQ5NTQzNjUwMjAyNTk5OTM0OTgxNjA1MTU1MDA0NTI0OTQ1NDM3NjQ3MDA4MDI3NDY5NzQ2NDc2NDQ0Njk5NDkyNDA5MTc2ODUyMTIiLCIxMjg2MDc2NDIyMTM1MTk2NTEzODM1MTQzODg0MTg3MTM2NTEyMjY1NjY3ODc1NzE2MTU4MDA0NjM4Njk0Njk4NzA4MDUxMDE5NjIwMiJdLFsiMTkzMTE0MzU5ODcyOTk2ODUzOTU4OTczMjc3MjM1NDU0ODkyMDY5OTY4NDMxMzQ5NjkwMDAxNzgzNzQwNjY0NzcxNjY5MzgxMzQzNCIsIjE0MTk1MTQ3MjQ1NzgyMDY1NTkzNzc3MjU2MzU4MzMxMDYwNzc3MDk4MDYxMjUzMzc1MzQ1MzY3MDE4NTM5MDkyMTQ0NDQ4NzU3MzM3Il0sWyIxIiwiMCJdXSwicGlfYyI6WyIxNTU0MjE3NzcyODMzODk1OTE1MTUwNjUyNTMxODAzODk3OTgwNjM0MDgyMDQ1MjU3NzUwNjU1NDU4NTUwMzIwMzMzNDY0MjIzMDM3OCIsIjE2MzM5OTQ3MDM2ODUyNjkzNTY0MzczMjExNDgwNjIxOTU1NjgzNDk4ODY1NDg3MjQzMTY2NjIxMTU4MTE0MDM4NDUxNTA1NzExNjg0IiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0=",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-spring"
+      }
+     },
+     {
+      "expected": {
+       "is_valid": true,
+       "nickname": "0x29cbbeb53ffd7d8b6aff9e4d01ee646940d8252a55602c0649373983eed63a9d",
+       "reason_for_rejection": null
+      },
+      "expected_challenge": "0x00b2dcee9dcd5f22af3010216399dc309889b9d2fc16c82c56d3fa138961a0e5",
+      "name": "unit A takes part in ANOTHER campaign (another scope, so another nickname)",
+      "options_override": {
+       "campaign_identifier": "campaign-2026-autumn"
+      },
+      "presentation": {
+       "challenge": "0x00b2dcee9dcd5f22af3010216399dc309889b9d2fc16c82c56d3fa138961a0e5",
+       "format": "airs-zkpr-presentation-v1",
+       "list": "airs-test-list",
+       "list_root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+       "nickname": "0x29cbbeb53ffd7d8b6aff9e4d01ee646940d8252a55602c0649373983eed63a9d",
+       "proof": "eyJwaV9hIjpbIjkyODk1NTc4Njc1NjM3Nzc3ODA5OTQ4ODg3OTEzMDA1NzUyNjY4ODUzMTE4NjEzMzE5NDQ2MDA2NDczODA2NTY2MDA1MTY5NTA5MTkiLCIzOTMxMDA2NzQ2NjE0NjYzMTUyMTA4OTQwMTUxMzk2NTk4NTEyMjYyNDM3ODU3NDgzMjI1OTU1NTI3MzI2NTU2MzQyNTY0MTExOTE0IiwiMSJdLCJwaV9iIjpbWyIxOTg5MDkxNTA3MDEyODYxMjMyMjU2MDIzOTQzMjc1Mjk2MjM3OTY0MjkwNTIwNjExNDkyNDg2NDEwMzIxMzUxODgwNDgzNDE3OTUzNiIsIjE4NjcwOTcwMTY4OTkzNDcyNDEyNzQzODExMjI0Mjg3MDE0NzMwMzE0MDYyOTEzOTk2Mzk5NTc1NTc4ODE0OTE4NDEzMjE0MzgwOTg1Il0sWyIyMDk0NjYwMzE2NDM2MDI1MDI2ODE3NzQxMDUwMTQ0NzMwNTI2NjM4NTM4ODM3MTI4MjA2MDU4Nzg1Nzc4NDQ2MDI0MjY2MDc1MTk0IiwiMzg2NDIwODk3NDQ4NzgyNjU3NDQ4Njk2ODMzMDMzMTM1Nzg5NzEwMTA4MDk2NjA4MjE4NDU1Mzk3ODg0ODgyMTQwMDA4ODM1Mzc3NiJdLFsiMSIsIjAiXV0sInBpX2MiOlsiNTk3MDE1NTE5NzUxMjc2NTU4MjYxMzQ5ODYxMjkxMzc1MTU1MjgxMDU5NTQ4NjgzMTk3MTk5OTg4NTMyNjkyNTU0MzI3OTg0MTk5MiIsIjY5MzM2NTQ3MjI1NDU0NjYyOTczMzc0MjMxOTMxMDA1NTMyOTg3MTYzMTU4MDc5NjQxMzU3NDkxMzM5OTgxNTIzNjM3MDUyOTc3NTgiLCIxIl0sInByb3RvY29sIjoiZ3JvdGgxNiIsImN1cnZlIjoiYm4xMjgifQ==",
+       "recipe": "one-participation-per-hardware-unit",
+       "scope": "airs-ticket-v1|https://shop.example|campaign-2026-autumn"
+      }
+     }
+    ],
+    "name": "one participation per unit and campaign"
+   }
+  ],
+  "verifier_world": {
+   "note": "The verifier of these vectors: the list of 100 members of R1's vectors; a campaign scope instead of a period; a participation registry that records each accepted nickname once.",
+   "options": {
+    "campaign_identifier": "campaign-2026-spring",
+    "maximum_root_age_in_seconds": 86400,
+    "minimum_list_size": 100,
+    "now_unix_seconds": 1800000100,
+    "relying_party_origin": "https://shop.example"
+   },
+   "signed_root_records": [
+    {
+     "entry_count": 100,
+     "format": "airs-zkpr-signed-root-v1",
+     "issued_at": 1800000000,
+     "list_name": "airs-test-list",
+     "list_version": 1,
+     "publisher_public_key": "d05aa10032696963b3673b1e3e5c6956a906ae63237e9f68a0d183eb099831d0",
+     "root": "0x29a8112e397ba9fec6e29429555d4b66421ffa2036de6a9f1845b82beec0a584",
+     "signature": "b6f2b6da7836b7d388895a7a301c48e34a3ee07323f3e6d376343087af6f75bc6df944a4ad191b5aa5907f7aa62ab81b615597f0930f0f00c07331777253ce02",
+     "tree_depth": 20
+    }
+   ],
+   "trusted_publisher_public_keys_hexadecimal": [
+    "d05aa10032696963b3673b1e3e5c6956a906ae63237e9f68a0d183eb099831d0"
+   ]
+  },
+  "verify_function": "verify_one_participation_presentation"
+ },
+ "recipe_directory": "r3-one-participation-per-hardware-unit",
+ "recipe_name": "one-participation-per-hardware-unit",
+ "test_data_warning": "TEST DATA ONLY: every secret and every key in this file is derived from a public seed text and can be recomputed by anyone; never use them for anything real. The proofs were made once with the bundled DEVELOPMENT-ONLY proving keys (not the result of a real ceremony).",
+ "vector_file_format": "airs-zkpr-test-vectors-v1",
+ "verification_key_sha256_hexadecimal": "92566dee80fdce81fa4f36f384e34d453f4e653a8753238d16b0454d76ecd5d1"
+}

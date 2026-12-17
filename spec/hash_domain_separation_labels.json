@@ -1,0 +1,25 @@
+{
+  "specification_name": "hash_domain_separation_labels",
+  "specification_version": 1,
+  "meaning": "Every use of the hash H has its own fixed label as the FIRST input, so that a value made for one purpose cannot be taken for another (draft Appendix B, 'What Each Proof States'). A label is the big-endian integer of its ASCII text; every text is at most 31 octets so the number is below the field size. Labels are only ever ADDED to this file; an existing label is never changed.",
+  "label_encoding": "label_value = int.from_bytes(label_text.encode('ascii'), 'big'), label_text of 1..31 octets",
+  "labels": [
+    {"name": "list_entry", "label_text": "airs-zkpr-v1/list-entry", "used_in": "entry = H(label, Ax, Ay) where (Ax, Ay) = P(secret) (R1, R2, R3, R8)"},
+    {"name": "tree_node", "label_text": "airs-zkpr-v1/tree-node", "used_in": "internal node of every Merkle tree = H(label, left, right)"},
+    {"name": "scoped_nickname", "label_text": "airs-zkpr-v1/nickname", "used_in": "nickname = H(label, scope, secret) (R1, R2, R3)"},
+    {"name": "interaction_ticket", "label_text": "airs-zkpr-v1/ticket", "used_in": "ticket = H(label, scope, secret, challenge) (R8), and the same use for each mark: H(label, scope_m, secret, challenge_m)"},
+    {"name": "mark_leaf", "label_text": "airs-zkpr-v1/mark-leaf", "used_in": "leaf of the marks tree = H(label, scope_m, challenge_m, ticket_m, issuer_m, weight_m) (R8); a padding mark has all five fields 0"},
+    {"name": "rate_epoch", "label_text": "airs-zkpr-v1/rate-epoch", "used_in": "e = H(label, scope, period): the public number that names one scope and one period of a speed limit (R4); made OUTSIDE the circuit by the agent and by the verifier"},
+    {"name": "rate_x", "label_text": "airs-zkpr-v1/rate-x", "used_in": "x = H(label, challenge, request): the point of the tripwire line, worked out by the verifier from its own fresh challenge and the request, never by the agent (R4); made OUTSIDE the circuit"},
+    {"name": "rate_entry", "label_text": "airs-zkpr-v1/rate-entry", "used_in": "entry = H(label, commitment, limit) where commitment = H(label list_entry, Ax, Ay) is the enrollment commitment: the leaf of a speed limit list, one list for each limit (R4)"},
+    {"name": "rate_key", "label_text": "airs-zkpr-v1/rate-key", "used_in": "k = H(label, secret, e): the key of one agent for one scope and one period (R4); revealed only when a ticket is used twice"},
+    {"name": "rate_slope", "label_text": "airs-zkpr-v1/rate-slope", "used_in": "a1 = H(label, k, n): the slope of the line of ticket number n, a separate one for each ticket (R4)"},
+    {"name": "rate_ticket", "label_text": "airs-zkpr-v1/rate-ticket", "used_in": "ticket = H(label, a1): the ticket number that the relying party keeps and refuses to see twice (R4)"},
+    {"name": "sealed_entry", "label_text": "airs-zkpr-v1/sealed-entry", "used_in": "entry = H(label, commitment, v) where commitment = H(label list_entry, Ax, Ay) is the enrollment commitment and v is the canonical identifier as a number: the leaf of a sealed-identifier list, made by the publisher (R5)"},
+    {"name": "seal_key", "label_text": "airs-zkpr-v1/seal-key", "used_in": "k = H(label, Sx, Sy) where S = r * pk is the Diffie-Hellman point of a box made for the Disclosure Agent's public key pk (R5)"},
+    {"name": "seal_stream", "label_text": "airs-zkpr-v1/seal-stream", "used_in": "mask = H(label, k): the number that is added to the identifier number to make the box (R5)"},
+    {"name": "hardware_entry", "label_text": "airs-zkpr-v1/hardware-entry", "used_in": "leaf = H(label, entry, key_hash) where entry is the leaf that the recipe would otherwise have and key_hash the hash of the hardware key that AIRS authenticated: the leaf of a Level B list, made by the publisher (Level B, R1)"},
+    {"name": "hardware_key", "label_text": "airs-zkpr-v1/hardware-key", "used_in": "key_hash = H(label, the 6 limbs of x, the 6 limbs of y) of an ECDSA P-256 public key (Level B)"},
+    {"name": "hardware_key_rsa", "label_text": "airs-zkpr-v1/hardware-key-rsa", "used_in": "key_hash = H(label, H(label, limbs 0 to 14 of the modulus), limb 15, limb 16) of an RSA-2048 public key, 17 limbs of 121 bits (Level B)"}
+  ]
+}
