@@ -26,7 +26,7 @@ export const MAXIMUM_DENOMINATION = 65535;
 export const MAXIMUM_AMOUNT = 2 ** 31 - 1;
 export const DEFAULT_PERIOD_TEXT_MAXIMUM_OCTETS = 40;
 
-// What `util.inspect` (and so `console.log`) shows of an object is decided by this symbol (no import is needed: it is a registered symbol). An object that holds a secret in a PUBLIC property would
+// What `util.inspect` (and so what Node prints to its console) shows of an object is decided by this symbol (no import is needed: it is a registered symbol). An object that holds a secret in a PUBLIC property would
 // have all of it printed: the pending request and the pending piece did (serials, prefixes and signatures of the tokens that a spend hands over, serials and prefixes of the tokens that a grant
 // blinds), while the Python classes showed only `PendingRequest(piece_count=N)`. Found by the rows of gate C7.5 that show the pending objects to the scan for secrets.
 const INSPECT_CUSTOM = Symbol.for("nodejs.util.inspect.custom");

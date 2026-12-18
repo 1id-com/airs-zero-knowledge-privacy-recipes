@@ -15,7 +15,7 @@ because a scan does not forget a line that a person would not think of:
 Every mutation is the replacement of ONE whole source line (the line must appear once in the file; where it does not, the line before it is taken along). A scan makes many equivalent mutants (a change that
 no caller can see); they SURVIVE the gate, and a person then reads each survivor: it is either an equivalent mutant (documented in the definitions module and removed) or a hole of the gate (a row is
 added). The check in which the gate must fail is NOT typed for a scanned mutation: the first run MEASURES it (the module is generated with check 1 everywhere, and a run that is caught in another check
-prints that check), and `tools/scratch_apply_measured_checks_to_generated_definitions.py` writes the measured number into the module. That is weaker than a typed expectation (it cannot show that the author
+prints that check), and `tools/apply_the_check_numbers_that_a_calibration_run_measured_to_a_generated_definitions_module_of_the_mutation_meta_test.py` writes the measured number into the module. That is weaker than a typed expectation (it cannot show that the author
 understood the code); the docstring of each generated module says so.
 
 Usage:  python tools/generate_operator_mutations_of_python_recipe_files_for_the_mutation_meta_test.py --count FILE...      (how many candidates, by operator)
@@ -201,7 +201,7 @@ def make_the_candidates_of_one_file(path: Path) -> List[CandidateMutation]:
 def write_a_definitions_module(output_relative_path: str, module_docstring: str, targets: List[Tuple[str, str, str]], default_check_number: int = 1) -> int:
   """Writes a definitions module with one `plant(...)` for each candidate of each target file. `targets`: (prefix of the names, file relative to the project root, name of the constant that holds the file).
   The last argument of each `plant` is the number of the check in which the gate must fail: `default_check_number` here, and what the first run measured after
-  `tools/scratch_apply_measured_checks_to_generated_definitions.py`. Returns the number of definitions."""
+  `tools/apply_the_check_numbers_that_a_calibration_run_measured_to_a_generated_definitions_module_of_the_mutation_meta_test.py`. Returns the number of definitions."""
   lines: List[str] = ['"""' + module_docstring.replace('"""', "'''") + '"""', "from __future__ import annotations", "", "from typing import List", "",
                       "from mutation_definitions_support_for_the_phase_7_gates import Mutation, plant_a_defect_that_the_gate_must_catch_in_the_named_checks as plant", ""]
   for prefix, relative_path, constant_name in targets:

@@ -4,7 +4,7 @@ tools/mutation_checks_of_the_phase_2_gates.py).
 THESE DEFINITIONS WERE GENERATED, NOT WRITTEN: tools/generate_operator_mutations_of_python_recipe_files_for_the_mutation_meta_test.py scanned the two files for the operators of mutation testing
 (comparisons moved by one step or turned over, `and` / `or` exchanged, a `not` dropped, a number in a comparison made one larger, the reason code of a refusal changed, a `raise` replaced by `pass`, a state
 update replaced by `pass`, a returned truth value turned over). The check in which the gate must fail was not typed from a reading of the code: the first run MEASURED it (the module was generated with
-check 1 everywhere), and `tools/scratch_apply_measured_checks_to_generated_definitions.py` wrote the measured numbers in. That is weaker than a typed expectation (it cannot show that the author understood
+check 1 everywhere), and `tools/apply_the_check_numbers_that_a_calibration_run_measured_to_a_generated_definitions_module_of_the_mutation_meta_test.py` wrote the measured numbers in. That is weaker than a typed expectation (it cannot show that the author understood
 the code), and it is the reason why every survivor was read by a person: a survivor is either an equivalent mutant (named in the list below, with the reason) or a hole of the gate (a row was added).
 
 The checks of gate C7.1: 1 the linked library is named and sits behind one interface; 2 the honest cases (real AnonCreds, real R1 and R2 presentations) and the formulas; 3 the honest wallet's refusals;
