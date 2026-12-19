@@ -19,7 +19,13 @@ What it does:
      and refuses the whole release (exit 3) with nothing written;
   4. unless --dry-run, copies each file atomically (temporary name then rename), removes the stale owned files and writes the ledger.
 
-Exit codes: 0 success (or a clean dry run), 2 configuration or usage error, 3 conflicts, 4 secret found, 5 a parameter file that differs from its record (or an unreadable record).
+Substitution: the manifest member files_published_under_their_own_name_from_a_different_source_file maps a published path to ANOTHER file of this tree, and the bytes of that other file are
+published under the path (the file of the same name in this tree is then never read, copied or hashed). Such a substitution is refused (exit 2) without a list in
+strings_that_a_substituted_source_file_must_not_contain, and every substituted source file is searched for those strings (exit 6 on any hit, nothing written, and the report names the file
+and the number of the string, not the text found).
+
+Exit codes: 0 success (or a clean dry run), 2 configuration or usage error, 3 conflicts, 4 secret found, 5 a parameter file that differs from its record (or an unreadable record),
+6 a substituted source file that contains one of the strings that the manifest forbids in it.
 
 Usage: python tools/release_to_github_directory.py [--dry-run] [--source-root DIR] [--destination DIR] [--manifest FILE] [--ledger FILE]
 """
@@ -45,6 +51,7 @@ EXIT_CODE_CONFIGURATION_OR_USAGE_ERROR = 2
 EXIT_CODE_CONFLICTS_WITH_THE_DESTINATION = 3
 EXIT_CODE_SECRET_FOUND_IN_A_SELECTED_FILE = 4
 EXIT_CODE_PARAMETER_FILE_DIFFERS_FROM_ITS_RECORD = 5
+EXIT_CODE_SUBSTITUTED_FILE_CONTAINS_A_FORBIDDEN_STRING = 6
 
 # The secret patterns are assembled from pieces so that this file and the gate that tests it do not contain a complete match themselves.
 SECRET_RULES: List[Tuple[str, Pattern[bytes]]] = [
@@ -113,23 +120,71 @@ def select_source_files_named_by_manifest(source_root: Path, include_patterns: L
   return sorted(set(selected_relative_paths))
 
 
-def refuse_unsafe_selected_files(source_root: Path, relative_paths: List[str]) -> None:
+def find_the_source_file_of_a_release_path(source_root: Path, relative_path: str, substitute_source_paths: Optional[Dict[str, str]]) -> Path:
+  """The file whose bytes are published under `relative_path`: the file of that name in the master tree, unless the manifest names a different source file for it
+  (`files_published_under_their_own_name_from_a_different_source_file`: the file of that name in this tree is then never read, copied or hashed)."""
+  if substitute_source_paths and relative_path in substitute_source_paths:
+    return source_root / substitute_source_paths[relative_path]
+  return source_root / relative_path
+
+
+def refuse_unsafe_selected_files(source_root: Path, relative_paths: List[str], substitute_source_paths: Optional[Dict[str, str]] = None) -> None:
   for relative_path in relative_paths:
     if relative_path == ".git" or relative_path.startswith(".git/") or "/.git/" in relative_path:
       raise ReleaseConfigurationError(f"refusing: the manifest selects a path inside a .git directory: {relative_path}")
-    file_path = source_root / relative_path
+    file_path = find_the_source_file_of_a_release_path(source_root, relative_path, substitute_source_paths)
+    description_of_the_file = relative_path if file_path == source_root / relative_path else f"{relative_path} (its source file {file_path.relative_to(source_root).as_posix()})"
     if file_path.is_symlink():
-      raise ReleaseConfigurationError(f"refusing: {relative_path} is a symbolic link")
+      raise ReleaseConfigurationError(f"refusing: {description_of_the_file} is a symbolic link")
     if not file_path.is_file():
-      raise ReleaseConfigurationError(f"refusing: {relative_path} is not a regular file")
+      raise ReleaseConfigurationError(f"refusing: {description_of_the_file} is not a regular file")
     if file_path.stat().st_size > MAXIMUM_FILE_SIZE_BYTES:
-      raise ReleaseConfigurationError(f"refusing: {relative_path} is larger than {MAXIMUM_FILE_SIZE_BYTES} bytes")
+      raise ReleaseConfigurationError(f"refusing: {description_of_the_file} is larger than {MAXIMUM_FILE_SIZE_BYTES} bytes")
 
 
-def find_secrets_in_selected_files(source_root: Path, relative_paths: List[str]) -> List[Tuple[str, str]]:
+def read_and_check_the_substitution_entries_of_the_manifest(
+    manifest: Dict[str, object], exclude_patterns: List[str], human_owned_paths: List[str]) -> Tuple[Dict[str, str], List[str]]:
+  """Returns (substitute_source_paths, strings_that_a_substituted_source_file_must_not_contain). A configuration error for any entry that is not a plain relative path inside the tree,
+  that maps a path to itself, that is excluded or owned by the human, or for a list of forbidden strings that holds an empty or non-text member."""
+  raw_substitutions = manifest.get("files_published_under_their_own_name_from_a_different_source_file", {})
+  forbidden_strings = manifest.get("strings_that_a_substituted_source_file_must_not_contain", [])
+  if not isinstance(raw_substitutions, dict) or not isinstance(forbidden_strings, list):
+    raise ReleaseConfigurationError("the substitution entries of the manifest have the wrong shape (an object and a list are expected)")
+  if any((not isinstance(text, str)) or text == "" for text in forbidden_strings):
+    raise ReleaseConfigurationError("strings_that_a_substituted_source_file_must_not_contain must hold only non-empty text")
+  exclude_expressions = [convert_glob_pattern_to_regular_expression(pattern) for pattern in exclude_patterns]
+  substitute_source_paths: Dict[str, str] = {}
+  for published_path, source_path in raw_substitutions.items():
+    for path_text in (published_path, source_path):
+      path_parts = str(path_text).split("/")
+      if not isinstance(path_text, str) or path_text == "" or path_text.startswith("/") or "\\" in path_text or any(part in ("", ".", "..") for part in path_parts):
+        raise ReleaseConfigurationError(f"a substitution entry names a path that is not a plain relative path inside the tree: {path_text!r}")
+    if published_path == source_path:
+      raise ReleaseConfigurationError(f"a substitution entry maps {published_path} to itself")
+    if published_path in human_owned_paths or any(expression.match(published_path) for expression in exclude_expressions):
+      raise ReleaseConfigurationError(f"a substitution entry publishes {published_path}, which the manifest excludes or leaves to the human")
+    substitute_source_paths[published_path] = source_path
+  if substitute_source_paths and not forbidden_strings:
+    raise ReleaseConfigurationError("the manifest substitutes source files but lists no strings that they must not contain; that check is what makes the substitution safe, so it is required")
+  return substitute_source_paths, [str(text) for text in forbidden_strings]
+
+
+def find_forbidden_strings_in_substituted_source_files(
+    source_root: Path, substitute_source_paths: Dict[str, str], forbidden_strings: List[str]) -> List[Tuple[str, str, int]]:
+  """One (published_path, source_path, number_of_the_forbidden_string_counting_from_1) for every forbidden string that a substituted source file contains (case-sensitive)."""
+  findings: List[Tuple[str, str, int]] = []
+  for published_path, source_path in sorted(substitute_source_paths.items()):
+    text_of_the_source_file = (source_root / source_path).read_bytes().decode("utf-8", errors="replace")
+    for index, forbidden_string in enumerate(forbidden_strings, start=1):
+      if forbidden_string in text_of_the_source_file:
+        findings.append((published_path, source_path, index))
+  return findings
+
+
+def find_secrets_in_selected_files(source_root: Path, relative_paths: List[str], substitute_source_paths: Optional[Dict[str, str]] = None) -> List[Tuple[str, str]]:
   findings: List[Tuple[str, str]] = []
   for relative_path in relative_paths:
-    file_bytes = (source_root / relative_path).read_bytes()
+    file_bytes = find_the_source_file_of_a_release_path(source_root, relative_path, substitute_source_paths).read_bytes()
     for rule_name, expression in SECRET_RULES:
       if expression.search(file_bytes):
         findings.append((relative_path, rule_name))
@@ -181,7 +236,7 @@ def write_ledger(ledger_path: Path, destination: Path, owned_file_hashes: Dict[s
 
 def plan_the_release(
     source_root: Path, destination: Path, selected_relative_paths: List[str], human_owned_paths: List[str],
-    ledger: Dict[str, str]) -> Tuple[List[Tuple[str, str]], List[str]]:
+    ledger: Dict[str, str], substitute_source_paths: Optional[Dict[str, str]] = None) -> Tuple[List[Tuple[str, str]], List[str]]:
   """Returns (actions, conflicts); an action is (kind, relative_path) with kind in ADD SAME UPDATE REMOVE SKIP-HUMAN KEEP-EDITED FORGET."""
   actions: List[Tuple[str, str]] = []
   conflicts: List[str] = []
@@ -206,7 +261,7 @@ def plan_the_release(
       conflicts.append(f"{relative_path}: the destination path is a directory")
       continue
     destination_hash = compute_sha256_hex_of_file(destination_path)
-    if destination_hash == compute_sha256_hex_of_file(source_root / relative_path):
+    if destination_hash == compute_sha256_hex_of_file(find_the_source_file_of_a_release_path(source_root, relative_path, substitute_source_paths)):
       actions.append(("SAME", relative_path))
     elif relative_path in ledger and ledger[relative_path] == destination_hash:
       actions.append(("UPDATE", relative_path))
@@ -261,20 +316,31 @@ def run_the_release(
       raise ReleaseConfigurationError("the destination and the source tree must be separate directories (neither may contain the other)")
     if not (destination / ".git").exists():
       print(f"WARNING: {destination} has no .git entry; continuing because nothing here depends on it")
+    substitute_source_paths, forbidden_strings_of_the_substituted_files = read_and_check_the_substitution_entries_of_the_manifest(manifest, exclude_patterns, human_owned_paths)
     selected_relative_paths = select_source_files_named_by_manifest(source_root, include_patterns, exclude_patterns)
+    # A substituted path is always published, and from its other source file: the file of that name in this tree (if the include patterns also match it) is never read.
+    selected_relative_paths = sorted(set(selected_relative_paths) | set(substitute_source_paths))
     if not selected_relative_paths:
       raise ReleaseConfigurationError("the manifest selects no files; an empty release is refused")
-    refuse_unsafe_selected_files(source_root, selected_relative_paths)
+    refuse_unsafe_selected_files(source_root, selected_relative_paths, substitute_source_paths)
   except (ReleaseConfigurationError, KeyError, ValueError, OSError) as configuration_problem:
     print(f"CONFIGURATION ERROR: {configuration_problem}")
     return EXIT_CODE_CONFIGURATION_OR_USAGE_ERROR
 
-  secret_findings = find_secrets_in_selected_files(source_root, selected_relative_paths)
+  secret_findings = find_secrets_in_selected_files(source_root, selected_relative_paths, substitute_source_paths)
   if secret_findings:
     for relative_path, rule_name in secret_findings:
       print(f"SECRET REFUSED: {relative_path} matches rule {rule_name} (the matched text is deliberately not printed)")
     print(f"RELEASE REFUSED: {len(secret_findings)} secret finding(s); nothing was copied")
     return EXIT_CODE_SECRET_FOUND_IN_A_SELECTED_FILE
+
+  forbidden_string_findings = find_forbidden_strings_in_substituted_source_files(source_root, substitute_source_paths, forbidden_strings_of_the_substituted_files)
+  if forbidden_string_findings:
+    for published_path, source_path, forbidden_string_number in forbidden_string_findings:
+      print(f"FORBIDDEN TEXT REFUSED: {published_path} (its source file {source_path}) contains the string number {forbidden_string_number} of "
+            f"strings_that_a_substituted_source_file_must_not_contain (the text found is deliberately not printed)")
+    print(f"RELEASE REFUSED: {len(forbidden_string_findings)} forbidden string finding(s) in a substituted file; nothing was copied")
+    return EXIT_CODE_SUBSTITUTED_FILE_CONTAINS_A_FORBIDDEN_STRING
 
   parameter_file_problems = list_the_parameter_files_that_differ_from_their_records(source_root, selected_relative_paths)
   if parameter_file_problems:
@@ -284,7 +350,7 @@ def run_the_release(
     return EXIT_CODE_PARAMETER_FILE_DIFFERS_FROM_ITS_RECORD
 
   ledger = load_ledger(ledger_path, destination)
-  actions, conflicts = plan_the_release(source_root, destination, selected_relative_paths, human_owned_paths, ledger)
+  actions, conflicts = plan_the_release(source_root, destination, selected_relative_paths, human_owned_paths, ledger, substitute_source_paths)
   if conflicts:
     for conflict in conflicts:
       print(f"CONFLICT: {conflict}")
@@ -307,7 +373,7 @@ def run_the_release(
   for kind, relative_path in actions:
     destination_path = destination / relative_path
     if kind in ("ADD", "UPDATE"):
-      copy_file_atomically_preserving_the_executable_bit(source_root / relative_path, destination_path)
+      copy_file_atomically_preserving_the_executable_bit(find_the_source_file_of_a_release_path(source_root, relative_path, substitute_source_paths), destination_path)
       owned_file_hashes[relative_path] = compute_sha256_hex_of_file(destination_path)
     elif kind == "SAME":
       owned_file_hashes[relative_path] = compute_sha256_hex_of_file(destination_path)

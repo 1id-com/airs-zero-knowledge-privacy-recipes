@@ -6,7 +6,7 @@
 #     (the gates that cannot run without them are skipped in a plain checkout, and are shown as skipped, never as passed); the browser test (the library of this repository running
 #     in a headless browser); and the two package builds of phase 8, each installed into an empty environment.
 #   - does not run: the slow gates. They make real proofs of Level B and of R8 and need proving keys of up to 1.26 GB and powers-of-tau downloads (see parameters/*/PROVENANCE.md).
-#     Their recorded results are in the evidence of the working tree that this repository was released from.
+#     Run them yourself with `make test-full`.
 #   - the job `gates-that-need-the-fetched-keys` is RED until the maintainer has uploaded the proving files as assets of the release named in the fetch tool (v0.1.0): it is the check
 #     that the published assets are the files that parameters/*/parameter_files_record.json names, byte for byte. A red job there is the true state of an unpublished release.
 #

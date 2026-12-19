@@ -208,8 +208,8 @@
       "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
     },
     "gate_h0_6_release_copy.py": {
-      "needs_files": ["release/release_manifest.json"],
-      "why_files_are_needed": "its check 12 runs the release tool on the real manifest, which is a file of the working tree and not part of the release"
+      "needs_files": ["release/release_manifest.json", "release/public_files/Makefile"],
+      "why_files_are_needed": "its check 12 runs the release tool on the real manifest, which is a file of the working tree and not part of the release (check 15 also reads release/public_files/Makefile, the same kind of file)"
     },
     "gate_c2_4_api_surface_and_the_code_block_of_section_6_2_of_the_draft.py": {
       "needs_files": ["parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey"],

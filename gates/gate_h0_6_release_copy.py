@@ -28,6 +28,14 @@ Checks (all GATED):
      the proving key is not copied; the verification key changed -> exit 5 (also in a dry run), the file is named, nothing written, no ledger, no file content in the report; the EXCLUDED
      proving key changed -> exit 5; the proving key absent from the tree -> exit 0; a record that is not JSON, or has no installed_files_sha256 member -> exit 5.
 
+14. DECISIONS F74 (added 2026-12-19): the manifest member files_published_under_their_own_name_from_a_different_source_file publishes the bytes of another file of the tree under a path: in temporary
+    trees, the substitute arrives under the path, the file of that name is never published (its text is nowhere in the destination, a change of it changes nothing, a change of the substitute is an UPDATE), the
+    ledger holds the hash of the published bytes, a second release is all SAME, and the control without the entries publishes the file of that name; a forbidden string in the substitute -> exit 6 (either string),
+    nothing written; no list of forbidden strings, an absent or symbolic-link substitute, a path that leaves the tree, a path mapped to itself, a human-owned path, an empty forbidden string -> exit 2.
+15. DECISIONS F74, the real files: release/public_files/Makefile and the Makefile of the master tree agree in every shared target (prerequisites and recipe lines) and variable and differ only by the six master-only
+    targets and three master-only variables named in this gate, the comparison is first tried on six planted damages (each must be found), the manifest no longer lists the master Makefile, the targets that the
+    workflow and the gates need exist in the published Makefile, and no published README, other Markdown or workflow tells a reader to run one of the master-only targets.
+
 Artifact: evidence/phase_h0_6_release_copy.json
 Approximate runtime: about 30 seconds (check 12 hashes the real proving keys, 1.5 GB in all).
 """
@@ -181,6 +189,215 @@ def run_the_cases_of_check_13_parameter_files_against_their_records():
   return exit_codes_by_description
 
 
+PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE = "PRIVATE-TEXT-THAT-MUST-NEVER-BE-PUBLISHED"
+PUBLIC_TEXT_OF_THE_SUBSTITUTE_FILE_IN_THE_TEMPORARY_TREE = "public text of the substitute file\n"
+SUBSTITUTION_ENTRIES_OF_THE_TEMPORARY_MANIFEST = {
+  "files_published_under_their_own_name_from_a_different_source_file": {"Makefile": "release/public_files/Makefile"},
+  "strings_that_a_substituted_source_file_must_not_contain": [PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE, "../../"],
+}
+
+
+def run_the_cases_of_check_14_substituted_source_files():
+  """DECISIONS F74: the manifest can publish the bytes of another file of the master tree under a path (the Makefile). Returns the exit code of every case by its description.
+  Each case runs in a temporary tree whose Makefile holds a private marker and whose release/public_files/Makefile holds the public text."""
+  exit_codes_by_description = {}
+
+  def run_one_case(description, change_the_manifest, change_the_tree, expected_exit_code, text_that_the_report_must_hold=""):
+    with tempfile.TemporaryDirectory() as temporary_name:
+      temporary_root = Path(temporary_name)
+      source_root = temporary_root / "source"
+      destination = temporary_root / "destination"
+      source_root.mkdir()
+      destination.mkdir()
+      manifest_path = make_source_tree(source_root)
+      make_destination(destination)
+      write_file(source_root / "Makefile", f"# {PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE}\n")
+      write_file(source_root / "release" / "public_files" / "Makefile", PUBLIC_TEXT_OF_THE_SUBSTITUTE_FILE_IN_THE_TEMPORARY_TREE)
+      manifest = dict(MANIFEST_FOR_TEMPORARY_TREES, include=MANIFEST_FOR_TEMPORARY_TREES["include"] + ["Makefile"],
+                      **json.loads(json.dumps(SUBSTITUTION_ENTRIES_OF_THE_TEMPORARY_MANIFEST)))  # a copy: the cases below change the nested entries
+      change_the_manifest(manifest)
+      manifest_path.write_text(json.dumps(manifest))
+      change_the_tree(source_root)
+      ledger_path = temporary_root / "ledger.json"
+      snapshot_before = snapshot_directory(destination)
+      exit_code, output = run_tool(source_root, destination, manifest_path, ledger_path)
+      print(f"      {description}: exit {exit_code}")
+      require(exit_code == expected_exit_code, f"{description}: expected exit {expected_exit_code}, got {exit_code}: {output[-500:]}")
+      require(text_that_the_report_must_hold in output, f"{description}: the report does not hold {text_that_the_report_must_hold!r}: {output[-500:]}")
+      if expected_exit_code == 0:
+        require((destination / "Makefile").read_text() == PUBLIC_TEXT_OF_THE_SUBSTITUTE_FILE_IN_THE_TEMPORARY_TREE, f"{description}: the published Makefile is not the substitute file")
+        everything_published = b"".join(path.read_bytes() for path in destination.rglob("*") if path.is_file() and ".git" not in path.parts)
+        require(PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE.encode() not in everything_published, f"{description}: the private text reached the destination")
+        require(not (destination / "release").exists(), f"{description}: the folder of the substitute file was published under its own name")
+        ledger_hashes = json.loads(ledger_path.read_text())["files"]
+        require(ledger_hashes.get("Makefile") == hashlib.sha256(PUBLIC_TEXT_OF_THE_SUBSTITUTE_FILE_IN_THE_TEMPORARY_TREE.encode()).hexdigest(), f"{description}: the ledger does not hold the hash of the published file")
+        exit_code_again, output_again = run_tool(source_root, destination, manifest_path, ledger_path)
+        require(exit_code_again == 0 and "SAME=" in output_again and "UPDATE" not in output_again and "ADD" not in output_again, f"{description}: a second release changed something: {output_again[-300:]}")
+        write_file(source_root / "Makefile", "# another private text\n")
+        exit_code_private, output_private = run_tool(source_root, destination, manifest_path, ledger_path)
+        require(exit_code_private == 0 and "UPDATE" not in output_private, f"{description}: a change of the private file changed the release: {output_private[-300:]}")
+        write_file(source_root / "release" / "public_files" / "Makefile", "changed public text\n")
+        exit_code_public, output_public = run_tool(source_root, destination, manifest_path, ledger_path)
+        require(exit_code_public == 0 and "UPDATE      Makefile" in output_public and (destination / "Makefile").read_text() == "changed public text\n",
+                f"{description}: a change of the substitute file was not published: {output_public[-300:]}")
+      else:
+        require(snapshot_directory(destination) == snapshot_before and not ledger_path.exists(), f"{description}: something was written although the release was refused")
+        require(PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE not in output, f"{description}: the report holds the private text")
+      exit_codes_by_description[description] = exit_code
+
+  def do_nothing(_unused):
+    return None
+
+  def without_the_substitution(manifest):
+    for member_name in SUBSTITUTION_ENTRIES_OF_THE_TEMPORARY_MANIFEST:
+      manifest.pop(member_name)
+
+  run_one_case("the substitute file is published under the name, and the private file is never published", do_nothing, do_nothing, 0, "ADD         Makefile")
+  # control: without the substitution entries the same tree publishes the file of that name, which is what the entries change
+  with tempfile.TemporaryDirectory() as temporary_name:
+    temporary_root = Path(temporary_name)
+    source_root = temporary_root / "source"
+    destination = temporary_root / "destination"
+    source_root.mkdir()
+    destination.mkdir()
+    manifest_path = make_source_tree(source_root)
+    make_destination(destination)
+    write_file(source_root / "Makefile", f"# {PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE}\n")
+    manifest_path.write_text(json.dumps(dict(MANIFEST_FOR_TEMPORARY_TREES, include=MANIFEST_FOR_TEMPORARY_TREES["include"] + ["Makefile"])))
+    exit_code, output = run_tool(source_root, destination, manifest_path, temporary_root / "ledger.json")
+    print(f"      control, no substitution entries: exit {exit_code}")
+    require(exit_code == 0 and PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE in (destination / "Makefile").read_text(), "control: without the entries the file of that name must be published")
+    exit_codes_by_description["control without the substitution entries"] = exit_code
+  run_one_case("the substitute file holds a forbidden string", do_nothing,
+               lambda source_root: write_file(source_root / "release" / "public_files" / "Makefile", f"# see {PRIVATE_TEXT_OF_THE_SUBSTITUTED_FILE_IN_THE_TEMPORARY_TREE}\n"), 6, "FORBIDDEN TEXT REFUSED: Makefile")
+  run_one_case("the substitute file holds the second forbidden string", do_nothing,
+               lambda source_root: write_file(source_root / "release" / "public_files" / "Makefile", "# ../../elsewhere\n"), 6, "string number 2")
+  run_one_case("a substitution without a list of forbidden strings", lambda manifest: manifest.pop("strings_that_a_substituted_source_file_must_not_contain"), do_nothing, 2, "lists no strings")
+  run_one_case("the substitute file is absent", do_nothing, lambda source_root: (source_root / "release" / "public_files" / "Makefile").unlink(), 2, "is not a regular file")
+  run_one_case("the substitute file is a symbolic link", do_nothing,
+               lambda source_root: ((source_root / "release" / "public_files" / "Makefile").unlink(), os.symlink("/etc/hostname", source_root / "release" / "public_files" / "Makefile")), 2, "is a symbolic link")
+  run_one_case("a source path that leaves the tree", lambda manifest: manifest["files_published_under_their_own_name_from_a_different_source_file"].update({"Makefile": "../outside"}), do_nothing, 2, "not a plain relative path")
+  run_one_case("a path mapped to itself", lambda manifest: manifest["files_published_under_their_own_name_from_a_different_source_file"].update({"Makefile": "Makefile"}), do_nothing, 2, "to itself")
+  run_one_case("a substitution of the path that the human owns", lambda manifest: manifest["files_published_under_their_own_name_from_a_different_source_file"].update({"README.md": "Makefile"}), do_nothing, 2,
+               "excludes or leaves to the human")
+  run_one_case("an empty forbidden string", lambda manifest: manifest.update({"strings_that_a_substituted_source_file_must_not_contain": [""]}), do_nothing, 2, "non-empty text")
+  return exit_codes_by_description
+
+
+# The targets and variables of the Makefile of the master tree that the published Makefile does not have, and that the published READMEs and the workflow must therefore never name.
+TARGETS_ONLY_THE_MASTER_MAKEFILE_HAS = frozenset({
+  "contract-status", "contract-status-check", "release-dry-run", "release", "overwrite-release-readme-with-master-readme", "preview-overwrite-of-release-readme-with-master-readme"})
+VARIABLES_ONLY_THE_MASTER_MAKEFILE_HAS = frozenset({"RELEASE_DIRECTORY", "MASTER_README_FILE_IN_THIS_TREE", "README_FILE_IN_RELEASE_DIRECTORY"})
+TARGET_THAT_BOTH_MAKEFILES_HAVE_WITH_THEIR_OWN_TEXT = "help"
+
+
+def read_the_rules_and_the_variables_of_a_makefile(makefile_text):
+  """Returns ({target: (prerequisites_text, [recipe lines])}, {variable name: value text}). Recipe lines are the lines that begin with a tab, up to the next line that does not."""
+  rules = {}
+  variables = {}
+  current_targets = []
+  for line in makefile_text.split("\n"):
+    if line.startswith("\t"):
+      for target in current_targets:
+        rules[target][1].append(line)
+      continue
+    if line.strip() == "":
+      continue
+    current_targets = []
+    variable_match = re.match(r"^([A-Za-z_][A-Za-z_0-9]*)\s*(?::=|\?=|=)\s*(.*)$", line)
+    if variable_match:
+      variables[variable_match.group(1)] = variable_match.group(2)
+      continue
+    rule_match = re.match(r"^([^\s#:=][^:=]*?)\s*:(?!=)\s*(.*)$", line)
+    if rule_match and not rule_match.group(1).startswith("."):
+      current_targets = rule_match.group(1).split()
+      for target in current_targets:
+        rules[target] = (rule_match.group(2), [])
+  return rules, variables
+
+
+def list_the_problems_of_a_published_makefile_against_the_master_makefile(published_text, master_text):
+  """Every target and variable that the two Makefiles share must be the same (prerequisites and recipe lines, value of the variable); the master has exactly the targets and the variables above in
+  addition; the published one has nothing of its own except the text of `help`. Descriptions name targets and variables, never file content other than that."""
+  problems = []
+  published_rules, published_variables = read_the_rules_and_the_variables_of_a_makefile(published_text)
+  master_rules, master_variables = read_the_rules_and_the_variables_of_a_makefile(master_text)
+  for target, (prerequisites, recipe_lines) in sorted(published_rules.items()):
+    if target not in master_rules:
+      problems.append(f"the published Makefile has the target {target}, which the master Makefile does not have")
+    elif target != TARGET_THAT_BOTH_MAKEFILES_HAVE_WITH_THEIR_OWN_TEXT and (prerequisites, recipe_lines) != master_rules[target]:
+      problems.append(f"the target {target} differs between the published and the master Makefile (prerequisites or recipe)")
+  missing_from_the_published = set(master_rules) - set(published_rules)
+  if missing_from_the_published != set(TARGETS_ONLY_THE_MASTER_MAKEFILE_HAS):
+    problems.append(f"the master targets that the published Makefile lacks are {sorted(missing_from_the_published)}, not the expected {sorted(TARGETS_ONLY_THE_MASTER_MAKEFILE_HAS)}")
+  for name, value in sorted(published_variables.items()):
+    if name not in master_variables:
+      problems.append(f"the published Makefile has the variable {name}, which the master Makefile does not have")
+    elif value != master_variables[name]:
+      problems.append(f"the variable {name} differs between the published and the master Makefile")
+  missing_variables = set(master_variables) - set(published_variables)
+  if missing_variables != set(VARIABLES_ONLY_THE_MASTER_MAKEFILE_HAS):
+    problems.append(f"the master variables that the published Makefile lacks are {sorted(missing_variables)}, not the expected {sorted(VARIABLES_ONLY_THE_MASTER_MAKEFILE_HAS)}")
+  return problems
+
+
+EXPRESSION_THAT_FINDS_A_NAMED_TARGET_OF_THE_MASTER_MAKEFILE_ONLY = re.compile(
+  r"\bmake\s+(?:[A-Za-z_0-9]+=\S+\s+)*(" + "|".join(re.escape(name) for name in sorted(TARGETS_ONLY_THE_MASTER_MAKEFILE_HAS)) + r")(?![A-Za-z0-9-])")
+
+
+def list_the_files_that_name_a_target_that_the_published_makefile_lacks():
+  """The published README files, the other Markdown of the published directories and the workflow must not tell a reader to run a target that only the master Makefile has."""
+  expression = EXPRESSION_THAT_FINDS_A_NAMED_TARGET_OF_THE_MASTER_MAKEFILE_ONLY
+  paths = [PROJECT_ROOT / "github-README.md"]
+  for directory_name in ("recipes", "docs", "parameters", "spec", "circuits", "prototypes", "vectors", "python", "javascript"):
+    paths.extend(sorted((PROJECT_ROOT / directory_name).rglob("*.md")))
+  paths.extend(sorted((PROJECT_ROOT / ".github").rglob("*.yml")))
+  problems = []
+  for path in paths:
+    if "node_modules" in path.parts:
+      continue
+    found = expression.search(path.read_text(encoding="utf-8", errors="replace"))
+    if found:
+      problems.append(f"{path.relative_to(PROJECT_ROOT).as_posix()} tells the reader to run `make {found.group(1)}`, which the published Makefile does not have")
+  return problems
+
+
+def run_the_cases_of_check_15_the_published_makefile_of_the_real_tree():
+  """DECISIONS F74: the real published Makefile (release/public_files/Makefile) against the real master Makefile; the comparison itself is tried on planted damage first."""
+  master_text = (PROJECT_ROOT / "Makefile").read_text(encoding="utf-8")
+  published_text = (PROJECT_ROOT / "release" / "public_files" / "Makefile").read_text(encoding="utf-8")
+  manifest = json.loads((PROJECT_ROOT / "release" / "release_manifest.json").read_text())
+  require(manifest["files_published_under_their_own_name_from_a_different_source_file"].get("Makefile") == "release/public_files/Makefile", "the manifest does not publish release/public_files/Makefile as the Makefile")
+  require(not any(pattern == "Makefile" for pattern in manifest["include"]), "the manifest still lists the Makefile of the master tree among the included files")
+  # the comparison tried on planted damage (each plant must be found, so that a comparison that finds nothing is not mistaken for a clean file)
+  plants = {
+    "a recipe line of a shared target is changed": (published_text.replace("tools/run_all_gates.py\n", "tools/run_all_gates.py --nothing\n", 1), "the target test differs"),
+    "a prerequisite of a shared target is changed": (published_text.replace("test: build-python-environments build-node-modules", "test: build-python-environments", 1), "the target test differs"),
+    "a target that the master does not have is added": (published_text + "\nextra-target:\n\t@echo extra\n", "the target extra-target"),
+    "a shared target is removed": (published_text.replace("provenance: build-python-environments build-node-modules\n\t$(PY312) tools/write_dependency_provenance.py\n", "", 1), "provenance"),
+    "a shared variable is changed": (published_text.replace("VENV_312 := .venv312", "VENV_312 := .venv_other", 1), "the variable VENV_312 differs"),
+    "a variable that only the master has is added": (published_text + "\nRELEASE_DIRECTORY := x\n", "the variable RELEASE_DIRECTORY"),
+  }
+  for description, (planted_text, text_that_a_problem_must_hold) in plants.items():
+    require(planted_text != published_text, f"plant '{description}' did not change the text; the plant is out of date")
+    problems_found = list_the_problems_of_a_published_makefile_against_the_master_makefile(planted_text, master_text)
+    require(any(text_that_a_problem_must_hold in problem for problem in problems_found), f"plant '{description}' was not found: {problems_found}")
+  real_problems = list_the_problems_of_a_published_makefile_against_the_master_makefile(published_text, master_text)
+  require(real_problems == [], f"the published Makefile and the master Makefile disagree: {real_problems}")
+  rules_of_the_published_makefile, _ = read_the_rules_and_the_variables_of_a_makefile(published_text)
+  for target_that_the_workflow_and_the_gates_need in ("build", "test", "test-python-3-9", "parameters", "parameters-check", "browser-test", "packages", "demo", "demo-r5", "provenance", "licence-report", "clean", "distclean"):
+    require(target_that_the_workflow_and_the_gates_need in rules_of_the_published_makefile, f"the published Makefile lacks the target {target_that_the_workflow_and_the_gates_need}")
+  naming_problems = list_the_files_that_name_a_target_that_the_published_makefile_lacks()
+  require(naming_problems == [], f"a published file names a target that the published Makefile lacks: {naming_problems}")
+  expression = EXPRESSION_THAT_FINDS_A_NAMED_TARGET_OF_THE_MASTER_MAKEFILE_ONLY
+  for planted_naming_text, name_that_must_be_found in (("run `make release-dry-run` first", "release-dry-run"), ("run: make PYTHON_FOR_VENV_312=python3.12 release", "release"),
+                                                       ("`make contract-status`", "contract-status")):
+    found = expression.search(planted_naming_text)
+    require(found and found.group(1) == name_that_must_be_found, f"the expression that finds a named master-only target missed its plant {planted_naming_text!r}")
+  require(not expression.search("see the release notes: make release-notes-for-the-reader"), "the expression matched a target name that merely begins like a master-only one")
+  return {"targets_of_the_published_makefile": len(rules_of_the_published_makefile), "planted_damage_cases_found": len(plants)}
+
+
 def main():
   print("=== Phase 0 RELEASE COPY test ===")
   with tempfile.TemporaryDirectory() as temporary_name:
@@ -193,7 +410,7 @@ def main():
     manifest_path = make_source_tree(source_root)
     make_destination(destination)
 
-    print("[1/13] dry run writes nothing ...")
+    print("[1/15] dry run writes nothing ...")
     before = snapshot_directory(destination)
     exit_code, output = run_tool(source_root, destination, manifest_path, ledger_path, ["--dry-run"])
     print("      " + output.strip().replace("\n", "\n      "))
@@ -202,7 +419,7 @@ def main():
     require(snapshot_directory(destination) == before and not ledger_path.exists(), "dry run changed the destination or wrote a ledger")
     print("      PASS")
 
-    print("[2/13] real release ...")
+    print("[2/15] real release ...")
     git_before = {key: value for key, value in snapshot_directory(destination).items() if key.startswith(".git/")}
     readme_before = (destination / "README.md").read_bytes(), os.stat(destination / "README.md").st_mode
     exit_code, output = run_tool(source_root, destination, manifest_path, ledger_path)
@@ -219,7 +436,7 @@ def main():
     require(ledger_path.exists(), "no ledger was written")
     print("      PASS")
 
-    print("[3/13] a second release changes nothing ...")
+    print("[3/15] a second release changes nothing ...")
     snapshot_before_second = snapshot_directory(destination)
     exit_code, output = run_tool(source_root, destination, manifest_path, ledger_path)
     print("      " + output.strip().splitlines()[0])
@@ -228,7 +445,7 @@ def main():
     require(snapshot_directory(destination) == snapshot_before_second, "the second release rewrote files")
     print("      PASS")
 
-    print("[4/13] update and removal ...")
+    print("[4/15] update and removal ...")
     (source_root / "a_module.py").write_text("print('a changed')\n")
     (source_root / "docs" / "guide.md").unlink()
     exit_code, output = run_tool(source_root, destination, manifest_path, ledger_path)
@@ -238,7 +455,7 @@ def main():
     require(not (destination / "docs" / "guide.md").exists() and not (destination / "docs").exists(), "the stale file or its empty directory was not removed")
     print("      PASS")
 
-    print("[5/13] a human edit plus a source change is a conflict and nothing at all is written ...")
+    print("[5/15] a human edit plus a source change is a conflict and nothing at all is written ...")
     (destination / "a_module.py").write_text("print('the human edited this')\n")
     (source_root / "a_module.py").write_text("print('a changed again')\n")
     write_file(source_root / "docs" / "new_file.md", "new\n")
@@ -249,7 +466,7 @@ def main():
     require(snapshot_directory(destination) == snapshot_before_conflict, "a conflicting release still wrote something")
     print("      PASS")
 
-    print("[6/13] a foreign file with different content is a conflict ...")
+    print("[6/15] a foreign file with different content is a conflict ...")
     (source_root / "a_module.py").write_text("print('a changed')\n")
     (destination / "a_module.py").write_text("print('a changed')\n")  # restore the owned state so that only the foreign file conflicts
     write_file(destination / "docs" / "new_file.md", "somebody else wrote this\n")
@@ -264,7 +481,7 @@ def main():
     require(exit_code == 0, f"after removing the foreign file the release should succeed: {output}")
     print("      PASS")
 
-    print("[7/13] a stale file edited by the human is kept ...")
+    print("[7/15] a stale file edited by the human is kept ...")
     (destination / "docs" / "new_file.md").write_text("edited by the human after release\n")
     (source_root / "docs" / "new_file.md").unlink()
     exit_code, output = run_tool(source_root, destination, manifest_path, ledger_path)
@@ -273,7 +490,7 @@ def main():
     require((destination / "docs" / "new_file.md").read_text() == "edited by the human after release\n", "the human's edited file was deleted or changed")
     print("      PASS")
 
-  print("[8/13] secrets are refused and never printed ...")
+  print("[8/15] secrets are refused and never printed ...")
   for rule_label, planted_text in (("github token", PLANTED_FAKE_GITHUB_TOKEN), ("private key block", PLANTED_FAKE_PRIVATE_KEY_LINE),
                                    ("aws access key id", PLANTED_FAKE_AWS_KEY_ID)):
     with tempfile.TemporaryDirectory() as temporary_name:
@@ -293,7 +510,7 @@ def main():
       require(snapshot_directory(destination) == before and not (temporary_root / "ledger.json").exists(), f"{rule_label}: something was written")
   print("      PASS")
 
-  print("[9/13] unsafe selections are refused ...")
+  print("[9/15] unsafe selections are refused ...")
   with tempfile.TemporaryDirectory() as temporary_name:
     temporary_root = Path(temporary_name)
     source_root = temporary_root / "source"
@@ -325,7 +542,7 @@ def main():
     require(exit_code == 2 and "separate directories" in output, "a destination inside the source should be refused with exit 2")
     print("      PASS")
 
-  print("[10/13] README.md is never written ...")
+  print("[10/15] README.md is never written ...")
   with tempfile.TemporaryDirectory() as temporary_name:
     temporary_root = Path(temporary_name)
     source_root = temporary_root / "source"
@@ -340,13 +557,13 @@ def main():
     require(exit_code == 0 and (destination / "README.md").read_text() == "HUMAN README -- never overwritten\n", "README.md was written")
     print("      PASS")
 
-  print("[11/13] the tool imports no subprocess module and contains no network or push code ...")
+  print("[11/15] the tool imports no subprocess module and contains no network or push code ...")
   tool_source = TOOL_PATH.read_text()
   for forbidden in ("import subprocess", "from subprocess", "os.system", "socket", "urllib", "requests", "git push", "http.client"):
     require(forbidden not in tool_source, f"the tool source contains {forbidden!r}")
   print("      PASS")
 
-  print("[12/13] the real manifest on the real tree (dry run into an empty temporary destination) ...")
+  print("[12/15] the real manifest on the real tree (dry run into an empty temporary destination) ...")
   with tempfile.TemporaryDirectory() as temporary_name:
     temporary_root = Path(temporary_name)
     destination = temporary_root / "destination"
@@ -363,11 +580,21 @@ def main():
     require(not (temporary_root / "ledger.json").exists(), "a dry run wrote a ledger")
     selected_count = len(planned)
 
-  print("[13/13] DECISIONS F46: a parameter file that differs from its record is refused (exit 5) and nothing is written ...")
+  print("[13/15] DECISIONS F46: a parameter file that differs from its record is refused (exit 5) and nothing is written ...")
   outcomes_of_the_parameter_record_cases = run_the_cases_of_check_13_parameter_files_against_their_records()
   print("      PASS")
 
-  toolchain.write_evidence_json("phase_h0_6_release_copy", {"real_manifest_files_selected": selected_count, "parameter_record_cases_exit_codes": outcomes_of_the_parameter_record_cases})
+  print("[14/15] DECISIONS F74: the manifest publishes another file of the tree under a path (the Makefile), refuses what is unsafe, and never publishes the file of that name ...")
+  outcomes_of_the_substitution_cases = run_the_cases_of_check_14_substituted_source_files()
+  print("      PASS")
+
+  print("[15/15] DECISIONS F74: the published Makefile equals the master Makefile in every shared target and variable, holds no forbidden string, and no published file names a master-only target ...")
+  summary_of_the_published_makefile = run_the_cases_of_check_15_the_published_makefile_of_the_real_tree()
+  print(f"      {summary_of_the_published_makefile}")
+  print("      PASS")
+
+  toolchain.write_evidence_json("phase_h0_6_release_copy", {"real_manifest_files_selected": selected_count, "parameter_record_cases_exit_codes": outcomes_of_the_parameter_record_cases,
+                                                                              "substitution_cases_exit_codes": outcomes_of_the_substitution_cases, "published_makefile": summary_of_the_published_makefile})
   print()
   print("=== ALL PHASE 0 RELEASE COPY CHECKS PASS ===")
 
