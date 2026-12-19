@@ -1,0 +1,3597 @@
+{
+  "circuit_sources_that_include_templates_of_circomlib": {
+    "circuits/shared/airs_scoped_nickname_from_list_membership.circom": [
+      "circomlib/circuits/bitify.circom",
+      "circomlib/circuits/comparators.circom",
+      "circomlib/circuits/compconstant.circom",
+      "circomlib/circuits/escalarmulfix.circom",
+      "circomlib/circuits/poseidon.circom",
+      "circomlib/circuits/switcher.circom"
+    ],
+    "circuits/shared/airs_sealed_identifier_for_disclosure_agent.circom": [
+      "circomlib/circuits/babyjub.circom",
+      "circomlib/circuits/escalarmulany.circom"
+    ]
+  },
+  "contract_sentence_of_rc_18": "Licence is Apache-2.0 and every dependency licence is compatible.",
+  "copyleft_packages": [
+    {
+      "declared": "GPL-3.0",
+      "name": "@iden3/bigarray",
+      "use": "runtime of the npm package",
+      "version": "0.0.2",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because r1csfile@0.0.49",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "@iden3/binfileutils",
+      "use": "runtime of the npm package",
+      "version": "0.0.13",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because r1csfile@0.0.49, snarkjs@0.8.0",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "circom2",
+      "use": "development and build only",
+      "version": "0.2.23",
+      "what_this_repository_does_with_it": "BUILD-TIME TOOL: the compiler that the repository's tools start as a child program to compile the circuits; neither library imports it or starts it. Library files whose text imports it by its name: none.",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "circomlib",
+      "use": "development and build only",
+      "version": "2.0.5",
+      "what_this_repository_does_with_it": "CIRCUIT TEMPLATES THAT THE REPOSITORY'S OWN CIRCUITS INCLUDE: the circuit sources `include` templates of circomlib (Poseidon, comparators, ...), so every compiled circuit (the witness calculators and the proving and verification keys) is built from GPL-3.0 sources. It is also a build-time package of npm (a devDependency). Library files whose text imports it by its name: none.",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "circomlibjs",
+      "use": "development and build only",
+      "version": "0.1.7",
+      "what_this_repository_does_with_it": "TEST ORACLE ONLY: the gates and tools use it to check the library's Poseidon and Baby Jubjub arithmetic against upstream; neither library imports it. Library files whose text imports it by its name: none.",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "fastfile",
+      "use": "runtime of the npm package",
+      "version": "0.0.21",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because @iden3/binfileutils@0.0.13, r1csfile@0.0.49, snarkjs@0.8.0",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "ffjavascript",
+      "use": "development and build only",
+      "version": "0.2.63",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because circomlibjs@0.1.7",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "ffjavascript",
+      "use": "runtime of the npm package",
+      "version": "0.4.0",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because @iden3/binfileutils@0.0.13, circom_runtime@0.1.29, r1csfile@0.0.49, snarkjs@0.8.0",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "r1csfile",
+      "use": "runtime of the npm package",
+      "version": "0.0.49",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because snarkjs@0.8.0",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "snarkjs",
+      "use": "runtime of the npm package",
+      "version": "0.8.0",
+      "what_this_repository_does_with_it": "IMPORTED AT RUN TIME by the JavaScript library (the proof engines), and STARTED AS A CHILD PROGRAM by the Python library's prover: Python starts `node` with a worker script that imports snarkjs from its package directory. The verifier of the JavaScript library needs it; the Python verifier does not (it is pure Python). Library files whose text imports it by its name: javascript/src/engines/snarkjs_groth16_engines.mjs.",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "wasmbuilder",
+      "use": "development and build only",
+      "version": "0.0.16",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because ffjavascript@0.2.63, wasmcurves@0.2.2",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "wasmbuilder",
+      "use": "runtime of the npm package",
+      "version": "0.0.17",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because ffjavascript@0.4.0, wasmcurves@0.3.0",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "wasmcurves",
+      "use": "development and build only",
+      "version": "0.2.2",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because ffjavascript@0.2.63",
+      "where": "npm"
+    },
+    {
+      "declared": "GPL-3.0",
+      "name": "wasmcurves",
+      "use": "runtime of the npm package",
+      "version": "0.3.0",
+      "what_this_repository_does_with_it": "nothing of its own: it is installed because ffjavascript@0.4.0",
+      "where": "npm"
+    }
+  ],
+  "data_files_with_values_taken_from_a_copyleft_package": [
+    {
+      "category_of_that_licence": "copyleft",
+      "data_file": "spec/poseidon_bn254_round_constants_and_mds_matrices_from_circomlibjs_0_1_7.json",
+      "licence_that_the_package_declares": "GPL-3.0",
+      "package_name": "circomlibjs",
+      "package_version": "0.1.7",
+      "statement_found_in": "spec/poseidon_bn254_parameters.json",
+      "text_that_the_file_holds": "copied unmodified from circomlibjs 0.1.7 src/poseidon_constants.json"
+    },
+    {
+      "category_of_that_licence": "copyleft",
+      "data_file": "spec/bn254_scalar_field_and_baby_jubjub_constants.json",
+      "licence_that_the_package_declares": "GPL-3.0",
+      "package_name": "circomlibjs",
+      "package_version": "0.1.7",
+      "statement_found_in": "spec/bn254_scalar_field_and_baby_jubjub_constants.json",
+      "text_that_the_file_holds": "Values were read from circomlibjs 0.1.7 (src/babyjub.js)"
+    }
+  ],
+  "declared_licence_of_this_repository": {
+    "a_license_file_is_present": false,
+    "files_of_its_own_code_with_a_licence_identifier_of_their_own": [],
+    "spdx_identifier": "Apache-2.0",
+    "stated_in": [
+      "package.json",
+      "pyproject.toml"
+    ],
+    "the_decision_belongs_to": "the human (contract row D-3; DECISIONS F-Q4)"
+  },
+  "format": "airs-zkpr-dependency-licence-report-v1",
+  "icons": {
+    "lucide_notice_needed_in_the_readmes": false,
+    "note": "Lucide (ISC) is used by the draft (Appendix C), not by the README files of this repository; the notice is carried by the draft.",
+    "readmes_that_use_an_icon": []
+  },
+  "interpreter_that_read_the_installed_requirements": "Python 3.12",
+  "linked_libraries": [
+    {
+      "distribution_name": "anoncreds",
+      "licence": {
+        "category": "permissive",
+        "declared_text": "Apache-2.0",
+        "joined_by": "single",
+        "reason": "only permissive tokens",
+        "spdx_tokens": [
+          "Apache-2.0"
+        ]
+      },
+      "licence_spdx_identifier_stated_in_the_file": "Apache-2.0",
+      "modules_that_may_import_it_directly": [],
+      "recipe_directory": "r10-same-subject",
+      "version": "0.2.3",
+      "what_it_is_used_for": "AnonCreds credentials with a link secret: the credentials of two issuers are shown with ONE link secret; R10 reaches the library only through the interface of R9"
+    },
+    {
+      "distribution_name": "anoncreds",
+      "licence": {
+        "category": "permissive",
+        "declared_text": "Apache-2.0",
+        "joined_by": "single",
+        "reason": "only permissive tokens",
+        "spdx_tokens": [
+          "Apache-2.0"
+        ]
+      },
+      "licence_spdx_identifier_stated_in_the_file": "Apache-2.0",
+      "modules_that_may_import_it_directly": [
+        "recipes/r9-hidden-qualification/python/anoncreds_credential_library_behind_our_own_interface.py"
+      ],
+      "recipe_directory": "r9-hidden-qualification",
+      "version": "0.2.3",
+      "what_it_is_used_for": "AnonCreds credentials with a link secret, predicates and revocation; the credential proof that R9 ties to an R1 or R2 presentation of this repository"
+    }
+  ],
+  "npm": {
+    "number_of_packages": 117,
+    "packages": [
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/abi"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/abi",
+        "required_by": [
+          "@ethersproject/contracts@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/abstract-provider"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/abstract-provider",
+        "required_by": [
+          "@ethersproject/abstract-signer@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/abstract-signer"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/abstract-signer",
+        "required_by": [
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/address"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/address",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/base64"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/base64",
+        "required_by": [
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/web@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/basex"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/basex",
+        "required_by": [
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/bignumber"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/bignumber",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/abstract-provider@5.8.0",
+          "@ethersproject/abstract-signer@5.8.0",
+          "@ethersproject/address@5.8.0",
+          "@ethersproject/constants@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/solidity@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/units@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/bytes"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/bytes",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/abstract-provider@5.8.0",
+          "@ethersproject/abstract-signer@5.8.0",
+          "@ethersproject/address@5.8.0",
+          "@ethersproject/base64@5.8.0",
+          "@ethersproject/basex@5.8.0",
+          "@ethersproject/bignumber@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/keccak256@5.8.0",
+          "@ethersproject/pbkdf2@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/random@5.8.0",
+          "@ethersproject/rlp@5.8.0",
+          "@ethersproject/sha2@5.8.0",
+          "@ethersproject/signing-key@5.8.0",
+          "@ethersproject/solidity@5.8.0",
+          "@ethersproject/strings@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "@ethersproject/web@5.8.0",
+          "@ethersproject/wordlists@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/constants"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/constants",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/strings@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/units@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/contracts"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/contracts",
+        "required_by": [
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/hash"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/hash",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "@ethersproject/wordlists@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/hdnode"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/hdnode",
+        "required_by": [
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/json-wallets"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/json-wallets",
+        "required_by": [
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/keccak256"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/keccak256",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/address@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/solidity@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/logger"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/logger",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/abstract-provider@5.8.0",
+          "@ethersproject/abstract-signer@5.8.0",
+          "@ethersproject/address@5.8.0",
+          "@ethersproject/bignumber@5.8.0",
+          "@ethersproject/bytes@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/networks@5.8.0",
+          "@ethersproject/properties@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/random@5.8.0",
+          "@ethersproject/rlp@5.8.0",
+          "@ethersproject/sha2@5.8.0",
+          "@ethersproject/signing-key@5.8.0",
+          "@ethersproject/solidity@5.8.0",
+          "@ethersproject/strings@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/units@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "@ethersproject/web@5.8.0",
+          "@ethersproject/wordlists@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/networks"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/networks",
+        "required_by": [
+          "@ethersproject/abstract-provider@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/pbkdf2"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/pbkdf2",
+        "required_by": [
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/properties"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/properties",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/abstract-provider@5.8.0",
+          "@ethersproject/abstract-signer@5.8.0",
+          "@ethersproject/basex@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/signing-key@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "@ethersproject/web@5.8.0",
+          "@ethersproject/wordlists@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/providers"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/providers",
+        "required_by": [
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/random"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/random",
+        "required_by": [
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/rlp"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/rlp",
+        "required_by": [
+          "@ethersproject/address@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/sha2"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/sha2",
+        "required_by": [
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/pbkdf2@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/solidity@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/signing-key"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/signing-key",
+        "required_by": [
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/transactions@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/solidity"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/solidity",
+        "required_by": [
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/strings"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/strings",
+        "required_by": [
+          "@ethersproject/abi@5.8.0",
+          "@ethersproject/hash@5.8.0",
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/solidity@5.8.0",
+          "@ethersproject/web@5.8.0",
+          "@ethersproject/wordlists@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/transactions"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/transactions",
+        "required_by": [
+          "@ethersproject/abstract-provider@5.8.0",
+          "@ethersproject/contracts@5.8.0",
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/json-wallets@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/units"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/units",
+        "required_by": [
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/wallet"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/wallet",
+        "required_by": [
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/web"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/web",
+        "required_by": [
+          "@ethersproject/abstract-provider@5.8.0",
+          "@ethersproject/providers@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@ethersproject/wordlists"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@ethersproject/wordlists",
+        "required_by": [
+          "@ethersproject/hdnode@5.8.0",
+          "@ethersproject/wallet@5.8.0",
+          "ethers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@iden3/bigarray"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "@iden3/bigarray",
+        "required_by": [
+          "r1csfile@0.0.49"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.0.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@iden3/binfileutils"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "@iden3/binfileutils",
+        "required_by": [
+          "r1csfile@0.0.49",
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.0.13"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@noble/hashes"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@noble/hashes",
+        "required_by": [
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "1.8.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@wasmer/wasi"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "@wasmer/wasi",
+        "required_by": [
+          "circom2@0.2.23"
+        ],
+        "use": "development and build only",
+        "version": "0.12.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/aes-js"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "aes-js",
+        "required_by": [
+          "@ethersproject/json-wallets@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "3.0.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/async"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "async",
+        "required_by": [
+          "jake@10.9.4"
+        ],
+        "use": "runtime of the npm package",
+        "version": "3.2.6"
+      },
+      {
+        "installed_paths": [
+          "node_modules/available-typed-arrays"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "available-typed-arrays",
+        "required_by": [
+          "which-typed-array@1.1.24"
+        ],
+        "use": "development and build only",
+        "version": "1.0.7"
+      },
+      {
+        "installed_paths": [
+          "node_modules/b4a"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "Apache-2.0",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "Apache-2.0"
+          ]
+        },
+        "name": "b4a",
+        "required_by": [
+          "blake2b-wasm@2.4.0"
+        ],
+        "use": "development and build only",
+        "version": "1.9.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/balanced-match"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "balanced-match",
+        "required_by": [
+          "brace-expansion@2.1.8"
+        ],
+        "use": "runtime of the npm package",
+        "version": "1.0.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/bech32"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "bech32",
+        "required_by": [
+          "@ethersproject/providers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "1.1.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/bfj"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "bfj",
+        "required_by": [
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "9.1.5"
+      },
+      {
+        "installed_paths": [
+          "node_modules/blake-hash"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "blake-hash",
+        "required_by": [
+          "circomlibjs@0.1.7"
+        ],
+        "use": "development and build only",
+        "version": "2.0.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/blake2b"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "ISC",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "ISC"
+          ]
+        },
+        "name": "blake2b",
+        "required_by": [
+          "circomlibjs@0.1.7"
+        ],
+        "use": "development and build only",
+        "version": "2.1.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/blake2b-wasm"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "blake2b-wasm",
+        "required_by": [
+          "blake2b@2.1.4"
+        ],
+        "use": "development and build only",
+        "version": "2.4.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/elliptic/node_modules/bn.js"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "bn.js",
+        "required_by": [
+          "elliptic@6.6.1"
+        ],
+        "use": "development and build only",
+        "version": "4.12.5"
+      },
+      {
+        "installed_paths": [
+          "node_modules/bn.js"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "bn.js",
+        "required_by": [
+          "@ethersproject/bignumber@5.8.0",
+          "@ethersproject/signing-key@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "5.2.5"
+      },
+      {
+        "installed_paths": [
+          "node_modules/brace-expansion"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "brace-expansion",
+        "required_by": [
+          "minimatch@5.1.9"
+        ],
+        "use": "runtime of the npm package",
+        "version": "2.1.8"
+      },
+      {
+        "installed_paths": [
+          "node_modules/brorand"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "brorand",
+        "required_by": [
+          "elliptic@6.6.1"
+        ],
+        "use": "development and build only",
+        "version": "1.1.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/browser-process-hrtime"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "BSD-2-Clause",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "BSD-2-Clause"
+          ]
+        },
+        "name": "browser-process-hrtime",
+        "required_by": [
+          "@wasmer/wasi@0.12.0"
+        ],
+        "use": "development and build only",
+        "version": "1.0.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/buffer-es6"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "buffer-es6",
+        "required_by": [
+          "@wasmer/wasi@0.12.0"
+        ],
+        "use": "development and build only",
+        "version": "4.9.3"
+      },
+      {
+        "installed_paths": [
+          "node_modules/call-bind"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "call-bind",
+        "required_by": [
+          "which-typed-array@1.1.24"
+        ],
+        "use": "development and build only",
+        "version": "1.0.9"
+      },
+      {
+        "installed_paths": [
+          "node_modules/call-bind-apply-helpers"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "call-bind-apply-helpers",
+        "required_by": [
+          "call-bind@1.0.9",
+          "call-bound@1.0.4",
+          "dunder-proto@1.0.1",
+          "get-intrinsic@1.3.0"
+        ],
+        "use": "development and build only",
+        "version": "1.0.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/call-bound"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "call-bound",
+        "required_by": [
+          "which-typed-array@1.1.24"
+        ],
+        "use": "development and build only",
+        "version": "1.0.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/check-types"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "check-types",
+        "required_by": [
+          "bfj@9.1.5"
+        ],
+        "use": "runtime of the npm package",
+        "version": "11.2.3"
+      },
+      {
+        "evidence_of_that_statement": [
+          {
+            "file": "tools/dev_toolchain.py",
+            "text_that_appears_in_it": "CIRCOM2_COMMAND_LINE_SCRIPT = (PROJECT_ROOT / \"node_modules\" / \".bin\" / \"circom2\")"
+          }
+        ],
+        "installed_paths": [
+          "node_modules/circom2"
+        ],
+        "library_files_that_import_it": [],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "circom2",
+        "required_by": [],
+        "use": "development and build only",
+        "version": "0.2.23",
+        "what_this_repository_does_with_it": "BUILD-TIME TOOL: the compiler that the repository's tools start as a child program to compile the circuits; neither library imports it or starts it. Library files whose text imports it by its name: none."
+      },
+      {
+        "installed_paths": [
+          "node_modules/circom_runtime"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "Apache-2.0",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "Apache-2.0"
+          ]
+        },
+        "name": "circom_runtime",
+        "required_by": [
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.1.29"
+      },
+      {
+        "evidence_of_that_statement": [
+          {
+            "file": "circuits/shared/airs_scoped_nickname_from_list_membership.circom",
+            "text_that_appears_in_it": "include \"circomlib/circuits/poseidon.circom\""
+          },
+          {
+            "file": "package.json",
+            "text_that_appears_in_it": "\"circomlib\""
+          }
+        ],
+        "installed_paths": [
+          "node_modules/circomlib"
+        ],
+        "library_files_that_import_it": [],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "circomlib",
+        "required_by": [],
+        "use": "development and build only",
+        "version": "2.0.5",
+        "what_this_repository_does_with_it": "CIRCUIT TEMPLATES THAT THE REPOSITORY'S OWN CIRCUITS INCLUDE: the circuit sources `include` templates of circomlib (Poseidon, comparators, ...), so every compiled circuit (the witness calculators and the proving and verification keys) is built from GPL-3.0 sources. It is also a build-time package of npm (a devDependency). Library files whose text imports it by its name: none."
+      },
+      {
+        "evidence_of_that_statement": [
+          {
+            "file": "tools/node_oracle_circomlibjs_and_circuit_witnesses.mjs",
+            "text_that_appears_in_it": "from \"circomlibjs\""
+          },
+          {
+            "file": "package.json",
+            "text_that_appears_in_it": "\"circomlibjs\""
+          }
+        ],
+        "installed_paths": [
+          "node_modules/circomlibjs"
+        ],
+        "library_files_that_import_it": [],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "circomlibjs",
+        "required_by": [],
+        "use": "development and build only",
+        "version": "0.1.7",
+        "what_this_repository_does_with_it": "TEST ORACLE ONLY: the gates and tools use it to check the library's Poseidon and Baby Jubjub arithmetic against upstream; neither library imports it. Library files whose text imports it by its name: none."
+      },
+      {
+        "installed_paths": [
+          "node_modules/define-data-property"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "define-data-property",
+        "required_by": [
+          "set-function-length@1.2.2"
+        ],
+        "use": "development and build only",
+        "version": "1.1.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/dunder-proto"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "dunder-proto",
+        "required_by": [
+          "get-proto@1.0.1"
+        ],
+        "use": "development and build only",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/ejs"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "Apache-2.0",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "Apache-2.0"
+          ]
+        },
+        "name": "ejs",
+        "required_by": [
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "3.1.10"
+      },
+      {
+        "installed_paths": [
+          "node_modules/elliptic"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "elliptic",
+        "required_by": [
+          "@ethersproject/signing-key@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "6.6.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/es-define-property"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "es-define-property",
+        "required_by": [
+          "call-bind@1.0.9",
+          "define-data-property@1.1.4",
+          "get-intrinsic@1.3.0",
+          "has-property-descriptors@1.0.2"
+        ],
+        "use": "development and build only",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/es-errors"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "es-errors",
+        "required_by": [
+          "call-bind-apply-helpers@1.0.2",
+          "define-data-property@1.1.4",
+          "dunder-proto@1.0.1",
+          "es-object-atoms@1.1.2",
+          "get-intrinsic@1.3.0",
+          "set-function-length@1.2.2"
+        ],
+        "use": "development and build only",
+        "version": "1.3.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/es-object-atoms"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "es-object-atoms",
+        "required_by": [
+          "get-intrinsic@1.3.0",
+          "get-proto@1.0.1"
+        ],
+        "use": "development and build only",
+        "version": "1.1.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/ethers"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "ethers",
+        "required_by": [
+          "circomlibjs@0.1.7"
+        ],
+        "use": "development and build only",
+        "version": "5.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/fastfile"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "fastfile",
+        "required_by": [
+          "@iden3/binfileutils@0.0.13",
+          "r1csfile@0.0.49",
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.0.21"
+      },
+      {
+        "installed_paths": [
+          "node_modules/ffjavascript"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "ffjavascript",
+        "required_by": [
+          "circomlibjs@0.1.7"
+        ],
+        "use": "development and build only",
+        "version": "0.2.63"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@iden3/binfileutils/node_modules/ffjavascript",
+          "node_modules/circom_runtime/node_modules/ffjavascript",
+          "node_modules/r1csfile/node_modules/ffjavascript",
+          "node_modules/snarkjs/node_modules/ffjavascript"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "ffjavascript",
+        "required_by": [
+          "@iden3/binfileutils@0.0.13",
+          "circom_runtime@0.1.29",
+          "r1csfile@0.0.49",
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.4.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/filelist"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "Apache-2.0",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "Apache-2.0"
+          ]
+        },
+        "name": "filelist",
+        "required_by": [
+          "jake@10.9.4"
+        ],
+        "use": "runtime of the npm package",
+        "version": "1.0.6"
+      },
+      {
+        "installed_paths": [
+          "node_modules/for-each"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "for-each",
+        "required_by": [
+          "which-typed-array@1.1.24"
+        ],
+        "use": "development and build only",
+        "version": "0.3.5"
+      },
+      {
+        "installed_paths": [
+          "node_modules/function-bind"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "function-bind",
+        "required_by": [
+          "call-bind-apply-helpers@1.0.2",
+          "get-intrinsic@1.3.0",
+          "hasown@2.0.4",
+          "set-function-length@1.2.2"
+        ],
+        "use": "development and build only",
+        "version": "1.1.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/get-intrinsic"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "get-intrinsic",
+        "required_by": [
+          "call-bind@1.0.9",
+          "call-bound@1.0.4",
+          "set-function-length@1.2.2"
+        ],
+        "use": "development and build only",
+        "version": "1.3.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/get-proto"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "get-proto",
+        "required_by": [
+          "get-intrinsic@1.3.0",
+          "which-typed-array@1.1.24"
+        ],
+        "use": "development and build only",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/gopd"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "gopd",
+        "required_by": [
+          "define-data-property@1.1.4",
+          "dunder-proto@1.0.1",
+          "get-intrinsic@1.3.0",
+          "set-function-length@1.2.2",
+          "which-typed-array@1.1.24"
+        ],
+        "use": "development and build only",
+        "version": "1.2.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/has-property-descriptors"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "has-property-descriptors",
+        "required_by": [
+          "set-function-length@1.2.2"
+        ],
+        "use": "development and build only",
+        "version": "1.0.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/has-symbols"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "has-symbols",
+        "required_by": [
+          "get-intrinsic@1.3.0",
+          "has-tostringtag@1.0.2"
+        ],
+        "use": "development and build only",
+        "version": "1.1.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/has-tostringtag"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "has-tostringtag",
+        "required_by": [
+          "which-typed-array@1.1.24"
+        ],
+        "use": "development and build only",
+        "version": "1.0.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/hash.js"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "hash.js",
+        "required_by": [
+          "@ethersproject/sha2@5.8.0",
+          "@ethersproject/signing-key@5.8.0",
+          "elliptic@6.6.1",
+          "hmac-drbg@1.0.1"
+        ],
+        "use": "development and build only",
+        "version": "1.1.7"
+      },
+      {
+        "installed_paths": [
+          "node_modules/hasown"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "hasown",
+        "required_by": [
+          "get-intrinsic@1.3.0"
+        ],
+        "use": "development and build only",
+        "version": "2.0.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/hmac-drbg"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "hmac-drbg",
+        "required_by": [
+          "elliptic@6.6.1"
+        ],
+        "use": "development and build only",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/hoopy"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "hoopy",
+        "required_by": [
+          "bfj@9.1.5"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.1.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/inherits"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "ISC",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "ISC"
+          ]
+        },
+        "name": "inherits",
+        "required_by": [
+          "elliptic@6.6.1",
+          "hash.js@1.1.7",
+          "readable-stream@3.6.2"
+        ],
+        "use": "development and build only",
+        "version": "2.0.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/is-callable"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "is-callable",
+        "required_by": [
+          "for-each@0.3.5"
+        ],
+        "use": "development and build only",
+        "version": "1.2.7"
+      },
+      {
+        "installed_paths": [
+          "node_modules/is-typed-array"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "is-typed-array",
+        "required_by": [
+          "circom2@0.2.23"
+        ],
+        "use": "development and build only",
+        "version": "1.1.15"
+      },
+      {
+        "installed_paths": [
+          "node_modules/jake"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "Apache-2.0",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "Apache-2.0"
+          ]
+        },
+        "name": "jake",
+        "required_by": [
+          "ejs@3.1.10"
+        ],
+        "use": "runtime of the npm package",
+        "version": "10.9.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/js-sha3"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "js-sha3",
+        "required_by": [
+          "@ethersproject/keccak256@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "0.8.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/logplease"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "logplease",
+        "required_by": [
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "1.2.15"
+      },
+      {
+        "installed_paths": [
+          "node_modules/math-intrinsics"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "math-intrinsics",
+        "required_by": [
+          "get-intrinsic@1.3.0"
+        ],
+        "use": "development and build only",
+        "version": "1.1.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/minimalistic-assert"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "ISC",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "ISC"
+          ]
+        },
+        "name": "minimalistic-assert",
+        "required_by": [
+          "elliptic@6.6.1",
+          "hash.js@1.1.7",
+          "hmac-drbg@1.0.1"
+        ],
+        "use": "development and build only",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/minimalistic-crypto-utils"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "minimalistic-crypto-utils",
+        "required_by": [
+          "elliptic@6.6.1",
+          "hmac-drbg@1.0.1"
+        ],
+        "use": "development and build only",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/minimatch"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "ISC",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "ISC"
+          ]
+        },
+        "name": "minimatch",
+        "required_by": [
+          "filelist@1.0.6"
+        ],
+        "use": "runtime of the npm package",
+        "version": "5.1.9"
+      },
+      {
+        "installed_paths": [
+          "node_modules/nanoassert"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "ISC",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "ISC"
+          ]
+        },
+        "name": "nanoassert",
+        "required_by": [
+          "blake2b-wasm@2.4.0",
+          "blake2b@2.1.4"
+        ],
+        "use": "development and build only",
+        "version": "2.0.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/node-addon-api"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "node-addon-api",
+        "required_by": [
+          "blake-hash@2.0.0"
+        ],
+        "use": "development and build only",
+        "version": "3.2.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/node-gyp-build"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "node-gyp-build",
+        "required_by": [
+          "blake-hash@2.0.0"
+        ],
+        "use": "development and build only",
+        "version": "4.8.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/path-browserify"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "path-browserify",
+        "required_by": [
+          "@wasmer/wasi@0.12.0",
+          "circom2@0.2.23"
+        ],
+        "use": "development and build only",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/picocolors"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "ISC",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "ISC"
+          ]
+        },
+        "name": "picocolors",
+        "required_by": [
+          "jake@10.9.4"
+        ],
+        "use": "runtime of the npm package",
+        "version": "1.1.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/possible-typed-array-names"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "possible-typed-array-names",
+        "required_by": [
+          "available-typed-arrays@1.0.7"
+        ],
+        "use": "development and build only",
+        "version": "1.1.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/r1csfile"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "r1csfile",
+        "required_by": [
+          "snarkjs@0.8.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.0.49"
+      },
+      {
+        "installed_paths": [
+          "node_modules/randombytes"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "randombytes",
+        "required_by": [
+          "randomfill@1.0.4"
+        ],
+        "use": "development and build only",
+        "version": "2.1.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/randomfill"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "randomfill",
+        "required_by": [
+          "@wasmer/wasi@0.12.0"
+        ],
+        "use": "development and build only",
+        "version": "1.0.4"
+      },
+      {
+        "installed_paths": [
+          "node_modules/readable-stream"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "readable-stream",
+        "required_by": [
+          "blake-hash@2.0.0"
+        ],
+        "use": "development and build only",
+        "version": "3.6.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/safe-buffer"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "safe-buffer",
+        "required_by": [
+          "randombytes@2.1.0",
+          "randomfill@1.0.4",
+          "string_decoder@1.4.0"
+        ],
+        "use": "development and build only",
+        "version": "5.2.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/scrypt-js"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "scrypt-js",
+        "required_by": [
+          "@ethersproject/json-wallets@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "3.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/set-function-length"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "set-function-length",
+        "required_by": [
+          "call-bind@1.0.9"
+        ],
+        "use": "development and build only",
+        "version": "1.2.2"
+      },
+      {
+        "evidence_of_that_statement": [
+          {
+            "file": "javascript/src/engines/snarkjs_groth16_engines.mjs",
+            "text_that_appears_in_it": "import(\"snarkjs\")"
+          },
+          {
+            "file": "python/airs_zero_knowledge_privacy_recipes/proving/node_worker/groth16_prover_worker_for_python.mjs",
+            "text_that_appears_in_it": "snarkjs = await import(pathToFileURL(snarkjs_entry_point).href)"
+          },
+          {
+            "file": "python/airs_zero_knowledge_privacy_recipes/proving/groth16_prover_through_a_local_node_snarkjs_worker.py",
+            "text_that_appears_in_it": "subprocess.Popen(command"
+          },
+          {
+            "file": "package.json",
+            "text_that_appears_in_it": "\"snarkjs\""
+          }
+        ],
+        "installed_paths": [
+          "node_modules/snarkjs"
+        ],
+        "library_files_that_import_it": [
+          "javascript/src/engines/snarkjs_groth16_engines.mjs"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "snarkjs",
+        "required_by": [],
+        "use": "runtime of the npm package",
+        "version": "0.8.0",
+        "what_this_repository_does_with_it": "IMPORTED AT RUN TIME by the JavaScript library (the proof engines), and STARTED AS A CHILD PROGRAM by the Python library's prover: Python starts `node` with a worker script that imports snarkjs from its package directory. The verifier of the JavaScript library needs it; the Python verifier does not (it is pure Python). Library files whose text imports it by its name: javascript/src/engines/snarkjs_groth16_engines.mjs."
+      },
+      {
+        "installed_paths": [
+          "node_modules/string_decoder"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "string_decoder",
+        "required_by": [
+          "readable-stream@3.6.2"
+        ],
+        "use": "development and build only",
+        "version": "1.4.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/tryer"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "tryer",
+        "required_by": [
+          "bfj@9.1.5"
+        ],
+        "use": "runtime of the npm package",
+        "version": "1.0.1"
+      },
+      {
+        "installed_paths": [
+          "node_modules/util-deprecate"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "util-deprecate",
+        "required_by": [
+          "readable-stream@3.6.2"
+        ],
+        "use": "development and build only",
+        "version": "1.0.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/wasmbuilder"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "wasmbuilder",
+        "required_by": [
+          "ffjavascript@0.2.63",
+          "wasmcurves@0.2.2"
+        ],
+        "use": "development and build only",
+        "version": "0.0.16"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@iden3/binfileutils/node_modules/wasmbuilder",
+          "node_modules/circom_runtime/node_modules/wasmbuilder",
+          "node_modules/r1csfile/node_modules/wasmbuilder",
+          "node_modules/snarkjs/node_modules/wasmbuilder"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "wasmbuilder",
+        "required_by": [
+          "ffjavascript@0.4.0",
+          "wasmcurves@0.3.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.0.17"
+      },
+      {
+        "installed_paths": [
+          "node_modules/wasmcurves"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "wasmcurves",
+        "required_by": [
+          "ffjavascript@0.2.63"
+        ],
+        "use": "development and build only",
+        "version": "0.2.2"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@iden3/binfileutils/node_modules/wasmcurves",
+          "node_modules/circom_runtime/node_modules/wasmcurves",
+          "node_modules/r1csfile/node_modules/wasmcurves",
+          "node_modules/snarkjs/node_modules/wasmcurves"
+        ],
+        "licence": {
+          "category": "copyleft",
+          "declared_text": "GPL-3.0",
+          "joined_by": "single",
+          "reason": "a copyleft token",
+          "spdx_tokens": [
+            "GPL-3.0"
+          ]
+        },
+        "name": "wasmcurves",
+        "required_by": [
+          "ffjavascript@0.4.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "0.3.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/web-worker"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "Apache-2.0",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "Apache-2.0"
+          ]
+        },
+        "name": "web-worker",
+        "required_by": [
+          "ffjavascript@0.2.63"
+        ],
+        "use": "development and build only",
+        "version": "1.2.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/@iden3/binfileutils/node_modules/web-worker",
+          "node_modules/circom_runtime/node_modules/web-worker",
+          "node_modules/r1csfile/node_modules/web-worker",
+          "node_modules/snarkjs/node_modules/web-worker"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "Apache-2.0",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "Apache-2.0"
+          ]
+        },
+        "name": "web-worker",
+        "required_by": [
+          "ffjavascript@0.4.0"
+        ],
+        "use": "runtime of the npm package",
+        "version": "1.5.0"
+      },
+      {
+        "installed_paths": [
+          "node_modules/which-typed-array"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "which-typed-array",
+        "required_by": [
+          "is-typed-array@1.1.15"
+        ],
+        "use": "development and build only",
+        "version": "1.1.24"
+      },
+      {
+        "installed_paths": [
+          "node_modules/ws"
+        ],
+        "licence": {
+          "category": "permissive",
+          "declared_text": "MIT",
+          "joined_by": "single",
+          "reason": "only permissive tokens",
+          "spdx_tokens": [
+            "MIT"
+          ]
+        },
+        "name": "ws",
+        "required_by": [
+          "@ethersproject/providers@5.8.0"
+        ],
+        "use": "development and build only",
+        "version": "8.18.0"
+      }
+    ]
+  },
+  "options_of_section_5_of_the_contract": [
+    "(a) accept GPL-3.0 for the repository and change the draft;",
+    "(b) find or write a permissively licensed verifier and keep circom/snarkjs as build-time tools only (needs a legal check that the compiled circuits are not encumbered);",
+    "(c) choose another toolchain."
+  ],
+  "powers_of_tau_data_files": [
+    {
+      "bytes": 2416002200,
+      "file_name": "powersOfTau28_hez_final_21.ptau",
+      "licence": "not declared by the lock file; a data file of a public powers-of-tau ceremony (the provenance pages name each source); not assessed here",
+      "sha256_hexadecimal": "cdc7c94a6635bc91466d8c7d96faefe1d17ecc98a3596a748ca1e6c895f8c2b4"
+    },
+    {
+      "bytes": 4811922,
+      "file_name": "ppot_0080_12.ptau",
+      "licence": "not declared by the lock file; a data file of a public powers-of-tau ceremony (the provenance pages name each source); not assessed here",
+      "sha256_hexadecimal": "35e163120e724a60853d0dd76ec54037f7c7b00584392255f71a4341d5a05c50"
+    },
+    {
+      "bytes": 9530514,
+      "file_name": "ppot_0080_13.ptau",
+      "licence": "not declared by the lock file; a data file of a public powers-of-tau ceremony (the provenance pages name each source); not assessed here",
+      "sha256_hexadecimal": "ccee28086e4b81d81a6e16fdee054d1dbd5276362e2662d4205d31de45cb930f"
+    },
+    {
+      "bytes": 18967698,
+      "file_name": "ppot_0080_14.ptau",
+      "licence": "not declared by the lock file; a data file of a public powers-of-tau ceremony (the provenance pages name each source); not assessed here",
+      "sha256_hexadecimal": "3ca1149e9349b22b0ee0649399cfb787677129b7b1189d1899fc0d615d9583db"
+    },
+    {
+      "bytes": 37842066,
+      "file_name": "ppot_0080_15.ptau",
+      "licence": "not declared by the lock file; a data file of a public powers-of-tau ceremony (the provenance pages name each source); not assessed here",
+      "sha256_hexadecimal": "4a8eb5a754ed4710d6ad603c2e1a89c72325a448e4474f8694d2c71c7c272f3d"
+    },
+    {
+      "bytes": 151088274,
+      "file_name": "ppot_0080_17.ptau",
+      "licence": "not declared by the lock file; a data file of a public powers-of-tau ceremony (the provenance pages name each source); not assessed here",
+      "sha256_hexadecimal": "f807e065fde53f72f4bf4d57140fab85b26daa6cc95bdfec7cce93622b3a367c"
+    },
+    {
+      "bytes": 302083218,
+      "file_name": "ppot_0080_18.ptau",
+      "licence": "not declared by the lock file; a data file of a public powers-of-tau ceremony (the provenance pages name each source); not assessed here",
+      "sha256_hexadecimal": "9693220206afab749e3d88d4ab5fdf5d36120ea102e7e587ccea0e7a5208e711"
+    }
+  ],
+  "python_environments": {
+    "python3_12": {
+      "packages": [
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "annotated-types",
+          "requires_installed_distributions": [],
+          "use": "runtime of the Python package",
+          "version": "0.8.0"
+        },
+        {
+          "licence": {
+            "category": "unknown_or_unrecognised",
+            "declared_text": "UNKNOWN",
+            "joined_by": "none",
+            "reason": "the package declares no licence in the field that was read",
+            "spdx_tokens": []
+          },
+          "name": "anoncreds",
+          "requires_installed_distributions": [],
+          "use": "optional extra: anoncreds",
+          "version": "0.2.3"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "build",
+          "requires_installed_distributions": [
+            "packaging",
+            "pyproject-hooks"
+          ],
+          "use": "development and build only",
+          "version": "1.6.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT-0",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT-0"
+            ]
+          },
+          "name": "cffi",
+          "requires_installed_distributions": [
+            "pycparser"
+          ],
+          "use": "runtime of the Python package",
+          "version": "2.1.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "Apache-2.0 OR BSD-3-Clause",
+            "joined_by": "OR",
+            "reason": "an OR expression that has a permissive alternative",
+            "spdx_tokens": [
+              "Apache-2.0",
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "cryptography",
+          "requires_installed_distributions": [
+            "cffi"
+          ],
+          "use": "runtime of the Python package",
+          "version": "51.0.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "BSD-3-Clause",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "cytoolz",
+          "requires_installed_distributions": [
+            "toolz"
+          ],
+          "use": "runtime of the Python package",
+          "version": "1.2.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "License :: OSI Approved :: MIT License",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "eth-hash",
+          "requires_installed_distributions": [],
+          "use": "runtime of the Python package",
+          "version": "0.8.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "License :: OSI Approved :: MIT License",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "eth-typing",
+          "requires_installed_distributions": [
+            "typing-extensions"
+          ],
+          "use": "runtime of the Python package",
+          "version": "6.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "License :: OSI Approved :: MIT License",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "eth-utils",
+          "requires_installed_distributions": [
+            "cytoolz",
+            "eth-hash",
+            "eth-typing",
+            "pydantic"
+          ],
+          "use": "runtime of the Python package",
+          "version": "6.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "Apache-2.0",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "Apache-2.0"
+            ]
+          },
+          "name": "oneid",
+          "requires_installed_distributions": [
+            "cryptography"
+          ],
+          "use": "optional extra: oneid",
+          "version": "4.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "Apache-2.0 OR BSD-2-Clause",
+            "joined_by": "OR",
+            "reason": "an OR expression that has a permissive alternative",
+            "spdx_tokens": [
+              "Apache-2.0",
+              "BSD-2-Clause"
+            ]
+          },
+          "name": "packaging",
+          "requires_installed_distributions": [],
+          "use": "development and build only",
+          "version": "26.4"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "pip",
+          "requires_installed_distributions": [],
+          "use": "development and build only",
+          "version": "26.3.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "py-ecc",
+          "requires_installed_distributions": [
+            "eth-typing",
+            "eth-utils"
+          ],
+          "use": "runtime of the Python package",
+          "version": "8.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "BSD-3-Clause",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "pycparser",
+          "requires_installed_distributions": [],
+          "use": "runtime of the Python package",
+          "version": "3.12"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "pydantic",
+          "requires_installed_distributions": [
+            "annotated-types",
+            "pydantic-core",
+            "typing-extensions",
+            "typing-inspection"
+          ],
+          "use": "runtime of the Python package",
+          "version": "2.14.4"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "pydantic_core",
+          "requires_installed_distributions": [
+            "typing-extensions"
+          ],
+          "use": "runtime of the Python package",
+          "version": "2.50.5"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "pyproject_hooks",
+          "requires_installed_distributions": [],
+          "use": "development and build only",
+          "version": "1.3.3"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "PyYAML",
+          "requires_installed_distributions": [],
+          "use": "development and build only",
+          "version": "6.0.3"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "setuptools",
+          "requires_installed_distributions": [],
+          "use": "development and build only",
+          "version": "82.0.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "BSD-3-Clause",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "toolz",
+          "requires_installed_distributions": [],
+          "use": "runtime of the Python package",
+          "version": "1.2.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "PSF-2.0",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "PSF-2.0"
+            ]
+          },
+          "name": "typing_extensions",
+          "requires_installed_distributions": [],
+          "use": "runtime of the Python package",
+          "version": "4.16.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "typing-inspection",
+          "requires_installed_distributions": [
+            "typing-extensions"
+          ],
+          "use": "runtime of the Python package",
+          "version": "0.4.5"
+        }
+      ],
+      "python_version": "3.12.5"
+    },
+    "python3_9": {
+      "packages": [
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "License :: OSI Approved :: MIT License",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "annotated-types",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "0.7.0"
+        },
+        {
+          "licence": {
+            "category": "unknown_or_unrecognised",
+            "declared_text": "UNKNOWN",
+            "joined_by": "none",
+            "reason": "the package declares no licence in the field that was read",
+            "spdx_tokens": []
+          },
+          "name": "anoncreds",
+          "use": "optional extra: anoncreds (by name, from the environment of Python 3.12)",
+          "version": "0.2.3"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "cffi",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "2.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "Apache-2.0 OR BSD-3-Clause",
+            "joined_by": "OR",
+            "reason": "an OR expression that has a permissive alternative",
+            "spdx_tokens": [
+              "Apache-2.0",
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "cryptography",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "51.0.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "BSD-3-Clause",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "cytoolz",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "1.2.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "eth-hash",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "0.7.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "eth-typing",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "5.2.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "eth-utils",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "5.3.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "Apache-2.0",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "Apache-2.0"
+            ]
+          },
+          "name": "oneid",
+          "use": "optional extra: oneid (by name, from the environment of Python 3.12)",
+          "version": "4.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "pip",
+          "use": "development and build only (by name, from the environment of Python 3.12)",
+          "version": "26.0.1"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "py-ecc",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "8.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "BSD-3-Clause",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "pycparser",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "2.23"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "pydantic",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "2.13.5"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "pydantic_core",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "2.46.5"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "PyYAML",
+          "use": "development and build only (by name, from the environment of Python 3.12)",
+          "version": "6.0.3"
+        },
+        {
+          "licence": {
+            "category": "unknown_or_unrecognised",
+            "declared_text": "UNKNOWN",
+            "joined_by": "none",
+            "reason": "the package declares no licence in the field that was read",
+            "spdx_tokens": []
+          },
+          "name": "setuptools",
+          "use": "development and build only (by name, from the environment of Python 3.12)",
+          "version": "53.0.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "BSD-3-Clause",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "BSD-3-Clause"
+            ]
+          },
+          "name": "toolz",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "1.2.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "PSF-2.0",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "PSF-2.0"
+            ]
+          },
+          "name": "typing_extensions",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "4.16.0"
+        },
+        {
+          "licence": {
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
+          },
+          "name": "typing-inspection",
+          "use": "runtime of the Python package (by name, from the environment of Python 3.12)",
+          "version": "0.4.2"
+        }
+      ],
+      "python_version": "3.9.18"
+    }
+  },
+  "rc_18_status": "NOT MET as the contract sentence states it",
+  "recipe_directories_without_a_linked_libraries_file": [
+    "r1-level-b-hardware-key-for-the-scoped-nickname",
+    "r1-scoped-nickname-presentation",
+    "r11-secret-ballot",
+    "r12-collective-approval",
+    "r13-private-allowance",
+    "r14-sealed-evidence",
+    "r15-private-delegation",
+    "r2-list-membership-property-proof",
+    "r3-one-participation-per-hardware-unit",
+    "r4-speed-limit-numbered-tickets",
+    "r5-sealed-identifier-for-disclosure-agent",
+    "r6-rotating-presence-tags",
+    "r7-person-fact-bound-to-agent-nickname",
+    "r8-invisible-reputation-presentation"
+  ],
+  "sha256_hexadecimal_of_each_input_file": {
+    "DEPENDENCIES.lock.json": "3944584301e0ce38c17ee13a3c0d997fdb4dbd68c744ebac7e78b592b6cd7864",
+    "circuits/third_party/MANIFEST.json": "6c3137dfdf7a37de0a8b42bcd38f7e9f7030cbfd36daf28901c92c0f7b7d1327",
+    "package-lock.json": "89f14f49516855f325107bbc80e23ae2c339ef8cfe021a2b08ebbc15d9611d8a",
+    "package.json": "316f52d08482fec204175e3bbb639cbec2744076ca7db17dec7bbe259d361794",
+    "pyproject.toml": "cbd286ddd329009b2fe154ec56bd7220d82ac6c92fbeaf69a7815a4df857b444",
+    "recipes/r10-same-subject/LINKED_LIBRARIES.json": "be332562381a2296ae274f4d49800a59c60e16ce0087762ba1120ec999b99c74",
+    "recipes/r9-hidden-qualification/LINKED_LIBRARIES.json": "b9b8a93c65ff19835448625d2a8bc6ab776d934b353aad12e618d7cd9ffda9bc",
+    "requirements-dev.txt": "8f207f0c071b891513d2b3967faa2039469b50c126d0661e38c90a87290dddb3"
+  },
+  "sha256_hexadecimal_of_the_lock_file": "3944584301e0ce38c17ee13a3c0d997fdb4dbd68c744ebac7e78b592b6cd7864",
+  "unknown_or_unrecognised_licences": [
+    {
+      "another_statement_in_this_repository": "recipes/r10-same-subject/LINKED_LIBRARIES.json states Apache-2.0; recipes/r9-hidden-qualification/LINKED_LIBRARIES.json states Apache-2.0",
+      "declared": "UNKNOWN",
+      "name": "anoncreds",
+      "reason": "the package declares no licence in the field that was read",
+      "use": "optional extra: anoncreds",
+      "version": "0.2.3",
+      "where": "python3_12"
+    },
+    {
+      "another_statement_in_this_repository": "recipes/r10-same-subject/LINKED_LIBRARIES.json states Apache-2.0; recipes/r9-hidden-qualification/LINKED_LIBRARIES.json states Apache-2.0",
+      "declared": "UNKNOWN",
+      "name": "anoncreds",
+      "reason": "the package declares no licence in the field that was read",
+      "use": "optional extra: anoncreds (by name, from the environment of Python 3.12)",
+      "version": "0.2.3",
+      "where": "python3_9"
+    },
+    {
+      "another_statement_in_this_repository": "none",
+      "declared": "UNKNOWN",
+      "name": "setuptools",
+      "reason": "the package declares no licence in the field that was read",
+      "use": "development and build only (by name, from the environment of Python 3.12)",
+      "version": "53.0.0",
+      "where": "python3_9"
+    }
+  ],
+  "vendored_circuits": [
+    {
+      "circomlib_templates_that_the_vendored_sources_include": [
+        "circomlib/circuits/bitify.circom",
+        "circomlib/circuits/comparators.circom",
+        "circomlib/circuits/gates.circom",
+        "circomlib/circuits/multiplexer.circom"
+      ],
+      "licence_file_in_this_repository": "circuits/third_party/circom-ecdsa-p256/LICENSE",
+      "licence_name_as_stated_by_the_repository": "GNU General Public License version 3 (the repository's LICENSE file; the vendored files carry no per-file licence notice)",
+      "nested_repositories": [
+        {
+          "licence_name_as_stated_by_the_repository": "GNU General Public License version 3 (the repository's LICENSE.md; byte-identical to the licence text of its parent repository)",
+          "path_relative_to_the_checkout": "circuits/circom-pairing",
+          "upstream_repository_url": "https://github.com/SleepingShell/circom-pairing.git"
+        }
+      ],
+      "number_of_files_vendored": 10,
+      "number_of_those_files_changed_by_this_project": 3,
+      "upstream_commit": "5b916ea5241d07c5b5953dd5724d7fb771ad76d8",
+      "upstream_repository_url": "https://github.com/privacy-ethereum/circom-ecdsa-p256",
+      "vendored_directory_name": "circom-ecdsa-p256",
+      "what_it_provides": "ECDSAVerifyNoPubkeyCheck(43, 6): verification of an ECDSA signature over P-256 (does NOT check that the public key is on the curve; the publisher must)"
+    },
+    {
+      "circomlib_templates_that_the_vendored_sources_include": [
+        "circomlib/circuits/bitify.circom",
+        "circomlib/circuits/comparators.circom",
+        "circomlib/circuits/gates.circom",
+        "circomlib/circuits/sign.circom"
+      ],
+      "licence_file_in_this_repository": "circuits/third_party/zk-email-verify/LICENSE",
+      "licence_name_as_stated_by_the_repository": "MIT (the repository's LICENSE file and the `license` field of packages/circuits/package.json)",
+      "nested_repositories": [],
+      "number_of_files_vendored": 4,
+      "number_of_those_files_changed_by_this_project": 0,
+      "upstream_commit": "066c8742a5e60519597697e579333b703ffa6ad2",
+      "upstream_repository_url": "https://github.com/zkemail/zk-email-verify",
+      "vendored_directory_name": "zk-email-verify",
+      "what_it_provides": "RSAVerifier65537(121, 17): verification of an RSASSA-PKCS1-v1_5 signature with public exponent 65537 over a 2048-bit modulus"
+    }
+  ],
+  "what_this_report_is": "A report of the licences that the dependencies of this repository declare, with the use of each and, for the copyleft and unknown ones, what this repository's own files do with them. It chooses no licence, makes no statement about whether any combination of licences may be used together, and is not legal advice. The licence is the human's decision (D-3, F-Q4).",
+  "why_rc_18_is_not_met": [
+    "The JavaScript library imports snarkjs (declared GPL-3.0) at run time, and 13 more packages declared GPL-3.0 come with it or with the build tools (see the list of copyleft packages).",
+    "The circuit sources of this repository include templates of circomlib (declared GPL-3.0), so every compiled circuit is built from GPL-3.0 sources.",
+    "The compiled Level B circuits also include vendored upstream sources (see the list of vendored circuits): one upstream states GPL-3.0 and one states MIT.",
+    "2 data files of this repository state that their values were taken from circomlibjs 0.1.7 (declared GPL-3.0): the round constants and matrices of Poseidon and the constants of Baby Jubjub (see the list of data files). Whether that matters is part of the licence decision.",
+    "No LICENSE file is present and the licence of the packages is the one that the draft states (Apache-2.0): the decision between the options of the contract's section 5 has not been made."
+  ]
+}

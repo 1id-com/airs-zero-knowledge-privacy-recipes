@@ -6,6 +6,12 @@ without that line, for example one that crashed silently or was gutted, FAILS). 
 Gates tagged "slow" in gates/gate_manifest.json (very long or needing big downloads) are SKIPPED unless --include-slow is given; skipped
 gates are listed and counted separately, never counted as passed.
 
+A manifest entry may also name "needs_files": paths, relative to the project root, that the gate cannot do without (the proving keys under parameters/, which a checkout of the
+release does not carry and `make parameters` fetches; the draft's text beside the repository; records of the working tree). A gate whose files are not all there is SKIPPED, with the
+missing paths named, whether or not --include-slow is given: it is never run into a crash that would look like a defect of the library, and never counted as passed. The files that a
+gate needs are a statement that the manifest makes and gate C8.5A proves: it runs this suite in a clean export of the release, without and then with the proving files, and requires that no gate fails
+there and that every gate is treated as the rules above say.
+
 Usage:
   .venv312/bin/python tools/run_all_gates.py [--include-slow] [--only SUBSTRING] [--list] [--gates-directory DIR] [--manifest FILE]
 Logs of every gate: build/gate_logs/<gate file name>.log
@@ -33,6 +39,14 @@ def load_manifest(manifest_path: Path) -> Dict[str, Dict[str, object]]:
   if not manifest_path.exists():
     return {}
   return json.loads(manifest_path.read_text()).get("gates", {})
+
+
+def list_the_files_that_a_gate_needs_and_that_are_missing(manifest_entry: Dict[str, object], project_root: Path) -> List[str]:
+  """The paths of the manifest entry's "needs_files" (relative to the project root) that do not exist; a malformed list is an error of the manifest, never a silent pass."""
+  needed = manifest_entry.get("needs_files", [])
+  if not isinstance(needed, list) or not all(isinstance(text, str) and text and not Path(text).is_absolute() for text in needed):
+    raise ValueError(f"needs_files must be a list of non-empty relative paths, found {needed!r}")
+  return [text for text in needed if not (project_root / text).exists()]
 
 
 def run_one_gate(gate_path: Path, timeout_seconds: float) -> Dict[str, object]:
@@ -77,12 +91,21 @@ def main(argument_list: Optional[List[str]] = None) -> int:
   if not gate_paths:
     print(f"NO GATES FOUND in {gates_directory} (only={arguments.only!r})")
     return 2
+  # every needs_files entry is read (and a malformed one refused) before any gate runs, so a broken manifest never shows up as a half-finished run
+  missing_files_by_gate_name: Dict[str, List[str]] = {}
+  for gate_path in gate_paths:
+    try:
+      missing_files_by_gate_name[gate_path.name] = list_the_files_that_a_gate_needs_and_that_are_missing(manifest.get(gate_path.name, {}), PROJECT_ROOT)
+    except ValueError as error:
+      print(f"MANIFEST ERROR for {gate_path.name}: {error}")
+      return 2
   if arguments.list:
     for gate_path in gate_paths:
       entry = manifest.get(gate_path.name, {})
-      print(f"{gate_path.name}  tags={entry.get('tags', [])}  estimated_seconds={entry.get('estimated_seconds', '?')}")
+      print(f"{gate_path.name}  tags={entry.get('tags', [])}  estimated_seconds={entry.get('estimated_seconds', '?')}  needs_files={entry.get('needs_files', [])}")
     return 0
   passed, failed, skipped = [], [], []
+  skipped_for_missing_files: Dict[str, List[str]] = {}
   for gate_path in gate_paths:
     entry = manifest.get(gate_path.name, {})
     is_slow = "slow" in entry.get("tags", [])
@@ -90,11 +113,20 @@ def main(argument_list: Optional[List[str]] = None) -> int:
       print(f"SKIP  {gate_path.name}  (tagged slow: {entry.get('why_slow', 'long run')}; use --include-slow)", flush=True)
       skipped.append(gate_path.name)
       continue
+    missing_files = missing_files_by_gate_name[gate_path.name]
+    if missing_files:
+      hint = "; the proving files are fetched by `make parameters`" if any(text.startswith("parameters/") for text in missing_files) else ""
+      print(f"SKIP  {gate_path.name}  (needs files that are not in this checkout: {', '.join(missing_files)}{hint})", flush=True)
+      skipped.append(gate_path.name)
+      skipped_for_missing_files[gate_path.name] = missing_files
+      continue
     result = run_one_gate(gate_path, float(entry.get("timeout_seconds", DEFAULT_TIMEOUT_SECONDS)))
     reason_text = f"  [{result['reason']}; log {result['log_path']}]" if result["verdict"] == "FAIL" else ""
     print(f"{result['verdict']}  {gate_path.name}  ({result['seconds']:.1f} s){reason_text}", flush=True)
     (passed if result["verdict"] == "PASS" else failed).append(gate_path.name)
   print(f"TALLY: {len(passed)} passed, {len(failed)} failed, {len(skipped)} skipped (skipped gates are NOT counted as passed)")
+  if skipped_for_missing_files:
+    print(f"OF THE SKIPPED, {len(skipped_for_missing_files)} gates did not run because files are missing from this checkout; they are listed above with the files")
   if failed:
     print("FAILED: " + ", ".join(failed))
   return 0 if not failed else 1

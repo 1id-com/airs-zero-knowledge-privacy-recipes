@@ -1,0 +1,692 @@
+{
+  "format": "airs-zkpr-contract-evidence-map-v1",
+  "what_this_file_is": "The hand-written map from each row of the repository contract (draft-drake-agent-identity-privacy-00_REPO_CONTRACT.md, section 2) to the gates that hold its evidence. tools/write_the_repository_contract_status_table.py reads it and writes docs/REPOSITORY_CONTRACT_STATUS.md and .json. The status of a row is NOT written here: the tool derives it from the evidence (gate C8.9). The sentences of this file contain no number that an evidence file could state (the numbers come from the evidence files).",
+  "the_claims_are_copied_word_for_word_from": "draft-drake-agent-identity-privacy-00_REPO_CONTRACT.md, section 2, columns 'What must be true' and 'Evidence to produce'",
+  "rows": [
+    {
+      "rc": "RC-01",
+      "claim_as_the_contract_states_it": "Repository is public at the D-1 URL under the D-3 licence. README links to the draft.",
+      "evidence_asked_for_by_the_contract": "`curl -I` shows 200; `LICENSE` present; README link.",
+      "gates": [
+        "gate_c8_2_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [
+        "publish the repository at the URL of D-1 (the repository has not been published: that is the human's act, Q1 and DECISIONS F60)",
+        "choose the licence (D-3) and add the LICENSE file that the contract asks for (no LICENSE file exists: DECISIONS F-Q4 and F64)"
+      ],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "The link from the README to the draft is checked by gate C8.2."
+      ]
+    },
+    {
+      "rc": "RC-02",
+      "claim_as_the_contract_states_it": "Directories exist under `recipes/` for R1 to R8, named for the recipe. Suggested names: `r1-scoped-nickname-presentation`, `r2-list-membership-property-proof`, `r3-one-participation-per-hardware-unit`, `r4-numbered-tickets-with-self-revealing-tripwire`, `r5-sealed-identifier-for-disclosure-agent`, `r6-rotating-presence-tags`, `r7-person-fact-bound-to-agent-nickname`, `r8-invisible-reputation-presentation`. (Only the R1 name appears in the draft, as an example.) Each holds the circuit or formula, a statement file matching Appendix B, a prover library, a verifier library, and tests.",
+      "evidence_asked_for_by_the_contract": "`ls recipes/`; each directory's README names its Appendix B section.",
+      "gates": [
+        "gate_c8_2_",
+        "gate_c8_1_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "Gate C8.2 reads the sixteen recipe directories and their README files; gate C8.1 holds the test vectors of each of the eight recipes."
+      ]
+    },
+    {
+      "rc": "RC-03",
+      "claim_as_the_contract_states_it": "The publisher service (a) accepts a commitment authenticated by an RFC 9421 signature under the agent's enrolled key, the signature covering the list and the commitment, (b) checks qualification (for a trust-tier list, the `aid.trust_tier` of the binding the agent has just used, never the Registrar's assertion and never the public `maxActiveTrustTier`) and that no entry exists for that canonical identifier, (c) adds the commitment (for a list that supports R5 or Level B, combined with the identifier and the operational key it has authenticated, as Appendix B describes), builds the new root, signs it together with the list's name, version, number of entries and time of issue, appends it to a public log, (d) privately records which identifier is behind each entry and never publishes that record, and removes the entry of an identifier that stops qualifying for the list.",
+      "evidence_asked_for_by_the_contract": "Integration test covering (a) to (d); the published list file contains commitments only; a test that a root signed for one list or version is refused for another.",
+      "gates": [
+        "gate_c1_4_",
+        "gate_c2_6_",
+        "gate_c5_3_",
+        "gate_c6_4_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-03 (a) to (d): the integration test of the list publisher",
+          "gate": "gate_c2_6_",
+          "text_that_the_gate_file_must_hold": "Contract RC-03 (a)-(d)"
+        },
+        {
+          "name": "RC-03: a root signed for one list or version is refused for another",
+          "gate": "gate_c1_4_",
+          "text_that_the_gate_file_must_hold": "3. altering any signed field"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-04",
+      "claim_as_the_contract_states_it": "JSON test vectors exist for every recipe of R1 to R8, include presentations that MUST be rejected, and are run in CI by both libraries. (R9 to R15 have tests, RC-26, not vectors.)",
+      "evidence_asked_for_by_the_contract": "`vectors/` folder; CI log.",
+      "gates": [
+        "gate_c8_1_",
+        "gate_c6_6_",
+        "gate_c2_3_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [
+        {
+          "label": "vector cases of R1 to R8 that the two libraries ran and agreed on",
+          "evidence_file": "phase_c8_1_test_vectors_run_by_both_libraries.json",
+          "member_path": [
+            "total_cases"
+          ]
+        },
+        {
+          "label": "vector cases of Level B that the two libraries ran and agreed on",
+          "evidence_file": "phase_c6_6_level_b_test_vectors_run_by_both_libraries.json",
+          "member_path": [
+            "total_cases"
+          ]
+        }
+      ],
+      "what_is_the_humans_to_do": [
+        "the workflow of gate C8.5 runs the vectors on GitHub only after the repository is published, so no CI log exists yet"
+      ],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-05",
+      "claim_as_the_contract_states_it": "One agent visits two Relying Parties on one computer, is marked at the first and refused at the second (the R8 story of Appendix A); the program prints what each Relying Party and each publisher received, so that the absence of a shared value can be seen.",
+      "evidence_asked_for_by_the_contract": "`npm run demo` (or equivalent) output saved.",
+      "gates": [
+        "gate_c4_5_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "The demonstration is the R8 story of Appendix A; gate C4.5 runs it for real and checks what each party received."
+      ]
+    },
+    {
+      "rc": "RC-06",
+      "claim_as_the_contract_states_it": "Prover and verifier libraries for JavaScript/TypeScript (Node.js and browsers) and for Python; both pass the same vectors.",
+      "evidence_asked_for_by_the_contract": "CI matrix; one browser test.",
+      "gates": [
+        "gate_c2_3_",
+        "gate_c8_1_",
+        "gate_c8_4_",
+        "gate_c8_5_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [
+        {
+          "label": "presentation cases that the JavaScript library ran in Chromium, with the verdicts of the vector files and of Node",
+          "evidence_file": "phase_c8_4_browser_test.json",
+          "member_path": [
+            "verdicts",
+            "number_of_presentation_cases"
+          ]
+        }
+      ],
+      "what_is_the_humans_to_do": [
+        "the CI matrix of gate C8.5 runs on GitHub only after the repository is published, so no CI run exists yet (and the browser job of it has not run on a GitHub runner)"
+      ],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-07",
+      "claim_as_the_contract_states_it": "`verify_scoped_nickname_presentation` exists with options `presentation`, `relying_party_origin`, `nickname_period`, `expected_challenge`, `trusted_signed_list_roots`, `maximum_root_age_in_seconds`, `minimum_list_size`, and result fields `is_valid`, `reason_for_rejection`, `nickname`. The verification key is bundled; the proof travels inside the opaque `presentation`.",
+      "evidence_asked_for_by_the_contract": "The sample compiles and runs against the library (only `reject`, `remember_agent_by_nickname`, `request_body_json`, `challenge_sent_to_this_agent`, `roots_cached_from_the_publisher` belong to the application).",
+      "gates": [
+        "gate_c2_4_",
+        "gate_c8_3_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "Gate C2.4 runs the code block of Section 6.2 of the draft unchanged; gate C8.3 runs the installed packages."
+      ]
+    },
+    {
+      "rc": "RC-08",
+      "claim_as_the_contract_states_it": "Prover and verifier both enforce a configurable minimum list size; default 100.",
+      "evidence_asked_for_by_the_contract": "Tests: 99-member list refused by default, accepted when configured.",
+      "gates": [
+        "gate_c2_5_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-08: a list one member short of the default minimum is refused, and accepted when configured",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "a 99-member list is refused by the prover and the verifier of both languages by default"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-09",
+      "claim_as_the_contract_states_it": "The prover derives the scope from the authenticated origin (plus period); there is no API by which a verifier can supply a scope.",
+      "evidence_asked_for_by_the_contract": "Code review pointer; negative test.",
+      "gates": [
+        "gate_c2_5_",
+        "gate_c2_7_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-09: no API by which a verifier can supply a scope (negative test)",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 1 scope from authentication"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-10",
+      "claim_as_the_contract_states_it": "Each circuit's proving and verification parameters have a provenance record (who ran the ceremony, transcript hash) and a script to verify them.",
+      "evidence_asked_for_by_the_contract": "`parameters/<circuit>/PROVENANCE.md` plus verify script.",
+      "gates": [
+        "gate_c2_10_",
+        "gate_c4_0_",
+        "gate_c5_0_",
+        "gate_c6_3_",
+        "gate_c8_6_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "Gate C8.6 is the contract's view of the provenance pages; the checks of the powers of tau files are in gate C2.10 and the checks of each circuit's files are in gates C4.0, C5.0 and C6.3."
+      ]
+    },
+    {
+      "rc": "RC-11",
+      "claim_as_the_contract_states_it": "Release 0.1.0 exists and implements revision -00; R1 to R4, R6, R7 and R8 have vectors and a suite that runs on every change; R9 to R15 have worked compositions with tests; R5 is marked experimental, and so is Level B for RSA keys.",
+      "evidence_asked_for_by_the_contract": "Git tag; CI badge; R5 and RSA Level B labelled in README and package metadata.",
+      "gates": [
+        "gate_c8_1_",
+        "gate_c8_2_",
+        "gate_c8_3_",
+        "gate_c8_5_",
+        "gate_c7_1_",
+        "gate_c7_2_",
+        "gate_c7_3_",
+        "gate_c7_4_",
+        "gate_c7_5_",
+        "gate_c7_6_",
+        "gate_c7_7_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [
+        "the git tag of release 0.1.0 and a live CI badge exist only after the repository is published (the human's act)"
+      ],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "The labels (R5 and Level B experimental; R9 and R10 link a Python library) are checked by gates C8.2 and C8.3."
+      ]
+    },
+    {
+      "rc": "RC-12",
+      "claim_as_the_contract_states_it": "The values shown are real output of the demonstration (RC-05). Check that the scope string format (`airs-ticket-v1|<origin>|<period>`), the recipe name (`invisible-reputation-presentation`), and the JSON field names of the presentation and of the mark match what the code prints, or change the draft.",
+      "evidence_asked_for_by_the_contract": "Paste demo output into Appendix A; diff against code.",
+      "gates": [
+        "gate_c4_5_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [
+        "Appendix A of the draft has not been replaced by the real output of the demonstration: the comparison that gate C4.5 writes found two differences, D1 (the member `format` is only in the code) and D2 (the value of `recipe` differs), each for the author to decide; the repository does not edit the draft"
+      ],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-13",
+      "claim_as_the_contract_states_it": "The circuits enforce exactly the relations of Appendix B, using Groth16 and Poseidon; each relation line has a passing test and a failing (tampered) test. The Appendix B introduction also promises three general properties: each way of using H has its own fixed label as a first input (domain separation), encodings are canonical, and every compared or added number is range-checked inside the proof. Each of the three needs its own failing test (a value made under one label offered under another; a non-canonical encoding of a field element or of the identifier; an out-of-range counter or weight).",
+      "evidence_asked_for_by_the_contract": "Test names mapped to Appendix B lines, plus the three extra failing tests.",
+      "gates": [
+        "gate_c2_1_",
+        "gate_c2_2_",
+        "gate_c2_8_",
+        "gate_c3_1_",
+        "gate_c4_1_",
+        "gate_c4_2_",
+        "gate_c5_1_",
+        "gate_c5_2_",
+        "gate_c6_2_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-13 extra test 1: a value made under one label is refused under another",
+          "gate": "gate_c2_2_",
+          "text_that_the_gate_file_must_hold": "(a) a value made under one label is refused under another"
+        },
+        {
+          "name": "RC-13 extra test 2: a non-canonical encoding of a field element is refused",
+          "gate": "gate_c2_2_",
+          "text_that_the_gate_file_must_hold": "(c) non-canonical encodings"
+        },
+        {
+          "name": "RC-13 extra test 2: the identifier is encoded without loss and a non-canonical identifier is refused",
+          "gate": "gate_c5_2_",
+          "text_that_the_gate_file_must_hold": "(a) the identifier number is lossless"
+        },
+        {
+          "name": "RC-13 extra test 3: an out-of-range counter is refused",
+          "gate": "gate_c3_1_",
+          "text_that_the_gate_file_must_hold": "an out-of-range n is refused"
+        },
+        {
+          "name": "RC-13 extra test 3: weights outside the stated maximum and a sum that would wrap are refused",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "the last clause of RC-23, weights and the sum"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-14",
+      "claim_as_the_contract_states_it": "The publisher refuses a second entry for the same canonical identifier on one list.",
+      "evidence_asked_for_by_the_contract": "Integration test.",
+      "gates": [
+        "gate_c2_6_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-14: the publisher refuses a second entry for one canonical identifier",
+          "gate": "gate_c2_6_",
+          "text_that_the_gate_file_must_hold": "one live entry per identifier and per commitment"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-15",
+      "claim_as_the_contract_states_it": "Tag = first 16 octets of HMAC-SHA-256(tag_key, period as 8-octet big-endian); vectors exist.",
+      "evidence_asked_for_by_the_contract": "Vector file.",
+      "gates": [
+        "gate_c1_5_",
+        "gate_c8_1_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-15: the tag is the truncated HMAC-SHA-256 of the period (known answers of RFC 4231)",
+          "gate": "gate_c1_5_",
+          "text_that_the_gate_file_must_hold": "RFC 4231"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-16",
+      "claim_as_the_contract_states_it": "The reference agent seals the secret at rest to a hardware key where one is available (TPM or PIV; Secure Enclave if supported), with a documented fallback.",
+      "evidence_asked_for_by_the_contract": "Docs plus a test on a machine with a TPM.",
+      "gates": [
+        "gate_c8_8_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [
+        "a YubiKey (PIV, ECDSA) and the Secure Enclave cannot seal this way, because their signatures are not deterministic: a machine that has only such a key uses the software key file backend, with a named refusal and never a silent downgrade",
+        "the record of a real device was made on one machine with a TPM key; the JavaScript helper route has no record from a real device"
+      ],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "The sealing key is derived from a signature by the key that signs the agent's identity (the human's answer to Q5)."
+      ]
+    },
+    {
+      "rc": "RC-17",
+      "claim_as_the_contract_states_it": "The packages are published on npm and PyPI as `airs-zero-knowledge-privacy-recipes`.",
+      "evidence_asked_for_by_the_contract": "Package pages.",
+      "gates": [
+        "gate_c8_3_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [
+        "publish the two packages on npm and PyPI under the name of D-2 (the account tokens are not on this machine: the human's act)",
+        "upload the proving key files as the assets of the release that the fetch tool names (DECISIONS F61)"
+      ],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-18",
+      "claim_as_the_contract_states_it": "Licence is Apache-2.0 and every dependency licence is compatible.",
+      "evidence_asked_for_by_the_contract": "Dependency licence report. See section 5 below.",
+      "gates": [
+        "gate_c8_7_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": true,
+      "notes": []
+    },
+    {
+      "rc": "RC-19",
+      "claim_as_the_contract_states_it": "The reference agent creates a separate secret for each list.",
+      "evidence_asked_for_by_the_contract": "Test: two lists give two unrelated commitments.",
+      "gates": [
+        "gate_c2_5_",
+        "gate_c8_8_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-19: two lists give two unrelated secrets and commitments",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 5 one secret per list"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-20",
+      "claim_as_the_contract_states_it": "The verifier's default maximum root age is 86400 s; the prover always proves against the newest root it holds.",
+      "evidence_asked_for_by_the_contract": "Test.",
+      "gates": [
+        "gate_c2_5_",
+        "gate_c2_6_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-20: the default maximum root age and the prover that uses the newest root",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 4 newest root, short window"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-21",
+      "claim_as_the_contract_states_it": "Rules 1 to 5 and 7 are each enforced in code and each has a test. Rule 6 is the Relying Party's own behavior. Rule 2 includes: a challenge is made for one session and one requested action and is accepted once, recorded in the same step as the decision. (The advice in rule 1 that servers sharing a limit answer under one origin is guidance, not code.)",
+      "evidence_asked_for_by_the_contract": "One test per rule; for rule 2, two simultaneous presentations of one challenge, of which exactly one is accepted.",
+      "gates": [
+        "gate_c2_5_",
+        "gate_c2_6_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-21 rule 1",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 1 scope from authentication"
+        },
+        {
+          "name": "RC-21 rule 2",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 2 challenge accepted once"
+        },
+        {
+          "name": "RC-21 rule 2: simultaneous presentations of one challenge, exactly one accepted",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "50 simultaneous presentations"
+        },
+        {
+          "name": "RC-21 rule 3",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 3 enough company"
+        },
+        {
+          "name": "RC-21 rule 4",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 4 newest root, short window"
+        },
+        {
+          "name": "RC-21 rule 5",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 5 one secret per list"
+        },
+        {
+          "name": "RC-21 rule 7",
+          "gate": "gate_c2_5_",
+          "text_that_the_gate_file_must_hold": "rule 7 protect the secret"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-22",
+      "claim_as_the_contract_states_it": "The repository includes a Mark Publisher (authenticated mark intake: it checks each mark's issuer signature, takes an issuer's marks only for that issuer's own scope, and keeps one active mark for each ticket; separate lists for bad marks and good marks; a signed marks list with a root; expired marks left out of each new root) and the R8 prover and verifier.",
+      "evidence_asked_for_by_the_contract": "Integration test; the published marks list contains marks only, with no agent identifier; tests for a mark offered for another issuer's scope, for a second active mark on one ticket, and for an expired mark.",
+      "gates": [
+        "gate_c4_3_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-22: a mark offered for another issuer's scope is refused",
+          "gate": "gate_c4_3_",
+          "text_that_the_gate_file_must_hold": "an issuer's own scope only (RC-22 test)"
+        },
+        {
+          "name": "RC-22: a second active mark on one ticket is refused",
+          "gate": "gate_c4_3_",
+          "text_that_the_gate_file_must_hold": "one active mark per ticket (RC-22 test)"
+        },
+        {
+          "name": "RC-22: an expired mark is left out",
+          "gate": "gate_c4_3_",
+          "text_that_the_gate_file_must_hold": "expiry, capacity and quota"
+        },
+        {
+          "name": "RC-22: the published marks list contains marks only, no agent identifier",
+          "gate": "gate_c4_3_",
+          "text_that_the_gate_file_must_hold": "the published list holds marks only (RC-22 test)"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-23",
+      "claim_as_the_contract_states_it": "Tests show that (a) the owner of a bad mark cannot make a presentation that meets the policy, (b) other agents can, (c) two Relying Parties with different policies get different outcomes from one list, (d) the presentation reveals neither the marks nor which of them are the agent's, (e) a marks list from which the agent's bad mark was left out fails against the signed root, (f) a duplicate mark for one ticket counts once, (g) good marks cannot offset bad ones (they are on separate lists), and weights outside 0 to the stated maximum, or a sum that would wrap around the field, are rejected.",
+      "evidence_asked_for_by_the_contract": "Seven named tests; (d) as a check that proof and public outputs contain no function of the marks.",
+      "gates": [
+        "gate_c4_2_",
+        "gate_c4_1_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-23 (a): the owner of a bad mark cannot make a presentation that meets the policy",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "(a) the owner of a bad mark cannot make a presentation that meets the policy"
+        },
+        {
+          "name": "RC-23 (b): other agents can",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "(b) other agents can"
+        },
+        {
+          "name": "RC-23 (c): two relying parties with different policies get different outcomes from one list",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "(c) two relying parties with different policies get different outcomes from one list"
+        },
+        {
+          "name": "RC-23 (d): the presentation reveals neither the marks nor which of them are the agent's",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "(d) the presentation reveals neither the marks nor which of them are the agent's"
+        },
+        {
+          "name": "RC-23 (e): a marks list from which the agent's bad mark was left out fails against the signed root",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "(e) a marks list from which the agent's bad mark was left out fails against the signed root"
+        },
+        {
+          "name": "RC-23 (f): a duplicate mark for one ticket counts once",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "(f) a duplicate mark for one ticket counts once"
+        },
+        {
+          "name": "RC-23 (g): good marks cannot offset bad ones",
+          "gate": "gate_c4_2_",
+          "text_that_the_gate_file_must_hold": "(g) good marks cannot offset bad ones"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-24",
+      "claim_as_the_contract_states_it": "The repository provides Level B (the hardware-key proof of Appendix B) for ECDSA P-256 keys, and for the RSA-2048 sovereign-tier key marked experimental (D-10).",
+      "evidence_asked_for_by_the_contract": "Tests with a P-256 key and with an RSA-2048 key (the latter labelled experimental).",
+      "gates": [
+        "gate_c6_1_",
+        "gate_c6_2_",
+        "gate_c6_3_",
+        "gate_c6_5_",
+        "gate_c6_8_",
+        "gate_c6_6_",
+        "gate_c8_2_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [
+        {
+          "label": "Level B vector cases (P-256 and RSA-2048) that the two libraries ran and agreed on",
+          "evidence_file": "phase_c6_6_level_b_test_vectors_run_by_both_libraries.json",
+          "member_path": [
+            "total_cases"
+          ]
+        }
+      ],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "Neither Level B circuit has been reviewed independently, and both are labelled experimental (RSA-2048 as the contract asks, P-256 as well); the hardware-key legs with a YubiKey and the Secure Enclave are not part of this row."
+      ]
+    },
+    {
+      "rc": "RC-25",
+      "claim_as_the_contract_states_it": "The R4 circuit is the relation of Appendix B (numbered tickets, and the tripwire whose line passes through a key made for one scope and one period). A test shows that two shares of one ticket reveal that key, and that the key cannot be used to make a valid proof. The entry is `H(H(P(secret)), limit)`; `x` is a nonzero value that the verifier works out from its own fresh challenge and the request (the agent cannot choose it), and a test shows that an identical repeat of one request gives the same x and y and so no second point.",
+      "evidence_asked_for_by_the_contract": "Four named tests: two shares reveal the key; the key makes no valid proof; x = 0 is refused; an identical repeat gives no second point.",
+      "gates": [
+        "gate_c3_1_",
+        "gate_c3_2_",
+        "gate_c3_3_"
+      ],
+      "named_tests": [
+        {
+          "name": "RC-25 test 1: two shares of one ticket reveal the key",
+          "gate": "gate_c3_2_",
+          "text_that_the_gate_file_must_hold": "RC-25 TEST 1, two shares of one ticket reveal the key exactly"
+        },
+        {
+          "name": "RC-25 test 2: the key makes no valid proof",
+          "gate": "gate_c3_2_",
+          "text_that_the_gate_file_must_hold": "RC-25 TEST 2, the key makes no valid proof"
+        },
+        {
+          "name": "RC-25 test 3: x = 0 is refused",
+          "gate": "gate_c3_1_",
+          "text_that_the_gate_file_must_hold": "x = 0 is refused"
+        },
+        {
+          "name": "RC-25 test 4: an identical repeat of one request gives no second point",
+          "gate": "gate_c3_2_",
+          "text_that_the_gate_file_must_hold": "RC-25 TEST 4, an identical repeat gives no second point"
+        }
+      ],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    },
+    {
+      "rc": "RC-26",
+      "claim_as_the_contract_states_it": "For each of R9 to R15 the repository holds a worked composition with a test (R9 to R15 add no circuit of their own beyond those of R1 to R8), and links the libraries that it composes.",
+      "evidence_asked_for_by_the_contract": "`recipes/r9-...` to `r15-...` folders, each with a test; licence check of each linked library (section 5).",
+      "gates": [
+        "gate_c7_1_",
+        "gate_c7_2_",
+        "gate_c7_3_",
+        "gate_c7_4_",
+        "gate_c7_5_",
+        "gate_c7_6_",
+        "gate_c7_7_",
+        "gate_c8_7_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": [
+        "R9 and R10 link the AnonCreds library; the licence report of gate C8.7 lists what each linked library declares (the Python metadata of AnonCreds declares no licence, and the file LINKED_LIBRARIES.json of the recipes states Apache-2.0: the report prints both)."
+      ]
+    },
+    {
+      "rc": "RC-27",
+      "claim_as_the_contract_states_it": "The README opens with the application directory of Appendix C, and each row links to the directory of the recipes it names.",
+      "evidence_asked_for_by_the_contract": "README review.",
+      "gates": [
+        "gate_c8_2_"
+      ],
+      "named_tests": [],
+      "facts_read_from_evidence_files": [],
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [],
+      "the_licence_report_decides_the_status": false,
+      "notes": []
+    }
+  ]
+}

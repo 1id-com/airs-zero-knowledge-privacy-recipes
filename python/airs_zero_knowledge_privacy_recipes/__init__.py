@@ -10,7 +10,7 @@ from typing import Any, Dict, Tuple
 
 from .recipe_modules_locator import load_recipe_module
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 # public function name -> (recipe directory name, module file stem inside recipes/<directory>/python/)
 _PUBLIC_FUNCTIONS_BY_NAME: Dict[str, Tuple[str, str]] = {
@@ -83,6 +83,10 @@ _PUBLIC_NAMES_FROM_SHARED_MODULES: Dict[str, str] = {
   "read_the_public_identity_facts_from_the_one_id_credentials_file": "agent.one_id_identity_message_signers",
   "make_a_message_signer_that_uses_the_one_id_python_sdk": "agent.one_id_identity_message_signers",
   "make_a_message_signer_that_starts_the_one_id_helper_binary": "agent.one_id_identity_message_signers",
+  # The agent's secret sealed to the key that signs its 1id identity (DECISIONS F63; the JavaScript package has the same three names)
+  "OneIdIdentitySignatureSealingBackend": "agent.one_id_identity_signature_sealing_backend",
+  "OneIdIdentitySealingRefused": "agent.one_id_identity_signature_sealing_backend",
+  "make_the_vault_sealing_backend_from_the_one_id_identity_of_this_machine": "agent.one_id_identity_signature_sealing_backend",
 }
 
 

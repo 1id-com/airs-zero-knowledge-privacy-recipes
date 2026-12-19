@@ -9,7 +9,8 @@ and would prove nothing.
 
 The real circuit, the installed parameters and the real build directory are never touched: the private copies and their compile output live in build/scratch_r5_circuit_mutants/<name>/.
 Usage:  .venv312/bin/python tools/mutation_checks_of_the_r5_circuit_for_gate_c5_1.py [--only NAME ...] [--parallel N]
-Writes evidence/phase_c5_1_gate_mutation_checks.json (only when every mutation was selected and all were caught as expected).
+Writes evidence/phase_c5_1_gate_mutation_checks.json (only when every mutation was selected and all were caught as expected), with the SHA-256 of every file of the frozen snapshot that the run
+tested (`frozen_snapshot_sha256_by_relative_path`, so that the report tool can say whether the record is CURRENT: DECISIONS F73).
 """
 from __future__ import annotations
 
@@ -167,6 +168,19 @@ def read_the_result_of_a_finished_worker(name_of_the_mutation: str) -> Dict[str,
   return report
 
 
+def take_the_hashes_of_the_files_that_this_run_tests() -> Dict[str, str]:
+  """The evidence describes the project's files as they are when the run starts (tools/report_which_mutation_evidence_still_describes_the_current_files.py compares them with the files later).
+  Added on 2026-12-19 (DECISIONS F73): this tool wrote no hashes before, so the report said NO RECORD for its record (the known gap of F52, "to be fixed in Phase 8"). The same two functions of the
+  machinery of the phase 2 tool do the work here as in tools/mutation_checks_of_the_level_b_circuits_for_gate_c6_2.py. The import is inside the function on purpose: the worker processes of a run
+  (--worker) start this file again and do not need the machinery."""
+  import mutation_checks_of_the_phase_2_gates as the_machinery_of_the_gate_mutation_checks
+  snapshot_root = the_machinery_of_the_gate_mutation_checks.take_one_frozen_snapshot_of_the_project_for_this_run(GATE_FILE_PATH.name)
+  try:
+    return the_machinery_of_the_gate_mutation_checks.compute_the_sha256_of_every_file_of_the_frozen_snapshot_by_relative_path(snapshot_root)
+  finally:
+    shutil.rmtree(snapshot_root, ignore_errors=True)
+
+
 def main() -> None:
   parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
   parser.add_argument("--only", nargs="*", default=None, help="names of the mutations to run (default: all)")
@@ -179,6 +193,7 @@ def main() -> None:
   selected = [mutation for mutation in MUTATIONS_OF_THE_R5_CIRCUIT if arguments.only is None or mutation.name in arguments.only]
   if arguments.only is not None and len(selected) != len(set(arguments.only)):
     raise SystemExit("unknown mutation name(s) in --only: " + ", ".join(sorted(set(arguments.only) - {mutation.name for mutation in MUTATIONS_OF_THE_R5_CIRCUIT})))
+  hashes_of_the_files_that_this_run_tests = take_the_hashes_of_the_files_that_this_run_tests() if arguments.only is None else {}
   evidence: Dict[str, Any] = {"written_by": "mutation_checks_of_the_r5_circuit_for_gate_c5_1", "gate": GATE_FILE_PATH.name, "checks_run_against_each_copy": [1, 2, 3, 8], "mutations": []}
   problems: List[str] = []
 
@@ -237,6 +252,7 @@ def main() -> None:
       print("  - " + problem, flush=True)
     raise SystemExit(1)
   if arguments.only is None:
+    evidence["frozen_snapshot_sha256_by_relative_path"] = hashes_of_the_files_that_this_run_tests
     artifact_path = toolchain.write_evidence_json("phase_c5_1_gate_mutation_checks", evidence)
     print(f"all {len(selected)} planted circuit defects were caught as expected; wrote {artifact_path}")
   else:

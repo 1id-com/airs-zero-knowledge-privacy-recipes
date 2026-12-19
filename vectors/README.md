@@ -21,9 +21,14 @@ after its two parameter directories):
 | `r1-level-b-rsa-2048-hardware-key.json` | Level B for R1, RSA-2048 hardware key (EXPERIMENTAL) | function and presentation vectors |
 | `r1-level-b-p256-hardware-key.json` | Level B for R1, P-256 hardware key (EXPERIMENTAL) | function and presentation vectors |
 
-Two other files in this folder are not test vectors of this format: `frozen_specification_snapshot_for_release_0_1_0.json`
-(the frozen specification of release 0.1.0) and `draft_appendix_a_examples_as_of_draft_00_2026_12_15.json` (the
-examples of the draft's Appendix A). The runners refuse them (exit status 2), so name the ten vector files by their pattern `r[1-8]-*.json`.
+Six other files in this folder are not test vectors of this format. Four are snapshots: `frozen_specification_snapshot_for_release_0_1_0.json`
+(the frozen specification of release 0.1.0), `draft_appendix_a_examples_as_of_draft_00_2026_12_15.json` (the examples of the draft's Appendix A),
+`draft_section_6_2_code_block_snapshot.json` (the code block of Section 6.2 of the draft, kept with the hash of the draft's XML that it was taken from, so
+that gate C2.4 can check the API against it when the draft's XML is not beside the repository) and `draft_appendix_c_application_directory_snapshot.json`
+(the 31-row application directory of Appendix C, from which the README's directory is written and against which gate C8.2 checks it). Two are the
+published test vectors of two RFCs, extracted by `tools/extract_the_test_vectors_of_rfc_9591_and_rfc_9474_into_json_files.py` for the checks of R12 and R13:
+`rfc_9591_appendix_e1_frost_ed25519_sha512.json` (FROST) and `rfc_9474_appendix_a_rsabssa_sha384_variants.json` (RSA blind signatures). The runners refuse
+all six (exit status 2), so name the ten vector files by their pattern `r[1-8]-*.json` (or `r[0-9]*.json`, which is what the CI workflow uses).
 
 ## How to run them
 
@@ -82,7 +87,7 @@ another challenge, a root that is not trusted, too old, in the future, a list th
 (a presentation that names the other key type's recipe or the plain R1 recipe: `presentation_wrong_recipe`; a verifier configured for the other key type), accepted
 presentations whose proofs the Python library made and whose proof the JavaScript library made, and function vectors for the limbs, the signed message, its SHA-256
 digest, the six digest limbs, the key hashes, the list leaf, the readers of keys and signatures and the signature verdicts (including RSA-PSS and a P-256 signature as the DER form).
-The proofs of Level B use DEVELOPMENT-ONLY parameters (not a ceremony); the proving keys are not part of the repository (rebuilt by `make parameters`), but the verification keys are.
+The proofs of Level B use DEVELOPMENT-ONLY parameters (not a ceremony); the Level B proving keys are too large for the repository and are fetched by `make parameters` (every byte is checked against the repository's record), but the verification keys are in the repository.
 
 ## Where the expectations come from (the oracle)
 

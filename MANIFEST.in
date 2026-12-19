@@ -1,0 +1,17 @@
+# What the source distribution (sdist) holds (DECISIONS F60, gate C8.3). `python -m build` makes the wheel FROM the sdist, so the sdist must hold every
+# file that setup.py copies into the wheel, plus the files a reader needs. No proving key, no witness calculator, no circuit sources of the big
+# circuits, no tools or gates: those stay in the repository.
+include README.md
+include pyproject.toml
+include setup.py
+include requirements-dev.txt
+graft python
+graft recipes
+graft spec
+graft vectors
+recursive-include parameters *.json *.md
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude *.zkey
+global-exclude *.wasm
+global-exclude *.ptau

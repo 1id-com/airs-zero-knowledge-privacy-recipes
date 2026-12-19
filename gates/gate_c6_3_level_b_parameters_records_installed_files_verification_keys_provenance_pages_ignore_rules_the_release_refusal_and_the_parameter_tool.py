@@ -14,7 +14,8 @@ Checks -- GATED unless the text says REPORTED:
      file of the Level B circuits (circuits/level_b, circuits/generated, circuits/third_party and the main source) still has the hash that the record took when the key was made. Damaged copies of the facts are each reported.
   2. The installed files: sizes and SHA-256 equal the record; each verification key is a groth16/bn128 key with exactly 9 public signals (nPublic 9 and 10 IC points), read from the file itself, never from the record.
   3. Git and the release (the rules of F46 and F55): `.gitignore` holds the two Level B rules exactly once; they hide both proving keys and the P-256 witness calculator and no other Level B file; git itself agrees; the
-     release manifest leaves every proving key out and takes the rest; damaged rules and manifests are each reported. DECISIONS F46 says "The release tool refuses to publish a tree whose recorded parameter hashes
+     release manifest leaves the two Level B proving keys and the P-256 witness calculator out (DECISIONS F61, 2026-12-17: `make parameters` fetches them; before F61 the manifest left every proving key out
+     and took the witness calculator along, and this gate asked for that) and takes the rest; damaged rules and manifests are each reported. DECISIONS F46 says "The release tool refuses to publish a tree whose recorded parameter hashes
      do not match the files it finds": the tool is run (through its command line) on a temporary tree that holds the REAL records, verification keys, pages and witness calculators of both sets: unchanged -> exit 0 and
      the proving keys are not copied; one byte of a verification key changed -> exit 5 and the file is named.
   4. Each PROVENANCE.md equals what tools/build_circuit_parameters.py renders from its record (a page cannot go stale: tools/regenerate_provenance_pages.py), says DEVELOPMENT ONLY, NOT A CEREMONY, names the
@@ -336,9 +337,9 @@ def list_the_problems_of_the_ignore_rules_and_the_release_manifest(git_ignore_te
       problems.append(f"an ignore rule hides {path}, which must stay in git")
   include_expressions = [release_tool.convert_glob_pattern_to_regular_expression(pattern) for pattern in manifest.get("include", [])]
   exclude_expressions = [release_tool.convert_glob_pattern_to_regular_expression(pattern) for pattern in manifest.get("exclude", [])]
-  for path in zkey_paths:
+  for path in zkey_paths:  # the paths that the manifest must leave out: the proving keys and (F61) the P-256 witness calculator, which `make parameters` fetches
     if not any(expression.match(path) for expression in exclude_expressions):
-      problems.append(f"the release manifest does not leave out the proving key {path}")
+      problems.append(f"the release manifest does not leave out {path}, which `make parameters` fetches (F61)")
   for path in paths_that_the_release_must_take:
     if not any(expression.match(path) for expression in include_expressions) or any(expression.match(path) for expression in exclude_expressions):
       problems.append(f"the release manifest does not take {path}")
@@ -383,27 +384,37 @@ def check_3_git_the_release_manifest_and_the_release_tool_refusal(evidence: Dict
       else:
         other_paths.append(relative_path)
   require_that(len(zkey_paths) == 2 and len(p256_wasm_paths) == 1, "expected 2 proving keys and the P-256 witness calculator", f"{zkey_paths} {p256_wasm_paths}")
-  paths_that_the_release_must_take = other_paths + p256_wasm_paths  # the manifest takes everything but the proving keys (the 18 MB P-256 witness calculator goes along: it is under the tool's 50 MB limit)
-  problems = list_the_problems_of_the_ignore_rules_and_the_release_manifest(git_ignore_text, manifest, zkey_paths + p256_wasm_paths, other_paths, zkey_paths, paths_that_the_release_must_take)
-  require_that(not problems, "the ignore rules or the release manifest do not treat the Level B parameter files as DECISIONS F46 and F55 say", json.dumps(problems, indent=1))
+  paths_that_the_release_must_take = other_paths  # F61: the manifest takes the records, verification keys and pages, and leaves out the proving keys AND the 18 MB P-256 witness calculator (fetched)
+  paths_that_the_release_must_leave_out = zkey_paths + p256_wasm_paths
+  problems = list_the_problems_of_the_ignore_rules_and_the_release_manifest(git_ignore_text, manifest, zkey_paths + p256_wasm_paths, other_paths, paths_that_the_release_must_leave_out, paths_that_the_release_must_take)
+  require_that(not problems, "the ignore rules or the release manifest do not treat the Level B parameter files as DECISIONS F46, F55 and F61 say", json.dumps(problems, indent=1))
   # TEETH on texts
   rule_that_would_hide_every_first_recipe_parameter_file = git_ignore_text.replace(EXPECTED_GIT_IGNORE_RULE_FOR_THE_LEVEL_B_PROVING_KEYS, "/parameters/r1-*/*")
   text_without_the_wasm_rule = git_ignore_text.replace(EXPECTED_GIT_IGNORE_RULE_FOR_THE_P256_WITNESS_CALCULATOR + "\n", "")
   text_with_the_zkey_rule_twice = git_ignore_text + EXPECTED_GIT_IGNORE_RULE_FOR_THE_LEVEL_B_PROVING_KEYS + "\n"
-  manifest_that_keeps_the_proving_keys = {**manifest, "exclude": [pattern for pattern in manifest["exclude"] if pattern != "**/*.zkey"]}
+  def make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(paths_that_must_stop_being_left_out: Sequence[str]) -> Dict[str, Any]:
+    """Found 2026-12-17 (DECISIONS F61): the manifest no longer has the one pattern `**/*.zkey`, so the damaged manifests of the controls cannot remove a fixed pattern; they remove every pattern that covers
+    the paths, whatever its shape, and the damaged manifest then really keeps them."""
+    expressions_by_pattern = [(pattern, release_tool.convert_glob_pattern_to_regular_expression(pattern)) for pattern in manifest["exclude"]]
+    damaged_manifest = {**manifest, "exclude": [pattern for pattern, expression in expressions_by_pattern if not any(expression.match(path) for path in paths_that_must_stop_being_left_out)]}
+    require_that(damaged_manifest["exclude"] != manifest["exclude"], "control: the damaged manifest is the real manifest (no exclude pattern covers these paths)", json.dumps(list(paths_that_must_stop_being_left_out)))
+    return damaged_manifest
+  manifest_that_keeps_the_proving_keys = make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(zkey_paths)
+  manifest_that_keeps_the_p256_witness_calculator = make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(p256_wasm_paths)
   manifest_that_takes_no_parameter_files = {**manifest, "include": [pattern for pattern in manifest["include"] if pattern != "parameters/**"]}
   for description, damaged_text, damaged_manifest in (
       ("a .gitignore rule that hides the records, keys and pages of every R1 set", rule_that_would_hide_every_first_recipe_parameter_file, manifest),
       ("a .gitignore without the rule for the P-256 witness calculator", text_without_the_wasm_rule, manifest),
       ("a .gitignore with the proving key rule twice", text_with_the_zkey_rule_twice, manifest),
       ("a release manifest that does not leave the proving keys out", git_ignore_text, manifest_that_keeps_the_proving_keys),
+      ("a release manifest that does not leave the P-256 witness calculator out", git_ignore_text, manifest_that_keeps_the_p256_witness_calculator),
       ("a release manifest that takes no parameter files", git_ignore_text, manifest_that_takes_no_parameter_files)):
-    require_that(list_the_problems_of_the_ignore_rules_and_the_release_manifest(damaged_text, damaged_manifest, zkey_paths + p256_wasm_paths, other_paths, zkey_paths, paths_that_the_release_must_take),
+    require_that(list_the_problems_of_the_ignore_rules_and_the_release_manifest(damaged_text, damaged_manifest, zkey_paths + p256_wasm_paths, other_paths, paths_that_the_release_must_leave_out, paths_that_the_release_must_take),
                  f"control: the check did not report {description}")
   git_was_asked = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=PROJECT_ROOT, capture_output=True, text=True).stdout.strip() == "true"
   if git_was_asked:
     for path in zkey_paths + p256_wasm_paths:
-      require_that(subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT_ROOT).returncode == 0, f"git does not ignore {path}, which is rebuilt by `make parameters` (F55)")
+      require_that(subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT_ROOT).returncode == 0, f"git does not ignore {path}, which `make parameters` fetches (F55, F61)")
     for path in other_paths:
       require_that(subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT_ROOT).returncode == 1, f"git ignores {path}, which must stay in git")
   evidence["git_was_asked_as_well"] = git_was_asked
@@ -437,7 +448,7 @@ def check_3_git_the_release_manifest_and_the_release_tool_refusal(evidence: Dict
       exit_codes_of_the_damaged_cases[set_name] = exit_code
   evidence["release_tool_exit_codes_for_a_verification_key_with_one_byte_more"] = exit_codes_of_the_damaged_cases
   print("      .gitignore: the two Level B rules appear once and hide both proving keys and the P-256 witness calculator, nothing else" + ("; git agrees" if git_was_asked else "; (git was not asked)"))
-  print("      release manifest: leaves the proving keys out, takes the records, keys, pages and witness calculators; 5 damaged rule/manifest texts each reported")
+  print("      release manifest: leaves the proving keys and the P-256 witness calculator out (fetched, F61), takes the records, verification keys and pages; 6 damaged rule/manifest texts each reported")
   print("      release tool on the REAL records: unchanged -> exit 0 and no proving key copied; one byte more in a verification key -> exit 5 for both sets, the file named, nothing written")
 
 
@@ -591,7 +602,7 @@ CHECKS = [
    lambda evidence: check_1_the_records_say_what_was_built(evidence)),
   ("the installed files equal their records in size and SHA-256; the verification keys are groth16/bn128 keys with 9 public signals",
    lambda evidence: check_2_the_installed_files_equal_their_records_and_the_verification_keys_carry_nine_public_signals(evidence)),
-  ("git hides exactly the proving keys and the P-256 witness calculator, the release manifest leaves the proving keys out, and the release tool refuses a parameter file that differs from its REAL record (F46)",
+  ("git hides exactly the proving keys and the P-256 witness calculator, the release manifest leaves the proving keys and the P-256 witness calculator out, and the release tool refuses a parameter file that differs from its REAL record (F46)",
    lambda evidence: check_3_git_the_release_manifest_and_the_release_tool_refusal(evidence)),
   ("each PROVENANCE.md equals the rendering of its record and says what it must (development only, the powers of tau file and its hash, the routine skip and its reason for P-256)",
    lambda evidence: check_4_the_provenance_pages_are_the_rendered_records(evidence)),

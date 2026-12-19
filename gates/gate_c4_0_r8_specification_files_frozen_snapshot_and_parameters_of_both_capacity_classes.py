@@ -394,6 +394,14 @@ def list_the_problems_of_the_ignore_rule_and_the_release_manifest(git_ignore_tex
   return problems
 
 
+def make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(manifest: Dict[str, Any], paths_that_must_stop_being_left_out: Sequence[str]) -> Dict[str, Any]:
+  """The damaged manifest of the control "a release manifest that does not leave the proving keys out". Found 2026-12-17 (DECISIONS F61): the manifest no longer has the one pattern `**/*.zkey`
+  (it names the keys that are fetched: `parameters/r8-*/*.zkey` and the Level B patterns), so the control cannot remove a fixed pattern; it removes every pattern that covers a proving key of R8, whatever
+  its shape, and the damaged manifest then really keeps the keys."""
+  expressions_by_pattern = [(pattern, release_tool.convert_glob_pattern_to_regular_expression(pattern)) for pattern in manifest["exclude"]]
+  return {**manifest, "exclude": [pattern for pattern, expression in expressions_by_pattern if not any(expression.match(path) for path in paths_that_must_stop_being_left_out)]}
+
+
 def check_3_the_parameter_records_the_ignore_rule_and_the_release_manifest(evidence: Dict[str, Any]) -> None:
   records_by_directory_name: Dict[str, Any] = {}
   zkey_paths: List[str] = []
@@ -428,7 +436,8 @@ def check_3_the_parameter_records_the_ignore_rule_and_the_release_manifest(evide
   require_that(not problems, "the ignore rule or the release manifest does not treat the R8 parameter files as DECISIONS F46 says", json.dumps(problems, indent=1))
   # TEETH on texts: a .gitignore without the rule, with the rule twice, with a rule that is too wide; a manifest that does not leave the proving keys out, one that leaves out too much
   too_wide_rule = git_ignore_text.replace(EXPECTED_GIT_IGNORE_RULE_FOR_THE_BIG_R8_PROVING_KEYS, "/parameters/r8-*/*")
-  manifest_that_keeps_the_proving_keys = {**manifest, "exclude": [pattern for pattern in manifest["exclude"] if pattern != "**/*.zkey"]}
+  manifest_that_keeps_the_proving_keys = make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(manifest, zkey_paths)
+  require_that(manifest_that_keeps_the_proving_keys["exclude"] != manifest["exclude"], "control: the damaged manifest is the real manifest (no exclude pattern covers a proving key of R8)")
   manifest_that_leaves_out_all_parameters = {**manifest, "include": [pattern for pattern in manifest["include"] if pattern != "parameters/**"]}
   for description, damaged_ignore_text, damaged_manifest in (
       ("a .gitignore without the rule", git_ignore_text.replace(EXPECTED_GIT_IGNORE_RULE_FOR_THE_BIG_R8_PROVING_KEYS + "\n", ""), manifest),

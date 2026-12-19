@@ -21,6 +21,11 @@ from typing import Dict, List
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 VECTORS_DIRECTORY = PROJECT_ROOT / "vectors"
 
+# The same label as the vector files of the recipes carry in `test_data_warning`: gate C8.3 requires it in every file of vectors/ that holds a key or a secret, because a key in a released archive
+# that is not labelled as test data is indistinguishable from a leaked one. The keys of these two files are the ones that the RFCs print for testing; anyone can read them in the RFC.
+TEST_DATA_WARNING_OF_A_FILE_OF_PUBLISHED_RFC_TEST_VECTORS = (
+  "TEST DATA ONLY: every secret and every key in this file is one that {document} prints in the RFC for testing; anyone can read them there, they protect nothing, and they must never be used for anything real.")
+
 # lines that the plain-text RFC format adds at every page break: they are not part of the vectors
 PAGE_FOOTER_PATTERN = re.compile(r"^\S.*\[Page \d+\]\s*$")
 PAGE_HEADER_PATTERN = re.compile(r"^RFC \d+ .*\d{4}\s*$")
@@ -143,6 +148,7 @@ def main() -> None:
   frost_document = {
     "format": "airs-zkpr-rfc-test-vectors-v1",
     "what_this_file_is": "the test vector of RFC 9591 Appendix E.1 (FROST(Ed25519, SHA-512)), extracted from the RFC text by tools/extract_the_test_vectors_of_rfc_9591_and_rfc_9474_into_json_files.py; every value is as the RFC prints it (hexadecimal text without spaces, or decimal text for the configuration numbers)",
+    "test_data_warning": TEST_DATA_WARNING_OF_A_FILE_OF_PUBLISHED_RFC_TEST_VECTORS.format(document="RFC 9591 Appendix E.1"),
     "source": {"document": "RFC 9591", "section": "Appendix E.1", "rfc_text_file_sha256": sha256_hexadecimal_of_a_file(arguments.rfc_9591_text)},
     "values": frost_values}
   frost_path = VECTORS_DIRECTORY / "rfc_9591_appendix_e1_frost_ed25519_sha512.json"
@@ -152,6 +158,7 @@ def main() -> None:
   blind_signature_document = {
     "format": "airs-zkpr-rfc-test-vectors-v1",
     "what_this_file_is": "the four test vectors of RFC 9474 Appendix A.1 to A.4 (RSABSSA-SHA384-PSS-Randomized, -PSSZERO-Randomized, -PSS-Deterministic, -PSSZERO-Deterministic), extracted from the RFC text by tools/extract_the_test_vectors_of_rfc_9591_and_rfc_9474_into_json_files.py; every value is hexadecimal text as the RFC prints it (an empty text where the RFC prints nothing: no prefix, no salt)",
+    "test_data_warning": TEST_DATA_WARNING_OF_A_FILE_OF_PUBLISHED_RFC_TEST_VECTORS.format(document="RFC 9474 Appendix A"),
     "source": {"document": "RFC 9474", "section": "Appendix A", "rfc_text_file_sha256": sha256_hexadecimal_of_a_file(arguments.rfc_9474_text)},
     "vectors": blind_signature_vectors}
   blind_signature_path = VECTORS_DIRECTORY / "rfc_9474_appendix_a_rsabssa_sha384_variants.json"

@@ -1,9 +1,29 @@
 {
   "name": "airs-zero-knowledge-privacy-recipes",
-  "version": "0.1.0-dev",
-  "private": true,
-  "description": "AIRS zero-knowledge privacy recipes (working copy). Phase A engines are pinned exactly and are reached only through our own engine interface.",
+  "version": "0.1.0",
+  "description": "Reference implementations of the zero-knowledge privacy recipes R1 to R15 of draft-drake-agent-identity-privacy for the Agent Identity Registry System (AIRS). Alpha: development parameters, not independently reviewed; R5 (sealed identifier) and Level B (hardware-key proofs) are experimental.",
+  "keywords": ["zero-knowledge", "privacy", "agent-identity", "AIRS", "groth16", "circom", "experimental"],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/1id-com/airs-zero-knowledge-privacy-recipes",
+  "repository": { "type": "git", "url": "git+https://github.com/1id-com/airs-zero-knowledge-privacy-recipes.git" },
   "type": "module",
+  "main": "./javascript/src/index.mjs",
+  "exports": {
+    ".": "./javascript/src/index.mjs",
+    "./recipes/*": "./recipes/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "javascript/src",
+    "recipes/*/javascript/*.mjs",
+    "recipes/*/README.md",
+    "recipes/*/LINKED_LIBRARIES.json",
+    "spec/*.json",
+    "vectors",
+    "parameters/*/verification_key.json",
+    "parameters/*/parameter_files_record.json",
+    "parameters/*/PROVENANCE.md"
+  ],
   "engines": { "node": ">=20" },
   "dependencies": {
     "snarkjs": "0.8.0"

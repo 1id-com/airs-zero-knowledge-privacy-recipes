@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>airs-zero-knowledge-privacy-recipes: the JavaScript library in a browser (gate C8.4)</title>
+<link rel="icon" href="data:,"><!-- no request for /favicon.ico: the only requests of the page are for the files of the test -->
+<!-- Development tool (not part of the released library). Gate C8.4 serves this page from 127.0.0.1 and starts Chromium on it. The import map below replaces what the library imports from Node (the
+     "node:" modules) by the shims of tools/browser/shims_of_the_node_modules_that_the_library_imports/, and gives the two packages that the library imports by name (snarkjs and its curve library
+     ffjavascript) their browser builds (snarkjs through a module that adds a recorder of its Groth16 verdicts). Nothing else is mapped. The address of the page decides what it does: ?mode=shims, ?mode=vectors or ?mode=proof. -->
+<script type="importmap">
+{
+  "imports": {
+    "node:crypto": "/tools/browser/shims_of_the_node_modules_that_the_library_imports/node_crypto_replacement_with_sha2_random_and_ed25519_verification_only.mjs",
+    "node:fs": "/tools/browser/shims_of_the_node_modules_that_the_library_imports/node_fs_replacement_that_reads_files_from_memory_only.mjs",
+    "node:path": "/tools/browser/shims_of_the_node_modules_that_the_library_imports/node_path_replacement_with_posix_functions_only.mjs",
+    "node:url": "/tools/browser/shims_of_the_node_modules_that_the_library_imports/node_url_replacement_that_reads_paths_from_file_and_http_urls.mjs",
+    "node:os": "/tools/browser/shims_of_the_node_modules_that_the_library_imports/node_os_and_child_process_replacements_that_refuse_every_call.mjs",
+    "node:child_process": "/tools/browser/shims_of_the_node_modules_that_the_library_imports/node_os_and_child_process_replacements_that_refuse_every_call.mjs",
+    "@noble/hashes/sha2": "/node_modules/@noble/hashes/esm/sha2.js",
+    "@noble/hashes/crypto": "/node_modules/@noble/hashes/esm/crypto.js",
+    "snarkjs": "/tools/browser/snarkjs_browser_build_with_a_recorder_of_every_groth16_verdict.mjs",
+    "ffjavascript": "/node_modules/snarkjs/node_modules/ffjavascript/build/browser.esm.js"
+  }
+}
+</script>
+</head>
+<body>
+<pre id="what_this_page_is">gate C8.4: the library runs in this page; the result is posted to the server of the test. If you see this in a browser of your own, the test has nothing to show you.</pre>
+<script type="module" src="/tools/browser/page_runner_that_runs_one_mode_and_posts_one_result_document.mjs"></script>
+</body>
+</html>

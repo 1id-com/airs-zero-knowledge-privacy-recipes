@@ -4,7 +4,7 @@ For each named circuit: compile it (circom 2, --O2 from the build list), pick th
 and prepared for phase 2 by tools/dev_toolchain.py), run the DEVELOPMENT-ONLY phase-2 setup (one local contribution with throwaway entropy: NOT a ceremony, decision F9),
 cross-check the zkey with `snarkjs zkey verify`, and install into parameters/<parameters_directory>/ these files:
   <circuit>.wasm              the compiled witness calculator the prover needs
-  <circuit>.zkey              the proving key (excluded from the release copy by the release manifest; see PROVENANCE.md)
+  <circuit>.zkey              the proving key (left out of the release copy by the release manifest when it is 10 MiB or more, and then fetched by `make parameters`; see PROVENANCE.md)
   verification_key.json       the verification key that the verifier libraries bundle
   parameter_files_record.json machine-readable hashes and numbers (read by tools/verify_circuit_parameters.py and by gate C2.10)
   PROVENANCE.md               the human-readable record required by contract RC-10
@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import shutil
 import sys
 import time
@@ -27,8 +28,11 @@ from typing import Dict, List
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 import dev_toolchain as toolchain  # noqa: E402
+import release_to_github_directory as release_tool  # noqa: E402  (its glob matching decides which proving files the release leaves out, so the pages and the release cannot disagree)
 
 PARAMETERS_ROOT_DIRECTORY = PROJECT_ROOT / "parameters"
+RELEASE_MANIFEST_PATH = PROJECT_ROOT / "release" / "release_manifest.json"
+THIRD_PARTY_CIRCUITS_MANIFEST_PATH = PROJECT_ROOT / "circuits" / "third_party" / "MANIFEST.json"
 
 
 def read_installed_package_version(package_name: str) -> str:
@@ -153,6 +157,69 @@ def render_the_chain_verification_lines(prepared_file_sha256: str) -> List[str]:
   ]
 
 
+def list_the_patterns_with_which_the_release_leaves_files_out() -> List["re.Pattern[str]"]:
+  """The exclude patterns of release/release_manifest.json, compiled by the release tool's own glob rules. This tool belongs to the master tree: without the manifest there is nothing to
+  compare with, and it stops instead of writing a page that might say the wrong thing about where a file is kept."""
+  if not RELEASE_MANIFEST_PATH.is_file():
+    raise SystemExit(f"{RELEASE_MANIFEST_PATH} does not exist: the provenance pages are written in the master tree, which has the release manifest")
+  return [release_tool.convert_glob_pattern_to_regular_expression(pattern_text) for pattern_text in json.loads(RELEASE_MANIFEST_PATH.read_text())["exclude"]]
+
+
+def tell_whether_the_release_leaves_this_file_out(relative_path_with_slashes: str) -> bool:
+  return any(pattern.match(relative_path_with_slashes) for pattern in list_the_patterns_with_which_the_release_leaves_files_out())
+
+
+def describe_where_a_proving_file_is_kept(parameters_directory_name: str, file_name: str, size_in_bytes: int) -> str:
+  """"N bytes", and for a file that the release leaves out (DECISIONS F61) the sentence that says where it is and how to get it."""
+  if not tell_whether_the_release_leaves_this_file_out(f"parameters/{parameters_directory_name}/{file_name}"):
+    return f"{size_in_bytes} bytes"
+  return (f"{size_in_bytes} bytes; too large to keep in the repository, so it is an asset of the release of the repository: `make parameters` fetches it and checks every byte of it "
+          "against the SHA-256 in `parameter_files_record.json`")
+
+
+def list_the_names_of_the_vendored_upstream_directories_that_a_circuit_includes(main_source_path: Path) -> List[str]:
+  """The names under circuits/third_party/ whose files the circuit includes, found by following the include lines of the main file through the files of circuits/level_b/ (the only
+  circuits that include vendored files). The order is the order in which the include lines are met."""
+  names: List[str] = []
+  level_b_directory = PROJECT_ROOT / "circuits" / "level_b"
+  files_still_to_read = [main_source_path]
+  files_already_read = set()
+  while files_still_to_read:
+    path = files_still_to_read.pop(0)
+    if path in files_already_read:
+      continue
+    files_already_read.add(path)
+    for included_text in re.findall(r'^\s*include\s+"([^"]+)"', path.read_text(encoding="utf-8"), flags=re.M):
+      vendored_match = re.match(r"(?:\.\./)*third_party/([^/]+)/", included_text)
+      if vendored_match:
+        if vendored_match.group(1) not in names:
+          names.append(vendored_match.group(1))
+      elif (level_b_directory / included_text).is_file():
+        files_still_to_read.append(level_b_directory / included_text)
+  return names
+
+
+def render_the_notice_lines_about_the_vendored_upstream_circuits(main_source_path: Path) -> List[str]:
+  """The section of the page that names the other projects whose circuits are inside this one, from circuits/third_party/MANIFEST.json. A name that the manifest does not list is a KeyError:
+  a page must never leave an upstream out because nobody wrote it down."""
+  names = list_the_names_of_the_vendored_upstream_directories_that_a_circuit_includes(main_source_path)
+  if not names:
+    return []
+  sources_by_name = {source["vendored_directory_name"]: source for source in json.loads(THIRD_PARTY_CIRCUITS_MANIFEST_PATH.read_text())["sources"]}
+  lines = ["", "## Upstream circuits inside this circuit",
+           "This circuit includes files of other projects, copied into `circuits/third_party/` with their licence files. The facts below are those of `circuits/third_party/MANIFEST.json`:"]
+  for name in names:
+    source = sources_by_name[name]
+    lines.append(f"- `{name}` ({source['what_it_provides']}): {source['upstream_repository_url']} at commit `{source['upstream_commit']}`; licence as stated by that repository: "
+                 f"{source['licence_name_as_stated_by_the_repository']}; its licence file is kept at `{source['licence_file_in_this_repository']}`.")
+    for nested in source["nested_repositories"]:
+      lines.append(f"  - inside it, `{nested['path_relative_to_the_checkout']}`: {nested['upstream_repository_url']} at commit `{nested['upstream_commit']}`; licence as stated by that repository: "
+                   f"{nested['licence_name_as_stated_by_the_repository']}.")
+  lines.append("The vendored files are listed with their hashes, and with what this project changed in them, in `circuits/third_party/MANIFEST.json`. This page states these facts; it takes no "
+               "decision about the licence of this repository, which is made before publication.")
+  return lines
+
+
 def render_provenance_text(record: Dict[str, object]) -> str:
   ptau = record["powers_of_tau"]
   uses_the_hermez_final_file = str(record.get("powers_of_tau_kind", "")).startswith("hermez_final")
@@ -186,8 +253,10 @@ def render_provenance_text(record: Dict[str, object]) -> str:
     "could forge proofs. Release 0.1.0 must not be used to protect anything until a public phase-2 ceremony replaces these files (draft Section 8, \"Setup and soundness\").",
     "",
     "## What these files are",
-    f"- `{record['circuit_name']}.wasm`: the witness calculator compiled by circom {record['tool_versions']['circom2']} with flags {record['circom_flags']}.",
-    f"- `{record['circuit_name']}.zkey`: the Groth16 proving key ({record['installed_file_bytes'][record['circuit_name'] + '.zkey']} bytes; not copied by the release tool).",
+    f"- `{record['circuit_name']}.wasm`: the witness calculator compiled by circom {record['tool_versions']['circom2']} with flags {record['circom_flags']} "
+    f"({describe_where_a_proving_file_is_kept(str(record['parameters_directory']), record['circuit_name'] + '.wasm', int(record['installed_file_bytes'][record['circuit_name'] + '.wasm']))}).",
+    f"- `{record['circuit_name']}.zkey`: the Groth16 proving key "
+    f"({describe_where_a_proving_file_is_kept(str(record['parameters_directory']), record['circuit_name'] + '.zkey', int(record['installed_file_bytes'][record['circuit_name'] + '.zkey']))}).",
     "- `verification_key.json`: the verification key that the verifier libraries bundle.",
     "- `parameter_files_record.json`: the same facts as this page, as data.",
     "",
@@ -197,12 +266,16 @@ def render_provenance_text(record: Dict[str, object]) -> str:
     f"- Phase 2: `snarkjs groth16 setup` followed by one `snarkjs zkey contribute` (snarkjs {record['tool_versions']['snarkjs']}); then `snarkjs zkey verify` reported `ZKey Ok!`.",
     f"- SHA-256 of the circuit constraint file (`.r1cs`): `{record['r1cs_sha256']}`",
     f"- Built at {record['built_at_utc']}.",
+    *render_the_notice_lines_about_the_vendored_upstream_circuits(PROJECT_ROOT / str(record["main_source"])),
     "",
     "## What is and is not established about phase 1",
     *phase_one_established_lines,
     "- Phase 2 is the single local contribution described at the top of this page: not a ceremony.",
     "",
     "## How to check them",
+    *(["In a checkout of the repository, run `make parameters` first: it fetches the proving files that the repository does not carry and checks every byte of every file against "
+       "`parameter_files_record.json`.", ""]
+      if any(tell_whether_the_release_leaves_this_file_out(f"parameters/{record['parameters_directory']}/{name}") for name in record["installed_file_bytes"]) else []),
     "```",
     "python tools/verify_circuit_parameters.py",
     "```",

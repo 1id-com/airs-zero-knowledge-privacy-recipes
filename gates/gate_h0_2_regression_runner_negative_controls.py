@@ -10,6 +10,11 @@ Checks (all GATED):
   2. the runner on a directory holding only the good fixture prints PASS, a tally of 1 passed, 0 failed, and exits 0.
   3. a gate tagged slow in a manifest is SKIPPED (and counted as skipped, never as passed) unless --include-slow is given.
   4. a directory without gates is refused with a nonzero exit code (an empty suite must never look like success).
+  5. needs_files (added in phase 8, because a checkout of the release has no proving keys of R8 and Level B and none of the records of the working tree): a gate whose manifest entry names a
+     file that is absent is SKIPPED with the file named (also under --include-slow, and also when the gate would have failed: it is not run), counted as skipped and never as passed, and the
+     tally says that gates were skipped for missing files; a hint to run `make parameters` is given when a missing file is under parameters/; the same gate runs and PASSES when the file is
+     there, and a gate that fails still FAILS when its files are there (needs_files never hides a failure); a manifest whose needs_files is not a list of relative paths is refused with exit
+     code 2 before any gate runs; `--list` shows the needs.
 
 Artifact: evidence/phase_h0_2_regression_runner.json
 Approximate runtime: 5 seconds.
@@ -38,7 +43,7 @@ def main():
   print("=== Phase 0 REGRESSION RUNNER test ===")
   results = {}
 
-  print("[1/4] runner on the three fixtures ...")
+  print("[1/5] runner on the three fixtures ...")
   exit_code, output = run_runner(["--gates-directory", str(FIXTURES)])
   print("      " + output.replace("\n", "\n      ").rstrip())
   lines = output.splitlines()
@@ -58,7 +63,7 @@ def main():
   results["fixtures"] = verdict_by_name
   print("      PASS")
 
-  print("[2/4] runner on the good fixture alone exits 0 ...")
+  print("[2/5] runner on the good fixture alone exits 0 ...")
   with tempfile.TemporaryDirectory() as temporary_name:
     only_good = Path(temporary_name) / "only_good"
     only_good.mkdir()
@@ -69,7 +74,7 @@ def main():
       raise AssertionError(f"good fixture alone should exit 0 with a clean tally; exit {exit_code}")
     print("      PASS")
 
-    print("[3/4] a slow-tagged gate is skipped (and not counted as passed) unless --include-slow ...")
+    print("[3/5] a slow-tagged gate is skipped (and not counted as passed) unless --include-slow ...")
     manifest_path = only_good / "gate_manifest.json"
     manifest_path.write_text(json.dumps({"gates": {"gate_fixture_that_passes_properly.py": {"tags": ["slow"], "why_slow": "test"}}}))
     exit_code_skip, output_skip = run_runner(["--gates-directory", str(only_good)])
@@ -80,13 +85,81 @@ def main():
       raise AssertionError("slow tag handling is wrong")
     print("      PASS")
 
-    print("[4/4] an empty directory is refused ...")
+    print("[4/5] an empty directory is refused ...")
     empty = Path(temporary_name) / "empty"
     empty.mkdir()
     exit_code_empty, output_empty = run_runner(["--gates-directory", str(empty)])
     print(f"      exit code {exit_code_empty}: {output_empty.strip()}")
     if not (exit_code_empty != 0):
       raise AssertionError("an empty suite must not exit 0")
+    print("      PASS")
+
+  print("[5/5] needs_files: skipped with the files named when one is absent, run when all are there, never hiding a failure ...")
+  with tempfile.TemporaryDirectory() as temporary_name:
+    directory_with_the_good_gate = Path(temporary_name) / "good_gate_with_needs"
+    directory_with_the_good_gate.mkdir()
+    shutil.copy(FIXTURES / "gate_fixture_that_passes_properly.py", directory_with_the_good_gate)
+    directory_with_the_raising_gate = Path(temporary_name) / "raising_gate_with_needs"
+    directory_with_the_raising_gate.mkdir()
+    shutil.copy(FIXTURES / "gate_fixture_that_raises_an_error.py", directory_with_the_raising_gate)
+    name_of_a_file_that_is_absent = "build/a_file_that_does_not_exist_for_gate_h0_2.txt"
+    name_of_a_file_that_is_present = "Makefile"
+    if (PROJECT_ROOT / name_of_a_file_that_is_absent).exists() or not (PROJECT_ROOT / name_of_a_file_that_is_present).exists():
+      raise AssertionError("the premises of check 5 do not hold: the absent file is present or the present file is absent")
+
+    def write_manifest_naming(directory, gate_file_name, needs_value, extra_tags=()):
+      entry = {"needs_files": needs_value}
+      if extra_tags:
+        entry["tags"] = list(extra_tags)
+        entry["why_slow"] = "test"
+      (directory / "gate_manifest.json").write_text(json.dumps({"gates": {gate_file_name: entry}}))
+
+    # (a) an absent file: skipped, named, counted as skipped; also under --include-slow; the tally says it
+    good_gate_name = "gate_fixture_that_passes_properly.py"
+    write_manifest_naming(directory_with_the_good_gate, good_gate_name, [name_of_a_file_that_is_absent])
+    for extra_arguments in ([], ["--include-slow"]):
+      exit_code_missing, output_missing = run_runner(["--gates-directory", str(directory_with_the_good_gate)] + extra_arguments)
+      if not (exit_code_missing == 0 and f"SKIP  {good_gate_name}  (needs files that are not in this checkout: {name_of_a_file_that_is_absent})" in output_missing
+              and "TALLY: 0 passed, 0 failed, 1 skipped" in output_missing and "OF THE SKIPPED, 1 gates did not run because files are missing" in output_missing):
+        raise AssertionError(f"a gate whose needed file is absent should be skipped with the file named (arguments {extra_arguments}); exit {exit_code_missing}: {output_missing}")
+    print("      a gate whose file is absent is skipped, the file is named, the tally counts it as skipped (also with --include-slow)")
+    # (b) a file under parameters/ that is absent: the hint is given
+    write_manifest_naming(directory_with_the_good_gate, good_gate_name, ["parameters/no_such_circuit/no_such_circuit.zkey"])
+    _, output_with_hint = run_runner(["--gates-directory", str(directory_with_the_good_gate)])
+    if not ("parameters/no_such_circuit/no_such_circuit.zkey; the proving files are fetched by `make parameters`" in output_with_hint):
+      raise AssertionError(f"a missing file under parameters/ should come with the hint to run make parameters: {output_with_hint}")
+    print("      a missing file under parameters/ comes with the hint to run `make parameters`")
+    # (c) the file is there: the gate runs and passes
+    write_manifest_naming(directory_with_the_good_gate, good_gate_name, [name_of_a_file_that_is_present])
+    exit_code_present, output_present = run_runner(["--gates-directory", str(directory_with_the_good_gate)])
+    if not (exit_code_present == 0 and "TALLY: 1 passed, 0 failed, 0 skipped" in output_present and "OF THE SKIPPED" not in output_present):
+      raise AssertionError(f"a gate whose needed file is there should run and pass: exit {exit_code_present}: {output_present}")
+    print("      the same gate runs and passes when its file is there")
+    # (d) the file is there and the gate fails: FAIL; the file is absent and the gate would fail: skipped, not run
+    raising_gate_name = "gate_fixture_that_raises_an_error.py"
+    write_manifest_naming(directory_with_the_raising_gate, raising_gate_name, [name_of_a_file_that_is_present])
+    exit_code_failing, output_failing = run_runner(["--gates-directory", str(directory_with_the_raising_gate)])
+    if not (exit_code_failing == 1 and f"FAIL  {raising_gate_name}" in output_failing and "TALLY: 0 passed, 1 failed, 0 skipped" in output_failing):
+      raise AssertionError(f"needs_files must never hide a failure: exit {exit_code_failing}: {output_failing}")
+    write_manifest_naming(directory_with_the_raising_gate, raising_gate_name, [name_of_a_file_that_is_absent])
+    exit_code_not_run, output_not_run = run_runner(["--gates-directory", str(directory_with_the_raising_gate)])
+    if not (exit_code_not_run == 0 and f"SKIP  {raising_gate_name}" in output_not_run and "FAIL" not in output_not_run):
+      raise AssertionError(f"a gate whose file is absent must not be run, even if it would fail: exit {exit_code_not_run}: {output_not_run}")
+    print("      a failing gate still FAILS when its files are there, and is not run when one is absent")
+    # (e) a malformed list is refused before any gate runs
+    for malformed_value, description in ((name_of_a_file_that_is_present, "a string instead of a list"), (["/etc/passwd"], "an absolute path"), ([""], "an empty path"), ([3], "a number")):
+      write_manifest_naming(directory_with_the_good_gate, good_gate_name, malformed_value)
+      exit_code_malformed, output_malformed = run_runner(["--gates-directory", str(directory_with_the_good_gate)])
+      if not (exit_code_malformed == 2 and "MANIFEST ERROR" in output_malformed and "PASS " not in output_malformed):
+        raise AssertionError(f"{description} as needs_files should be refused with exit code 2 before any gate runs: exit {exit_code_malformed}: {output_malformed}")
+    print("      a needs_files that is not a list of relative paths is refused with exit code 2 before any gate runs")
+    # (f) --list shows the needs
+    write_manifest_naming(directory_with_the_good_gate, good_gate_name, [name_of_a_file_that_is_absent])
+    exit_code_list, output_list = run_runner(["--gates-directory", str(directory_with_the_good_gate), "--list"])
+    if not (exit_code_list == 0 and f"needs_files=['{name_of_a_file_that_is_absent}']" in output_list):
+      raise AssertionError(f"--list should show the needs: exit {exit_code_list}: {output_list}")
+    print("      --list shows the needs")
+    results["needs_files_cases"] = ["absent (also with --include-slow)", "hint for parameters/", "present", "failing gate still fails", "absent and failing gate not run", "four malformed lists refused", "--list"]
     print("      PASS")
 
   toolchain.write_evidence_json("phase_h0_2_regression_runner", results)

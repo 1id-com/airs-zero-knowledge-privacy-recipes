@@ -248,4 +248,11 @@ DEFINITIONS_OF_THE_ORACLES_AND_THE_RECORD_CHECKS_OF_THE_GATE: List[MutationDefin
    '    require(presentation["nickname"] == encode_field_element_as_wire_text(nickname_of_member_zero), ', "    require(True, ", NEGATIVE_CONTROLS),
   ("identity_signer_gate_the_messages_that_the_adapter_signed_are_not_checked", "a record whose adapter did not ask the signer once with the signed message is accepted", FILE_OF_GATE_C6_9,
    '    require(entry["messages_that_the_adapter_asked_the_message_signer_to_sign_hexadecimal"] == [message_octets.hex()], ', "    require(True, ", NEGATIVE_CONTROLS),
+  # ------------------------------------------------------------------------------------------------------------------------------------------------------------ the directory of the records (the first statement of check 6)
+  # Added with the port of phase 8: the directory also holds the record that gate C8.8 checks. The row shows that the name that is allowed for that record is really used by the comparison (the real directory is the
+  # test: with the name taken out of the allowance, check 6 refuses the directory that holds the record). The refusal of a stray file is NOT shown by any planted defect: the machinery changes the text of files
+  # that exist and cannot add a file to its copy of the tree, and an honest run never meets a stray file (DECISIONS F70).
+  ("identity_signer_gate_the_record_of_the_other_gate_in_the_directory_has_no_place", "the allowance for the record that gate C8.8 checks is empty, so check 6 refuses the real directory that holds it",
+   FILE_OF_GATE_C6_9, 'NAMES_OF_THE_RECORD_FILES_IN_THE_SAME_DIRECTORY_THAT_ANOTHER_GATE_CHECKS = ("tpm_identity_key_vault_sealing_of_the_rog_laptop.json",)\n',
+   "NAMES_OF_THE_RECORD_FILES_IN_THE_SAME_DIRECTORY_THAT_ANOTHER_GATE_CHECKS = ()\n", RECORD),
 ]

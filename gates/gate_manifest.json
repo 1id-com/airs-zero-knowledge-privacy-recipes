@@ -1,5 +1,5 @@
 {
-  "what_this_file_is": "Tags for gates/. A gate tagged slow is skipped by `make test` and run by `make test-full` (tools/run_all_gates.py --include-slow). Skipped gates are listed and counted separately and are NEVER counted as passed. Rule of thumb used here: a gate that needs more than about 100 s on this shared machine, or big downloads, is tagged slow; estimated_seconds are the measured times of the last full regression run (2026-12-15).",
+  "what_this_file_is": "Tags for gates/. A gate tagged slow is skipped by `make test` and run by `make test-full` (tools/run_all_gates.py --include-slow). Skipped gates are listed and counted separately and are NEVER counted as passed. Rule of thumb used here: a gate that needs more than about 100 s on this shared machine, or big downloads, is tagged slow; estimated_seconds are the measured times of the last full regression run (2026-12-15). A gate may also name needs_files: paths, relative to the project root, that it cannot run without (the proving files of the circuits that it proves with, which `make parameters` fetches when a checkout of the release does not carry them; records of the working tree that a release does not contain). tools/run_all_gates.py SKIPS such a gate, naming the missing paths, whenever one of them is absent, and counts it as skipped, never as passed. The lists were MEASURED (strace of each gate in a clean export of the release, 2026-12-17), and gate C8.5 proves them: it runs this suite in a clean export of the release and requires that no gate fails there.",
   "gates": {
     "gate_m1_6_r8_marks_sum_capacity.py": {
       "tags": ["slow"],
@@ -121,6 +121,11 @@
       "estimated_seconds": 114,
       "why_slow": "the pure-Python Groth16 verification of every real proof in the eight vector files (about 96 s) is more than the 100 s that this manifest takes as the limit for a quick gate; measured 114.3 s on 2026-12-16 (evidence/phase_c8_1_test_vectors_run_by_both_libraries.json)"
     },
+    "gate_c8_3_the_two_packages_build_from_a_clean_export_and_work_when_installed_alone_a_python_wheel_and_an_npm_tarball_with_their_metadata_contents_reproducibility_and_no_secret.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 100,
+      "why_slow": "makes a clean export, builds the wheel, the source distribution and the npm tarball twice, installs the wheel and the tarball alone into new environments (the first run of a machine also downloads the pinned runtime requirements with pip and snarkjs with npm) and runs 264 vector cases against each installed copy, then plants 65 damages; measured 99.9 s on 2026-12-17 on the shared machine with the wheel cache warm (evidence/phase_c8_3_packages.json)"
+    },
     "gate_c7_1_r9_hidden_qualification_with_real_anoncreds_the_wallet_and_the_cheating_wallet_are_refused_each_with_its_own_reason_and_the_limit_is_shown.py": {
       "tags": ["slow"],
       "estimated_seconds": 165,
@@ -145,6 +150,92 @@
       "tags": ["slow"],
       "estimated_seconds": 152,
       "why_slow": "RSA-2048 blind signatures (a key for each denomination, and the core of RFC 9474 run 28 times with RSA keys of 1024 to 2056 bits), real R3 presentations for the grants, the double-spending scenarios and the race of the mint; measured 151.6 s on 2026-12-17 (evidence/phase_c7_5_r13_private_allowance.json)"
+    },
+    "gate_c2_2_the_three_extra_failures_labels_noncanonical_secret_noncanonical_encodings.py": {
+      "needs_files": ["parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c2_3_interoperability_and_mutated_presentations.py": {
+      "needs_files": ["parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c2_6_the_list_publisher_enrollment_roots_log_removal_and_the_end_to_end_flow.py": {
+      "needs_files": ["parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c2_9_depth_pinning_in_the_verifiers_and_the_provers_of_both_languages.py": {
+      "needs_files": ["parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey", "parameters/r2-list-membership-property-proof/r2_list_membership_property_proof_tree_depth_20.wasm", "parameters/r2-list-membership-property-proof/r2_list_membership_property_proof_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c4_4_r8_the_python_and_javascript_libraries_agree_on_marks_signatures_lists_roots_presentations_and_the_order_of_refusals.py": {
+      "needs_files": ["parameters/r8-invisible-reputation-16-marks/r8_invisible_reputation_16_marks_list_tree_depth_20.wasm", "parameters/r8-invisible-reputation-16-marks/r8_invisible_reputation_16_marks_list_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c4_5_the_r8_demonstration_runs_for_real_and_what_each_party_received_is_checked_by_others.py": {
+      "needs_files": ["parameters/r8-invisible-reputation-16-marks/r8_invisible_reputation_16_marks_list_tree_depth_20.wasm", "parameters/r8-invisible-reputation-16-marks/r8_invisible_reputation_16_marks_list_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c5_3_r5_the_list_publisher_makes_sealed_entries_from_the_identifier_it_authenticated_and_publishes_no_identifier.py": {
+      "needs_files": ["parameters/r5-sealed-identifier-for-disclosure-agent/r5_sealed_identifier_for_disclosure_agent_tree_depth_20.wasm", "parameters/r5-sealed-identifier-for-disclosure-agent/r5_sealed_identifier_for_disclosure_agent_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c5_5_the_r5_demonstration_runs_for_real_and_what_each_party_received_is_checked_by_others.py": {
+      "needs_files": ["parameters/r5-sealed-identifier-for-disclosure-agent/r5_sealed_identifier_for_disclosure_agent_tree_depth_20.wasm", "parameters/r5-sealed-identifier-for-disclosure-agent/r5_sealed_identifier_for_disclosure_agent_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c6_4_level_b_lists_of_the_list_publisher_make_hardware_bound_entries_from_the_key_that_signed_the_enrollment.py": {
+      "needs_files": ["parameters/r1-level-b-rsa-2048-hardware-key/r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.wasm", "parameters/r1-level-b-rsa-2048-hardware-key/r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c6_5_level_b_the_prover_and_verifier_in_python_and_javascript_with_real_rsa_proofs_the_signer_and_the_refusals.py": {
+      "needs_files": ["parameters/r1-level-b-rsa-2048-hardware-key/r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.wasm", "parameters/r1-level-b-rsa-2048-hardware-key/r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c6_7_level_b_proof_signed_by_a_real_hardware_key_checked_again_offline.py": {
+      "needs_files": ["evidence/level_b_hardware_key_records"],
+      "why_files_are_needed": "this gate checks the record of a real TPM signature, which is evidence of the working tree: it holds the identity of a real machine and is not part of the release"
+    },
+    "gate_c6_9_level_b_signed_by_the_one_id_identity_signer.py": {
+      "needs_files": ["parameters/r1-level-b-rsa-2048-hardware-key/r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.wasm", "parameters/r1-level-b-rsa-2048-hardware-key/r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.zkey", "evidence/level_b_identity_signer_records"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others); and its check 6 checks the record of a real TPM signature by a real 1id identity, which is evidence of the working tree and not part of the release"
+    },
+    "gate_c7_6_r14_sealed_evidence_in_both_languages_an_rfc_9162_log_checked_by_an_independent_recursive_oracle_disclosures_of_rfc_9901_real_r1_presentations_every_refusal_and_the_limits_shown.py": {
+      "needs_files": ["parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c7_7_r15_private_delegation_in_both_languages_chains_of_p256_links_checked_by_an_independent_oracle_the_registrar_enrols_the_service_sees_only_an_r2_proof_every_refusal_and_the_limits_shown.py": {
+      "needs_files": ["parameters/r2-list-membership-property-proof/r2_list_membership_property_proof_tree_depth_20.wasm", "parameters/r2-list-membership-property-proof/r2_list_membership_property_proof_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_h0_6_release_copy.py": {
+      "needs_files": ["release/release_manifest.json"],
+      "why_files_are_needed": "its check 12 runs the release tool on the real manifest, which is a file of the working tree and not part of the release"
+    },
+    "gate_c2_4_api_surface_and_the_code_block_of_section_6_2_of_the_draft.py": {
+      "needs_files": ["parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey"],
+      "why_files_are_needed": "this gate makes real Groth16 proofs, which need the proving files named here (a checkout of the release carries some of them; `make parameters` fetches the others)"
+    },
+    "gate_c8_8_the_agents_secret_is_sealed_to_the_key_that_signs_its_1id_identity_in_both_languages_with_the_record_of_a_real_tpm_every_refusal_with_its_reason_and_the_limits_shown.py": {
+      "needs_files": ["evidence/level_b_identity_signer_records/tpm_identity_key_of_the_rog_laptop.json", "evidence/level_b_identity_signer_records/tpm_identity_key_vault_sealing_of_the_rog_laptop.json"],
+      "why_files_are_needed": "its checks 7 and 8 check the record of a vault that a real 1id identity key in a real TPM sealed (and the C6.9 record of the same TPM, which the identity of the record must equal); both are evidence of the working tree and not part of the release (the human decides whether real-hardware records are ever published)"
+    },
+    "gate_c8_9_the_contract_table_gives_each_of_the_27_rows_a_status_that_is_derived_from_the_evidence_and_never_typed_and_is_made_again_byte_for_byte.py": {
+      "needs_files": ["evidence/phase_c8_1_test_vectors_run_by_both_libraries.json", "evidence/phase_c6_6_level_b_test_vectors_run_by_both_libraries.json"],
+      "why_files_are_needed": "the status of every row of the repository contract is DERIVED from the evidence files of the working tree (they are not part of the release: a clean export has none), and the facts of rows RC-04 and RC-24 are read from the two files named here; with no evidence the derivation says nothing and the committed table cannot be checked against it"
+    },
+    "gate_c8_4_the_javascript_library_runs_in_chromium_with_the_verdicts_of_node_on_720_presentation_cases_and_makes_a_proof_that_python_and_node_accept.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 70,
+      "why_slow": "it needs a Chromium on the path (it is skipped by `make test` so that a checkout without a browser is not asked for one; `make browser-test` and `make test-full` run it) and it starts a headless browser and a server about twenty times",
+      "needs_files": ["node_modules/snarkjs/build/snarkjs.min.js", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.zkey", "parameters/r1-scoped-nickname-presentation/r1_scoped_nickname_presentation_tree_depth_20.wasm"]
+    },
+    "gate_c8_5a_a_clean_export_of_the_release_builds_passes_every_gate_that_can_run_in_it_and_fetches_its_proving_keys_with_make_parameters_from_a_server_of_the_gate_and_a_damaged_asset_is_refused.py": {
+      "tags": ["slow"],
+      "estimated_seconds": 3391,
+      "timeout_seconds": 21600,
+      "why_slow": "makes an export of the release files, runs `make build` in it (new virtual environments, npm ci, circuits), runs `make test` in it twice (without and with the proving keys that `make parameters` fetches from a server of the gate: about 1.5 GB served, written and hashed) and plants four damaged assets; measured 3391.0 s on 2026-12-18 in the development copy (check 3 `make build` 356.3 s, check 4 `make test` without the keys 1452.3 s, check 7 `make test` with the keys and `make demo` 1536.1 s, the other five checks 45.7 s together; evidence/phase_c8_5a_clean_export_build_test_fetch_test.json), on a machine with 72 cores that was running other jobs (DECISIONS F67)",
+      "needs_files": ["release/release_manifest.json", "github-README.md"],
+      "why_files_are_needed": "the gate makes the export itself, from the master tree, with the release tool and the release manifest, and puts the master README over README.md as `make release` does; a checkout of the release repository has neither file (and a stranger there runs `make test` in the checkout, which is what the gate shows in the export)"
     }
   }
 }

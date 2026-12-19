@@ -1,0 +1,558 @@
+{
+ "draft_file_name": "draft-drake-agent-identity-privacy-00.xml",
+ "draft_xml_sha256": "339b56af3c1a40f1c9aa429b07aabde054a6419d96666c332956f7b38ad08214",
+ "number_of_rows": 31,
+ "rows": [
+  {
+   "application_name": "Reputation",
+   "everyday_question": "Does the participant meet a reputation threshold?",
+   "icon_alt_text": "star icon",
+   "names_of_the_related_rows": [
+    "Anti-abuse",
+    "Commerce"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    8,
+    9
+   ],
+   "recipes_text_as_written": "R8, R9 (with feedback from authorized parties)",
+   "row_number": 1,
+   "terms_to_search_for": "private reputation, hidden scores, delayed feedback",
+   "what_can_stay_private": "its score, its previous customers, and its transaction history."
+  },
+  {
+   "application_name": "Anti-abuse",
+   "everyday_question": "Can a service refuse abuse, spam, or excessive use without identifying the senders?",
+   "icon_alt_text": "shield-alert icon",
+   "names_of_the_related_rows": [
+    "Enforcement"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    3,
+    4,
+    8
+   ],
+   "recipes_text_as_written": "R2, R3, R4, R8 (with bounded shared or local policies)",
+   "row_number": 2,
+   "terms_to_search_for": "blocklisting, spam prevention, sanctions, Sybil resistance",
+   "what_can_stay_private": "identities, and unrelated interactions."
+  },
+  {
+   "application_name": "Insurance",
+   "everyday_question": "Is the activity adequately insured?",
+   "icon_alt_text": "umbrella icon",
+   "names_of_the_related_rows": [
+    "Liability",
+    "Certification"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    7,
+    9,
+    10
+   ],
+   "recipes_text_as_written": "R7, R9, R10 (with the insurer's signed evidence)",
+   "row_number": 3,
+   "terms_to_search_for": "proof of coverage, insured activities, policy limits",
+   "what_can_stay_private": "policy numbers, premiums, unrelated coverage, and claims."
+  },
+  {
+   "application_name": "Certification",
+   "everyday_question": "Has a competent authority certified the agent's qualifications?",
+   "icon_alt_text": "badge-check icon",
+   "names_of_the_related_rows": [
+    "Licensing",
+    "Safety"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    7,
+    9
+   ],
+   "recipes_text_as_written": "R2, R7, R9",
+   "row_number": 4,
+   "terms_to_search_for": "qualifications, professional credentials, accreditation",
+   "what_can_stay_private": "credential numbers, training history, and scores."
+  },
+  {
+   "application_name": "Accountability",
+   "everyday_question": "Can an action be evidenced, and appropriate consequences applied?",
+   "icon_alt_text": "fingerprint icon",
+   "names_of_the_related_rows": [
+    "Auditability",
+    "Enforcement"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    8,
+    14,
+    5
+   ],
+   "recipes_text_as_written": "R8, R14, and optionally R5",
+   "row_number": 5,
+   "terms_to_search_for": "conditional attribution, evidence of actions",
+   "what_can_stay_private": "unrelated actions, and the identity where attribution is not needed."
+  },
+  {
+   "application_name": "Authorization",
+   "everyday_question": "Is this particular action permitted?",
+   "icon_alt_text": "key-round icon",
+   "names_of_the_related_rows": [
+    "Consent",
+    "Delegation"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    9,
+    12,
+    15
+   ],
+   "recipes_text_as_written": "R2, R9, R12, R15",
+   "row_number": 6,
+   "terms_to_search_for": "permissions, access control, role-based access",
+   "what_can_stay_private": "unrelated privileges, internal policies, and principals."
+  },
+  {
+   "application_name": "Continuity",
+   "everyday_question": "Is this the same participant as in an established relationship?",
+   "icon_alt_text": "refresh-cw icon",
+   "names_of_the_related_rows": [
+    "Succession"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    1,
+    10
+   ],
+   "recipes_text_as_written": "R1, R10 (with privacy-preserving lifecycle management)",
+   "row_number": 7,
+   "terms_to_search_for": "persistent relationships, credential recovery, migration",
+   "what_can_stay_private": "the permanent identifier, and other relationships."
+  },
+  {
+   "application_name": "Interoperability",
+   "everyday_question": "Can independent systems recognize the necessary qualifications or relationships?",
+   "icon_alt_text": "network icon",
+   "names_of_the_related_rows": [
+    "Certification"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    7,
+    10
+   ],
+   "recipes_text_as_written": "R2, R7, R10 (with agreed credential meanings and trust sources)",
+   "row_number": 8,
+   "terms_to_search_for": "portable credentials, cross-domain trust",
+   "what_can_stay_private": "other services and infrastructure."
+  },
+  {
+   "application_name": "Privacy",
+   "everyday_question": "What is the least evidence that this decision needs?",
+   "icon_alt_text": "lock icon",
+   "names_of_the_related_rows": [],
+   "recipe_numbers_in_the_order_they_are_named": [],
+   "recipes_text_as_written": "any that fit; see [xref:app-index]",
+   "row_number": 9,
+   "terms_to_search_for": "selective disclosure, unlinkability, pseudonymity, data minimization",
+   "what_can_stay_private": "attributes and associations that the decision does not need (not disclosing something is not the same as making it unlinkable)."
+  },
+  {
+   "application_name": "Licensing",
+   "everyday_question": "Is the activity permitted by a current license where it takes place?",
+   "icon_alt_text": "stamp icon",
+   "names_of_the_related_rows": [
+    "Registration",
+    "Compliance"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    7,
+    9
+   ],
+   "recipes_text_as_written": "R2, R7, R9",
+   "row_number": 10,
+   "terms_to_search_for": "proof of a valid professional or operational license",
+   "what_can_stay_private": "license numbers, addresses, and unrelated licenses."
+  },
+  {
+   "application_name": "Delegation",
+   "everyday_question": "Has a principal granted sufficient authority?",
+   "icon_alt_text": "git-branch icon",
+   "names_of_the_related_rows": [
+    "Authorization",
+    "Collective Approval"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    7,
+    10,
+    15
+   ],
+   "recipes_text_as_written": "R7, R10, R15",
+   "row_number": 11,
+   "terms_to_search_for": "chains of authority, restricted delegation",
+   "what_can_stay_private": "unneeded links in the delegation chain, and other permissions."
+  },
+  {
+   "application_name": "Liability",
+   "everyday_question": "Is there an enforceable arrangement that covers the consequences of the action?",
+   "icon_alt_text": "scale icon",
+   "names_of_the_related_rows": [
+    "Insurance",
+    "Contracts"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    9,
+    14,
+    15,
+    5
+   ],
+   "recipes_text_as_written": "R9, R14, R15, and R5 where necessary",
+   "row_number": 12,
+   "terms_to_search_for": "proof of financial responsibility, enforceable obligations",
+   "what_can_stay_private": "unrelated assets, ownership, and contract terms."
+  },
+  {
+   "application_name": "Compliance",
+   "everyday_question": "Does the participant satisfy the applicable rule?",
+   "icon_alt_text": "clipboard-check icon",
+   "names_of_the_related_rows": [
+    "Auditability",
+    "Licensing"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    9,
+    14
+   ],
+   "recipes_text_as_written": "R2, R9, R14 (with accepted evidence)",
+   "row_number": 13,
+   "terms_to_search_for": "regulatory and policy compliance",
+   "what_can_stay_private": "unrelated operational records and audit results."
+  },
+  {
+   "application_name": "Auditability",
+   "everyday_question": "Can a historical event or audit condition be verified?",
+   "icon_alt_text": "history icon",
+   "names_of_the_related_rows": [
+    "Provenance",
+    "Adjudication"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    10,
+    14
+   ],
+   "recipes_text_as_written": "R10, R14",
+   "row_number": 14,
+   "terms_to_search_for": "selective audit evidence, confidential logs",
+   "what_can_stay_private": "unrelated records, customers, and confidential operational data."
+  },
+  {
+   "application_name": "Contracts",
+   "everyday_question": "Does an authenticated agreement exist, and are its conditions met?",
+   "icon_alt_text": "file-text icon",
+   "names_of_the_related_rows": [
+    "Consent",
+    "Liability"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    7,
+    10,
+    14,
+    15
+   ],
+   "recipes_text_as_written": "R7, R10, R14, R15",
+   "row_number": 15,
+   "terms_to_search_for": "contractual commitments, proof of contractual conditions",
+   "what_can_stay_private": "unrelated terms, prices, and counterparties."
+  },
+  {
+   "application_name": "Enforcement",
+   "everyday_question": "Can an applicable restriction or remedy be applied?",
+   "icon_alt_text": "gavel icon",
+   "names_of_the_related_rows": [
+    "Adjudication",
+    "Anti-abuse"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    3,
+    8,
+    14,
+    5
+   ],
+   "recipes_text_as_written": "R3, R8, R14, and optionally R5",
+   "row_number": 16,
+   "terms_to_search_for": "exclusion, sanctions, conditional disclosure",
+   "what_can_stay_private": "unrelated sanctions and identities."
+  },
+  {
+   "application_name": "Governance",
+   "everyday_question": "Was a decision made under the applicable institutional rules?",
+   "icon_alt_text": "landmark icon",
+   "names_of_the_related_rows": [
+    "Voting",
+    "Membership"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    11,
+    12,
+    14,
+    15
+   ],
+   "recipes_text_as_written": "R11, R12, R14, R15",
+   "row_number": 17,
+   "terms_to_search_for": "institutional decision-making, verifiable governance",
+   "what_can_stay_private": "private deliberations, membership lists, and individual choices."
+  },
+  {
+   "application_name": "Safety",
+   "everyday_question": "Does the activity satisfy specified safety conditions?",
+   "icon_alt_text": "shield-check icon",
+   "names_of_the_related_rows": [
+    "Certification"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    9,
+    12
+   ],
+   "recipes_text_as_written": "R2, R9, R12 (with trusted safety evidence)",
+   "row_number": 18,
+   "terms_to_search_for": "proof of safety qualifications, safety interlocks",
+   "what_can_stay_private": "proprietary implementation details and unrelated incident history."
+  },
+  {
+   "application_name": "Commerce",
+   "everyday_question": "Can this purchase be settled or guaranteed?",
+   "icon_alt_text": "wallet icon",
+   "names_of_the_related_rows": [
+    "Insurance",
+    "Contracts"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    8,
+    9,
+    13
+   ],
+   "recipes_text_as_written": "R8, R9, R13",
+   "row_number": 19,
+   "terms_to_search_for": "proof of funds, payments, credit and reputation",
+   "what_can_stay_private": "balances, banking relationships, other purchases, and credit history."
+  },
+  {
+   "application_name": "Registration",
+   "everyday_question": "Is the participant currently registered in the relevant capacity?",
+   "icon_alt_text": "book-open-check icon",
+   "names_of_the_related_rows": [
+    "Licensing",
+    "Membership"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    3
+   ],
+   "recipes_text_as_written": "R2, R3",
+   "row_number": 20,
+   "terms_to_search_for": "proof of official registration, unique enrollment",
+   "what_can_stay_private": "registration numbers, source documents, and unrelated registrations."
+  },
+  {
+   "application_name": "Voting",
+   "everyday_question": "Is the voting right valid, unspent, and correctly counted in the tally?",
+   "icon_alt_text": "vote icon",
+   "names_of_the_related_rows": [
+    "Governance",
+    "Collective Approval"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    3,
+    11
+   ],
+   "recipes_text_as_written": "R3, R11",
+   "row_number": 21,
+   "terms_to_search_for": "secret ballots, voter eligibility, duplicate prevention",
+   "what_can_stay_private": "identity, choice, and participation in unrelated ballots."
+  },
+  {
+   "application_name": "Consent",
+   "everyday_question": "Was consent given for this purpose, and is it still in effect?",
+   "icon_alt_text": "hand icon",
+   "names_of_the_related_rows": [
+    "Authorization",
+    "Contracts"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    7,
+    14,
+    15
+   ],
+   "recipes_text_as_written": "R7, R14, R15 (with evidence from the consenting principal)",
+   "row_number": 22,
+   "terms_to_search_for": "purpose-bound consent, consent receipts, consent withdrawal",
+   "what_can_stay_private": "unrelated preferences and consent decisions."
+  },
+  {
+   "application_name": "Entitlement",
+   "everyday_question": "Does the participant qualify for this benefit or service?",
+   "icon_alt_text": "gift icon",
+   "names_of_the_related_rows": [
+    "Allocation",
+    "Membership"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    3,
+    9,
+    13
+   ],
+   "recipes_text_as_written": "R2, R3, R9, R13",
+   "row_number": 23,
+   "terms_to_search_for": "eligibility for benefits, discounts and services",
+   "what_can_stay_private": "income, disability, age, or other eligibility evidence."
+  },
+  {
+   "application_name": "Ownership",
+   "everyday_question": "Does the participant hold the required title or control rights?",
+   "icon_alt_text": "house icon",
+   "names_of_the_related_rows": [
+    "Succession"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    7,
+    10,
+    14
+   ],
+   "recipes_text_as_written": "R7, R10, R14 (with accepted title evidence)",
+   "row_number": 24,
+   "terms_to_search_for": "proof of asset ownership, control and title",
+   "what_can_stay_private": "unrelated assets, acquisition history, and ownership details that the decision does not need."
+  },
+  {
+   "application_name": "Membership",
+   "everyday_question": "Is the participant a member of this group, and entitled to its benefits?",
+   "icon_alt_text": "users icon",
+   "names_of_the_related_rows": [
+    "Voting",
+    "Protected Reporting"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    3,
+    1
+   ],
+   "recipes_text_as_written": "R2, R3, and R1 where recognition is wanted",
+   "row_number": 25,
+   "terms_to_search_for": "association membership and access rights",
+   "what_can_stay_private": "personal identity, membership numbers, and other affiliations."
+  },
+  {
+   "application_name": "Adjudication",
+   "everyday_question": "Is the participant entitled to challenge a decision or obtain a remedy?",
+   "icon_alt_text": "scale icon",
+   "names_of_the_related_rows": [
+    "Enforcement"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    10,
+    14,
+    5
+   ],
+   "recipes_text_as_written": "R10, R14, and R5 where attribution is necessary",
+   "row_number": 26,
+   "terms_to_search_for": "confidential evidence, appeals, dispute resolution",
+   "what_can_stay_private": "unrelated disputes and confidential evidence."
+  },
+  {
+   "application_name": "Allocation",
+   "everyday_question": "Has the participant used up its allotted resources?",
+   "icon_alt_text": "hourglass icon",
+   "names_of_the_related_rows": [
+    "Entitlement",
+    "Commerce"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    3,
+    4,
+    13
+   ],
+   "recipes_text_as_written": "R3, R4, R13",
+   "row_number": 27,
+   "terms_to_search_for": "quotas, rationing, resource consumption",
+   "what_can_stay_private": "unrelated usage and balances."
+  },
+  {
+   "application_name": "Provenance",
+   "everyday_question": "Can the origin, integrity, or chain of custody of an asset be established?",
+   "icon_alt_text": "package-check icon",
+   "names_of_the_related_rows": [
+    "Auditability",
+    "Ownership"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    10,
+    14,
+    15
+   ],
+   "recipes_text_as_written": "R10, R14, R15",
+   "row_number": 28,
+   "terms_to_search_for": "chain of custody, selective origin disclosure",
+   "what_can_stay_private": "confidential suppliers and unneeded intermediaries."
+  },
+  {
+   "application_name": "Succession",
+   "everyday_question": "Have rights or responsibilities validly passed to a successor?",
+   "icon_alt_text": "arrow-right-left icon",
+   "names_of_the_related_rows": [
+    "Continuity",
+    "Ownership"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    10,
+    12,
+    14,
+    15
+   ],
+   "recipes_text_as_written": "R10, R12, R14, R15",
+   "row_number": 29,
+   "terms_to_search_for": "transfer of authority and obligations",
+   "what_can_stay_private": "unrelated assets and private arrangements."
+  },
+  {
+   "application_name": "Protected Reporting",
+   "everyday_question": "Is a report from an eligible or authorized source?",
+   "icon_alt_text": "megaphone icon",
+   "names_of_the_related_rows": [
+    "Membership",
+    "Accountability"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    2,
+    14
+   ],
+   "recipes_text_as_written": "R2, R14 (with a suitable anonymous transport, and identifying metadata removed)",
+   "row_number": 30,
+   "terms_to_search_for": "whistleblowing and reporting",
+   "what_can_stay_private": "the reporter's identity, affiliations, and other reports."
+  },
+  {
+   "application_name": "Collective Approval",
+   "everyday_question": "Have N of M eligible principals, or the required combination of roles, approved this action?",
+   "icon_alt_text": "users-round icon",
+   "names_of_the_related_rows": [
+    "Governance",
+    "Authorization"
+   ],
+   "recipe_numbers_in_the_order_they_are_named": [
+    10,
+    12,
+    15
+   ],
+   "recipes_text_as_written": "R10, R12, R15",
+   "row_number": 31,
+   "terms_to_search_for": "N-of-M approval, separation of duties, multisignature policies",
+   "what_can_stay_private": "individual approvers, and unrelated approvals."
+  }
+ ],
+ "section_anchor": "app-directory",
+ "section_name": "Bureaucracy as a Feature: Application Directory",
+ "snapshot_format": "airs-zkpr-appendix-c-application-directory-snapshot-v1",
+ "what_this_file_is": "A frozen copy of Appendix C (the application directory) of the draft, written by tools/extract_appendix_c_of_the_draft_into_a_json_file.py from the draft's XML. The README of the repository opens with this directory; gate C8.2 compares the two. Do not edit it by hand: change the draft and run the tool."
+}

@@ -4,8 +4,8 @@
 could forge proofs. Release 0.1.0 must not be used to protect anything until a public phase-2 ceremony replaces these files (draft Section 8, "Setup and soundness").
 
 ## What these files are
-- `r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.wasm`: the witness calculator compiled by circom 0.2.23 with flags ['--O2', '-l', 'circuits/level_b'].
-- `r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.zkey`: the Groth16 proving key (141263252 bytes; not copied by the release tool).
+- `r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.wasm`: the witness calculator compiled by circom 0.2.23 with flags ['--O2', '-l', 'circuits/level_b'] (5996207 bytes).
+- `r1_level_b_rsa_2048_hardware_key_scoped_nickname_tree_depth_20.zkey`: the Groth16 proving key (141263252 bytes; too large to keep in the repository, so it is an asset of the release of the repository: `make parameters` fetches it and checks every byte of it against the SHA-256 in `parameter_files_record.json`).
 - `verification_key.json`: the verification key that the verifier libraries bundle.
 - `parameter_files_record.json`: the same facts as this page, as data.
 
@@ -18,6 +18,11 @@ could forge proofs. Release 0.1.0 must not be used to protect anything until a p
 - SHA-256 of the circuit constraint file (`.r1cs`): `cf24f7e143e8ad00d0b1fb8a50890d67b23a069a2827ba1ac984f8457ad64210`
 - Built at 2026-12-16T05:10:15Z.
 
+## Upstream circuits inside this circuit
+This circuit includes files of other projects, copied into `circuits/third_party/` with their licence files. The facts below are those of `circuits/third_party/MANIFEST.json`:
+- `zk-email-verify` (RSAVerifier65537(121, 17): verification of an RSASSA-PKCS1-v1_5 signature with public exponent 65537 over a 2048-bit modulus): https://github.com/zkemail/zk-email-verify at commit `066c8742a5e60519597697e579333b703ffa6ad2`; licence as stated by that repository: MIT (the repository's LICENSE file and the `license` field of packages/circuits/package.json); its licence file is kept at `circuits/third_party/zk-email-verify/LICENSE`.
+The vendored files are listed with their hashes, and with what this project changed in them, in `circuits/third_party/MANIFEST.json`. This page states these facts; it takes no decision about the licence of this repository, which is made before publication.
+
 ## What is and is not established about phase 1
 - The PSE project publishes NO hash for this file (its README lists degree, link, number of points and size only; read 2026-12-15). The BLAKE2b-512 above is OUR pin: it was
   recorded at the first download and is trusted on first use. Nobody else vouches for it.
@@ -27,6 +32,8 @@ could forge proofs. Release 0.1.0 must not be used to protect anything until a p
 - Phase 2 is the single local contribution described at the top of this page: not a ceremony.
 
 ## How to check them
+In a checkout of the repository, run `make parameters` first: it fetches the proving files that the repository does not carry and checks every byte of every file against `parameter_files_record.json`.
+
 ```
 python tools/verify_circuit_parameters.py
 ```

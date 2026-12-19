@@ -4,8 +4,8 @@
 could forge proofs. Release 0.1.0 must not be used to protect anything until a public phase-2 ceremony replaces these files (draft Section 8, "Setup and soundness").
 
 ## What these files are
-- `r8_invisible_reputation_16_marks_list_tree_depth_20.wasm`: the witness calculator compiled by circom 0.2.23 with flags ['--O2'].
-- `r8_invisible_reputation_16_marks_list_tree_depth_20.zkey`: the Groth16 proving key (22324512 bytes; not copied by the release tool).
+- `r8_invisible_reputation_16_marks_list_tree_depth_20.wasm`: the witness calculator compiled by circom 0.2.23 with flags ['--O2'] (3555631 bytes).
+- `r8_invisible_reputation_16_marks_list_tree_depth_20.zkey`: the Groth16 proving key (22324512 bytes; too large to keep in the repository, so it is an asset of the release of the repository: `make parameters` fetches it and checks every byte of it against the SHA-256 in `parameter_files_record.json`).
 - `verification_key.json`: the verification key that the verifier libraries bundle.
 - `parameter_files_record.json`: the same facts as this page, as data.
 
@@ -27,6 +27,8 @@ could forge proofs. Release 0.1.0 must not be used to protect anything until a p
 - Phase 2 is the single local contribution described at the top of this page: not a ceremony.
 
 ## How to check them
+In a checkout of the repository, run `make parameters` first: it fetches the proving files that the repository does not carry and checks every byte of every file against `parameter_files_record.json`.
+
 ```
 python tools/verify_circuit_parameters.py
 ```

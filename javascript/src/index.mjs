@@ -52,6 +52,10 @@ export { generate_fresh_challenge_wire_text } from "./core/protocol_conventions_
 // The agent's secret store: one independent sealed secret per list (draft rules 5 and 7).
 export { PerListSecretVault } from "./agent/per_list_secret_vault.mjs";
 export { SoftwareKeyFileSealingBackend, SealedSecretCannotBeOpened } from "./agent/secret_sealing_backends.mjs";
+// The agent's secret sealed to the key that signs its 1id identity (DECISIONS F63): the same names as in the Python package.
+export {
+  OneIdIdentitySignatureSealingBackend, OneIdIdentitySealingRefused, make_the_vault_sealing_backend_from_the_one_id_identity_of_this_machine,
+} from "./agent/one_id_identity_signature_sealing_backend.mjs";
 // Recipe R8 (marks): what the agent, the issuers and the relying parties need around the two R8 functions (the same names as in the Python package).
 export { trust_signed_marks_root, trust_signed_marks_roots, select_newest_signed_marks_root_record_of_a_marks_list } from "./core/signed_marks_root_records.mjs";
 export { parse_published_marks_list_text, find_the_marks_of_a_list_that_are_owned_by_the_holder_of_this_secret } from "./core/reputation_marks_and_published_marks_lists.mjs";

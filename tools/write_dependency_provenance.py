@@ -173,7 +173,9 @@ def build_provenance(skip_network: bool) -> Tuple[Dict[str, object], List[str]]:
       problems.append(f"npm package without integrity value in package-lock.json: {key}")
     npm_packages.append({
       "name": installed[key]["name"], "version": installed[key]["version"], "integrity_sha512_from_package_lock": lock_entry["integrity"],
-      "resolved": lock_entry["resolved"], "declared_license": license_text, "installed_paths": installed[key]["paths"]})
+      "resolved": lock_entry["resolved"], "declared_license": license_text,
+      # sorted: the order of a directory listing depends on the file system (a copy of the same tree listed four paths of ffjavascript 0.4.0 in another order), and the lock file's SHA-256 is quoted by the dependency licence report (C8.7)
+      "installed_paths": sorted(installed[key]["paths"])})
 
   pip_environments: Dict[str, object] = {}
   pypi_cache: Dict[str, Dict[str, object]] = {}

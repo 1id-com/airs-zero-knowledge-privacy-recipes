@@ -48,6 +48,7 @@ from pathlib import Path
 gate_path, number_of_checks_to_run, scratch_directory = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3])
 spec = importlib.util.spec_from_file_location("gate_under_mutation", gate_path)
 gate = importlib.util.module_from_spec(spec)
+sys.modules["gate_under_mutation"] = gate  # the recipe of the importlib documentation: a gate with a `@dataclasses.dataclass` (postponed annotations) looks its own module up in sys.modules (found 2026-12-17 by the first run of the entries of gate C8.8: AttributeError 'NoneType' object has no attribute '__dict__')
 spec.loader.exec_module(gate)
 scratch_directory.mkdir(parents=True, exist_ok=True)
 if hasattr(gate, "SCRATCH_DIRECTORY"):

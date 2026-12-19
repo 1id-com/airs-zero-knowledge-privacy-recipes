@@ -1,0 +1,144 @@
+# Continuous integration of airs-zero-knowledge-privacy-recipes (written in phase 8, gate C8.5; the human sees its first real run after the first push).
+#
+# What runs here and what does not:
+#   - runs: every gate that is not tagged slow (the same command a person runs: `make test`), under Python 3.12 and Python 3.9, with Node 20 and with Node 22; the vectors of vectors/ through
+#     the JavaScript library with Node alone (no Python), under Node 20 and Node 22; the same gates once more with the large proving keys fetched from the assets of the release
+#     (the gates that cannot run without them are skipped in a plain checkout, and are shown as skipped, never as passed); the browser test (the library of this repository running
+#     in a headless browser); and the two package builds of phase 8, each installed into an empty environment.
+#   - does not run: the slow gates. They make real proofs of Level B and of R8 and need proving keys of up to 1.26 GB and powers-of-tau downloads (see parameters/*/PROVENANCE.md).
+#     Their recorded results are in the evidence of the working tree that this repository was released from.
+#   - the job `gates-that-need-the-fetched-keys` is RED until the maintainer has uploaded the proving files as assets of the release named in the fetch tool (v0.1.0): it is the check
+#     that the published assets are the files that parameters/*/parameter_files_record.json names, byte for byte. A red job there is the true state of an unpublished release.
+#
+# Safety: the token of every job may only read this repository (`contents: read`) and is not left in the checkout; no job uses a secret, writes to the repository, publishes a package
+# or opens a network service. The only network use is the toolchains that the setup actions fetch, the install of the pinned packages (pip, npm) and the fetch of the release assets.
+# Every action is GitHub's own and is pinned to the full commit it was released at (the release tag stands in the comment beside it; the three pins were compared with the tags of
+# the action repositories on 2026-12-17).
+name: continuous integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuous-integration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates-that-are-not-slow:
+    name: gates that are not slow (Python 3.12 and Python 3.9, Node ${{ matrix.node_version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        node_version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: |
+            3.9
+            3.12
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node_version }}
+      - name: build (virtual environments, npm ci without install scripts, specification check, circuits)
+        run: make PYTHON_FOR_VENV_312=python3.12 PYTHON_FOR_VENV_39=python3.9 build
+      - name: every gate that is not slow, under Python 3.12
+        run: make PYTHON_FOR_VENV_312=python3.12 PYTHON_FOR_VENV_39=python3.9 test
+      - name: every gate that is not slow, under Python 3.9
+        run: make PYTHON_FOR_VENV_312=python3.12 PYTHON_FOR_VENV_39=python3.9 test-python-3-9
+
+  javascript-library-with-node-alone:
+    name: JavaScript library with Node ${{ matrix.node_version }} alone (the test vectors of both levels)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        node_version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node_version }}
+      - name: install the pinned packages without running any install script
+        run: npm ci --ignore-scripts
+      # vectors/ also holds files that are not recipe vectors (the snapshots of the draft and the vectors of RFC 9474 and RFC 9591), whose names do not begin with r and a digit
+      - name: run every recipe test vector file with the JavaScript library
+        run: node tools/run_test_vectors_with_the_javascript_library.mjs vectors/r[0-9]*.json
+
+  gates-that-need-the-fetched-keys:
+    name: gates that need the proving keys fetched from the assets of the release (Python 3.12, Node 22)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: |
+            3.9
+            3.12
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: build (virtual environments, npm ci without install scripts, specification check, circuits)
+        run: make PYTHON_FOR_VENV_312=python3.12 PYTHON_FOR_VENV_39=python3.9 build
+      - name: fetch the proving files that the repository does not carry, and check every byte of each against its record
+        run: make PYTHON_FOR_VENV_312=python3.12 PYTHON_FOR_VENV_39=python3.9 parameters
+      - name: every gate that is not slow, now that the keys of R8 and of Level B are there
+        run: make PYTHON_FOR_VENV_312=python3.12 PYTHON_FOR_VENV_39=python3.9 test
+
+  browser-test:
+    name: the library running in a headless browser (Node 22)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      # The browser is the Google Chrome that the hosted runner image carries (the gate looks for chromium-browser, chromium, google-chrome-stable and google-chrome on the path).
+      # The hosted runners (Ubuntu 24.04) do not let a browser start its own sandbox, so this one step passes --no-sandbox: the runner is a disposable machine, and the browser opens only the
+      # page of the gate, served from 127.0.0.1 (the gate proves that it cannot reach any other host name). Nowhere else is the sandbox switched off.
+      - name: the browser test
+        env:
+          AIRS_ZKPR_CHROMIUM_EXTRA_FLAGS: "--no-sandbox"
+        run: make PYTHON_FOR_VENV_312=python3.12 browser-test
+
+  packages:
+    name: the Python wheel and the npm package, each installed into an empty environment (Python 3.12, Node 22)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: |
+            3.9
+            3.12
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: build the wheel, the source distribution and the npm package, install each into an empty environment and run the test vectors against it
+        run: make PYTHON_FOR_VENV_312=python3.12 PYTHON_FOR_VENV_39=python3.9 packages

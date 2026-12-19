@@ -102,6 +102,9 @@ from airs_zero_knowledge_privacy_recipes.core.signed_root_records import (  # no
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------ what this gate knows (typed here)
 DIRECTORY_OF_THE_RECORDS = PROJECT_ROOT / "evidence" / "level_b_identity_signer_records"
 NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST = ("tpm_identity_key_of_the_rog_laptop.json",)
+# The record that gate C8.8 reads and checks (check 7 of that gate) lives in the same directory: it was made through the same TPM identity key. This gate only gives its NAME a place, so that check 6 still
+# refuses every file in the directory that no gate checks. (Found by the first run of the regression in the real tree after the port of phase 8: this gate refused the directory with the C8.8 record in it.)
+NAMES_OF_THE_RECORD_FILES_IN_THE_SAME_DIRECTORY_THAT_ANOTHER_GATE_CHECKS = ("tpm_identity_key_vault_sealing_of_the_rog_laptop.json",)
 SPECIFICATION_CONVENTIONS_PATH = PROJECT_ROOT / "spec" / "protocol_conventions.json"
 FORMAT_TEXT_OF_A_RECORD = "airs-zkpr-level-b-identity-signer-record-v1"
 NAME_OF_THE_PARAMETERS_DIRECTORY = "r1-level-b-rsa-2048-hardware-key"
@@ -2903,8 +2906,10 @@ def make_the_cases_that_replay_a_record_through_the_adapters_of_both_languages(r
 def check_6_the_record_of_the_real_tpm_signature_checked_offline(evidence: Dict[str, Any]) -> None:
   check_the_textbook_rsassa_against_openssl_or_raise()
   names_of_the_files_in_the_directory = sorted(path.name for path in DIRECTORY_OF_THE_RECORDS.iterdir()) if DIRECTORY_OF_THE_RECORDS.is_dir() else []
-  require(names_of_the_files_in_the_directory == sorted(NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST),
-          f"the directory of the records holds {names_of_the_files_in_the_directory}; this gate knows exactly {sorted(NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST)} (a new record needs its place in this gate)")
+  names_of_the_records_that_some_gate_checks = sorted(NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST + NAMES_OF_THE_RECORD_FILES_IN_THE_SAME_DIRECTORY_THAT_ANOTHER_GATE_CHECKS)
+  require(names_of_the_files_in_the_directory == names_of_the_records_that_some_gate_checks,
+          f"the directory of the records holds {names_of_the_files_in_the_directory}; the gates know exactly {names_of_the_records_that_some_gate_checks} "
+          f"(this gate checks {sorted(NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST)}, another gate checks the rest; a new record needs its place in a gate)")
   evidence_of_the_records: Dict[str, Any] = {}
   for file_name in NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST:
     started = time.time()

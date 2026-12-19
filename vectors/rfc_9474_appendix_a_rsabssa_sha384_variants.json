@@ -1,6 +1,7 @@
 {
  "format": "airs-zkpr-rfc-test-vectors-v1",
  "what_this_file_is": "the four test vectors of RFC 9474 Appendix A.1 to A.4 (RSABSSA-SHA384-PSS-Randomized, -PSSZERO-Randomized, -PSS-Deterministic, -PSSZERO-Deterministic), extracted from the RFC text by tools/extract_the_test_vectors_of_rfc_9591_and_rfc_9474_into_json_files.py; every value is hexadecimal text as the RFC prints it (an empty text where the RFC prints nothing: no prefix, no salt)",
+ "test_data_warning": "TEST DATA ONLY: every secret and every key in this file is one that RFC 9474 Appendix A prints in the RFC for testing; anyone can read them there, they protect nothing, and they must never be used for anything real.",
  "source": {
   "document": "RFC 9474",
   "section": "Appendix A",

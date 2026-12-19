@@ -18,7 +18,8 @@ Checks -- every one GATED:
      conventions, its labels and its refusal code, so that changing them later is reported); with TEETH: a changed frozen value, a removed recipe, a removed error code, a changed label text and a
      changed namespace code are each reported, a mere ADDITION (a new label, a new key, a new recipe) is not.
   4. The parameter record of R5 says what was built (constraint count 11,102 as measured by prototype P-5.1, 9 public signals, the main source, the development-only warning), the installed files have
-     the recorded sizes, the ignore rule of DECISIONS F46 (which keeps the big R8 proving keys out of git) does not hide any R5 file, and the release manifest leaves the proving key out and takes the rest.
+     the recorded sizes, the ignore rule of DECISIONS F46 (which keeps the big R8 proving keys out of git) does not hide any R5 file, and the release manifest TAKES the proving key along with the rest
+     (DECISIONS F61, 2026-12-17: the key of R5 is 6.8 MB, small enough to ship; before F61 the manifest left every proving key out, and this gate asked for that).
   5. `tools/verify_circuit_parameters.py` passes for the R5 set: 8 OK lines (3 installed file hashes, the circuit recompiled from the source tree has the recorded constraint file, the verification key
      derived from the proving key, the powers of tau BLAKE2b-512, `ZKey Ok!`, exactly one phase-2 contribution), no FAIL, no SKIP. This is the slow check (minutes), so the mutants of
      tools/mutation_checks_of_the_phase_5_gates.py that are caught in checks 1-4 cost seconds. (The teeth of the tool itself are shown by gate C4.0 check 5; the tool is the same.)
@@ -444,13 +445,11 @@ def list_the_problems_of_the_ignore_rule_and_the_release_manifest_for_the_r5_fil
     pattern = convert_a_git_ignore_rule_to_the_path_pattern_it_means(rule_lines[0])
     for path in list(zkey_paths) + list(other_parameter_paths):
       if fnmatch.fnmatchcase(path, pattern):
-        problems.append(f"the ignore rule hides {path}, which must stay in git (only the big R8 proving keys are rebuilt rather than kept)")
+        problems.append(f"the ignore rule hides {path}, which must stay in git (only the big R8 proving keys are fetched rather than kept)")
   include_expressions = [release_tool.convert_glob_pattern_to_regular_expression(pattern) for pattern in manifest.get("include", [])]
   exclude_expressions = [release_tool.convert_glob_pattern_to_regular_expression(pattern) for pattern in manifest.get("exclude", [])]
-  for path in zkey_paths:
-    if not any(expression.match(path) for expression in exclude_expressions):
-      problems.append(f"the release manifest does not leave out the proving key {path}")
-  for path in other_parameter_paths:
+  # DECISIONS F61: the proving key of R5 (6.8 MB) is copied to the release like the rest; only the big keys (R8, Level B) are fetched, and the manifest names those
+  for path in list(zkey_paths) + list(other_parameter_paths):
     if not any(expression.match(path) for expression in include_expressions) or any(expression.match(path) for expression in exclude_expressions):
       problems.append(f"the release manifest does not take {path}")
   return problems
@@ -482,14 +481,14 @@ def check_4_the_parameter_record_the_ignore_rule_and_the_release_manifest(eviden
   git_ignore_text = (PROJECT_ROOT / ".gitignore").read_text(encoding="utf-8")
   manifest = read_json_file(PROJECT_ROOT / "release" / "release_manifest.json")
   problems = list_the_problems_of_the_ignore_rule_and_the_release_manifest_for_the_r5_files(git_ignore_text, manifest, zkey_paths, other_parameter_paths)
-  require_that(not problems, "the ignore rule or the release manifest does not treat the R5 parameter files as DECISIONS F46 says", json.dumps(problems, indent=1))
-  # TEETH on texts: a rule too wide that would hide the R5 files, a manifest that keeps the proving key, a manifest that takes no parameter files
+  require_that(not problems, "the ignore rule or the release manifest does not treat the R5 parameter files as DECISIONS F46 and F61 say", json.dumps(problems, indent=1))
+  # TEETH on texts: a rule too wide that would hide the R5 files, a manifest that leaves the proving key out (it is copied since F61), a manifest that takes no parameter files
   rule_that_would_hide_every_proving_key = git_ignore_text.replace(EXPECTED_GIT_IGNORE_RULE_FOR_THE_BIG_R8_PROVING_KEYS, "/parameters/r*/*.zkey")
-  manifest_that_keeps_the_proving_keys = {**manifest, "exclude": [pattern for pattern in manifest["exclude"] if pattern != "**/*.zkey"]}
+  manifest_that_leaves_the_proving_key_out = {**manifest, "exclude": list(manifest["exclude"]) + ["parameters/r5-*/*.zkey"]}
   manifest_that_leaves_out_all_parameters = {**manifest, "include": [pattern for pattern in manifest["include"] if pattern != "parameters/**"]}
   for description, damaged_ignore_text, damaged_manifest in (
       ("a .gitignore whose rule also hides the R5 proving key", rule_that_would_hide_every_proving_key, manifest),
-      ("a release manifest that does not leave the proving keys out", git_ignore_text, manifest_that_keeps_the_proving_keys),
+      ("a release manifest that leaves the R5 proving key out", git_ignore_text, manifest_that_leaves_the_proving_key_out),
       ("a release manifest that takes no parameter files", git_ignore_text, manifest_that_leaves_out_all_parameters)):
     require_that(list_the_problems_of_the_ignore_rule_and_the_release_manifest_for_the_r5_files(damaged_ignore_text, damaged_manifest, zkey_paths, other_parameter_paths),
                  f"control: the check did not report {description}")
@@ -503,7 +502,7 @@ def check_4_the_parameter_record_the_ignore_rule_and_the_release_manifest(eviden
   evidence["installed_file_bytes"] = record["installed_file_bytes"]
   evidence["git_was_asked_as_well"] = git_was_asked
   print(f"      the record: {record['constraint_count']} constraints (as measured by P-5.1), {len(EXPECTED_PUBLIC_SIGNAL_ORDER)} public signals, main source in place, DEVELOPMENT ONLY, sizes on disk equal the record;")
-  print("      the ignore rule of F46 hides no R5 file" + ("; git agrees" if git_was_asked else "; (not inside a git work tree: git was not asked)") + "; the release manifest leaves the proving key out and takes the rest")
+  print("      the ignore rule of F46 hides no R5 file" + ("; git agrees" if git_was_asked else "; (not inside a git work tree: git was not asked)") + "; the release manifest takes the proving key (F61) and the rest")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------ check 5

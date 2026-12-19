@@ -4,8 +4,8 @@
 could forge proofs. Release 0.1.0 must not be used to protect anything until a public phase-2 ceremony replaces these files (draft Section 8, "Setup and soundness").
 
 ## What these files are
-- `r2_list_membership_property_proof_tree_depth_20.wasm`: the witness calculator compiled by circom 0.2.23 with flags ['--O2'].
-- `r2_list_membership_property_proof_tree_depth_20.zkey`: the Groth16 proving key (4008244 bytes; not copied by the release tool).
+- `r2_list_membership_property_proof_tree_depth_20.wasm`: the witness calculator compiled by circom 0.2.23 with flags ['--O2'] (1940883 bytes).
+- `r2_list_membership_property_proof_tree_depth_20.zkey`: the Groth16 proving key (4008244 bytes).
 - `verification_key.json`: the verification key that the verifier libraries bundle.
 - `parameter_files_record.json`: the same facts as this page, as data.
 

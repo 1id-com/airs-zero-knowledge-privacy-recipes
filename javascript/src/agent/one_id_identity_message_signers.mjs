@@ -6,7 +6,7 @@
 // the message, a signature or a key into an error text.
 // ONE SINGLE FILE: it imports only Node's own modules and nothing of this library, so that the one file can be copied to a machine that has the helper and Node (gate C6.9 checks this).
 // THE SIGNING PURPOSE: nothing is passed, so the helper uses the default "generic" purpose, which refuses data that begins with the reserved Mode 1 label (and data shaped like an actor authorization).
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { homedir, platform } from "node:os";
@@ -287,5 +287,73 @@ export function make_a_message_signer_that_starts_the_one_id_helper_binary(optio
   // An async function from the message octets to a MessageSignatureOfTheOneIdIdentityKey, route `helper`. `options` are those of the function above (`helper_binary_path` is required).
   return async function sign_the_message_by_starting_the_one_id_helper_binary(message_octets) {
     return sign_a_message_with_the_one_id_identity_key_through_the_helper_binary(message_octets, options);
+  };
+}
+
+// ------------------------------------------------------------------------------------------------------------ the same route, but WAITING for the helper (for the sealing backend; DECISIONS F63)
+// The vault of this library is synchronous (`get_or_create_secret_scalar_for_list` returns the secret, not a promise), so the sealing backend that asks the helper for a signature needs a signer that waits
+// for the helper. The functions below are the synchronous twins of `sign_a_message_with_the_one_id_identity_key_through_the_helper_binary` and `make_a_message_signer_that_starts_the_one_id_helper_binary`:
+// the same command line, the same reasons for refusal, the same answer reader; only the way the helper is started differs (`spawnSync`, which blocks this process for at most the time limit). Gate C8.8
+// runs both twins against the same test double of the helper, case by case, and requires the same outcome.
+
+const THE_HELPER_IS_STARTED_WITHOUT_A_CONSOLE_WINDOW_ON_WINDOWS = true; // the console-less host of `rog` needs it, exactly as in the asynchronous route above (no run on Linux can show the effect, so check 1 of gate C8.8 reads this line and the `windowsHide` use below as text)
+
+function wait_for_the_one_id_helper_binary_and_read_its_json_answer(command_line, timeout_seconds) {
+  const finished_process = spawnSync(command_line[0], command_line.slice(1), {
+    stdio: ["ignore", "pipe", "pipe"], windowsHide: THE_HELPER_IS_STARTED_WITHOUT_A_CONSOLE_WINDOW_ON_WINDOWS, timeout: timeout_seconds * 1000, maxBuffer: 1 << 20 });
+  if (finished_process.error !== undefined && finished_process.error !== null) {
+    const code_of_the_problem = finished_process.error.code;
+    if (code_of_the_problem === "ETIMEDOUT") { throw new OneIdIdentitySignerRefused("helper_did_not_answer_in_time", `the helper program did not finish within ${timeout_seconds} seconds`); }
+    throw new OneIdIdentitySignerRefused("helper_binary_is_not_available",
+      (code_of_the_problem === "ENOENT" || code_of_the_problem === "EACCES") ? "the helper program does not exist at the given path or cannot be executed" : "the helper program could not be started");
+  }
+  let answer_of_the_helper = null;
+  const text_that_the_helper_printed = Buffer.from(finished_process.stdout).toString("utf8").trim();
+  if (text_that_the_helper_printed !== "") {
+    try { answer_of_the_helper = JSON.parse(text_that_the_helper_printed); } catch (_problem) { answer_of_the_helper = null; }
+  }
+  if (finished_process.status !== 0) {
+    const error_code_of_the_helper = answer_of_the_helper !== null && typeof answer_of_the_helper === "object" ? answer_of_the_helper.error_code : undefined;
+    if (typeof error_code_of_the_helper === "string" && PATTERN_OF_AN_ERROR_CODE_OF_THE_HELPER.test(error_code_of_the_helper)) {
+      const reason_code_of_the_refusal = Object.hasOwn(REASON_CODES_BY_THE_ERROR_CODE_OF_THE_HELPER, error_code_of_the_helper)
+        ? REASON_CODES_BY_THE_ERROR_CODE_OF_THE_HELPER[error_code_of_the_helper] : "helper_reported_an_error";
+      const refusal_with_the_error_code = new OneIdIdentitySignerRefused(reason_code_of_the_refusal, `the helper program ended with status ${finished_process.status} and the error code ${error_code_of_the_helper}`);
+      refusal_with_the_error_code.helper_error_code = error_code_of_the_helper;
+      throw refusal_with_the_error_code;
+    }
+    throw new OneIdIdentitySignerRefused("helper_failed", `the helper program ended with status ${finished_process.status} and no readable error code`);
+  }
+  if (answer_of_the_helper === null || typeof answer_of_the_helper !== "object" || Array.isArray(answer_of_the_helper)) {
+    throw new OneIdIdentitySignerRefused("signer_answer_is_not_a_json_object", "the answer of the helper program is not a JSON object");
+  }
+  return answer_of_the_helper;
+}
+
+function refuse_unless_the_helper_file_has_the_pinned_hash_when_a_hash_is_pinned(helper_binary_path, pinned_helper_sha256_hexadecimal) {
+  // The same rule as in the asynchronous route: no pin (undefined or null) means no check; a pin that is an empty text is a pin (and fails); upper case digits are accepted.
+  if (pinned_helper_sha256_hexadecimal === undefined || pinned_helper_sha256_hexadecimal === null) { return; }
+  let sha256_hexadecimal_of_the_helper_file_before_it_is_started;
+  try { sha256_hexadecimal_of_the_helper_file_before_it_is_started = compute_the_sha256_hexadecimal_of_a_file(helper_binary_path); } catch (_problem) {
+    throw new OneIdIdentitySignerRefused("helper_binary_is_not_available", "the helper program file cannot be read, so its hash cannot be checked before it is started");
+  }
+  if (sha256_hexadecimal_of_the_helper_file_before_it_is_started !== String(pinned_helper_sha256_hexadecimal).toLowerCase()) {
+    throw new OneIdIdentitySignerRefused("helper_binary_hash_is_not_the_expected_one", "the helper program file has another SHA-256 than the expected one, so it was not started");
+  }
+}
+
+export function sign_a_message_with_the_one_id_identity_key_through_the_helper_binary_and_wait_for_the_answer(
+  message_octets, { helper_binary_path, signing_device_type = "tpm", piv_serial_number, timeout_seconds = SECONDS_THAT_THE_ONE_ID_HELPER_BINARY_MAY_TAKE_TO_SIGN_ONE_MESSAGE, expected_helper_sha256_hexadecimal: pinned_helper_sha256_hexadecimal } = {}) {
+  // Synchronous twin of `sign_a_message_with_the_one_id_identity_key_through_the_helper_binary` (see the comment above): returns a MessageSignatureOfTheOneIdIdentityKey or throws OneIdIdentitySignerRefused.
+  const message = refuse_unless_the_message_is_octets_of_an_acceptable_size(message_octets);
+  refuse_unless_the_helper_file_has_the_pinned_hash_when_a_hash_is_pinned(helper_binary_path, pinned_helper_sha256_hexadecimal);
+  const command_line = build_the_command_line_of_the_one_id_helper_sign_command(helper_binary_path, message, signing_device_type, piv_serial_number);
+  return make_the_message_signature_from_the_answer_of_the_one_id_signer(
+    wait_for_the_one_id_helper_binary_and_read_its_json_answer(command_line, timeout_seconds), NAME_OF_THE_ROUTE_THROUGH_THE_ONE_ID_HELPER_BINARY, signing_device_type);
+}
+
+export function make_a_message_signer_that_starts_the_one_id_helper_binary_and_waits_for_the_answer(options) {
+  // A SYNCHRONOUS function from the message octets to a MessageSignatureOfTheOneIdIdentityKey, route `helper`: what the sealing backend takes in JavaScript. `options` are those of the function above.
+  return function sign_the_message_by_starting_the_one_id_helper_binary_and_waiting_for_it(message_octets) {
+    return sign_a_message_with_the_one_id_identity_key_through_the_helper_binary_and_wait_for_the_answer(message_octets, options);
   };
 }

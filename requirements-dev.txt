@@ -12,3 +12,14 @@ oneid==4.0.0
 # The wheel (anoncreds-0.2.3-py3-none-manylinux2014_x86_64.whl: any Python 3 on Linux x86-64, the native library is inside it) has the sha256
 # 5fe3172d37a88640a0af65e16a1f6da74f9dbac9d962e77b288dcacbb1c10cfc and DEPENDENCIES.lock.json records the published release files.
 anoncreds==0.2.3
+# PyYAML: reads the continuous integration workflow file in gate C8.5 and nothing else (a DEVELOPMENT dependency; the library does not import it). 6.0.3 is the newest release that still
+# supports Python 3.9 (6.0.4 and 6.0.5 need Python 3.10). It is MIT licensed; DEPENDENCIES.lock.json records the published release files.
+PyYAML==6.0.3
+# The tools that make the Python distribution (gate C8.3, `make packages`): `python -m build --no-isolation` with the build backend that pyproject.toml pins. They are DEVELOPMENT
+# dependencies of the 3.12 environment only (build, packaging and 83.x of setuptools need Python 3.10 or later, so the environment of Python 3.9 does not get them, and the marker says
+# so). setuptools stays at 82.0.1, the newest release that still runs on Python 3.9, so that a reader on 3.9 can build the source distribution too. All four are published under
+# permissive licences (build MIT, packaging Apache-2.0 or BSD-2-Clause, pyproject_hooks MIT, setuptools MIT); DEPENDENCIES.lock.json records the published release files.
+build==1.6.1; python_version >= "3.10"
+packaging==26.4; python_version >= "3.10"
+pyproject_hooks==1.3.3; python_version >= "3.10"
+setuptools==82.0.1; python_version >= "3.10"

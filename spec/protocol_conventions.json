@@ -82,6 +82,22 @@
       "key_file": "64 lowercase hexadecimal digits and one line feed; created once with permission 0600 (owner only); the key file must not be kept in a backup of the sealed files",
       "members": "nonce_base64 and ciphertext_and_tag_base64 (standard base64 with padding; the ciphertext is followed by its 16 octet authentication tag)",
       "honest_limit": "This is the documented FALLBACK for machines without a hardware key: it protects against disclosure through logs, copies and backups of the sealed files, not against an attacker who can read the key file as well. A hardware sealing backend (TPM or PIV) replaces it where one exists."
+    },
+    "one_id_identity_signature_backend": {
+      "identifier": "one-id-identity-rsa-pkcs1-v1-5-signature-aes-256-gcm-v1",
+      "meaning": "Seals the secret of a list to the key that signs the agent's 1id identity (urn:aid:...): the TPM key of a sovereign-tier identity, or any other RSA-2048 key whose signatures are deterministic. The sealing key is never stored: on every opening it is derived again from a signature that the identity key makes over a message that names the list and a salt.",
+      "algorithm": "AES-256-GCM under a key that is HKDF-SHA-256 of an RSASSA-PKCS1-v1_5 (SHA-256) signature",
+      "sealing_message_label_text": "airs-zkpr-v1/vault-sealing-key",
+      "sealing_message": "the UTF-8 octets of sealing_message_label_text, one 0x00 octet, the UTF-8 octets of the list name, one 0x00 octet, and the 32 octets of the salt of the sealed file",
+      "salt_octets": 32,
+      "key_derivation": "HKDF (RFC 5869) with SHA-256: input key material = the 256 octets of the signature, salt = the 32 octets of the salt, info = the associated data of the vault (UTF-8 of format_text | sealing_backend | list name), 32 octets of output",
+      "key_octets": 32,
+      "nonce_octets": 12,
+      "tag_octets": 16,
+      "identity_public_key_hash": "the lowercase hexadecimal SHA-256 of the DER form of the SubjectPublicKeyInfo of the identity's RSA-2048 public key (modulus of 2048 bits, public exponent 65537)",
+      "members": "identity_public_key_sha256_hexadecimal, salt_base64, nonce_base64 and ciphertext_and_tag_base64 (standard base64 with padding for the last three; the ciphertext is followed by its 16 octet authentication tag); the sealed file holds NO signature and NO key",
+      "determinism_rule": "RSASSA-PKCS1-v1_5 is deterministic (one valid signature for a key and a message), which is what lets the key be derived again. The backend asks the signer twice when it seals and refuses unless both answers are the same, valid signature. A key whose signatures are not deterministic (ECDSA: the P-256 keys of a YubiKey PIV slot and of the Secure Enclave) cannot seal this way; those machines use the software key file backend.",
+      "honest_limit": "A program that can run as the user on the machine can ask the signer to sign the sealing message and so open the sealed file: the same trust as any sealing without a PIN, a touch or a PCR policy (such a policy is a setting of the device and protects against that). A service that gets the 1id software to sign bytes of the service's own choosing (a challenge, under the generic purpose) AND holds a copy of a sealed file can derive the key of that file; the sealed files must not be published."
     }
   },
 

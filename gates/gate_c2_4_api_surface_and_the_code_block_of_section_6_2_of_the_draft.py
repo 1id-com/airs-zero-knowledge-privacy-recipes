@@ -1,7 +1,8 @@
 """Phase 2 gate C2.4 API SURFACE (contract RC-07) -- the function the draft shows exists in both languages with the exact options and result, and the code block of Section 6.2 of the
 draft, extracted from the draft's XML and executed UNCHANGED, drives the real library through a real accept / replay / change of audience / expired root.
-RUN PRECONDITIONS: `npm ci` done; project virtualenv python (.venv312/bin/python); parameters built (`make parameters`). The draft XML is ../draft-drake-agent-identity-privacy-00.xml
-(read only). No network.
+RUN PRECONDITIONS: `npm ci` done; project virtualenv python (.venv312/bin/python); the proving files of R1 (in a checkout of the release, `make parameters` fetches any that are missing).
+The draft XML is ../draft-drake-agent-identity-privacy-00.xml (read only) when it is beside the repository; a checkout of the release does not have it, and then the gate reads the stored
+copy of the block, vectors/draft_section_6_2_code_block_snapshot.json (written from the XML by tools/write_the_snapshot_of_the_section_6_2_code_block_of_the_draft.py). No network.
 
 Checks -- GATED vs REPORTED:
   1. Python surface: GATED -- `verify_scoped_nickname_presentation` is importable from the package root; its parameters include exactly the seven options of RC-07; every parameter is
@@ -9,23 +10,27 @@ Checks -- GATED vs REPORTED:
      optional; the result type has the fields `is_valid, reason_for_rejection, nickname` and nothing else.
   2. JavaScript surface: GATED -- the same, observed by calling the function with a Proxy that records which options it reads (nothing is parsed from source text); the result of a
      refusal has exactly the keys `is_valid, reason_for_rejection, nickname`; the Python and JavaScript option sets are identical.
-  3. the Section 6.2 code block: GATED -- extracted from the draft XML (exactly one block calls the function; the text is checked to be unchanged by the run) and executed inside an
+  3. the Section 6.2 code block: GATED -- extracted from the draft XML (exactly one block calls the function; the text is checked to be unchanged by the run), or, when the draft is not
+     beside the repository, taken from the stored copy (whose own SHA-256 must match; when the draft IS beside the repository, its block must equal the stored copy) and executed inside an
      async function that supplies only what the draft's prose says the service has (the request body, the challenge it sent, the cached roots, `reject`, `remember_agent_by_nickname`).
      (a) a valid presentation is accepted and the service remembers exactly the nickname the agent's own computation gives; (b) the same request replayed is refused
      (`challenge_already_used`); (c) a presentation made for another origin ("change its audience") is refused (`scope_mismatch`); (d) a presentation against an expired root is refused
      (`root_too_old`); (e) a presentation with a changed list root is refused (`root_not_trusted`). The Python verifier gives the same verdicts for the same five requests.
-  4. negative controls: GATED -- the extractor raises when the block is absent or ambiguous; the surface checker flags a function with a missing option; the block with a different origin
-     is refused with `scope_mismatch` (so the block really drives the library and is not decorative).
+  4. negative controls: GATED -- the extractor raises when the block is absent or ambiguous; the source of the block raises when the stored copy was altered, when the draft's block differs
+     from the stored copy, and when there is neither a draft nor a stored copy, and returns the stored copy when only that is there; the surface checker flags a function with a missing
+     option; the block with a different origin is refused with `scope_mismatch` (so the block really drives the library and is not decorative).
 
 Artifact: evidence/phase_c2_4_api_surface.json
 Approximate runtime: 1-2 minutes (6 proofs at about 3 s, a few verifications).
 """
 import copy
+import hashlib
 import inspect
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import typing
 from pathlib import Path
@@ -43,6 +48,8 @@ from airs_zero_knowledge_privacy_recipes.core.protocol_conventions_and_encodings
                                                                                          encode_field_element_as_wire_text)
 
 DRAFT_XML_PATH = PROJECT_ROOT.parent / "draft-drake-agent-identity-privacy-00.xml"
+STORED_COPY_OF_THE_SECTION_6_2_CODE_BLOCK_PATH = PROJECT_ROOT / "vectors" / "draft_section_6_2_code_block_snapshot.json"
+STORED_COPY_FORMAT_NAME = "airs-zkpr-draft-section-6-2-code-block-snapshot-v1"
 JAVASCRIPT_PACKAGE_ENTRY_URI = (PROJECT_ROOT / "javascript" / "src" / "index.mjs").as_uri()
 JAVASCRIPT_ENGINES_URI = (PROJECT_ROOT / "javascript" / "src" / "engines" / "snarkjs_groth16_engines.mjs").as_uri()
 HARNESS_PATH = PROJECT_ROOT / "build" / "gate_c2_4_section_6_2_harness.mjs"
@@ -69,6 +76,24 @@ def extract_the_section_6_2_code_block(draft_xml_text: str) -> str:
   if len(matching_blocks) != 1:
     raise AssertionError(f"expected exactly one JavaScript code block that calls verify_scoped_nickname_presentation, found {len(matching_blocks)} (of {len(blocks)} JavaScript blocks)")
   return matching_blocks[0].strip("\n")
+
+
+def obtain_the_section_6_2_code_block_from_the_draft_or_else_from_the_stored_copy(draft_xml_path: Path, stored_copy_path: Path) -> Tuple[str, str]:
+  """(block text, where it came from). The stored copy must be intact (its own SHA-256 matches its text). When the draft's XML exists, its block is the one returned and it must equal the stored
+  copy: a stored copy that has fallen behind the draft would otherwise let the release test an older block than the draft shows. Raises AssertionError in every other case."""
+  require_that(stored_copy_path.is_file(), f"there is no stored copy of the code block at {stored_copy_path} (tools/write_the_snapshot_of_the_section_6_2_code_block_of_the_draft.py writes it)")
+  stored_copy = json.loads(stored_copy_path.read_text(encoding="utf-8"))
+  require_that(stored_copy.get("snapshot_format") == STORED_COPY_FORMAT_NAME, f"the stored copy has the format {stored_copy.get('snapshot_format')!r}, not {STORED_COPY_FORMAT_NAME!r}")
+  stored_block_text = stored_copy.get("code_block_text")
+  require_that(isinstance(stored_block_text, str) and stored_block_text != "", "the stored copy has no code block text")
+  require_that(hashlib.sha256(stored_block_text.encode("utf-8")).hexdigest() == stored_copy.get("code_block_sha256"),
+               "the text of the stored copy does not match its own SHA-256: the file was changed by hand")
+  if not draft_xml_path.is_file():
+    return stored_block_text, f"the stored copy {stored_copy_path.name} (the draft is not beside this checkout)"
+  block_of_the_draft = extract_the_section_6_2_code_block(draft_xml_path.read_text(encoding="utf-8"))
+  require_that(block_of_the_draft == stored_block_text,
+               f"the code block of Section 6.2 in {draft_xml_path.name} differs from the stored copy {stored_copy_path.name}: run tools/write_the_snapshot_of_the_section_6_2_code_block_of_the_draft.py")
+  return block_of_the_draft, f"the draft's XML {draft_xml_path.name} (equal to the stored copy)"
 
 
 def read_string_constant_of_the_block(block_text: str, option_name: str) -> str:
@@ -205,12 +230,11 @@ def main():
 
   # ------------------------------------------------------------------------------------------------------------------------------------------------- 3
   print_check_banner(3, check_count, "the code block of Section 6.2 of the draft, extracted and executed unchanged")
-  draft_xml_text = DRAFT_XML_PATH.read_text(encoding="utf-8")
-  code_block = extract_the_section_6_2_code_block(draft_xml_text)
+  code_block, where_the_block_came_from = obtain_the_section_6_2_code_block_from_the_draft_or_else_from_the_stored_copy(DRAFT_XML_PATH, STORED_COPY_OF_THE_SECTION_6_2_CODE_BLOCK_PATH)
   origin = read_string_constant_of_the_block(code_block, "relying_party_origin")
   period = read_string_constant_of_the_block(code_block, "nickname_period")
   require_that("maximum_root_age_in_seconds: 86400" in code_block and "minimum_list_size: 100" in code_block, "the block no longer shows maximum_root_age_in_seconds 86400 and minimum_list_size 100")
-  print(f"      extracted {len(code_block.splitlines())} lines from {DRAFT_XML_PATH.name}; the block sets relying_party_origin={origin!r} and nickname_period={period!r}")
+  print(f"      took {len(code_block.splitlines())} lines from {where_the_block_came_from}; the block sets relying_party_origin={origin!r} and nickname_period={period!r}")
   now = int(time.time())
   fresh_world = world_builder.build_test_world("c2_4_fresh", 100, "airs-test-list", 1, now - 60, seed_text="phase2_c2_4_fresh")
   # a second list with another content (so another root) whose record is older than the maximum age: a service with a stale cache trusts both records
@@ -263,7 +287,7 @@ def main():
     if expected_reason is None:
       require_that(outcome["result"]["nickname"] == expected_nickname, "Python accepted the valid presentation with another nickname than the agent's own computation")
   print("      the Python verifier returns the same five verdicts")
-  evidence["section_6_2_block"] = {"lines": len(code_block.splitlines()), "verdicts": verdicts, "origin_in_block": origin, "period_in_block": period}
+  evidence["section_6_2_block"] = {"lines": len(code_block.splitlines()), "verdicts": verdicts, "origin_in_block": origin, "period_in_block": period, "block_came_from": where_the_block_came_from}
   print("      PASS")
 
   # ------------------------------------------------------------------------------------------------------------------------------------------------- 4
@@ -277,6 +301,48 @@ def main():
       print(f"      the extractor raises for {description}")
     else:
       raise AssertionError(f"NEGATIVE CONTROL FAILED: the extractor accepted {description}")
+
+  # the source of the block: the stored copy altered by hand, a draft whose block differs from the stored copy, a damaged format, no stored copy at all; and the two accepted situations
+  with tempfile.TemporaryDirectory() as temporary_directory_text:
+    temporary_directory = Path(temporary_directory_text)
+    intact_stored_copy = json.loads(STORED_COPY_OF_THE_SECTION_6_2_CODE_BLOCK_PATH.read_text(encoding="utf-8"))
+    path_of_an_intact_stored_copy = temporary_directory / "intact_stored_copy.json"
+    path_of_an_intact_stored_copy.write_text(json.dumps(intact_stored_copy), encoding="utf-8")
+    path_of_a_draft_that_does_not_exist = temporary_directory / "no_such_draft.xml"
+
+    def write_a_draft_whose_block_is(block_text: str, file_name: str) -> Path:
+      draft_path = temporary_directory / file_name
+      draft_path.write_text('<rfc><sourcecode type="javascript"><![CDATA[\n' + block_text + '\n]]></sourcecode></rfc>', encoding="utf-8")
+      return draft_path
+
+    def require_the_source_of_the_block_to_refuse(draft_path: Path, stored_copy_path: Path, text_that_the_message_must_contain: str, description: str) -> None:
+      try:
+        obtain_the_section_6_2_code_block_from_the_draft_or_else_from_the_stored_copy(draft_path, stored_copy_path)
+      except AssertionError as refusal:
+        require_that(text_that_the_message_must_contain in str(refusal), f"NEGATIVE CONTROL FAILED: for {description} the refusal does not say {text_that_the_message_must_contain!r}: {refusal}")
+        print(f"      the source of the block refuses {description}")
+      else:
+        raise AssertionError(f"NEGATIVE CONTROL FAILED: the source of the block accepted {description}")
+
+    altered_text_with_the_old_hash = dict(intact_stored_copy, code_block_text=intact_stored_copy["code_block_text"].replace("86400", "99999"))
+    require_that(altered_text_with_the_old_hash["code_block_text"] != intact_stored_copy["code_block_text"], "the altered control copy was not changed")
+    path_of_the_altered_copy = temporary_directory / "altered_stored_copy.json"
+    path_of_the_altered_copy.write_text(json.dumps(altered_text_with_the_old_hash), encoding="utf-8")
+    require_the_source_of_the_block_to_refuse(path_of_a_draft_that_does_not_exist, path_of_the_altered_copy, "does not match its own SHA-256", "a stored copy whose text was changed by hand")
+    path_of_the_copy_with_a_wrong_format = temporary_directory / "stored_copy_with_a_wrong_format.json"
+    path_of_the_copy_with_a_wrong_format.write_text(json.dumps(dict(intact_stored_copy, snapshot_format="something-else")), encoding="utf-8")
+    require_the_source_of_the_block_to_refuse(path_of_a_draft_that_does_not_exist, path_of_the_copy_with_a_wrong_format, "not 'airs-zkpr-draft-section-6-2-code-block-snapshot-v1'", "a stored copy with another format name")
+    require_the_source_of_the_block_to_refuse(path_of_a_draft_that_does_not_exist, temporary_directory / "no_such_stored_copy.json", "there is no stored copy", "a missing stored copy")
+    draft_whose_block_differs = write_a_draft_whose_block_is("await verify_scoped_nickname_presentation({ minimum_list_size: 100 });", "draft_whose_block_differs.xml")
+    require_the_source_of_the_block_to_refuse(draft_whose_block_differs, path_of_an_intact_stored_copy, "differs from the stored copy", "a draft whose block differs from the stored copy")
+    draft_whose_block_is_the_stored_one = write_a_draft_whose_block_is(intact_stored_copy["code_block_text"], "draft_whose_block_equals_the_stored_copy.xml")
+    block_from_the_equal_draft, source_of_the_equal_draft = obtain_the_section_6_2_code_block_from_the_draft_or_else_from_the_stored_copy(draft_whose_block_is_the_stored_one, path_of_an_intact_stored_copy)
+    require_that(block_from_the_equal_draft == intact_stored_copy["code_block_text"] and "equal to the stored copy" in source_of_the_equal_draft,
+                 f"a draft whose block equals the stored copy should give that block: {source_of_the_equal_draft!r}")
+    block_from_the_stored_copy_alone, source_of_the_stored_copy_alone = obtain_the_section_6_2_code_block_from_the_draft_or_else_from_the_stored_copy(path_of_a_draft_that_does_not_exist, path_of_an_intact_stored_copy)
+    require_that(block_from_the_stored_copy_alone == intact_stored_copy["code_block_text"] and "the draft is not beside this checkout" in source_of_the_stored_copy_alone,
+                 f"without a draft the stored copy should be the source: {source_of_the_stored_copy_alone!r}")
+    print("      the source of the block returns the block when the draft equals the stored copy, and the stored copy when there is no draft")
 
   def function_without_the_minimum_list_size_option(*, presentation, relying_party_origin, nickname_period="", expected_challenge, trusted_signed_list_roots, maximum_root_age_in_seconds=86400):
     return None

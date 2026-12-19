@@ -1,0 +1,60 @@
+# Packaging of the Python distribution `airs-zero-knowledge-privacy-recipes` (DECISIONS F60, gate C8.3).
+#
+# The distribution is built from a CLEAN EXPORT of the release files (tools/release_to_github_directory.py), never from the working tree:
+# the export is what the human publishes, so the package is exactly what the release repository holds.
+#
+# What the wheel holds: the library (python/), the Python side of every recipe (recipes/<recipe>/python, README.md, LINKED_LIBRARIES.json),
+# the specification files, the test vectors, and for every circuit its VERIFICATION key, its parameter record and its provenance page.
+# It holds NO proving key and NO witness calculator: a Relying Party verifies with the wheel alone (pure Python), an agent that proves
+# fetches the proving files with `make parameters` in a checkout of the repository (every byte is checked against the repository's records;
+# the keys are fetched, not rebuilt, because a rebuilt key would not match the bundled verification key) and points
+# AIRS_ZKPR_PARAMETERS_DIRECTORY at them. setup.py does the copying.
+# The build backend is pinned to 82.0.1, the newest setuptools release that still runs on Python 3.9 (83 and later need 3.10), so that `pip install` of the source distribution works on
+# every Python that the package supports. It is installed by requirements-dev.txt for `make packages`, which builds with `--no-isolation`: the build then uses the pinned backend that is
+# in the environment (and `python -m build` checks that it is the pinned version) instead of downloading one.
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airs-zero-knowledge-privacy-recipes"
+dynamic = ["version"]
+description = "Reference implementations of the zero-knowledge privacy recipes R1 to R15 of draft-drake-agent-identity-privacy for the Agent Identity Registry System (AIRS). Alpha: development parameters, not independently reviewed; R5 (sealed identifier) and Level B (hardware-key proofs) are experimental."
+readme = "README.md"
+requires-python = ">=3.9"
+# DECISIONS F60: the draft states Apache License 2.0; the human confirms or changes this before publication (gate C8.7 reports the licences of the dependencies).
+license = "Apache-2.0"
+keywords = ["zero-knowledge", "privacy", "agent-identity", "AIRS", "groth16", "circom", "experimental"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Topic :: Security :: Cryptography",
+  "Programming Language :: Python :: 3",
+]
+# The exact versions that the gates tested (requirements-dev.txt holds the same pins; gate C8.3 compares them). The optional
+# integrations (oneid, anoncreds) are extras, so a Relying Party that only verifies R1 to R8 installs two packages.
+dependencies = [
+  "py_ecc==8.0.0",
+  "cryptography==51.0.1",
+]
+
+[project.optional-dependencies]
+oneid = ["oneid==4.0.0"]
+anoncreds = ["anoncreds==0.2.3"]
+
+[project.urls]
+Homepage = "https://github.com/1id-com/airs-zero-knowledge-privacy-recipes"
+Repository = "https://github.com/1id-com/airs-zero-knowledge-privacy-recipes"
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.setuptools.package-data]
+# The Node.js worker that the Python prover runs (it is not a Python package, so it is named here).
+airs_zero_knowledge_privacy_recipes = ["proving/node_worker/*.mjs"]
+
+[tool.setuptools.dynamic]
+version = { attr = "airs_zero_knowledge_privacy_recipes.__version__" }

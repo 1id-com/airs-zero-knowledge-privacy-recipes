@@ -11,7 +11,7 @@ What it does:
      the whole release on any hit (exit 4); the report names the file and the rule and NEVER prints the matched text;
   2b. DECISIONS F46: for every selected parameters/<set>/parameter_files_record.json the record must be readable, and the SHA-256 of every file that it lists under installed_files_sha256 and that
      exists in this master tree (copied or not: the big proving keys are left out of the copy but are still compared) must equal the recorded one; otherwise the whole release is REFUSED
-     (exit 5) with nothing written; the report names the file and prints no content. A recorded file that is absent here (a proving key that `make parameters` has not rebuilt on this machine)
+     (exit 5) with nothing written; the report names the file and prints no content. A recorded file that is absent here (a proving file that `make parameters` has not fetched on this machine)
      cannot be compared and is not copied; that is not a refusal;
   3. plans the copy before writing anything: ADD (absent), SAME (identical), UPDATE (differs but the file is in the ledger and unchanged
      since the last release), REMOVE (in the ledger, no longer selected, unchanged since the last release), SKIP-HUMAN (human-owned path);
@@ -140,7 +140,7 @@ def list_the_parameter_files_that_differ_from_their_records(source_root: Path, s
   """DECISIONS F46: one description for every problem between a selected parameter record and the files it lists. The descriptions name files and never contain file content.
 
   A record is `parameters/<set>/parameter_files_record.json`; the files it lists under `installed_files_sha256` live in the same directory. A listed file that is absent from this tree is skipped
-  (a proving key that `make parameters` has not rebuilt on this machine is neither copied nor comparable); a listed file that exists is compared whether or not the manifest copies it, because
+  (a proving file that `make parameters` has not fetched on this machine is neither copied nor comparable); a listed file that exists is compared whether or not the manifest copies it, because
   a release whose verification key belongs to another proving key than the one on this machine is the inconsistency that F46 is about."""
   problems: List[str] = []
   for relative_path in selected_relative_paths:

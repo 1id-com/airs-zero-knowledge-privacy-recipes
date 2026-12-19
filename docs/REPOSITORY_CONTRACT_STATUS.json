@@ -1,0 +1,2752 @@
+{
+  "format": "airs-zkpr-contract-status-table-v1",
+  "how_the_evidence_is_judged": "A gate writes its evidence file only after every one of its checks has passed, and the file holds the time of writing. Plain evidence is CURRENT when that time is not earlier than the modification time of the gate file or of any file of python/, tools/, recipes/, javascript/, spec/ and circuits/ that a gate can run (a lighter test: it does not see a file that was edited while the gate was running). A mutation record holds the SHA-256 of every file that it tested and is CURRENT when those files are the files of the tree now.",
+  "number_of_rows_with_each_status": {
+    "MET": 18,
+    "NOT MET": 1,
+    "PARTIAL": 3,
+    "READY": 5
+  },
+  "rows": [
+    {
+      "claim_as_the_contract_states_it": "Repository is public at the D-1 URL under the D-3 licence. README links to the draft.",
+      "evidence_asked_for_by_the_contract": "`curl -I` shows 200; `LICENSE` present; README link.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_2_public_face.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_2_the_public_face_the_readme_opens_with_the_31_row_directory_of_appendix_c_linked_to_the_recipe_directories_and_each_of_the_16_recipe_readmes_states_its_limits_and_labels.py",
+          "gate_identifier": "C8.2",
+          "mutation_records": [
+            {
+              "file": "phase_c8_2_gate_mutation_checks.json",
+              "planted_defects": 381,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "The link from the README to the draft is checked by gate C8.2."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-01",
+      "status": "READY",
+      "status_sentence": "the gates have current evidence; what is left is the human's act",
+      "what_is_the_humans_to_do": [
+        "publish the repository at the URL of D-1 (the repository has not been published: that is the human's act, Q1 and DECISIONS F60)",
+        "choose the licence (D-3) and add the LICENSE file that the contract asks for (no LICENSE file exists: DECISIONS F-Q4 and F64)"
+      ],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Directories exist under `recipes/` for R1 to R8, named for the recipe. Suggested names: `r1-scoped-nickname-presentation`, `r2-list-membership-property-proof`, `r3-one-participation-per-hardware-unit`, `r4-numbered-tickets-with-self-revealing-tripwire`, `r5-sealed-identifier-for-disclosure-agent`, `r6-rotating-presence-tags`, `r7-person-fact-bound-to-agent-nickname`, `r8-invisible-reputation-presentation`. (Only the R1 name appears in the draft, as an example.) Each holds the circuit or formula, a statement file matching Appendix B, a prover library, a verifier library, and tests.",
+      "evidence_asked_for_by_the_contract": "`ls recipes/`; each directory's README names its Appendix B section.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_2_public_face.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_2_the_public_face_the_readme_opens_with_the_31_row_directory_of_appendix_c_linked_to_the_recipe_directories_and_each_of_the_16_recipe_readmes_states_its_limits_and_labels.py",
+          "gate_identifier": "C8.2",
+          "mutation_records": [
+            {
+              "file": "phase_c8_2_gate_mutation_checks.json",
+              "planted_defects": 381,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c8_1_test_vectors_run_by_both_libraries.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_1_test_vectors_for_r1_to_r8_run_by_the_python_and_the_javascript_library.py",
+          "gate_identifier": "C8.1",
+          "mutation_records": [
+            {
+              "file": "phase_c8_1_javascript_gate_mutation_checks.json",
+              "planted_defects": 40,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_1_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_2_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_3_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_4_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "Gate C8.2 reads the sixteen recipe directories and their README files; gate C8.1 holds the test vectors of each of the eight recipes."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-02",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The publisher service (a) accepts a commitment authenticated by an RFC 9421 signature under the agent's enrolled key, the signature covering the list and the commitment, (b) checks qualification (for a trust-tier list, the `aid.trust_tier` of the binding the agent has just used, never the Registrar's assertion and never the public `maxActiveTrustTier`) and that no entry exists for that canonical identifier, (c) adds the commitment (for a list that supports R5 or Level B, combined with the identifier and the operational key it has authenticated, as Appendix B describes), builds the new root, signs it together with the list's name, version, number of entries and time of issue, appends it to a public log, (d) privately records which identifier is behind each entry and never publishes that record, and removes the entry of an identifier that stops qualifying for the list.",
+      "evidence_asked_for_by_the_contract": "Integration test covering (a) to (d); the published list file contains commitments only; a test that a root signed for one list or version is refused for another.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c1_4_signed_root_records.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c1_4_signed_root_records_in_both_languages.py",
+          "gate_identifier": "C1.4",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c2_6_the_list_publisher.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_6_the_list_publisher_enrollment_roots_log_removal_and_the_end_to_end_flow.py",
+          "gate_identifier": "C2.6",
+          "mutation_records": [
+            {
+              "file": "phase_c2_6_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c5_3_r5_publisher_sealed_lists.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c5_3_r5_the_list_publisher_makes_sealed_entries_from_the_identifier_it_authenticated_and_publishes_no_identifier.py",
+          "gate_identifier": "C5.3",
+          "mutation_records": [
+            {
+              "file": "phase_c5_3_gate_mutation_checks.json",
+              "planted_defects": 23,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        },
+        {
+          "evidence_file": "phase_c6_4_level_b_publisher_hardware_key_lists.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_4_level_b_lists_of_the_list_publisher_make_hardware_bound_entries_from_the_key_that_signed_the_enrollment.py",
+          "gate_identifier": "C6.4",
+          "mutation_records": [
+            {
+              "file": "phase_c6_4_gate_mutation_checks.json",
+              "planted_defects": 26,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.6",
+          "name": "RC-03 (a) to (d): the integration test of the list publisher",
+          "text_found_in_the_gate_file": "Contract RC-03 (a)-(d)"
+        },
+        {
+          "gate_identifier": "C1.4",
+          "name": "RC-03: a root signed for one list or version is refused for another",
+          "text_found_in_the_gate_file": "3. altering any signed field"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-03",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "JSON test vectors exist for every recipe of R1 to R8, include presentations that MUST be rejected, and are run in CI by both libraries. (R9 to R15 have tests, RC-26, not vectors.)",
+      "evidence_asked_for_by_the_contract": "`vectors/` folder; CI log.",
+      "facts": [
+        {
+          "label": "vector cases of R1 to R8 that the two libraries ran and agreed on",
+          "read_from": "phase_c8_1_test_vectors_run_by_both_libraries.json member total_cases",
+          "value": 690
+        },
+        {
+          "label": "vector cases of Level B that the two libraries ran and agreed on",
+          "read_from": "phase_c6_6_level_b_test_vectors_run_by_both_libraries.json member total_cases",
+          "value": 326
+        }
+      ],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_1_test_vectors_run_by_both_libraries.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_1_test_vectors_for_r1_to_r8_run_by_the_python_and_the_javascript_library.py",
+          "gate_identifier": "C8.1",
+          "mutation_records": [
+            {
+              "file": "phase_c8_1_javascript_gate_mutation_checks.json",
+              "planted_defects": 40,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_1_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_2_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_3_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_4_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c6_6_level_b_test_vectors_run_by_both_libraries.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_6_level_b_test_vectors_run_by_the_python_and_the_javascript_library.py",
+          "gate_identifier": "C6.6",
+          "mutation_records": [
+            {
+              "file": "phase_c6_6_javascript_gate_mutation_checks.json",
+              "planted_defects": 42,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c6_6_python_gate_mutation_checks.json",
+              "planted_defects": 43,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c2_3_interoperability.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_3_interoperability_and_mutated_presentations.py",
+          "gate_identifier": "C2.3",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        }
+      ],
+      "named_tests": [],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-04",
+      "status": "READY",
+      "status_sentence": "the gates have current evidence; what is left is the human's act",
+      "what_is_the_humans_to_do": [
+        "the workflow of gate C8.5 runs the vectors on GitHub only after the repository is published, so no CI log exists yet"
+      ],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "One agent visits two Relying Parties on one computer, is marked at the first and refused at the second (the R8 story of Appendix A); the program prints what each Relying Party and each publisher received, so that the absence of a shared value can be seen.",
+      "evidence_asked_for_by_the_contract": "`npm run demo` (or equivalent) output saved.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c4_5_r8_demonstration.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_5_the_r8_demonstration_runs_for_real_and_what_each_party_received_is_checked_by_others.py",
+          "gate_identifier": "C4.5",
+          "mutation_records": [
+            {
+              "file": "phase_c4_5_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 5
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "The demonstration is the R8 story of Appendix A; gate C4.5 runs it for real and checks what each party received."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-05",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Prover and verifier libraries for JavaScript/TypeScript (Node.js and browsers) and for Python; both pass the same vectors.",
+      "evidence_asked_for_by_the_contract": "CI matrix; one browser test.",
+      "facts": [
+        {
+          "label": "presentation cases that the JavaScript library ran in Chromium, with the verdicts of the vector files and of Node",
+          "read_from": "phase_c8_4_browser_test.json member verdicts.number_of_presentation_cases",
+          "value": 720
+        }
+      ],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_3_interoperability.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_3_interoperability_and_mutated_presentations.py",
+          "gate_identifier": "C2.3",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c8_1_test_vectors_run_by_both_libraries.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_1_test_vectors_for_r1_to_r8_run_by_the_python_and_the_javascript_library.py",
+          "gate_identifier": "C8.1",
+          "mutation_records": [
+            {
+              "file": "phase_c8_1_javascript_gate_mutation_checks.json",
+              "planted_defects": 40,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_1_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_2_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_3_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_4_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c8_4_browser_test.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_4_the_javascript_library_runs_in_chromium_with_the_verdicts_of_node_on_720_presentation_cases_and_makes_a_proof_that_python_and_node_accept.py",
+          "gate_identifier": "C8.4",
+          "mutation_records": [
+            {
+              "file": "phase_c8_4_gate_oracles_gate_mutation_checks.json",
+              "planted_defects": 70,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_4_page_server_and_helper_gate_mutation_checks.json",
+              "planted_defects": 69,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_4_shims_buffer_gate_mutation_checks.json",
+              "planted_defects": 28,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_4_shims_crypto_and_ed25519_gate_mutation_checks.json",
+              "planted_defects": 47,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_4_shims_path_fs_url_gate_mutation_checks.json",
+              "planted_defects": 29,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c8_5_continuous_integration_workflow.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_5_the_continuous_integration_workflow_runs_only_real_commands_with_pinned_actions_the_least_permissions_and_the_badge_of_the_readme.py",
+          "gate_identifier": "C8.5",
+          "mutation_records": [
+            {
+              "file": "phase_c8_5_gate_decisions_gate_mutation_checks.json",
+              "planted_defects": 54,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        }
+      ],
+      "named_tests": [],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-06",
+      "status": "READY",
+      "status_sentence": "the gates have current evidence; what is left is the human's act",
+      "what_is_the_humans_to_do": [
+        "the CI matrix of gate C8.5 runs on GitHub only after the repository is published, so no CI run exists yet (and the browser job of it has not run on a GitHub runner)"
+      ],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "`verify_scoped_nickname_presentation` exists with options `presentation`, `relying_party_origin`, `nickname_period`, `expected_challenge`, `trusted_signed_list_roots`, `maximum_root_age_in_seconds`, `minimum_list_size`, and result fields `is_valid`, `reason_for_rejection`, `nickname`. The verification key is bundled; the proof travels inside the opaque `presentation`.",
+      "evidence_asked_for_by_the_contract": "The sample compiles and runs against the library (only `reject`, `remember_agent_by_nickname`, `request_body_json`, `challenge_sent_to_this_agent`, `roots_cached_from_the_publisher` belong to the application).",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_4_api_surface.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_4_api_surface_and_the_code_block_of_section_6_2_of_the_draft.py",
+          "gate_identifier": "C2.4",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c8_3_packages.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_3_the_two_packages_build_from_a_clean_export_and_work_when_installed_alone_a_python_wheel_and_an_npm_tarball_with_their_metadata_contents_reproducibility_and_no_secret.py",
+          "gate_identifier": "C8.3",
+          "mutation_records": [
+            {
+              "file": "phase_c8_3_build_tool_gate_mutation_checks.json",
+              "planted_defects": 48,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_helpers_gate_mutation_checks.json",
+              "planted_defects": 68,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_installed_python_program_gate_mutation_checks.json",
+              "planted_defects": 50,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_packaging_files_and_installed_programs_gate_mutation_checks.json",
+              "planted_defects": 56,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "Gate C2.4 runs the code block of Section 6.2 of the draft unchanged; gate C8.3 runs the installed packages."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-07",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Prover and verifier both enforce a configurable minimum list size; default 100.",
+      "evidence_asked_for_by_the_contract": "Tests: 99-member list refused by default, accepted when configured.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_5_the_seven_rules.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_5_the_seven_rules_each_with_its_named_test_and_the_agent_secret_vault.py",
+          "gate_identifier": "C2.5",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-08: a list one member short of the default minimum is refused, and accepted when configured",
+          "text_found_in_the_gate_file": "a 99-member list is refused by the prover and the verifier of both languages by default"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-08",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The prover derives the scope from the authenticated origin (plus period); there is no API by which a verifier can supply a scope.",
+      "evidence_asked_for_by_the_contract": "Code review pointer; negative test.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_5_the_seven_rules.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_5_the_seven_rules_each_with_its_named_test_and_the_agent_secret_vault.py",
+          "gate_identifier": "C2.5",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c2_7_r2_and_r3.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_7_r2_shows_no_nickname_and_r3_admits_one_participation_per_unit_and_campaign.py",
+          "gate_identifier": "C2.7",
+          "mutation_records": [
+            {
+              "file": "phase_c2_7_gate_mutation_checks.json",
+              "planted_defects": 6,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-09: no API by which a verifier can supply a scope (negative test)",
+          "text_found_in_the_gate_file": "rule 1 scope from authentication"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-09",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Each circuit's proving and verification parameters have a provenance record (who ran the ceremony, transcript hash) and a script to verify them.",
+      "evidence_asked_for_by_the_contract": "`parameters/<circuit>/PROVENANCE.md` plus verify script.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_10_parameter_provenance.json",
+          "evidence_holds_a_time_of_writing": null,
+          "evidence_is_newer_than_every_file_the_gate_could_see": null,
+          "evidence_is_present": false,
+          "gate_file": "gate_c2_10_parameter_provenance_of_the_proving_keys_and_their_powers_of_tau.py",
+          "gate_identifier": "C2.10",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c4_0_r8_specification_and_parameters.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_0_r8_specification_files_frozen_snapshot_and_parameters_of_both_capacity_classes.py",
+          "gate_identifier": "C4.0",
+          "mutation_records": [
+            {
+              "file": "phase_c4_0_gate_mutation_checks.json",
+              "planted_defects": 14,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 5
+        },
+        {
+          "evidence_file": "phase_c5_0_r5_specification_grammar_and_parameters.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c5_0_r5_specification_files_the_grammar_of_the_draft_frozen_snapshot_and_parameters.py",
+          "gate_identifier": "C5.0",
+          "mutation_records": [
+            {
+              "file": "phase_c5_0_gate_mutation_checks.json",
+              "planted_defects": 9,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 5
+        },
+        {
+          "evidence_file": "phase_c6_3_level_b_parameters.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_3_level_b_parameters_records_installed_files_verification_keys_provenance_pages_ignore_rules_the_release_refusal_and_the_parameter_tool.py",
+          "gate_identifier": "C6.3",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c8_6_parameter_provenance_view.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_6_the_parameters_and_their_provenance_as_a_contract_view_with_the_fetch_tool_refusing_every_wrong_byte_and_the_release_manifest_agreeing_with_the_records.py",
+          "gate_identifier": "C8.6",
+          "mutation_records": [
+            {
+              "file": "phase_c8_6_fetch_tool_gate_mutation_checks.json",
+              "planted_defects": 61,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_6_gate_oracles_gate_mutation_checks.json",
+              "planted_defects": 77,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "Gate C8.6 is the contract's view of the provenance pages; the checks of the powers of tau files are in gate C2.10 and the checks of each circuit's files are in gates C4.0, C5.0 and C6.3."
+      ],
+      "problems_with_the_evidence": [
+        "gate C2.10 has no evidence file (`phase_c2_10_parameter_provenance.json`)"
+      ],
+      "rc": "RC-10",
+      "status": "PARTIAL",
+      "status_sentence": "the evidence is incomplete or not current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Release 0.1.0 exists and implements revision -00; R1 to R4, R6, R7 and R8 have vectors and a suite that runs on every change; R9 to R15 have worked compositions with tests; R5 is marked experimental, and so is Level B for RSA keys.",
+      "evidence_asked_for_by_the_contract": "Git tag; CI badge; R5 and RSA Level B labelled in README and package metadata.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_1_test_vectors_run_by_both_libraries.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_1_test_vectors_for_r1_to_r8_run_by_the_python_and_the_javascript_library.py",
+          "gate_identifier": "C8.1",
+          "mutation_records": [
+            {
+              "file": "phase_c8_1_javascript_gate_mutation_checks.json",
+              "planted_defects": 40,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_1_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_2_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_3_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_4_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c8_2_public_face.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_2_the_public_face_the_readme_opens_with_the_31_row_directory_of_appendix_c_linked_to_the_recipe_directories_and_each_of_the_16_recipe_readmes_states_its_limits_and_labels.py",
+          "gate_identifier": "C8.2",
+          "mutation_records": [
+            {
+              "file": "phase_c8_2_gate_mutation_checks.json",
+              "planted_defects": 381,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c8_3_packages.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_3_the_two_packages_build_from_a_clean_export_and_work_when_installed_alone_a_python_wheel_and_an_npm_tarball_with_their_metadata_contents_reproducibility_and_no_secret.py",
+          "gate_identifier": "C8.3",
+          "mutation_records": [
+            {
+              "file": "phase_c8_3_build_tool_gate_mutation_checks.json",
+              "planted_defects": 48,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_helpers_gate_mutation_checks.json",
+              "planted_defects": 68,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_installed_python_program_gate_mutation_checks.json",
+              "planted_defects": 50,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_packaging_files_and_installed_programs_gate_mutation_checks.json",
+              "planted_defects": 56,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c8_5_continuous_integration_workflow.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_5_the_continuous_integration_workflow_runs_only_real_commands_with_pinned_actions_the_least_permissions_and_the_badge_of_the_readme.py",
+          "gate_identifier": "C8.5",
+          "mutation_records": [
+            {
+              "file": "phase_c8_5_gate_decisions_gate_mutation_checks.json",
+              "planted_defects": 54,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c7_1_r9_hidden_qualification.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_1_r9_hidden_qualification_with_real_anoncreds_the_wallet_and_the_cheating_wallet_are_refused_each_with_its_own_reason_and_the_limit_is_shown.py",
+          "gate_identifier": "C7.1",
+          "mutation_records": [
+            {
+              "file": "phase_c7_1_r9_python_part_10_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_11_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_12_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_5_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_6_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_7_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_8_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_9_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 9
+        },
+        {
+          "evidence_file": "phase_c7_2_r10_same_subject.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_2_r10_same_subject_with_real_anoncreds_two_issuers_one_link_secret_issuance_bound_to_an_airs_presentation_and_the_lender_limit_is_shown.py",
+          "gate_identifier": "C7.2",
+          "mutation_records": [
+            {
+              "file": "phase_c7_2_r10_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 17,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_2_r10_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 17,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_2_r10_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_3_r11_secret_ballot.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_3_r11_secret_ballot_in_both_languages_with_real_r3_presentations_an_independent_oracle_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.3",
+          "mutation_records": [
+            {
+              "file": "phase_c7_3_r11_javascript_part_10_gate_mutation_checks.json",
+              "planted_defects": 14,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_11_gate_mutation_checks.json",
+              "planted_defects": 15,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_12_gate_mutation_checks.json",
+              "planted_defects": 7,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_13_gate_mutation_checks.json",
+              "planted_defects": 3,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 3,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_3_gate_mutation_checks.json",
+              "planted_defects": 6,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_4_gate_mutation_checks.json",
+              "planted_defects": 11,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_5_gate_mutation_checks.json",
+              "planted_defects": 14,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_6_gate_mutation_checks.json",
+              "planted_defects": 9,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_7_gate_mutation_checks.json",
+              "planted_defects": 19,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_8_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_9_gate_mutation_checks.json",
+              "planted_defects": 20,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_10_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_11_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_12_gate_mutation_checks.json",
+              "planted_defects": 2,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 3,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 6,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 14,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_5_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_6_gate_mutation_checks.json",
+              "planted_defects": 11,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_7_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_8_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_9_gate_mutation_checks.json",
+              "planted_defects": 13,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_4_r12_collective_approval.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_4_r12_collective_approval_in_both_languages_counted_nicknames_by_role_and_a_frost_threshold_signature_checked_by_two_standard_verifiers_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.4",
+          "mutation_records": [
+            {
+              "file": "phase_c7_4_r12_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 33,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 29,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_javascript_part_3_gate_mutation_checks.json",
+              "planted_defects": 31,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_javascript_part_4_gate_mutation_checks.json",
+              "planted_defects": 87,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 37,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 31,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 35,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 84,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_5_r13_private_allowance.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_5_r13_private_allowance_in_both_languages_blind_rsa_tokens_of_rfc_9474_checked_by_the_vectors_and_by_the_cryptography_package_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.5",
+          "mutation_records": [
+            {
+              "file": "phase_c7_5_r13_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 87,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 99,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_3_gate_mutation_checks.json",
+              "planted_defects": 38,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_4_gate_mutation_checks.json",
+              "planted_defects": 33,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_5_gate_mutation_checks.json",
+              "planted_defects": 29,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 77,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 99,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 37,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 34,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_5_gate_mutation_checks.json",
+              "planted_defects": 25,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_6_r14_sealed_evidence.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_6_r14_sealed_evidence_in_both_languages_an_rfc_9162_log_checked_by_an_independent_recursive_oracle_disclosures_of_rfc_9901_real_r1_presentations_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.6",
+          "mutation_records": [
+            {
+              "file": "phase_c7_6_r14_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 46,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_6_r14_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 59,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_6_r14_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 43,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_6_r14_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 63,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_7_r15_private_delegation.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_7_r15_private_delegation_in_both_languages_chains_of_p256_links_checked_by_an_independent_oracle_the_registrar_enrols_the_service_sees_only_an_r2_proof_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.7",
+          "mutation_records": [
+            {
+              "file": "phase_c7_7_r15_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 46,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_7_r15_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 41,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_7_r15_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 44,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_7_r15_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 45,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "The labels (R5 and Level B experimental; R9 and R10 link a Python library) are checked by gates C8.2 and C8.3."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-11",
+      "status": "READY",
+      "status_sentence": "the gates have current evidence; what is left is the human's act",
+      "what_is_the_humans_to_do": [
+        "the git tag of release 0.1.0 and a live CI badge exist only after the repository is published (the human's act)"
+      ],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The values shown are real output of the demonstration (RC-05). Check that the scope string format (`airs-ticket-v1|<origin>|<period>`), the recipe name (`invisible-reputation-presentation`), and the JSON field names of the presentation and of the mark match what the code prints, or change the draft.",
+      "evidence_asked_for_by_the_contract": "Paste demo output into Appendix A; diff against code.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c4_5_r8_demonstration.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_5_the_r8_demonstration_runs_for_real_and_what_each_party_received_is_checked_by_others.py",
+          "gate_identifier": "C4.5",
+          "mutation_records": [
+            {
+              "file": "phase_c4_5_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 5
+        }
+      ],
+      "named_tests": [],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-12",
+      "status": "PARTIAL",
+      "status_sentence": "the gates have current evidence, and the repository does not yet do everything that the claim names",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [
+        "Appendix A of the draft has not been replaced by the real output of the demonstration: the comparison that gate C4.5 writes found two differences, D1 (the member `format` is only in the code) and D2 (the value of `recipe` differs), each for the author to decide; the repository does not edit the draft"
+      ]
+    },
+    {
+      "claim_as_the_contract_states_it": "The circuits enforce exactly the relations of Appendix B, using Groth16 and Poseidon; each relation line has a passing test and a failing (tampered) test. The Appendix B introduction also promises three general properties: each way of using H has its own fixed label as a first input (domain separation), encodings are canonical, and every compared or added number is range-checked inside the proof. Each of the three needs its own failing test (a value made under one label offered under another; a non-canonical encoding of a field element or of the identifier; an out-of-range counter or weight).",
+      "evidence_asked_for_by_the_contract": "Test names mapped to Appendix B lines, plus the three extra failing tests.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_1_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_1_r1_and_r2_relation_oracle_against_the_circuits.py",
+          "gate_identifier": "C2.1",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c2_2_three_extra_failures.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_2_the_three_extra_failures_labels_noncanonical_secret_noncanonical_encodings.py",
+          "gate_identifier": "C2.2",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c2_8_free_wire_probe_and_r1cs_assertions.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_8_free_wires_and_the_assertions_inside_the_compiled_r1_and_r2_constraint_systems.py",
+          "gate_identifier": "C2.8",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c3_1_r4_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c3_1_r4_relation_oracle_against_the_speed_limit_circuit.py",
+          "gate_identifier": "C3.1",
+          "mutation_records": [
+            {
+              "file": "phase_c3_1_gate_mutation_checks.json",
+              "planted_defects": 11,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c4_1_r8_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_1_r8_relation_oracle_against_the_invisible_reputation_circuit.py",
+          "gate_identifier": "C4.1",
+          "mutation_records": [
+            {
+              "file": "phase_c4_1_gate_mutation_checks.json",
+              "planted_defects": 19,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c4_2_r8_rc23_named_tests.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_2_r8_the_seven_named_tests_of_rc23_with_real_proofs_in_python_and_javascript.py",
+          "gate_identifier": "C4.2",
+          "mutation_records": [
+            {
+              "file": "phase_c4_2_gate_mutation_checks.json",
+              "planted_defects": 29,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c5_1_r5_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c5_1_r5_relation_oracle_against_the_sealed_identifier_circuit.py",
+          "gate_identifier": "C5.1",
+          "mutation_records": [
+            {
+              "file": "phase_c5_1_gate_mutation_checks.json",
+              "planted_defects": 18,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c5_2_r5_named_tests.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c5_2_r5_the_named_tests_a_to_h_with_real_proofs_the_box_the_disclosure_agent_and_the_key_shares.py",
+          "gate_identifier": "C5.2",
+          "mutation_records": [
+            {
+              "file": "phase_c5_2_gate_mutation_checks.json",
+              "planted_defects": 43,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        },
+        {
+          "evidence_file": "phase_c6_2_level_b_circuits_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_2_level_b_circuits_relation_oracle_with_real_rsa_and_p256_signatures_stub_builds_and_planted_circuit_defects.py",
+          "gate_identifier": "C6.2",
+          "mutation_records": [
+            {
+              "file": "phase_c6_2_gate_mutation_checks.json",
+              "planted_defects": 49,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.2",
+          "name": "RC-13 extra test 1: a value made under one label is refused under another",
+          "text_found_in_the_gate_file": "(a) a value made under one label is refused under another"
+        },
+        {
+          "gate_identifier": "C2.2",
+          "name": "RC-13 extra test 2: a non-canonical encoding of a field element is refused",
+          "text_found_in_the_gate_file": "(c) non-canonical encodings"
+        },
+        {
+          "gate_identifier": "C5.2",
+          "name": "RC-13 extra test 2: the identifier is encoded without loss and a non-canonical identifier is refused",
+          "text_found_in_the_gate_file": "(a) the identifier number is lossless"
+        },
+        {
+          "gate_identifier": "C3.1",
+          "name": "RC-13 extra test 3: an out-of-range counter is refused",
+          "text_found_in_the_gate_file": "an out-of-range n is refused"
+        },
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-13 extra test 3: weights outside the stated maximum and a sum that would wrap are refused",
+          "text_found_in_the_gate_file": "the last clause of RC-23, weights and the sum"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-13",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The publisher refuses a second entry for the same canonical identifier on one list.",
+      "evidence_asked_for_by_the_contract": "Integration test.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_6_the_list_publisher.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_6_the_list_publisher_enrollment_roots_log_removal_and_the_end_to_end_flow.py",
+          "gate_identifier": "C2.6",
+          "mutation_records": [
+            {
+              "file": "phase_c2_6_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.6",
+          "name": "RC-14: the publisher refuses a second entry for one canonical identifier",
+          "text_found_in_the_gate_file": "one live entry per identifier and per commitment"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-14",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Tag = first 16 octets of HMAC-SHA-256(tag_key, period as 8-octet big-endian); vectors exist.",
+      "evidence_asked_for_by_the_contract": "Vector file.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c1_5_r6_rotating_tags.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c1_5_r6_rotating_presence_tags_in_both_languages.py",
+          "gate_identifier": "C1.5",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c8_1_test_vectors_run_by_both_libraries.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_1_test_vectors_for_r1_to_r8_run_by_the_python_and_the_javascript_library.py",
+          "gate_identifier": "C8.1",
+          "mutation_records": [
+            {
+              "file": "phase_c8_1_javascript_gate_mutation_checks.json",
+              "planted_defects": 40,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_1_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_2_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_3_gate_mutation_checks.json",
+              "planted_defects": 10,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_1_python_4_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C1.5",
+          "name": "RC-15: the tag is the truncated HMAC-SHA-256 of the period (known answers of RFC 4231)",
+          "text_found_in_the_gate_file": "RFC 4231"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-15",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The reference agent seals the secret at rest to a hardware key where one is available (TPM or PIV; Secure Enclave if supported), with a documented fallback.",
+      "evidence_asked_for_by_the_contract": "Docs plus a test on a machine with a TPM.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_8_sealing_to_the_identity_key.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_8_the_agents_secret_is_sealed_to_the_key_that_signs_its_1id_identity_in_both_languages_with_the_record_of_a_real_tpm_every_refusal_with_its_reason_and_the_limits_shown.py",
+          "gate_identifier": "C8.8",
+          "mutation_records": [
+            {
+              "file": "phase_c8_8_javascript_gate_mutation_checks.json",
+              "planted_defects": 67,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_8_oracle_and_record_gate_mutation_checks.json",
+              "planted_defects": 62,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_8_python_gate_mutation_checks.json",
+              "planted_defects": 53,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "The sealing key is derived from a signature by the key that signs the agent's identity (the human's answer to Q5)."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-16",
+      "status": "PARTIAL",
+      "status_sentence": "the gates have current evidence, and the repository does not yet do everything that the claim names",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": [
+        "a YubiKey (PIV, ECDSA) and the Secure Enclave cannot seal this way, because their signatures are not deterministic: a machine that has only such a key uses the software key file backend, with a named refusal and never a silent downgrade",
+        "the record of a real device was made on one machine with a TPM key; the JavaScript helper route has no record from a real device"
+      ]
+    },
+    {
+      "claim_as_the_contract_states_it": "The packages are published on npm and PyPI as `airs-zero-knowledge-privacy-recipes`.",
+      "evidence_asked_for_by_the_contract": "Package pages.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_3_packages.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_3_the_two_packages_build_from_a_clean_export_and_work_when_installed_alone_a_python_wheel_and_an_npm_tarball_with_their_metadata_contents_reproducibility_and_no_secret.py",
+          "gate_identifier": "C8.3",
+          "mutation_records": [
+            {
+              "file": "phase_c8_3_build_tool_gate_mutation_checks.json",
+              "planted_defects": 48,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_helpers_gate_mutation_checks.json",
+              "planted_defects": 68,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_installed_python_program_gate_mutation_checks.json",
+              "planted_defects": 50,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_3_packaging_files_and_installed_programs_gate_mutation_checks.json",
+              "planted_defects": 56,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-17",
+      "status": "READY",
+      "status_sentence": "the gates have current evidence; what is left is the human's act",
+      "what_is_the_humans_to_do": [
+        "publish the two packages on npm and PyPI under the name of D-2 (the account tokens are not on this machine: the human's act)",
+        "upload the proving key files as the assets of the release that the fetch tool names (DECISIONS F61)"
+      ],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Licence is Apache-2.0 and every dependency licence is compatible.",
+      "evidence_asked_for_by_the_contract": "Dependency licence report. See section 5 below.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_7_dependency_licence_report.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_7_the_dependency_licence_report_states_every_licence_and_use_of_every_package_says_plainly_where_the_contract_sentence_of_rc_18_is_not_met_and_is_made_again_byte_for_byte.py",
+          "gate_identifier": "C8.7",
+          "mutation_records": [
+            {
+              "file": "phase_c8_7_gate_oracles_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_7_tool_gate_mutation_checks.json",
+              "planted_defects": 45,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        }
+      ],
+      "named_tests": [],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-18",
+      "status": "NOT MET",
+      "status_sentence": "the licence report (gate C8.7) says: NOT MET as the contract sentence states it; the choice of the licence is the human's decision",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The reference agent creates a separate secret for each list.",
+      "evidence_asked_for_by_the_contract": "Test: two lists give two unrelated commitments.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_5_the_seven_rules.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_5_the_seven_rules_each_with_its_named_test_and_the_agent_secret_vault.py",
+          "gate_identifier": "C2.5",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c8_8_sealing_to_the_identity_key.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_8_the_agents_secret_is_sealed_to_the_key_that_signs_its_1id_identity_in_both_languages_with_the_record_of_a_real_tpm_every_refusal_with_its_reason_and_the_limits_shown.py",
+          "gate_identifier": "C8.8",
+          "mutation_records": [
+            {
+              "file": "phase_c8_8_javascript_gate_mutation_checks.json",
+              "planted_defects": 67,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_8_oracle_and_record_gate_mutation_checks.json",
+              "planted_defects": 62,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_8_python_gate_mutation_checks.json",
+              "planted_defects": 53,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-19: two lists give two unrelated secrets and commitments",
+          "text_found_in_the_gate_file": "rule 5 one secret per list"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-19",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The verifier's default maximum root age is 86400 s; the prover always proves against the newest root it holds.",
+      "evidence_asked_for_by_the_contract": "Test.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_5_the_seven_rules.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_5_the_seven_rules_each_with_its_named_test_and_the_agent_secret_vault.py",
+          "gate_identifier": "C2.5",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c2_6_the_list_publisher.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_6_the_list_publisher_enrollment_roots_log_removal_and_the_end_to_end_flow.py",
+          "gate_identifier": "C2.6",
+          "mutation_records": [
+            {
+              "file": "phase_c2_6_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-20: the default maximum root age and the prover that uses the newest root",
+          "text_found_in_the_gate_file": "rule 4 newest root, short window"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-20",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Rules 1 to 5 and 7 are each enforced in code and each has a test. Rule 6 is the Relying Party's own behavior. Rule 2 includes: a challenge is made for one session and one requested action and is accepted once, recorded in the same step as the decision. (The advice in rule 1 that servers sharing a limit answer under one origin is guidance, not code.)",
+      "evidence_asked_for_by_the_contract": "One test per rule; for rule 2, two simultaneous presentations of one challenge, of which exactly one is accepted.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c2_5_the_seven_rules.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_5_the_seven_rules_each_with_its_named_test_and_the_agent_secret_vault.py",
+          "gate_identifier": "C2.5",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c2_6_the_list_publisher.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c2_6_the_list_publisher_enrollment_roots_log_removal_and_the_end_to_end_flow.py",
+          "gate_identifier": "C2.6",
+          "mutation_records": [
+            {
+              "file": "phase_c2_6_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-21 rule 1",
+          "text_found_in_the_gate_file": "rule 1 scope from authentication"
+        },
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-21 rule 2",
+          "text_found_in_the_gate_file": "rule 2 challenge accepted once"
+        },
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-21 rule 2: simultaneous presentations of one challenge, exactly one accepted",
+          "text_found_in_the_gate_file": "50 simultaneous presentations"
+        },
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-21 rule 3",
+          "text_found_in_the_gate_file": "rule 3 enough company"
+        },
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-21 rule 4",
+          "text_found_in_the_gate_file": "rule 4 newest root, short window"
+        },
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-21 rule 5",
+          "text_found_in_the_gate_file": "rule 5 one secret per list"
+        },
+        {
+          "gate_identifier": "C2.5",
+          "name": "RC-21 rule 7",
+          "text_found_in_the_gate_file": "rule 7 protect the secret"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-21",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The repository includes a Mark Publisher (authenticated mark intake: it checks each mark's issuer signature, takes an issuer's marks only for that issuer's own scope, and keeps one active mark for each ticket; separate lists for bad marks and good marks; a signed marks list with a root; expired marks left out of each new root) and the R8 prover and verifier.",
+      "evidence_asked_for_by_the_contract": "Integration test; the published marks list contains marks only, with no agent identifier; tests for a mark offered for another issuer's scope, for a second active mark on one ticket, and for an expired mark.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c4_3_mark_publisher.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_3_the_mark_publisher_intake_one_active_mark_per_ticket_separate_lists_signed_roots_expiry_capacity_no_agent_identifier_audit_and_http.py",
+          "gate_identifier": "C4.3",
+          "mutation_records": [
+            {
+              "file": "phase_c4_3_gate_mutation_checks.json",
+              "planted_defects": 98,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 10
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C4.3",
+          "name": "RC-22: a mark offered for another issuer's scope is refused",
+          "text_found_in_the_gate_file": "an issuer's own scope only (RC-22 test)"
+        },
+        {
+          "gate_identifier": "C4.3",
+          "name": "RC-22: a second active mark on one ticket is refused",
+          "text_found_in_the_gate_file": "one active mark per ticket (RC-22 test)"
+        },
+        {
+          "gate_identifier": "C4.3",
+          "name": "RC-22: an expired mark is left out",
+          "text_found_in_the_gate_file": "expiry, capacity and quota"
+        },
+        {
+          "gate_identifier": "C4.3",
+          "name": "RC-22: the published marks list contains marks only, no agent identifier",
+          "text_found_in_the_gate_file": "the published list holds marks only (RC-22 test)"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-22",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "Tests show that (a) the owner of a bad mark cannot make a presentation that meets the policy, (b) other agents can, (c) two Relying Parties with different policies get different outcomes from one list, (d) the presentation reveals neither the marks nor which of them are the agent's, (e) a marks list from which the agent's bad mark was left out fails against the signed root, (f) a duplicate mark for one ticket counts once, (g) good marks cannot offset bad ones (they are on separate lists), and weights outside 0 to the stated maximum, or a sum that would wrap around the field, are rejected.",
+      "evidence_asked_for_by_the_contract": "Seven named tests; (d) as a check that proof and public outputs contain no function of the marks.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c4_2_r8_rc23_named_tests.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_2_r8_the_seven_named_tests_of_rc23_with_real_proofs_in_python_and_javascript.py",
+          "gate_identifier": "C4.2",
+          "mutation_records": [
+            {
+              "file": "phase_c4_2_gate_mutation_checks.json",
+              "planted_defects": 29,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c4_1_r8_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c4_1_r8_relation_oracle_against_the_invisible_reputation_circuit.py",
+          "gate_identifier": "C4.1",
+          "mutation_records": [
+            {
+              "file": "phase_c4_1_gate_mutation_checks.json",
+              "planted_defects": 19,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-23 (a): the owner of a bad mark cannot make a presentation that meets the policy",
+          "text_found_in_the_gate_file": "(a) the owner of a bad mark cannot make a presentation that meets the policy"
+        },
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-23 (b): other agents can",
+          "text_found_in_the_gate_file": "(b) other agents can"
+        },
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-23 (c): two relying parties with different policies get different outcomes from one list",
+          "text_found_in_the_gate_file": "(c) two relying parties with different policies get different outcomes from one list"
+        },
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-23 (d): the presentation reveals neither the marks nor which of them are the agent's",
+          "text_found_in_the_gate_file": "(d) the presentation reveals neither the marks nor which of them are the agent's"
+        },
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-23 (e): a marks list from which the agent's bad mark was left out fails against the signed root",
+          "text_found_in_the_gate_file": "(e) a marks list from which the agent's bad mark was left out fails against the signed root"
+        },
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-23 (f): a duplicate mark for one ticket counts once",
+          "text_found_in_the_gate_file": "(f) a duplicate mark for one ticket counts once"
+        },
+        {
+          "gate_identifier": "C4.2",
+          "name": "RC-23 (g): good marks cannot offset bad ones",
+          "text_found_in_the_gate_file": "(g) good marks cannot offset bad ones"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-23",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The repository provides Level B (the hardware-key proof of Appendix B) for ECDSA P-256 keys, and for the RSA-2048 sovereign-tier key marked experimental (D-10).",
+      "evidence_asked_for_by_the_contract": "Tests with a P-256 key and with an RSA-2048 key (the latter labelled experimental).",
+      "facts": [
+        {
+          "label": "Level B vector cases (P-256 and RSA-2048) that the two libraries ran and agreed on",
+          "read_from": "phase_c6_6_level_b_test_vectors_run_by_both_libraries.json member total_cases",
+          "value": 326
+        }
+      ],
+      "gates": [
+        {
+          "evidence_file": "phase_c6_1_level_b_specification_and_hardware_key_arithmetic.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_1_level_b_specification_and_the_hardware_key_arithmetic_in_both_languages.py",
+          "gate_identifier": "C6.1",
+          "mutation_records": [
+            {
+              "file": "phase_c6_1_javascript_gate_mutation_checks.json",
+              "planted_defects": 36,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c6_1_python_gate_mutation_checks.json",
+              "planted_defects": 44,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        },
+        {
+          "evidence_file": "phase_c6_2_level_b_circuits_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_2_level_b_circuits_relation_oracle_with_real_rsa_and_p256_signatures_stub_builds_and_planted_circuit_defects.py",
+          "gate_identifier": "C6.2",
+          "mutation_records": [
+            {
+              "file": "phase_c6_2_gate_mutation_checks.json",
+              "planted_defects": 49,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        },
+        {
+          "evidence_file": "phase_c6_3_level_b_parameters.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_3_level_b_parameters_records_installed_files_verification_keys_provenance_pages_ignore_rules_the_release_refusal_and_the_parameter_tool.py",
+          "gate_identifier": "C6.3",
+          "mutation_records": [],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c6_5_level_b_prover_and_verifier_rsa_2048.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_5_level_b_the_prover_and_verifier_in_python_and_javascript_with_real_rsa_proofs_the_signer_and_the_refusals.py",
+          "gate_identifier": "C6.5",
+          "mutation_records": [
+            {
+              "file": "phase_c6_5_javascript_gate_mutation_checks.json",
+              "planted_defects": 33,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c6_5_python_gate_mutation_checks.json",
+              "planted_defects": 33,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        },
+        {
+          "evidence_file": "phase_c6_8_level_b_prover_and_verifier_p256.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_8_level_b_p256_the_prover_and_verifier_in_python_and_javascript_with_real_proofs_both_signature_forms_and_the_p256_refusals.py",
+          "gate_identifier": "C6.8",
+          "mutation_records": [
+            {
+              "file": "phase_c6_8_javascript_gate_mutation_checks.json",
+              "planted_defects": 6,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c6_8_python_gate_mutation_checks.json",
+              "planted_defects": 6,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        },
+        {
+          "evidence_file": "phase_c6_6_level_b_test_vectors_run_by_both_libraries.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c6_6_level_b_test_vectors_run_by_the_python_and_the_javascript_library.py",
+          "gate_identifier": "C6.6",
+          "mutation_records": [
+            {
+              "file": "phase_c6_6_javascript_gate_mutation_checks.json",
+              "planted_defects": 42,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c6_6_python_gate_mutation_checks.json",
+              "planted_defects": 43,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        },
+        {
+          "evidence_file": "phase_c8_2_public_face.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_2_the_public_face_the_readme_opens_with_the_31_row_directory_of_appendix_c_linked_to_the_recipe_directories_and_each_of_the_16_recipe_readmes_states_its_limits_and_labels.py",
+          "gate_identifier": "C8.2",
+          "mutation_records": [
+            {
+              "file": "phase_c8_2_gate_mutation_checks.json",
+              "planted_defects": 381,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "Neither Level B circuit has been reviewed independently, and both are labelled experimental (RSA-2048 as the contract asks, P-256 as well); the hardware-key legs with a YubiKey and the Secure Enclave are not part of this row."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-24",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The R4 circuit is the relation of Appendix B (numbered tickets, and the tripwire whose line passes through a key made for one scope and one period). A test shows that two shares of one ticket reveal that key, and that the key cannot be used to make a valid proof. The entry is `H(H(P(secret)), limit)`; `x` is a nonzero value that the verifier works out from its own fresh challenge and the request (the agent cannot choose it), and a test shows that an identical repeat of one request gives the same x and y and so no second point.",
+      "evidence_asked_for_by_the_contract": "Four named tests: two shares reveal the key; the key makes no valid proof; x = 0 is refused; an identical repeat gives no second point.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c3_1_r4_relation_oracle.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c3_1_r4_relation_oracle_against_the_speed_limit_circuit.py",
+          "gate_identifier": "C3.1",
+          "mutation_records": [
+            {
+              "file": "phase_c3_1_gate_mutation_checks.json",
+              "planted_defects": 11,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": null
+        },
+        {
+          "evidence_file": "phase_c3_2_rc25_tests.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c3_2_r4_rc25_tests_two_shares_reveal_the_key_the_key_makes_no_proof_an_identical_repeat_gives_no_second_point.py",
+          "gate_identifier": "C3.2",
+          "mutation_records": [
+            {
+              "file": "phase_c3_2_gate_mutation_checks.json",
+              "planted_defects": 15,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 7
+        },
+        {
+          "evidence_file": "phase_c3_3_the_verifier_chooses_x_the_ban_and_the_race.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c3_3_r4_the_verifier_chooses_x_a_caught_agent_is_refused_everywhere_and_one_ticket_is_granted_once_on_two_servers.py",
+          "gate_identifier": "C3.3",
+          "mutation_records": [
+            {
+              "file": "phase_c3_3_gate_mutation_checks.json",
+              "planted_defects": 9,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 4
+        }
+      ],
+      "named_tests": [
+        {
+          "gate_identifier": "C3.2",
+          "name": "RC-25 test 1: two shares of one ticket reveal the key",
+          "text_found_in_the_gate_file": "RC-25 TEST 1, two shares of one ticket reveal the key exactly"
+        },
+        {
+          "gate_identifier": "C3.2",
+          "name": "RC-25 test 2: the key makes no valid proof",
+          "text_found_in_the_gate_file": "RC-25 TEST 2, the key makes no valid proof"
+        },
+        {
+          "gate_identifier": "C3.1",
+          "name": "RC-25 test 3: x = 0 is refused",
+          "text_found_in_the_gate_file": "x = 0 is refused"
+        },
+        {
+          "gate_identifier": "C3.2",
+          "name": "RC-25 test 4: an identical repeat of one request gives no second point",
+          "text_found_in_the_gate_file": "RC-25 TEST 4, an identical repeat gives no second point"
+        }
+      ],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-25",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "For each of R9 to R15 the repository holds a worked composition with a test (R9 to R15 add no circuit of their own beyond those of R1 to R8), and links the libraries that it composes.",
+      "evidence_asked_for_by_the_contract": "`recipes/r9-...` to `r15-...` folders, each with a test; licence check of each linked library (section 5).",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c7_1_r9_hidden_qualification.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_1_r9_hidden_qualification_with_real_anoncreds_the_wallet_and_the_cheating_wallet_are_refused_each_with_its_own_reason_and_the_limit_is_shown.py",
+          "gate_identifier": "C7.1",
+          "mutation_records": [
+            {
+              "file": "phase_c7_1_r9_python_part_10_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_11_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_12_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_5_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_6_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_7_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_8_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_1_r9_python_part_9_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 9
+        },
+        {
+          "evidence_file": "phase_c7_2_r10_same_subject.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_2_r10_same_subject_with_real_anoncreds_two_issuers_one_link_secret_issuance_bound_to_an_airs_presentation_and_the_lender_limit_is_shown.py",
+          "gate_identifier": "C7.2",
+          "mutation_records": [
+            {
+              "file": "phase_c7_2_r10_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 17,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_2_r10_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 17,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_2_r10_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_3_r11_secret_ballot.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_3_r11_secret_ballot_in_both_languages_with_real_r3_presentations_an_independent_oracle_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.3",
+          "mutation_records": [
+            {
+              "file": "phase_c7_3_r11_javascript_part_10_gate_mutation_checks.json",
+              "planted_defects": 14,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_11_gate_mutation_checks.json",
+              "planted_defects": 15,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_12_gate_mutation_checks.json",
+              "planted_defects": 7,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_13_gate_mutation_checks.json",
+              "planted_defects": 3,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 3,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_3_gate_mutation_checks.json",
+              "planted_defects": 6,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_4_gate_mutation_checks.json",
+              "planted_defects": 11,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_5_gate_mutation_checks.json",
+              "planted_defects": 14,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_6_gate_mutation_checks.json",
+              "planted_defects": 9,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_7_gate_mutation_checks.json",
+              "planted_defects": 19,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_8_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_javascript_part_9_gate_mutation_checks.json",
+              "planted_defects": 20,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_10_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_11_gate_mutation_checks.json",
+              "planted_defects": 16,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_12_gate_mutation_checks.json",
+              "planted_defects": 2,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 3,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 6,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 14,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_5_gate_mutation_checks.json",
+              "planted_defects": 12,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_6_gate_mutation_checks.json",
+              "planted_defects": 11,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_7_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_8_gate_mutation_checks.json",
+              "planted_defects": 22,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_3_r11_python_part_9_gate_mutation_checks.json",
+              "planted_defects": 13,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_4_r12_collective_approval.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_4_r12_collective_approval_in_both_languages_counted_nicknames_by_role_and_a_frost_threshold_signature_checked_by_two_standard_verifiers_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.4",
+          "mutation_records": [
+            {
+              "file": "phase_c7_4_r12_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 33,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 29,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_javascript_part_3_gate_mutation_checks.json",
+              "planted_defects": 31,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_javascript_part_4_gate_mutation_checks.json",
+              "planted_defects": 87,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 37,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 31,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 35,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_4_r12_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 84,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_5_r13_private_allowance.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_5_r13_private_allowance_in_both_languages_blind_rsa_tokens_of_rfc_9474_checked_by_the_vectors_and_by_the_cryptography_package_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.5",
+          "mutation_records": [
+            {
+              "file": "phase_c7_5_r13_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 87,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 99,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_3_gate_mutation_checks.json",
+              "planted_defects": 38,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_4_gate_mutation_checks.json",
+              "planted_defects": 33,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_javascript_part_5_gate_mutation_checks.json",
+              "planted_defects": 29,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 77,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 99,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_3_gate_mutation_checks.json",
+              "planted_defects": 37,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_4_gate_mutation_checks.json",
+              "planted_defects": 34,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_5_r13_python_part_5_gate_mutation_checks.json",
+              "planted_defects": 25,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_6_r14_sealed_evidence.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_6_r14_sealed_evidence_in_both_languages_an_rfc_9162_log_checked_by_an_independent_recursive_oracle_disclosures_of_rfc_9901_real_r1_presentations_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.6",
+          "mutation_records": [
+            {
+              "file": "phase_c7_6_r14_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 46,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_6_r14_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 59,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_6_r14_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 43,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_6_r14_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 63,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c7_7_r15_private_delegation.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c7_7_r15_private_delegation_in_both_languages_chains_of_p256_links_checked_by_an_independent_oracle_the_registrar_enrols_the_service_sees_only_an_r2_proof_every_refusal_and_the_limits_shown.py",
+          "gate_identifier": "C7.7",
+          "mutation_records": [
+            {
+              "file": "phase_c7_7_r15_javascript_part_1_gate_mutation_checks.json",
+              "planted_defects": 46,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_7_r15_javascript_part_2_gate_mutation_checks.json",
+              "planted_defects": 41,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_7_r15_python_part_1_gate_mutation_checks.json",
+              "planted_defects": 44,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c7_7_r15_python_part_2_gate_mutation_checks.json",
+              "planted_defects": 45,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        },
+        {
+          "evidence_file": "phase_c8_7_dependency_licence_report.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_7_the_dependency_licence_report_states_every_licence_and_use_of_every_package_says_plainly_where_the_contract_sentence_of_rc_18_is_not_met_and_is_made_again_byte_for_byte.py",
+          "gate_identifier": "C8.7",
+          "mutation_records": [
+            {
+              "file": "phase_c8_7_gate_oracles_gate_mutation_checks.json",
+              "planted_defects": 27,
+              "verdict": "CURRENT"
+            },
+            {
+              "file": "phase_c8_7_tool_gate_mutation_checks.json",
+              "planted_defects": 45,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 6
+        }
+      ],
+      "named_tests": [],
+      "notes": [
+        "R9 and R10 link the AnonCreds library; the licence report of gate C8.7 lists what each linked library declares (the Python metadata of AnonCreds declares no licence, and the file LINKED_LIBRARIES.json of the recipes states Apache-2.0: the report prints both)."
+      ],
+      "problems_with_the_evidence": [],
+      "rc": "RC-26",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    },
+    {
+      "claim_as_the_contract_states_it": "The README opens with the application directory of Appendix C, and each row links to the directory of the recipes it names.",
+      "evidence_asked_for_by_the_contract": "README review.",
+      "facts": [],
+      "gates": [
+        {
+          "evidence_file": "phase_c8_2_public_face.json",
+          "evidence_holds_a_time_of_writing": true,
+          "evidence_is_newer_than_every_file_the_gate_could_see": true,
+          "evidence_is_present": true,
+          "gate_file": "gate_c8_2_the_public_face_the_readme_opens_with_the_31_row_directory_of_appendix_c_linked_to_the_recipe_directories_and_each_of_the_16_recipe_readmes_states_its_limits_and_labels.py",
+          "gate_identifier": "C8.2",
+          "mutation_records": [
+            {
+              "file": "phase_c8_2_gate_mutation_checks.json",
+              "planted_defects": 381,
+              "verdict": "CURRENT"
+            }
+          ],
+          "newest_file_that_the_evidence_does_not_cover": null,
+          "number_of_checks": 8
+        }
+      ],
+      "named_tests": [],
+      "notes": [],
+      "problems_with_the_evidence": [],
+      "rc": "RC-27",
+      "status": "MET",
+      "status_sentence": "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current",
+      "what_is_the_humans_to_do": [],
+      "what_the_repository_does_not_do_yet": []
+    }
+  ],
+  "sha256_hexadecimal_of_the_evidence_map": "780acfd88d0ac1c8b885fd8439cbe0ca4b0f0dc8d27339728c0eeb9cabb66bf1",
+  "what_the_statuses_mean": {
+    "MET": "every gate of the row has its evidence file, newer than every file that the gate could see, and every mutation record of those gates still describes the files of the tree",
+    "NOT MET": "no gate of the row has an evidence file, or the licence report says that the contract sentence (RC-18) is not met",
+    "PARTIAL": "the evidence is incomplete or not current, or the repository does not yet do something that the claim names",
+    "READY": "the same, and what is left is the human's act (publishing the repository or the packages, a git tag, the first run of the CI workflow on GitHub)"
+  },
+  "what_this_table_does_not_show": "That the repository is public (RC-01), that the packages are published (RC-17), that the CI workflow has run on GitHub, that any circuit or hardware-key proof has been reviewed independently, or that the licence is settled (RC-18 is not met until the human decides it). A row that says MET says that the gates which the contract's evidence column asks for have passed on the files of this tree.",
+  "what_this_table_is": "One row for each of the 27 claims that the draft makes about this repository (RC-01 to RC-27 of the repository contract). The status of each row is derived by tools/write_the_repository_contract_status_table.py from the evidence files of the gates that the row names; it is not typed by a person. The words of each claim are the contract's own."
+}
