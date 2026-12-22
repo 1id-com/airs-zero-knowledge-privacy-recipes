@@ -6,14 +6,18 @@ the public key, the challenge, the digest that the device signed, the signature,
 by each library from the device's signature). This gate checks every part of such a record again, with oracles that are not the library under test, and refuses a record that has been damaged.
 
 RUN PRECONDITIONS: the project virtualenv (cryptography), Node with the project's node_modules (the JavaScript verifier and snarkjs), the verification key of the P-256 Level B parameters (parameters/
-r1-level-b-p256-hardware-key/verification_key.json), and the record file tpm_of_the_rog_laptop.json (a record of every other device kind that is present in the directory is checked in the same way
-once the gate has typed expectations for that kind; a kind without typed expectations is refused).
+r1-level-b-p256-hardware-key/verification_key.json), and the record files tpm_of_the_rog_laptop.json and yubikey_in_piv_slot_9a_of_the_machine_cdc.json (a record of every other device kind that is
+present in the directory is checked in the same way once the gate has typed expectations for that kind; a kind without typed expectations is refused).
 
 WHAT THE RECORD CAN SHOW AND WHAT IT CANNOT (the record says so itself and check 1 requires that it does): it shows that the public key is a valid P-256 point; that the signature is a valid ECDSA
 signature by that key over the digest of the Level B message of the recorded challenge; that the entry at member 0 of the signed list is bound to that key; and, because EVERY OTHER member of the list
 holds a key whose private key nobody knows (a point derived from public text by try-and-increment), that no valid proof for this list can exist unless the device key signed the challenge (if ECDSA and
-Groth16 are sound): the proof is itself evidence of the device's signature. It does NOT show that the private key was inside a TPM or a YubiKey: that rests on the transcript of the session on the device's
-machine and on what the operating system reports (the provider name, the export policy, a hardware flag): it is not an attestation that a third party could verify.
+Groth16 are sound): the proof is itself evidence of the device's signature. It does NOT show that the private key was inside a TPM or a YubiKey. For a TPM record that rests on the transcript of the session
+on the device's machine and on what the operating system reports (the provider name, the export policy, a hardware flag): it is not an attestation that a third party could verify. For a YubiKey record
+(DECISIONS F76) the key is ATTESTED: the YubiKey itself made the attestation certificate of PIV slot 9a, which is signed by the attestation key of the device, whose certificate is signed by the Yubico PIV
+root; check 2 verifies that chain with this gate's own DER reader and textbook RSA (and with the `cryptography` package) up to the Yubico root certificate whose SHA-256 this gate pins (the root is trusted on
+first use; the record says so), and requires that the attested key is the key of the record. What that still does not show: that THIS signature was made inside the device (Yubico's design says that a key
+generated there cannot be copied out of it), and that the key is the key of a 1id identity (it is not: the YubiKey was not enrolled to an identity).
 
 Components under test: the frozen records, and through them the public key reader, the digest and signature functions of Level B, the list leaf and key hash functions, the signed root verification, the
 Python and the JavaScript verifiers of Level B and the Groth16 proofs.
@@ -25,11 +29,15 @@ record states, typed again in this gate; the secrets of the members are derived 
 
 Checks (all GATED):
   1. every record is well formed: strict JSON, the exact members, the recipe and parameter directory of the P-256 Level B recipe, the SHA-256 of the verification key, labelled test data, says in words what it
-     does NOT show, names a device kind for which this gate has typed expectations (provider, algorithm, export policy 0, a hardware flag, key length 256 when it signed), says that the key was created by the
-     session and deleted afterwards, has two presentations (one made by each library) and holds no secret: no member name that suggests one (private, secret, seed, pin, password, token, d), no token
-     prefix, no private key block.
+     does NOT show, names a device kind for which this gate has typed expectations (a TPM record: provider, algorithm, export policy 0, a hardware flag, key length 256 when it signed, says that the key was
+     created by the session and deleted afterwards; a YubiKey record: slot 9a, says that the key already existed, stays in the device and is NOT enrolled to a 1id identity, says so in words, and states
+     what signed: the 1id helper program, or, with a stated reason, the PIV command sent by opensc-tool, exactly as typed here), has two presentations (one made by each library) and holds no secret: no
+     member name that suggests one (private, secret, seed, pin, password, token, d), no token prefix, no private key block.
   2. the key, the digest and the signature: the public key is a valid P-256 point (own arithmetic) and is a JSON Web Key without private member; the digest is the SHA-256 of the signed message of the challenge
-     (hashlib, and equal to the library's); the signature is 64 octets r then s and is valid for THREE verifiers (own, OpenSSL, the library).
+     (hashlib, and equal to the library's); the signature is 64 octets r then s and is valid for THREE verifiers (own, OpenSSL, the library). For a YubiKey record also: the key is attested (the three
+     certificates are read with this gate's own DER reader; each signature is checked with this gate's own textbook RSA and with the `cryptography` package; the root is the pinned one; the leaf holds exactly the
+     key of the record; the facts that the record states are the ones in the certificate; the certificates were valid when the device signed) and the signature as the signer returned it (DER) is the
+     recorded r and s.
   3. the list: all 100 leaves are rederived (the entry of each member from the public seed text, the key of member 0 = the device key, the key of every other member by the rule typed here) and equal the
      leaves of the published list; the root of the tree equals the root of the signed root record and of both presentations; the signed root record verifies against the record's publisher key.
   4. the statement of each proof, independently: `snarkjs groth16 verify` accepts both proofs for the nine public signals worked out here; the nickname is the scoped nickname of member 0; the two proofs
@@ -37,8 +45,10 @@ Checks (all GATED):
   5. both libraries: the Python and the JavaScript verifier accept both presentations and refuse a replay, another expected challenge, a changed nickname, another origin of the verifier and a presentation
      that names the ordinary recipe R1, each for the right reason (the reason codes are typed here from spec/error_codes.json and from the vectors of gate C6.6, not taken from either library).
   6. negative controls: planted damage to a record (a key off the curve, a changed signature, another challenge, another digest, a private member, a secret-looking text, a key that was not deleted, an
-     exportable key, another key in member 0, a member with a key whose private key is known, a changed root, a changed public signal, an unknown device kind) is refused by the check that must refuse it,
-     and the real records pass.
+     exportable key, another key in member 0, a member with a key whose private key is known, a changed root, a changed public signal, an unknown device kind) is refused by the check that must refuse it;
+     and, for the YubiKey record, damage to the attestation (a changed signature in a certificate, a certificate in the wrong place, a chain forged with a root of the forger's own that has the right
+     names and an attested key that is the record's key, a changed stated fact, another key in the record, a signing time outside the validity, a signer's signature that is not the recorded one, a
+     record that says that the key is an identity's key); the real records pass.
 
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_6_gates.py) runs them against private copies of the libraries with one planted defect each.
 
@@ -47,9 +57,12 @@ Approximate runtime: see the measured seconds in the artifact.
 """
 import atexit
 import base64
+import calendar
 import copy
+import datetime
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -64,8 +77,10 @@ import dev_toolchain as toolchain  # noqa: E402
 import phase2_test_world_builder as phase_two_test_world_builder  # noqa: E402  (the secrets of the members of a test world are derived from its public seed text)
 import phase6_gate_helpers as level_b_helpers  # noqa: E402  (the drivers that run the Python and the JavaScript verifier on a list of cases)
 import release_to_github_directory as release_tool  # noqa: E402  (its SECRET_RULES are this project's one list of secret patterns)
-from cryptography.hazmat.primitives import hashes  # noqa: E402
-from cryptography.hazmat.primitives.asymmetric import ec  # noqa: E402
+from cryptography import x509  # noqa: E402  (the second oracle of the attestation chain of a YubiKey record, and the maker of the forged chain of a negative control)
+from cryptography.hazmat.primitives import hashes, serialization  # noqa: E402
+from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa  # noqa: E402
+from cryptography.x509.oid import NameOID  # noqa: E402
 from cryptography.hazmat.primitives.asymmetric.utils import Prehashed, decode_dss_signature, encode_dss_signature  # noqa: E402
 from cryptography.exceptions import InvalidSignature  # noqa: E402
 from airs_zero_knowledge_privacy_recipes.core.baby_jubjub_embedded_curve_arithmetic import derive_public_key_point_from_canonical_secret_scalar  # noqa: E402
@@ -78,7 +93,7 @@ from airs_zero_knowledge_privacy_recipes.core.published_list_files import Publis
 from airs_zero_knowledge_privacy_recipes.core.signed_root_records import SignedRootRecordError, create_signed_root_record, verify_signed_root_record_against_trusted_publisher_keys  # noqa: E402
 
 DIRECTORY_OF_THE_RECORDS = PROJECT_ROOT / "evidence" / "level_b_hardware_key_records"
-NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST = ("tpm_of_the_rog_laptop.json",)
+NAMES_OF_THE_RECORD_FILES_THAT_MUST_EXIST = ("tpm_of_the_rog_laptop.json", "yubikey_in_piv_slot_9a_of_the_machine_cdc.json")
 SPECIFICATION_CONVENTIONS_PATH = PROJECT_ROOT / "spec" / "protocol_conventions.json"
 FORMAT_TEXT_OF_A_RECORD = "airs-zkpr-level-b-hardware-key-record-v1"
 NAME_OF_THE_PARAMETERS_DIRECTORY = "r1-level-b-p256-hardware-key"
@@ -101,9 +116,39 @@ NAMES_OF_THE_LIBRARIES_THAT_MADE_THE_PRESENTATIONS = ("python", "javascript")
 # words that, as a whole word of a member name (names are cut at underscores), say that a member could hold a secret
 WORDS_THAT_A_MEMBER_NAME_MUST_NOT_CONTAIN = ("private", "secret", "seed", "pin", "password", "token", "passphrase", "d")
 TEXT_THAT_THE_RECORD_MUST_CONTAIN_TO_SAY_WHAT_IT_DOES_NOT_SHOW = "DOES NOT SHOW: that the private key was inside a"
-# what this gate expects of each kind of device (typed here from DECISIONS F56 and from the measurements on the machine `rog`); a kind that is not here is refused
+# what this gate expects of each kind of device (typed here from DECISIONS F56 and from the measurements on the machine `rog`; the YubiKey kind from DECISIONS F76); a kind that is not here is refused
+NAME_OF_THE_DEVICE_KIND_OF_THE_WINDOWS_TPM = "windows_tpm_platform_crypto_provider"
+NAME_OF_THE_DEVICE_KIND_OF_A_YUBIKEY = "yubikey_piv_slot_9a_with_a_yubico_attestation_chain"
 EXPECTATIONS_OF_THE_DEVICE_KINDS: Dict[str, Dict[str, Any]] = {
-  "windows_tpm_platform_crypto_provider": {"provider_name": "Microsoft Platform Crypto Provider", "algorithm_name": "ECDSA", "export_policy_flags": 0, "key_length_in_bits_when_it_signed": 256}}
+  NAME_OF_THE_DEVICE_KIND_OF_THE_WINDOWS_TPM: {"provider_name": "Microsoft Platform Crypto Provider", "algorithm_name": "ECDSA", "export_policy_flags": 0, "key_length_in_bits_when_it_signed": 256},
+  NAME_OF_THE_DEVICE_KIND_OF_A_YUBIKEY: {"piv_slot": "9a"}}
+# the attestation of a YubiKey (DECISIONS F76); the names and the encodings are those of https://developers.yubico.com/PIV/Introduction/PIV_attestation.html (read on 2026-12-19)
+SHA256_OF_THE_DER_FORM_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE_SERIAL_263751 = "63ece914e54dd87915f34033c85af4c0696ba1512f8add66ced738331207b546"
+COMMON_NAME_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE = "Yubico PIV Root CA Serial 263751"
+COMMON_NAME_OF_THE_ATTESTATION_INTERMEDIATE_CERTIFICATE_OF_A_YUBIKEY = "Yubico PIV Attestation"
+COMMON_NAME_OF_THE_ATTESTATION_CERTIFICATE_OF_PIV_SLOT_9A = "YubiKey PIV Attestation 9a"
+OBJECT_IDENTIFIER_TEXT_OF_THE_COMMON_NAME_ATTRIBUTE = "2.5.4.3"
+OBJECT_IDENTIFIER_TEXT_OF_SHA256_WITH_RSA_ENCRYPTION = "1.2.840.113549.1.1.11"
+OBJECT_IDENTIFIER_TEXT_OF_AN_RSA_PUBLIC_KEY = "1.2.840.113549.1.1.1"
+OBJECT_IDENTIFIER_TEXT_OF_AN_ELLIPTIC_CURVE_PUBLIC_KEY = "1.2.840.10045.2.1"
+OBJECT_IDENTIFIER_TEXT_OF_THE_CURVE_P256 = "1.2.840.10045.3.1.7"
+OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_FIRMWARE_VERSION = "1.3.6.1.4.1.41482.3.3"
+OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_SERIAL_NUMBER = "1.3.6.1.4.1.41482.3.7"
+OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_PIN_POLICY_AND_TOUCH_POLICY = "1.3.6.1.4.1.41482.3.8"
+OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_FORM_FACTOR = "1.3.6.1.4.1.41482.3.9"
+NAMES_OF_THE_PIN_POLICIES_BY_THE_OCTET_THAT_YUBICO_DOCUMENTS = {1: "never", 2: "once per session", 3: "always"}
+NAMES_OF_THE_TOUCH_POLICIES_BY_THE_OCTET_THAT_YUBICO_DOCUMENTS = {1: "never", 2: "always", 3: "cached for 15 seconds"}
+NAMES_OF_THE_FORM_FACTORS_BY_THE_OCTET_THAT_YUBICO_DOCUMENTS = {
+  1: "USB-A keychain", 2: "USB-A nano", 3: "USB-C keychain", 4: "USB-C nano", 5: "Lightning and USB-C", 0x81: "USB-A keychain (FIPS)", 0x82: "USB-A nano (FIPS)", 0x83: "USB-C keychain (FIPS)",
+  0x84: "USB-C nano (FIPS)", 0x85: "Lightning and USB-C (FIPS)"}
+# the commands that the read-only attestation session sent (SELECT the PIV application, ATTEST slot 9a, GET DATA of the PIV object 5FFF01), each answered with status 9000
+HEXADECIMAL_TEXTS_OF_THE_COMMANDS_OF_THE_ATTESTATION_SESSION_IN_ORDER = ("00A4040009A0000003080000100000", "00F99A0000", "00CB3FFF055C035FFF0100")
+# GENERAL AUTHENTICATE (INS 0x87), algorithm 0x11 (ECC P-256), key reference 0x9A, data 7C 24 { 82 00, 81 20 <digest> }, Le 00 (NIST SP 800-73-4)
+HEXADECIMAL_OF_THE_COMMAND_THAT_ASKS_SLOT_9A_TO_SIGN_A_32_OCTET_DIGEST_BEFORE_THE_DIGEST = "0087119A267C2482008120"
+NAMES_OF_THE_SIGNER_KINDS_OF_A_YUBIKEY_RECORD = ("one_id_helper_program", "piv_general_authenticate_command_sent_by_opensc_tool")
+TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_TO_SAY_THAT_THE_KEY_IS_NOT_AN_IDENTITYS_KEY = "that the key is the key of a 1id identity"
+# the DigestInfo header of a SHA-256 hash in a PKCS#1 v1.5 signature (RFC 8017, 9.2, note 1)
+OCTETS_OF_THE_DIGEST_INFO_HEADER_OF_SHA256 = bytes.fromhex("3031300d060960864801650304020105000420")
 TEXT_OF_THE_RULE_FOR_THE_KEYS_OF_THE_OTHER_MEMBERS = (
   "member i (1 <= i <= 99) holds the P-256 point (x, y) with: for counter = 0, 1, 2, ...: x = SHA-256(seed text + '/' + counter in decimal) read as a big-endian integer, modulo the prime of the field; "
   "stop at the first counter for which x^3 - 3x + b has a square root; y is the root with an even last bit; the seed text is "
@@ -297,6 +342,311 @@ def decode_an_unpadded_base64url_text_of_32_octets_into_an_integer(text: Any, de
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# the attestation chain of a YubiKey record (DECISIONS F76): this gate's own DER reader and textbook RSA (an oracle that is neither the library nor the `cryptography` package), then the
+# `cryptography` package as the second oracle
+
+def read_one_der_element_or_raise(octets: bytes, position: int) -> Tuple[int, bytes, int]:
+  """(tag, content, position after the element) of the DER element at `position`: tags of one octet and definite lengths of one to three octets, which is all that a certificate uses."""
+  require(position + 2 <= len(octets), "a DER element is cut off")
+  tag = octets[position]
+  require(tag & 0x1F != 0x1F, "a DER element has a tag of several octets, which a certificate does not use")
+  first_length_octet = octets[position + 1]
+  if first_length_octet < 0x80:
+    length, content_start = first_length_octet, position + 2
+  else:
+    number_of_length_octets = first_length_octet & 0x7F
+    require(1 <= number_of_length_octets <= 3 and position + 2 + number_of_length_octets <= len(octets), "a DER length has a form that a certificate does not use")
+    length = int.from_bytes(octets[position + 2: position + 2 + number_of_length_octets], "big")
+    content_start = position + 2 + number_of_length_octets
+  require(content_start + length <= len(octets), "a DER element is longer than the octets that hold it")
+  return tag, octets[content_start: content_start + length], content_start + length
+
+
+def split_the_content_of_a_der_element_into_its_elements(content: bytes) -> List[Tuple[int, bytes, bytes]]:
+  """(tag, content, the whole element including its header) of every element that the content consists of."""
+  elements: List[Tuple[int, bytes, bytes]] = []
+  position = 0
+  while position < len(content):
+    tag, element_content, end_position = read_one_der_element_or_raise(content, position)
+    elements.append((tag, element_content, content[position:end_position]))
+    position = end_position
+  return elements
+
+
+def decode_a_der_object_identifier_into_text(content: bytes) -> str:
+  require(len(content) >= 1 and content[-1] & 0x80 == 0, "an object identifier is empty or cut off")
+  numbers: List[int] = []
+  value = 0
+  for octet in content:
+    value = (value << 7) | (octet & 0x7F)
+    if not octet & 0x80:
+      numbers.append(value)
+      value = 0
+  head = [numbers[0] // 40, numbers[0] % 40] if numbers[0] < 80 else [2, numbers[0] - 80]
+  return ".".join(str(number) for number in head + numbers[1:])
+
+
+def decode_a_der_time_into_unix_seconds(tag: int, content: bytes) -> int:
+  """UTCTime (0x17, YYMMDDHHMMSSZ, years 50 to 99 are 19xx) or GeneralizedTime (0x18, YYYYMMDDHHMMSSZ); only the form with seconds and the letter Z."""
+  text = content.decode("ascii")
+  if tag == 0x17:
+    require(len(text) == 13 and text.endswith("Z") and text[:12].isdigit(), "a UTCTime is not YYMMDDHHMMSSZ")
+    two_digit_year = int(text[0:2])
+    year, rest = (2000 + two_digit_year if two_digit_year < 50 else 1900 + two_digit_year), text[2:12]
+  else:
+    require(tag == 0x18 and len(text) == 15 and text.endswith("Z") and text[:14].isdigit(), "a time of a certificate is neither a UTCTime nor a GeneralizedTime of the form YYYYMMDDHHMMSSZ")
+    year, rest = int(text[0:4]), text[4:14]
+  return calendar.timegm((year, int(rest[0:2]), int(rest[2:4]), int(rest[4:6]), int(rest[6:8]), int(rest[8:10])))
+
+
+def read_the_common_names_of_a_der_name(name_content: bytes) -> List[str]:
+  """A Name is a sequence of sets of (object identifier, value) pairs; the values of the common name attribute (2.5.4.3) as texts."""
+  common_names: List[str] = []
+  for set_tag, set_content, _set_whole in split_the_content_of_a_der_element_into_its_elements(name_content):
+    require(set_tag == 0x31, "a name does not consist of sets")
+    for pair_tag, pair_content, _pair_whole in split_the_content_of_a_der_element_into_its_elements(set_content):
+      require(pair_tag == 0x30, "an attribute of a name is not a sequence")
+      pair_parts = split_the_content_of_a_der_element_into_its_elements(pair_content)
+      require(len(pair_parts) == 2 and pair_parts[0][0] == 0x06, "an attribute of a name is not an object identifier and a value")
+      if decode_a_der_object_identifier_into_text(pair_parts[0][1]) == OBJECT_IDENTIFIER_TEXT_OF_THE_COMMON_NAME_ATTRIBUTE:
+        common_names.append(pair_parts[1][1].decode("utf-8"))
+  return common_names
+
+
+def parse_a_certificate_with_the_gates_own_der_reader(certificate_der: bytes) -> Dict[str, Any]:
+  """Only what this gate needs of RFC 5280: the part to be signed (whole), the algorithm, the signature, issuer and subject (whole, for comparison), the common names, the validity, the algorithm and the
+  bits of the public key, and the extensions (object identifier text to the octets inside the OCTET STRING)."""
+  top_tag, top_content, top_end = read_one_der_element_or_raise(certificate_der, 0)
+  require(top_tag == 0x30 and top_end == len(certificate_der), "a certificate is not exactly one DER sequence")
+  top_parts = split_the_content_of_a_der_element_into_its_elements(top_content)
+  require(len(top_parts) == 3 and [part[0] for part in top_parts] == [0x30, 0x30, 0x03], "a certificate does not consist of a sequence to be signed, an algorithm and a bit string")
+  signature_bit_string = top_parts[2][1]
+  require(len(signature_bit_string) >= 2 and signature_bit_string[0] == 0, "the signature bit string of a certificate has unused bits")
+  outer_algorithm = split_the_content_of_a_der_element_into_its_elements(top_parts[1][1])
+  require(len(outer_algorithm) >= 1 and outer_algorithm[0][0] == 0x06, "the signature algorithm of a certificate does not start with an object identifier")
+  fields = split_the_content_of_a_der_element_into_its_elements(top_parts[0][1])
+  index = 1 if fields and fields[0][0] == 0xA0 else 0
+  require(len(fields) >= index + 6 and fields[index][0] == 0x02 and all(fields[index + offset][0] == 0x30 for offset in range(1, 6)), "the part to be signed of a certificate does not have the fields of RFC 5280")
+  inner_algorithm = split_the_content_of_a_der_element_into_its_elements(fields[index + 1][1])
+  require(len(inner_algorithm) >= 1 and inner_algorithm[0][0] == 0x06, "the algorithm inside the part to be signed does not start with an object identifier")
+  validity = split_the_content_of_a_der_element_into_its_elements(fields[index + 3][1])
+  require(len(validity) == 2, "the validity of a certificate is not two times")
+  public_key_info = split_the_content_of_a_der_element_into_its_elements(fields[index + 5][1])
+  require(len(public_key_info) == 2 and public_key_info[0][0] == 0x30 and public_key_info[1][0] == 0x03 and public_key_info[1][1][:1] == b"\x00", "the public key info of a certificate is not an algorithm and a bit string without unused bits")
+  extensions: Dict[str, bytes] = {}
+  for tag, content, _whole in fields[index + 6:]:
+    if tag != 0xA3:
+      continue
+    extension_sequence_tag, extension_sequence_content, _end = read_one_der_element_or_raise(content, 0)
+    require(extension_sequence_tag == 0x30, "the extensions of a certificate are not a sequence")
+    for extension_tag, extension_content, _extension_whole in split_the_content_of_a_der_element_into_its_elements(extension_sequence_content):
+      require(extension_tag == 0x30, "an extension is not a sequence")
+      extension_parts = split_the_content_of_a_der_element_into_its_elements(extension_content)
+      require(len(extension_parts) >= 2 and extension_parts[0][0] == 0x06 and extension_parts[-1][0] == 0x04, "an extension is not an object identifier, an optional flag and an octet string")
+      extension_object_identifier = decode_a_der_object_identifier_into_text(extension_parts[0][1])
+      require(extension_object_identifier not in extensions, f"the extension {extension_object_identifier} occurs twice in a certificate")
+      extensions[extension_object_identifier] = extension_parts[-1][1]
+  return {
+    "to_be_signed_der": top_parts[0][2], "signature_algorithm_object_identifier_text": decode_a_der_object_identifier_into_text(outer_algorithm[0][1]),
+    "signature_algorithm_object_identifier_text_inside_the_part_to_be_signed": decode_a_der_object_identifier_into_text(inner_algorithm[0][1]), "signature_octets": signature_bit_string[1:],
+    "issuer_der": fields[index + 2][2], "subject_der": fields[index + 4][2], "subject_common_names": read_the_common_names_of_a_der_name(fields[index + 4][1]),
+    "not_before_unix_seconds": decode_a_der_time_into_unix_seconds(validity[0][0], validity[0][1]), "not_after_unix_seconds": decode_a_der_time_into_unix_seconds(validity[1][0], validity[1][1]),
+    "public_key_algorithm_object_identifier_texts": [decode_a_der_object_identifier_into_text(content) for tag, content, _whole in split_the_content_of_a_der_element_into_its_elements(public_key_info[0][1]) if tag == 0x06],
+    "public_key_bits": public_key_info[1][1][1:], "extensions_by_object_identifier_text": extensions}
+
+
+def decode_a_pem_certificate_into_der_or_raise(pem_text: Any, description: str) -> bytes:
+  require(isinstance(pem_text, str), f"the {description} is not a text")
+  lines = pem_text.strip().splitlines()
+  require(len(lines) >= 3 and lines[0] == "-----BEGIN CERTIFICATE-----" and lines[-1] == "-----END CERTIFICATE-----", f"the {description} is not a PEM certificate")
+  try:
+    return base64.b64decode("".join(lines[1:-1]), validate=True)
+  except ValueError:
+    raise AssertionError(f"the {description} is not valid base64") from None
+
+
+def encode_a_certificate_in_der_form_as_pem_text(certificate_der: bytes) -> str:
+  body = base64.b64encode(certificate_der).decode("ascii")
+  return "-----BEGIN CERTIFICATE-----\n" + "\n".join(body[position: position + 64] for position in range(0, len(body), 64)) + "\n-----END CERTIFICATE-----\n"
+
+
+def verify_an_rsassa_pkcs1_v1_5_sha256_signature_with_the_textbook_algorithm(modulus: int, public_exponent: int, signed_octets: bytes, signature_octets: bytes) -> bool:
+  """RFC 8017, 8.2.2 and 9.2: the signature raised to the public exponent, modulo the modulus, must be 00 01 FF..FF 00 <DigestInfo of SHA-256> <SHA-256 of the signed octets>, at the length of the modulus."""
+  modulus_length_in_octets = (modulus.bit_length() + 7) // 8
+  if len(signature_octets) != modulus_length_in_octets:
+    return False
+  signature_integer = int.from_bytes(signature_octets, "big")
+  if signature_integer >= modulus:
+    return False
+  encoded_message = pow(signature_integer, public_exponent, modulus).to_bytes(modulus_length_in_octets, "big")
+  suffix = OCTETS_OF_THE_DIGEST_INFO_HEADER_OF_SHA256 + hashlib.sha256(signed_octets).digest()
+  expected_message = b"\x00\x01" + b"\xff" * (modulus_length_in_octets - len(suffix) - 3) + b"\x00" + suffix
+  return encoded_message == expected_message
+
+
+def read_the_rsa_public_key_of_a_parsed_certificate_or_raise(parsed_certificate: Dict[str, Any], description: str) -> Tuple[int, int]:
+  require(parsed_certificate["public_key_algorithm_object_identifier_texts"][:1] == [OBJECT_IDENTIFIER_TEXT_OF_AN_RSA_PUBLIC_KEY], f"the key of the {description} is not an RSA key")
+  tag, content, end_position = read_one_der_element_or_raise(parsed_certificate["public_key_bits"], 0)
+  require(tag == 0x30 and end_position == len(parsed_certificate["public_key_bits"]), f"the RSA key of the {description} is not exactly one DER sequence")
+  integers = split_the_content_of_a_der_element_into_its_elements(content)
+  require(len(integers) == 2 and integers[0][0] == 0x02 and integers[1][0] == 0x02, f"the RSA key of the {description} is not a modulus and an exponent")
+  modulus, public_exponent = int.from_bytes(integers[0][1], "big"), int.from_bytes(integers[1][1], "big")
+  require(modulus.bit_length() >= 2048 and public_exponent == 65537, f"the RSA key of the {description} is not a key of at least 2048 bits with the public exponent 65537")
+  return modulus, public_exponent
+
+
+def read_the_p256_public_point_of_a_parsed_certificate_or_raise(parsed_certificate: Dict[str, Any]) -> Tuple[int, int]:
+  require(parsed_certificate["public_key_algorithm_object_identifier_texts"] == [OBJECT_IDENTIFIER_TEXT_OF_AN_ELLIPTIC_CURVE_PUBLIC_KEY, OBJECT_IDENTIFIER_TEXT_OF_THE_CURVE_P256],
+          "the attested key is not an elliptic curve key of the curve P-256")
+  bits = parsed_certificate["public_key_bits"]
+  require(len(bits) == 65 and bits[0] == 0x04, "the attested key is not an uncompressed P-256 point")
+  return int.from_bytes(bits[1:33], "big"), int.from_bytes(bits[33:], "big")
+
+
+def read_the_facts_that_a_parsed_attestation_certificate_states(parsed_certificate: Dict[str, Any]) -> Dict[str, Any]:
+  """Firmware version (three octets), serial number (a DER INTEGER), PIN policy and touch policy (two octets) and form factor (one octet), as Yubico documents them; a missing or malformed one is refused."""
+  extensions = parsed_certificate["extensions_by_object_identifier_text"]
+  firmware_octets = extensions.get(OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_FIRMWARE_VERSION)
+  serial_octets = extensions.get(OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_SERIAL_NUMBER)
+  policy_octets = extensions.get(OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_PIN_POLICY_AND_TOUCH_POLICY)
+  form_factor_octets = extensions.get(OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_FORM_FACTOR)
+  require(firmware_octets is not None and len(firmware_octets) == 3, "the attestation certificate does not state the firmware version as three octets")
+  require(serial_octets is not None and len(serial_octets) >= 3 and serial_octets[0] == 0x02 and serial_octets[1] == len(serial_octets) - 2 and not serial_octets[2] & 0x80,
+          "the attestation certificate does not state the serial number as a short non-negative DER INTEGER")
+  require(policy_octets is not None and len(policy_octets) == 2, "the attestation certificate does not state the PIN policy and the touch policy as two octets")
+  require(form_factor_octets is not None and len(form_factor_octets) == 1, "the attestation certificate does not state the form factor as one octet")
+  return {
+    "firmware_version_text": f"{firmware_octets[0]}.{firmware_octets[1]}.{firmware_octets[2]}", "serial_number": int.from_bytes(serial_octets[2:], "big"),
+    "personal_identification_number_policy_code": policy_octets[0],
+    "personal_identification_number_policy_text": NAMES_OF_THE_PIN_POLICIES_BY_THE_OCTET_THAT_YUBICO_DOCUMENTS.get(policy_octets[0], "not documented"),
+    "touch_policy_code": policy_octets[1], "touch_policy_text": NAMES_OF_THE_TOUCH_POLICIES_BY_THE_OCTET_THAT_YUBICO_DOCUMENTS.get(policy_octets[1], "not documented"),
+    "form_factor_code": form_factor_octets[0], "form_factor_text": NAMES_OF_THE_FORM_FACTORS_BY_THE_OCTET_THAT_YUBICO_DOCUMENTS.get(form_factor_octets[0], "not documented")}
+
+
+NAMES_OF_THE_MEMBERS_OF_THE_ATTESTATION_OF_A_YUBIKEY_RECORD = frozenset({
+  "attestation_certificate_of_slot_9a_pem", "attestation_intermediate_certificate_of_the_device_pem", "yubico_piv_root_certificate_pem", "sha256_hexadecimal_of_the_yubico_piv_root_certificate_in_der_form",
+  "source_of_the_yubico_piv_root_certificate_text", "facts_that_the_attestation_certificate_states", "read_at_unix_seconds", "commands_sent_to_the_device_and_the_status_words_of_the_answers",
+  "readers_listed_by_opensc_tool_text"})
+NAMES_OF_THE_MEMBERS_OF_THE_DEVICE_OF_A_YUBIKEY_RECORD = frozenset({
+  "kind", "machine_label", "operating_system_text", "piv_slot", "key_was_created_in_the_device_by_the_session", "the_key_stays_in_the_device", "the_key_is_enrolled_to_a_1id_identity", "attestation", "signer",
+  "signed_at_unix_seconds"})
+NAMES_OF_THE_MEMBERS_OF_THE_SIGNER_OF_A_YUBIKEY_RECORD_BY_SIGNER_KIND = {
+  "one_id_helper_program": frozenset({
+    "signer_kind", "signature_exactly_as_the_signer_returned_it_hexadecimal", "seconds_the_signer_took", "program_file_name", "sha256_hexadecimal_of_the_program_file", "version_report", "command_shape",
+    "route_name", "algorithm_text_in_the_answer", "serial_number_in_the_answer", "sha256_hexadecimal_of_the_device_facing_module_file", "sha256_hexadecimal_of_the_driver_file"}),
+  "piv_general_authenticate_command_sent_by_opensc_tool": frozenset({
+    "signer_kind", "signature_exactly_as_the_signer_returned_it_hexadecimal", "seconds_the_signer_took", "reason_the_helper_was_not_used", "apdu_hexadecimal_that_asked_slot_9a_to_sign_the_sha256_of_the_message",
+    "status_word_hexadecimal_of_that_apdu", "readers_listed_by_opensc_tool_text"})}
+TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_WHEN_THE_SIGNER_WAS_NOT_THE_ONE_ID_HELPER = "THE SIGNER WAS NOT THE 1ID HELPER PROGRAM"
+
+
+def check_the_device_member_of_a_yubikey_record_is_well_formed_or_raise(record_file_name: str, record: Dict[str, Any], device: Dict[str, Any], expectations: Dict[str, Any]) -> None:
+  """The form of the device member of a YubiKey record and what it must say in words (the certificates themselves are checked by check 2)."""
+  require(set(device.keys()) == NAMES_OF_THE_MEMBERS_OF_THE_DEVICE_OF_A_YUBIKEY_RECORD,
+          f"{record_file_name}: the device of a YubiKey record does not have exactly its members (difference: {sorted(set(device.keys()) ^ NAMES_OF_THE_MEMBERS_OF_THE_DEVICE_OF_A_YUBIKEY_RECORD)})")
+  require(device["piv_slot"] == expectations["piv_slot"], f"{record_file_name}: the PIV slot is not {expectations['piv_slot']}")
+  require(device["key_was_created_in_the_device_by_the_session"] is False and device["the_key_stays_in_the_device"] is True,
+          f"{record_file_name}: the record does not say that the key already existed in the device (it was not created by the session) and stays in it")
+  require(device["the_key_is_enrolled_to_a_1id_identity"] is False and TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_TO_SAY_THAT_THE_KEY_IS_NOT_AN_IDENTITYS_KEY in record["what_the_record_does_and_does_not_show"],
+          f"{record_file_name}: the record does not say that the key is NOT the key of a 1id identity (it must say so with {TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_TO_SAY_THAT_THE_KEY_IS_NOT_AN_IDENTITYS_KEY!r} and the member must be false)")
+  require(isinstance(device["signed_at_unix_seconds"], int) and not isinstance(device["signed_at_unix_seconds"], bool), f"{record_file_name}: the signing time is missing")
+  attestation = device["attestation"]
+  require(isinstance(attestation, dict) and set(attestation.keys()) == NAMES_OF_THE_MEMBERS_OF_THE_ATTESTATION_OF_A_YUBIKEY_RECORD,
+          f"{record_file_name}: the attestation of a YubiKey record does not have exactly its members")
+  require(isinstance(attestation["source_of_the_yubico_piv_root_certificate_text"], str) and "trusted on first use" in attestation["source_of_the_yubico_piv_root_certificate_text"],
+          f"{record_file_name}: the record does not say where the Yubico root certificate came from and that it is trusted on first use")
+  commands = attestation["commands_sent_to_the_device_and_the_status_words_of_the_answers"]
+  require(isinstance(commands, list) and [entry.get("command_hexadecimal") for entry in commands] == list(HEXADECIMAL_TEXTS_OF_THE_COMMANDS_OF_THE_ATTESTATION_SESSION_IN_ORDER)
+          and all(entry.get("status_word_hexadecimal") == "9000" for entry in commands),
+          f"{record_file_name}: the attestation session did not send exactly the three read-only commands (SELECT, ATTEST slot 9a, GET DATA 5FFF01), each answered with 9000")
+  require(isinstance(attestation["read_at_unix_seconds"], int) and attestation["read_at_unix_seconds"] <= device["signed_at_unix_seconds"], f"{record_file_name}: the attestation was not read before the device signed")
+  signer = device["signer"]
+  require(isinstance(signer, dict) and signer.get("signer_kind") in NAMES_OF_THE_SIGNER_KINDS_OF_A_YUBIKEY_RECORD, f"{record_file_name}: the signer kind is not one of {NAMES_OF_THE_SIGNER_KINDS_OF_A_YUBIKEY_RECORD}")
+  require(set(signer.keys()) == NAMES_OF_THE_MEMBERS_OF_THE_SIGNER_OF_A_YUBIKEY_RECORD_BY_SIGNER_KIND[signer["signer_kind"]], f"{record_file_name}: the signer member does not have exactly the members of its kind")
+  digest_by_hashlib = work_out_the_digest_of_a_challenge_with_hashlib(record["challenge_wire_text"])
+  if signer["signer_kind"] == "one_id_helper_program":
+    require(isinstance(signer["program_file_name"], str) and signer["program_file_name"].startswith("oneid-enroll") and re.fullmatch(r"[0-9a-f]{64}", str(signer["sha256_hexadecimal_of_the_program_file"])) is not None
+            and signer["algorithm_text_in_the_answer"] == "ECDSA-SHA256", f"{record_file_name}: the helper signer does not name a oneid-enroll file with its SHA-256 and the algorithm ECDSA-SHA256")
+  else:
+    require(signer["apdu_hexadecimal_that_asked_slot_9a_to_sign_the_sha256_of_the_message"] == HEXADECIMAL_OF_THE_COMMAND_THAT_ASKS_SLOT_9A_TO_SIGN_A_32_OCTET_DIGEST_BEFORE_THE_DIGEST + digest_by_hashlib.hex().upper() + "00"
+            and signer["status_word_hexadecimal_of_that_apdu"] == "9000",
+            f"{record_file_name}: the command that the record says was sent to the device is not GENERAL AUTHENTICATE for slot 9a over the digest of the message (worked out here), or its status word is not 9000")
+    require(isinstance(signer["reason_the_helper_was_not_used"], str) and signer["reason_the_helper_was_not_used"].strip() != ""
+            and TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_WHEN_THE_SIGNER_WAS_NOT_THE_ONE_ID_HELPER in record["what_the_record_does_and_does_not_show"],
+            f"{record_file_name}: the record does not give the reason why the helper was not used, or does not say in words that the signer was not the 1id helper")
+
+
+def decode_a_der_ecdsa_signature_into_r_and_s_with_the_gates_own_reader(signature_octets: bytes) -> Tuple[int, int]:
+  tag, content, end_position = read_one_der_element_or_raise(signature_octets, 0)
+  require(tag == 0x30 and end_position == len(signature_octets), "the signature of the signer is not exactly one DER sequence")
+  integers = split_the_content_of_a_der_element_into_its_elements(content)
+  require(len(integers) == 2 and all(item[0] == 0x02 and len(item[1]) >= 1 and not item[1][0] & 0x80 for item in integers), "the signature of the signer is not two non-negative DER integers")
+  return int.from_bytes(integers[0][1], "big"), int.from_bytes(integers[1][1], "big")
+
+
+def check_that_the_signature_of_the_signer_is_the_recorded_signature_or_raise(record: Dict[str, Any]) -> Dict[str, Any]:
+  """The signer returned an ASN.1 DER signature; the record's r then s must be exactly its two integers (so the record's signature is not a different one than the one that the signer made)."""
+  signature_r, signature_s = decode_a_der_ecdsa_signature_into_r_and_s_with_the_gates_own_reader(bytes.fromhex(record["device"]["signer"]["signature_exactly_as_the_signer_returned_it_hexadecimal"]))
+  recorded_octets = bytes.fromhex(record["signature_r_then_s_hexadecimal"])
+  require(len(recorded_octets) == 64 and (signature_r, signature_s) == (int.from_bytes(recorded_octets[:32], "big"), int.from_bytes(recorded_octets[32:], "big")),
+          "the signature that the signer returned does not decode to the recorded signature (r then s)")
+  return {"signer_kind": record["device"]["signer"]["signer_kind"], "signature_as_the_signer_returned_it_decodes_to_the_recorded_r_and_s": True}
+
+
+def check_the_attestation_chain_of_a_yubikey_record_or_raise(record: Dict[str, Any]) -> Dict[str, Any]:
+  """The three certificates of the record, with this gate's own DER reader: the root is the pinned Yubico PIV root (SHA-256 of its DER form); names and issuers fit; every signature verifies with this
+  gate's own textbook RSA AND with the cryptography package; every certificate was valid when the device signed; the key of the attestation certificate is exactly the key of the record; and the facts
+  that the record states are the facts in the certificate."""
+  device = record["device"]
+  attestation = device["attestation"]
+  member_names = ("attestation_certificate_of_slot_9a_pem", "attestation_intermediate_certificate_of_the_device_pem", "yubico_piv_root_certificate_pem")
+  descriptions = ("attestation certificate of slot 9a", "intermediate certificate of the device", "Yubico PIV root certificate")
+  certificate_ders = [decode_a_pem_certificate_into_der_or_raise(attestation[member_name], description) for member_name, description in zip(member_names, descriptions)]
+  leaf, intermediate, root = (parse_a_certificate_with_the_gates_own_der_reader(certificate_der) for certificate_der in certificate_ders)
+  hash_of_the_root = hashlib.sha256(certificate_ders[2]).hexdigest()
+  require(hash_of_the_root == SHA256_OF_THE_DER_FORM_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE_SERIAL_263751,
+          f"the root certificate of the record (SHA-256 {hash_of_the_root}) is not the Yubico PIV root certificate that this gate pins ({SHA256_OF_THE_DER_FORM_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE_SERIAL_263751})")
+  require(attestation["sha256_hexadecimal_of_the_yubico_piv_root_certificate_in_der_form"] == hash_of_the_root, "the record's own hash of the root certificate is not the hash of the root certificate in the record")
+  require(leaf["subject_common_names"] == [COMMON_NAME_OF_THE_ATTESTATION_CERTIFICATE_OF_PIV_SLOT_9A], "the attestation certificate is not the one that a YubiKey makes for PIV slot 9a (its common name)")
+  require(intermediate["subject_common_names"] == [COMMON_NAME_OF_THE_ATTESTATION_INTERMEDIATE_CERTIFICATE_OF_A_YUBIKEY], "the intermediate certificate does not have the common name `Yubico PIV Attestation`")
+  require(root["subject_common_names"] == [COMMON_NAME_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE], "the root certificate does not have the common name of the Yubico PIV root")
+  require(leaf["issuer_der"] == intermediate["subject_der"], "the issuer of the attestation certificate of slot 9a is not the intermediate certificate of the device")
+  require(intermediate["issuer_der"] == root["subject_der"], "the issuer of the intermediate certificate is not the Yubico PIV root certificate")
+  require(root["issuer_der"] == root["subject_der"], "the Yubico PIV root certificate is not self-issued")
+  links = ((leaf, intermediate, "attestation certificate of slot 9a under the intermediate certificate"), (intermediate, root, "intermediate certificate under the Yubico PIV root certificate"),
+           (root, root, "Yubico PIV root certificate under itself"))
+  for certificate, issuer, description in links:
+    require(certificate["signature_algorithm_object_identifier_text"] == OBJECT_IDENTIFIER_TEXT_OF_SHA256_WITH_RSA_ENCRYPTION
+            and certificate["signature_algorithm_object_identifier_text_inside_the_part_to_be_signed"] == OBJECT_IDENTIFIER_TEXT_OF_SHA256_WITH_RSA_ENCRYPTION,
+            f"the {description}: the certificate is not signed with sha256WithRSAEncryption")
+    modulus, public_exponent = read_the_rsa_public_key_of_a_parsed_certificate_or_raise(issuer, description)
+    require(verify_an_rsassa_pkcs1_v1_5_sha256_signature_with_the_textbook_algorithm(modulus, public_exponent, certificate["to_be_signed_der"], certificate["signature_octets"]),
+            f"the signature of the {description} does not verify (this gate's own textbook RSA)")
+  certificates_of_the_package = [x509.load_der_x509_certificate(certificate_der) for certificate_der in certificate_ders]
+  for certificate_of_the_package, issuer_of_the_package, description in zip(certificates_of_the_package, (certificates_of_the_package[1], certificates_of_the_package[2], certificates_of_the_package[2]),
+                                                                           (link[2] for link in links)):
+    try:
+      issuer_of_the_package.public_key().verify(certificate_of_the_package.signature, certificate_of_the_package.tbs_certificate_bytes, padding.PKCS1v15(), certificate_of_the_package.signature_hash_algorithm)
+    except InvalidSignature:
+      raise AssertionError(f"the signature of the {description} does not verify for OpenSSL (the cryptography package)") from None
+  signed_at = device["signed_at_unix_seconds"]
+  for certificate, description in zip((leaf, intermediate, root), descriptions):
+    require(certificate["not_before_unix_seconds"] <= signed_at <= certificate["not_after_unix_seconds"], f"the {description} was not valid when the device signed")
+  record_key_point = read_the_public_key_of_a_record_with_the_gates_own_decoding_or_raise(record)
+  require(read_the_p256_public_point_of_a_parsed_certificate_or_raise(leaf) == record_key_point, "the key in the attestation certificate is not the public key of the record")
+  facts = read_the_facts_that_a_parsed_attestation_certificate_states(leaf)
+  require(attestation["facts_that_the_attestation_certificate_states"] == facts, f"the facts that the record states are not the facts in the attestation certificate (which are {facts})")
+  require(facts["serial_number"] > 0, "the serial number in the attestation certificate is not positive")
+  if device["signer"]["signer_kind"] == "one_id_helper_program":
+    # the helper names the YubiKey that it used (`serial_number` in its answer): it must be the YubiKey that the attestation is of, so that the signature and the attestation are of ONE device
+    require(str(device["signer"]["serial_number_in_the_answer"]) == str(facts["serial_number"]),
+            "the serial number that the helper reported is not the serial number in the attestation certificate: the helper signed with another YubiKey than the one that was attested")
+  return {"facts_that_the_attestation_certificate_states": facts, "sha256_hexadecimal_of_the_pinned_root_certificate": hash_of_the_root,
+          "number_of_signatures_verified_by_both_the_textbook_rsa_and_the_package": len(links), "attested_key_equals_the_key_of_the_record": True,
+          "all_three_certificates_were_valid_when_the_device_signed": True}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # the checks of one record (shared by the real records and the planted-damage controls)
 
 def list_all_the_member_names_of_a_json_value(value: Any) -> List[str]:
@@ -338,19 +688,24 @@ def check_that_a_record_is_well_formed_and_holds_nothing_secret_or_raise(record_
   require(isinstance(device, dict), f"{record_file_name}: device is not an object")
   expectations = EXPECTATIONS_OF_THE_DEVICE_KINDS.get(device.get("kind"))
   require(expectations is not None, f"{record_file_name}: the device kind {device.get('kind')!r} has no typed expectations in this gate (known kinds: {sorted(EXPECTATIONS_OF_THE_DEVICE_KINDS)})")
-  require(device.get("key_was_created_in_the_device_by_the_session") is True and device.get("the_key_was_deleted_from_the_device_after_signing") is True,
-          f"{record_file_name}: the record does not say that the session created the key in the device and deleted it after signing")
-  for which_moment, properties in (("when it signed", device.get("properties_that_windows_reports_about_the_key_when_it_signed")),
-                                   ("when it was created", device.get("properties_that_windows_reported_when_the_key_was_created"))):
-    require(isinstance(properties, dict), f"{record_file_name}: the properties of the key {which_moment} are missing")
-    require(properties.get("provider_name") == expectations["provider_name"], f"{record_file_name}: the key storage provider {which_moment} is {properties.get('provider_name')!r}, not {expectations['provider_name']!r}")
-    require(properties.get("algorithm_name") == expectations["algorithm_name"], f"{record_file_name}: the algorithm {which_moment} is not {expectations['algorithm_name']!r}")
-    require(properties.get("export_policy_flags") == expectations["export_policy_flags"], f"{record_file_name}: the export policy {which_moment} is {properties.get('export_policy_flags')!r}, not {expectations['export_policy_flags']!r}: the key could be exported")
-    require(properties.get("implementation_type_flags_of_the_key_or_of_its_provider_include_hardware") is True and properties.get("implementation_type_flags_of_the_key_or_of_its_provider_include_software") is False,
-            f"{record_file_name}: the operating system does not report a hardware implementation {which_moment}")
-  require(device["properties_that_windows_reports_about_the_key_when_it_signed"].get("key_length_in_bits") == expectations["key_length_in_bits_when_it_signed"], f"{record_file_name}: the key length when it signed is not {expectations['key_length_in_bits_when_it_signed']}")
-  require(isinstance(device.get("signed_at_unix_seconds"), int) and isinstance(device.get("created_at_unix_seconds"), int) and device["created_at_unix_seconds"] <= device["signed_at_unix_seconds"],
-          f"{record_file_name}: the creation and signing times are missing or out of order")
+  if device["kind"] == NAME_OF_THE_DEVICE_KIND_OF_A_YUBIKEY:
+    check_the_device_member_of_a_yubikey_record_is_well_formed_or_raise(record_file_name, record, device, expectations)
+  elif device["kind"] == NAME_OF_THE_DEVICE_KIND_OF_THE_WINDOWS_TPM:
+    require(device.get("key_was_created_in_the_device_by_the_session") is True and device.get("the_key_was_deleted_from_the_device_after_signing") is True,
+            f"{record_file_name}: the record does not say that the session created the key in the device and deleted it after signing")
+    for which_moment, properties in (("when it signed", device.get("properties_that_windows_reports_about_the_key_when_it_signed")),
+                                     ("when it was created", device.get("properties_that_windows_reported_when_the_key_was_created"))):
+      require(isinstance(properties, dict), f"{record_file_name}: the properties of the key {which_moment} are missing")
+      require(properties.get("provider_name") == expectations["provider_name"], f"{record_file_name}: the key storage provider {which_moment} is {properties.get('provider_name')!r}, not {expectations['provider_name']!r}")
+      require(properties.get("algorithm_name") == expectations["algorithm_name"], f"{record_file_name}: the algorithm {which_moment} is not {expectations['algorithm_name']!r}")
+      require(properties.get("export_policy_flags") == expectations["export_policy_flags"], f"{record_file_name}: the export policy {which_moment} is {properties.get('export_policy_flags')!r}, not {expectations['export_policy_flags']!r}: the key could be exported")
+      require(properties.get("implementation_type_flags_of_the_key_or_of_its_provider_include_hardware") is True and properties.get("implementation_type_flags_of_the_key_or_of_its_provider_include_software") is False,
+              f"{record_file_name}: the operating system does not report a hardware implementation {which_moment}")
+    require(device["properties_that_windows_reports_about_the_key_when_it_signed"].get("key_length_in_bits") == expectations["key_length_in_bits_when_it_signed"], f"{record_file_name}: the key length when it signed is not {expectations['key_length_in_bits_when_it_signed']}")
+    require(isinstance(device.get("signed_at_unix_seconds"), int) and isinstance(device.get("created_at_unix_seconds"), int) and device["created_at_unix_seconds"] <= device["signed_at_unix_seconds"],
+            f"{record_file_name}: the creation and signing times are missing or out of order")
+  else:
+    raise AssertionError(f"{record_file_name}: the device kind {device['kind']!r} has typed expectations but no checker in this gate")
   # the world and the presentations
   world = record["world"]
   require(isinstance(world, dict) and set(world.keys()) == NAMES_OF_THE_MEMBERS_OF_THE_WORLD_OF_A_RECORD, f"{record_file_name}: the world does not have exactly its members")
@@ -508,14 +863,30 @@ def run_check_1_the_records_are_well_formed_and_hold_nothing_secret(evidence: Di
   print("      PASS")
 
 
+def check_everything_that_check_2_asks_of_one_record_or_raise(record: Dict[str, Any]) -> Dict[str, Any]:
+  """The key, the digest and the signature of any record; for a YubiKey record also the signature of the signer and the attestation chain. Check 2 AND the planted-damage controls of a YubiKey record call
+  this one function, so a control meets exactly the code that judges the real record (a control that called an inner function would not notice that the call to it was removed)."""
+  facts_of_the_record = {"key_and_signature_facts": check_the_key_the_digest_and_the_signature_of_a_record_or_raise(record)}
+  if record["device"]["kind"] == NAME_OF_THE_DEVICE_KIND_OF_A_YUBIKEY:
+    facts_of_the_record["signature_of_the_signer_facts"] = check_that_the_signature_of_the_signer_is_the_recorded_signature_or_raise(record)
+    facts_of_the_record["attestation_facts"] = check_the_attestation_chain_of_a_yubikey_record_or_raise(record)
+  return facts_of_the_record
+
+
 def run_check_2_the_key_the_digest_and_the_signature(evidence: Dict[str, Any]) -> None:
   print("[2/6] the device key is a P-256 point; the digest and the signature are valid for three independent verifiers")
   check_the_typed_constants_of_p256_or_raise()
   print("      the typed constants of P-256 are consistent and the textbook ECDSA agrees with OpenSSL on a known signature")
   for index, (name, _record_bytes, record) in enumerate(get_the_records()):
-    facts = check_the_key_the_digest_and_the_signature_of_a_record_or_raise(record)
-    evidence["records_checked"][index].update({"key_and_signature_facts": facts})
+    facts_of_the_record = check_everything_that_check_2_asks_of_one_record_or_raise(record)
+    evidence["records_checked"][index].update(facts_of_the_record)
     print(f"      {name}: key on the curve; digest = hashlib = library; the signature is valid for the textbook ECDSA, OpenSSL and the library")
+    if record["device"]["kind"] == NAME_OF_THE_DEVICE_KIND_OF_A_YUBIKEY:
+      attestation_facts = facts_of_the_record["attestation_facts"]
+      states = attestation_facts["facts_that_the_attestation_certificate_states"]
+      print(f"      {name}: the signature as the signer returned it (DER) is the recorded r and s; the key is ATTESTED: the chain of three certificates verifies (own textbook RSA and OpenSSL) up to the pinned Yubico "
+            f"root {attestation_facts['sha256_hexadecimal_of_the_pinned_root_certificate'][:16]}..., all valid when the device signed, the attested key is the key of the record; serial {states['serial_number']}, "
+            f"firmware {states['firmware_version_text']}, PIN policy {states['personal_identification_number_policy_text']}, touch policy {states['touch_policy_text']}")
   print("      PASS")
 
 
@@ -781,13 +1152,273 @@ def run_the_planted_damage_controls_on_the_statement_of_the_proofs(real_record: 
   return number_of_controls
 
 
+def make_a_forged_attestation_chain_for_the_key_of_a_record_with_the_names_of_yubico(
+    record: Dict[str, Any], point_of_the_attested_key_when_it_is_not_the_key_of_the_record: Optional[Tuple[int, int]] = None, *,
+    common_name_of_the_issuer_that_the_forged_leaf_names: str = COMMON_NAME_OF_THE_ATTESTATION_INTERMEDIATE_CERTIFICATE_OF_A_YUBIKEY,
+    common_name_of_the_forged_intermediate_certificate: str = COMMON_NAME_OF_THE_ATTESTATION_INTERMEDIATE_CERTIFICATE_OF_A_YUBIKEY,
+    common_name_of_the_issuer_that_the_forged_intermediate_names: str = COMMON_NAME_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE,
+    common_name_of_the_issuer_that_the_forged_root_names: str = COMMON_NAME_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE,
+    year_in_which_the_validity_of_the_forged_root_ends: int = 2052,
+    pin_policy_octet_and_touch_policy_octet_when_they_are_not_those_of_the_record: Optional[Tuple[int, int]] = None) -> Dict[str, str]:
+  """What a forger makes who wants to claim that a key is in a YubiKey: a root of his own with the name of the Yubico PIV root, an intermediate named `Yubico PIV Attestation`, and a leaf named
+  `YubiKey PIV Attestation 9a` for the record's key (or for another key, when one is given), with the facts of the record in the Yubico extensions. Every signature in this chain is valid; the only thing
+  that is not Yubico's is the root. The keyword parameters plant ONE more defect each (a name that does not fit, a root that has expired, other policies), so that a control can show that the check which
+  must refuse it does refuse it when the root IS pinned; the forger's two RSA keys are made once, because making them takes a second."""
+  point_x, point_y = point_of_the_attested_key_when_it_is_not_the_key_of_the_record or read_the_public_key_of_a_record_with_the_gates_own_decoding_or_raise(record)
+  facts = record["device"]["attestation"]["facts_that_the_attestation_certificate_states"]
+  serial_octets = facts["serial_number"].to_bytes((facts["serial_number"].bit_length() + 8) // 8, "big")  # one octet more than needed when the top bit is set, so the DER integer stays non-negative
+  if "the_two_rsa_keys_of_the_forger" not in STATE_MADE_ONCE_BY_THE_FIRST_CHECK_THAT_NEEDS_IT:
+    STATE_MADE_ONCE_BY_THE_FIRST_CHECK_THAT_NEEDS_IT["the_two_rsa_keys_of_the_forger"] = (rsa.generate_private_key(public_exponent=65537, key_size=2048), rsa.generate_private_key(public_exponent=65537, key_size=2048))
+  forged_root_private_key, forged_intermediate_private_key = STATE_MADE_ONCE_BY_THE_FIRST_CHECK_THAT_NEEDS_IT["the_two_rsa_keys_of_the_forger"]
+  start_of_the_validity = datetime.datetime(2016, 3, 14, tzinfo=datetime.timezone.utc)
+
+  def start_a_certificate(subject_common_name: str, issuer_common_name: str, public_key: Any, serial_number: int, year_in_which_the_validity_ends: int = 2052) -> Any:
+    return (x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, subject_common_name)])).issuer_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, issuer_common_name)]))
+            .public_key(public_key).serial_number(serial_number).not_valid_before(start_of_the_validity)
+            .not_valid_after(datetime.datetime(year_in_which_the_validity_ends, 4, 17, tzinfo=datetime.timezone.utc)))
+  forged_root = start_a_certificate(COMMON_NAME_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE, common_name_of_the_issuer_that_the_forged_root_names, forged_root_private_key.public_key(), 263751,
+                                    year_in_which_the_validity_of_the_forged_root_ends).sign(forged_root_private_key, hashes.SHA256())
+  forged_intermediate = start_a_certificate(common_name_of_the_forged_intermediate_certificate, common_name_of_the_issuer_that_the_forged_intermediate_names,
+                                            forged_intermediate_private_key.public_key(), 1).sign(forged_root_private_key, hashes.SHA256())
+  leaf_builder = start_a_certificate(COMMON_NAME_OF_THE_ATTESTATION_CERTIFICATE_OF_PIV_SLOT_9A, common_name_of_the_issuer_that_the_forged_leaf_names,
+                                     ec.EllipticCurvePublicNumbers(point_x, point_y, ec.SECP256R1()).public_key(), 2)
+  policy_octets = pin_policy_octet_and_touch_policy_octet_when_they_are_not_those_of_the_record or (facts["personal_identification_number_policy_code"], facts["touch_policy_code"])
+  for object_identifier_text, extension_octets in (
+      (OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_FIRMWARE_VERSION, bytes(int(part) for part in facts["firmware_version_text"].split("."))),
+      (OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_SERIAL_NUMBER, b"\x02" + bytes([len(serial_octets)]) + serial_octets),
+      (OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_PIN_POLICY_AND_TOUCH_POLICY, bytes(policy_octets)),
+      (OBJECT_IDENTIFIER_TEXT_OF_THE_YUBICO_EXTENSION_FORM_FACTOR, bytes([facts["form_factor_code"]]))):
+    leaf_builder = leaf_builder.add_extension(x509.UnrecognizedExtension(x509.ObjectIdentifier(object_identifier_text), extension_octets), critical=False)
+  forged_leaf = leaf_builder.sign(forged_intermediate_private_key, hashes.SHA256())
+  return {
+    "attestation_certificate_of_slot_9a_pem": forged_leaf.public_bytes(serialization.Encoding.PEM).decode("ascii"),
+    "attestation_intermediate_certificate_of_the_device_pem": forged_intermediate.public_bytes(serialization.Encoding.PEM).decode("ascii"),
+    "yubico_piv_root_certificate_pem": forged_root.public_bytes(serialization.Encoding.PEM).decode("ascii"),
+    "sha256_hexadecimal_of_the_yubico_piv_root_certificate_in_der_form": hashlib.sha256(forged_root.public_bytes(serialization.Encoding.DER)).hexdigest()}
+
+
+def run_this_with_the_pin_of_the_yubico_root_temporarily_replaced_by(sha256_hexadecimal_of_another_root_certificate: str, action: Any) -> Any:
+  """Only the controls use this: the pin is a module constant that the attestation check reads when it runs, and the control that must show that a forged chain is valid in everything but the root pins the
+  forger's root for the length of one call. The real pin is put back whatever happens."""
+  global SHA256_OF_THE_DER_FORM_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE_SERIAL_263751
+  real_pin = SHA256_OF_THE_DER_FORM_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE_SERIAL_263751
+  SHA256_OF_THE_DER_FORM_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE_SERIAL_263751 = sha256_hexadecimal_of_another_root_certificate
+  try:
+    return action()
+  finally:
+    SHA256_OF_THE_DER_FORM_OF_THE_YUBICO_PIV_ROOT_CERTIFICATE_SERIAL_263751 = real_pin
+
+
+def make_a_record_with_a_signer_of_the_one_id_helper_kind_from_a_record_with_a_piv_command_signer_for_the_controls(record: Dict[str, Any]) -> Dict[str, Any]:
+  """The form of the record that a session with the 1id helper gives, made from the record of a session in which a PIV command was sent (the helper could not open the card, DECISIONS F76): the signer
+  member is replaced by one of the helper's kind, with made-up hashes and a made-up version report. Only the controls use it, so that the code of this gate that judges a helper signer is met by a control
+  and not only by a record that does not exist yet; the signature, the key and the attestation are the real ones."""
+  variant = copy.deepcopy(record)
+  variant["device"]["signer"] = {
+    "signer_kind": "one_id_helper_program", "signature_exactly_as_the_signer_returned_it_hexadecimal": record["device"]["signer"]["signature_exactly_as_the_signer_returned_it_hexadecimal"], "seconds_the_signer_took": 0.5,
+    "program_file_name": "oneid-enroll-linux-amd64", "sha256_hexadecimal_of_the_program_file": "1" * 64, "version_report": {"version": "a made-up version report of a control of the gate"},
+    "command_shape": "oneid-enroll sign --json --type yubikey --nonce <base64>", "route_name": "helper", "algorithm_text_in_the_answer": "ECDSA-SHA256",
+    "serial_number_in_the_answer": record["device"]["attestation"]["facts_that_the_attestation_certificate_states"]["serial_number"],
+    "sha256_hexadecimal_of_the_device_facing_module_file": "2" * 64, "sha256_hexadecimal_of_the_driver_file": "3" * 64}
+  return variant
+
+
+def make_a_record_with_a_signer_of_the_piv_command_kind_from_a_record_with_a_helper_signer_for_the_controls(record: Dict[str, Any]) -> Dict[str, Any]:
+  """The other direction of the function above (DECISIONS F81). On 2026-12-20 the human had the 1id helper sign the real YubiKey record (DECISIONS F80), so the real record has a helper signer and the branch
+  of this gate that judges a signer that was a PIV command (a command sent by opensc-tool, with a stated reason) had no record to meet: the mutation entry c6_7_gate_yubikey_checks plants four defects in that
+  branch and all four SURVIVED ("the gate cannot see this defect"), because the controls of that branch were made only when the real record had a PIV command signer. The signer member is replaced by one of
+  the PIV command kind: the command that the standard form gives for the digest of THIS record's message (worked out here with hashlib, as the validator does), the status word 9000, a made-up reason and a
+  made-up list of readers; the sentence that says in words that the signer was not the helper is added to the text that says what the record shows; the signature, the key and the attestation are the real
+  ones. Only the controls use it. NOTE: the head of tools/mutation_definitions_of_gate_c6_7_yubikey_attestation_and_record_checks.py still says that the PIV command branch would find no real record if
+  the real record were replaced by one that the helper signed; that sentence is out of date from this function on, and it is corrected at the next edit of tools/ (an edit of that file makes every
+  mutation record NOT CURRENT, which is why it was not made with this one)."""
+  variant = copy.deepcopy(record)
+  digest_of_the_message_by_hashlib = work_out_the_digest_of_a_challenge_with_hashlib(record["challenge_wire_text"])
+  variant["device"]["signer"] = {
+    "signer_kind": "piv_general_authenticate_command_sent_by_opensc_tool", "signature_exactly_as_the_signer_returned_it_hexadecimal": record["device"]["signer"]["signature_exactly_as_the_signer_returned_it_hexadecimal"],
+    "seconds_the_signer_took": 0.5, "reason_the_helper_was_not_used": "a made-up reason of a control of the gate",
+    "apdu_hexadecimal_that_asked_slot_9a_to_sign_the_sha256_of_the_message": HEXADECIMAL_OF_THE_COMMAND_THAT_ASKS_SLOT_9A_TO_SIGN_A_32_OCTET_DIGEST_BEFORE_THE_DIGEST + digest_of_the_message_by_hashlib.hex().upper() + "00",
+    "status_word_hexadecimal_of_that_apdu": "9000", "readers_listed_by_opensc_tool_text": "a made-up list of readers of a control of the gate"}
+  variant["what_the_record_does_and_does_not_show"] = variant["what_the_record_does_and_does_not_show"] + " " + TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_WHEN_THE_SIGNER_WAS_NOT_THE_ONE_ID_HELPER
+  return variant
+
+
+def run_the_planted_damage_controls_on_a_yubikey_record(real_record: Dict[str, Any], record_file_name: str) -> int:
+  """Damage to the device member (check 1) and to the signature and the attestation (check 2) of a YubiKey record, each refused for the planted reason, by the same function that judges the real record;
+  the forged chains are first shown to be valid in everything but the root (or the attested key). Both kinds of signer (the 1id helper, a PIV command with a stated reason) are met by controls whichever
+  kind the real record has: the record of the other kind is made from it (DECISIONS F81)."""
+  number_of_controls = 0
+
+  def damaged_copy() -> Dict[str, Any]:
+    return copy.deepcopy(real_record)
+
+  def refused(description: str, action: Any, text_that_the_refusal_must_contain: str) -> None:
+    nonlocal number_of_controls
+    message = expect_a_refusal(description, action)
+    require(text_that_the_refusal_must_contain in message, f"control '{description}' was refused for another reason than the planted one: {message[:240]!r} (expected to contain {text_that_the_refusal_must_contain!r})")
+    number_of_controls += 1
+
+  def refused_by_check_1(description: str, damaged: Dict[str, Any], text_that_the_refusal_must_contain: str) -> None:
+    refused(description, lambda: check_that_a_record_is_well_formed_and_holds_nothing_secret_or_raise(record_file_name, reencode_a_record(damaged)), text_that_the_refusal_must_contain)
+
+  def refused_by_check_2(description: str, damaged: Dict[str, Any], text_that_the_refusal_must_contain: str) -> None:
+    refused(description, lambda: check_everything_that_check_2_asks_of_one_record_or_raise(damaged), text_that_the_refusal_must_contain)
+
+  # ---- check 1: what the device member must say, and the commands that were sent to the device
+  damaged = damaged_copy()
+  damaged["device"]["key_was_created_in_the_device_by_the_session"] = True
+  refused_by_check_1("a YubiKey record that says that the session created the key", damaged, "already existed")
+  damaged = damaged_copy()
+  damaged["device"]["the_key_is_enrolled_to_a_1id_identity"] = True
+  refused_by_check_1("a YubiKey record that says that the key is enrolled to a 1id identity", damaged, "NOT the key of a 1id identity")
+  damaged = damaged_copy()
+  damaged["what_the_record_does_and_does_not_show"] = damaged["what_the_record_does_and_does_not_show"].replace(TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_TO_SAY_THAT_THE_KEY_IS_NOT_AN_IDENTITYS_KEY, "that the key is something")
+  refused_by_check_1("a YubiKey record that no longer says in words that the key is not an identity's key", damaged, "NOT the key of a 1id identity")
+  damaged = damaged_copy()
+  damaged["device"]["signer"]["signer_kind"] = "a_signer_kind_that_this_gate_does_not_know"
+  refused_by_check_1("an unknown signer kind", damaged, "signer kind")
+  damaged = damaged_copy()
+  damaged["device"]["signer"]["a_member_that_the_signer_of_its_kind_does_not_have"] = "x"
+  refused_by_check_1("an extra member in the signer", damaged, "exactly the members of its kind")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["commands_sent_to_the_device_and_the_status_words_of_the_answers"].append(
+    {"command_hexadecimal": "0047009A05AC0380011100", "response_octet_count": 0, "status_word_hexadecimal": "9000"})  # GENERATE ASYMMETRIC KEY PAIR for slot 9a: a command that a read-only session must never send
+  refused_by_check_1("an attestation session that also sent a command that generates a key", damaged, "exactly the three read-only commands")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["source_of_the_yubico_piv_root_certificate_text"] = "downloaded from a web server"
+  refused_by_check_1("a root certificate whose source text does not say that it is trusted on first use", damaged, "trusted on first use")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["commands_sent_to_the_device_and_the_status_words_of_the_answers"][1]["status_word_hexadecimal"] = "6A80"
+  refused_by_check_1("an attestation session in which a command was not answered with 9000", damaged, "exactly the three read-only commands")
+  damaged = damaged_copy()
+  damaged["device"]["piv_slot"] = "9c"
+  refused_by_check_1("a key of another PIV slot", damaged, "the PIV slot is not")
+  damaged = damaged_copy()
+  damaged["device"]["signed_at_unix_seconds"] = "1797684979"
+  refused_by_check_1("a signing time that is a text", damaged, "the signing time is missing")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["read_at_unix_seconds"] = damaged["device"]["signed_at_unix_seconds"] + 1
+  refused_by_check_1("an attestation that was read after the device signed", damaged, "was not read before the device signed")
+  damaged = damaged_copy()
+  damaged["device"]["a_member_that_the_device_of_a_yubikey_record_does_not_have"] = 1
+  refused_by_check_1("an extra member in the device", damaged, "does not have exactly its members")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["a_member_that_the_attestation_does_not_have"] = 1
+  refused_by_check_1("an extra member in the attestation", damaged, "the attestation of a YubiKey record does not have exactly its members")
+  # the signer: what a signing command or a helper answer must say. The real record has ONE kind of signer and the record of the OTHER kind is made from it, so that both branches of the gate are met by
+  # a control whichever kind the real record has (DECISIONS F81: once the human had the helper sign the real record, the controls of the PIV command branch were no longer made and four planted defects survived)
+  if real_record["device"]["signer"]["signer_kind"] == "piv_general_authenticate_command_sent_by_opensc_tool":
+    record_whose_signer_is_a_piv_command = real_record
+    record_whose_signer_is_the_one_id_helper = make_a_record_with_a_signer_of_the_one_id_helper_kind_from_a_record_with_a_piv_command_signer_for_the_controls(real_record)
+  else:
+    record_whose_signer_is_a_piv_command = make_a_record_with_a_signer_of_the_piv_command_kind_from_a_record_with_a_helper_signer_for_the_controls(real_record)
+    record_whose_signer_is_the_one_id_helper = real_record
+  check_that_a_record_is_well_formed_and_holds_nothing_secret_or_raise(record_file_name, reencode_a_record(record_whose_signer_is_a_piv_command))
+  check_everything_that_check_2_asks_of_one_record_or_raise(record_whose_signer_is_a_piv_command)
+  print("      a record whose signer is a PIV command with a stated reason is accepted by checks 1 and 2 (a control for the PIV command branch would prove nothing if the validator refused the honest form)")
+  damaged = copy.deepcopy(record_whose_signer_is_a_piv_command)
+  damaged["device"]["signer"]["apdu_hexadecimal_that_asked_slot_9a_to_sign_the_sha256_of_the_message"] = flip_the_last_bit_of_a_hexadecimal_text(damaged["device"]["signer"]["apdu_hexadecimal_that_asked_slot_9a_to_sign_the_sha256_of_the_message"])
+  refused_by_check_1("a signing command that is not GENERAL AUTHENTICATE over the digest of the message", damaged, "GENERAL AUTHENTICATE")
+  damaged = copy.deepcopy(record_whose_signer_is_a_piv_command)
+  damaged["device"]["signer"]["status_word_hexadecimal_of_that_apdu"] = "6982"
+  refused_by_check_1("a signing command that was not answered with 9000", damaged, "GENERAL AUTHENTICATE")
+  damaged = copy.deepcopy(record_whose_signer_is_a_piv_command)
+  damaged["device"]["signer"]["reason_the_helper_was_not_used"] = ""
+  refused_by_check_1("no reason why the helper was not used", damaged, "reason why the helper was not used")
+  damaged = copy.deepcopy(record_whose_signer_is_a_piv_command)
+  damaged["what_the_record_does_and_does_not_show"] = damaged["what_the_record_does_and_does_not_show"].replace(TEXT_THAT_A_YUBIKEY_RECORD_MUST_CONTAIN_WHEN_THE_SIGNER_WAS_NOT_THE_ONE_ID_HELPER, "THE SIGNER WAS SOMEONE")
+  refused_by_check_1("a record that no longer says in words that the signer was not the 1id helper", damaged, "does not say in words that the signer was not the 1id helper")
+  check_that_a_record_is_well_formed_and_holds_nothing_secret_or_raise(record_file_name, reencode_a_record(record_whose_signer_is_the_one_id_helper))
+  check_everything_that_check_2_asks_of_one_record_or_raise(record_whose_signer_is_the_one_id_helper)
+  print("      a record whose signer is the 1id helper is accepted by checks 1 and 2 (a control for the helper branch would prove nothing if the validator refused the honest form)")
+  damaged = copy.deepcopy(record_whose_signer_is_the_one_id_helper)
+  damaged["device"]["signer"]["algorithm_text_in_the_answer"] = "ECDSA-SHA1"
+  refused_by_check_1("a helper answer that does not say ECDSA-SHA256", damaged, "does not name a oneid-enroll file")
+  damaged = copy.deepcopy(record_whose_signer_is_the_one_id_helper)
+  damaged["device"]["signer"]["program_file_name"] = "a_program_that_is_not_the_helper"
+  refused_by_check_1("a signer program that is not the 1id helper", damaged, "does not name a oneid-enroll file")
+  damaged = copy.deepcopy(record_whose_signer_is_the_one_id_helper)
+  damaged["device"]["signer"]["sha256_hexadecimal_of_the_program_file"] = "not a hash"
+  refused_by_check_1("a helper program whose hash is not a SHA-256", damaged, "does not name a oneid-enroll file")
+  damaged = copy.deepcopy(record_whose_signer_is_the_one_id_helper)
+  damaged["device"]["signer"]["serial_number_in_the_answer"] = damaged["device"]["attestation"]["facts_that_the_attestation_certificate_states"]["serial_number"] + 1
+  refused_by_check_2("a helper that signed with another YubiKey than the attested one", damaged, "another YubiKey than the one that was attested")
+
+  # ---- check 2: the signature of the signer and the attestation
+  damaged = damaged_copy()
+  damaged["device"]["signer"]["signature_exactly_as_the_signer_returned_it_hexadecimal"] = flip_the_last_bit_of_a_hexadecimal_text(damaged["device"]["signer"]["signature_exactly_as_the_signer_returned_it_hexadecimal"])
+  refused_by_check_2("a signature of the signer that is not the recorded one", damaged, "does not decode to the recorded signature")
+  attestation_of_the_real_record = real_record["device"]["attestation"]
+  leaf_der = decode_a_pem_certificate_into_der_or_raise(attestation_of_the_real_record["attestation_certificate_of_slot_9a_pem"], "attestation certificate")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["attestation_certificate_of_slot_9a_pem"] = encode_a_certificate_in_der_form_as_pem_text(leaf_der[:-1] + bytes([leaf_der[-1] ^ 1]))
+  refused_by_check_2("an attestation certificate whose signature has one bit changed", damaged, "does not verify (this gate's own textbook RSA)")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["attestation_certificate_of_slot_9a_pem"] = attestation_of_the_real_record["attestation_intermediate_certificate_of_the_device_pem"]
+  damaged["device"]["attestation"]["attestation_intermediate_certificate_of_the_device_pem"] = attestation_of_the_real_record["attestation_certificate_of_slot_9a_pem"]
+  refused_by_check_2("the attestation certificate and the intermediate certificate exchanged", damaged, "not the one that a YubiKey makes for PIV slot 9a")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["sha256_hexadecimal_of_the_yubico_piv_root_certificate_in_der_form"] = flip_the_last_bit_of_a_hexadecimal_text(attestation_of_the_real_record["sha256_hexadecimal_of_the_yubico_piv_root_certificate_in_der_form"])
+  refused_by_check_2("a hash of the root certificate that is not the hash of the root certificate in the record", damaged, "record's own hash")
+  damaged = damaged_copy()
+  damaged["device"]["attestation"]["facts_that_the_attestation_certificate_states"]["serial_number"] += 1
+  refused_by_check_2("a serial number in the record that the attestation certificate does not state", damaged, "facts that the record states")
+  damaged = damaged_copy()
+  damaged["device"]["signed_at_unix_seconds"] = 1000000000
+  refused_by_check_2("a signing time before the certificates were valid", damaged, "was not valid when the device signed")
+  # the forged chains: each is valid in everything but ONE planted defect; with the forger's root pinned the defect is the only thing that can be refused, and with the real pin the root is refused
+  def make_a_damaged_copy_with_a_forged_chain(point_of_the_attested_key: Optional[Tuple[int, int]] = None, **planted_defects_of_the_chain: Any) -> Tuple[Dict[str, Any], str]:
+    forged_record = damaged_copy()
+    forged_chain = make_a_forged_attestation_chain_for_the_key_of_a_record_with_the_names_of_yubico(real_record, point_of_the_attested_key, **planted_defects_of_the_chain)
+    hash_of_the_forged_root = forged_chain.pop("sha256_hexadecimal_of_the_yubico_piv_root_certificate_in_der_form")
+    forged_record["device"]["attestation"].update(forged_chain)
+    forged_record["device"]["attestation"]["sha256_hexadecimal_of_the_yubico_piv_root_certificate_in_der_form"] = hash_of_the_forged_root
+    return forged_record, hash_of_the_forged_root
+
+  def refused_when_the_root_of_the_forger_is_pinned(description: str, forged_record: Dict[str, Any], hash_of_the_forged_root: str, text_that_the_refusal_must_contain: str) -> None:
+    refused(description, lambda: run_this_with_the_pin_of_the_yubico_root_temporarily_replaced_by(hash_of_the_forged_root, lambda: check_everything_that_check_2_asks_of_one_record_or_raise(forged_record)), text_that_the_refusal_must_contain)
+
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain()
+  facts_of_the_forged_chain = run_this_with_the_pin_of_the_yubico_root_temporarily_replaced_by(hash_of_the_forged_root, lambda: check_everything_that_check_2_asks_of_one_record_or_raise(forged_record))
+  require(facts_of_the_forged_chain["attestation_facts"]["attested_key_equals_the_key_of_the_record"] is True, "the forged chain is not valid in everything but the root (the control would prove nothing)")
+  print("      the forged chain (a root of the forger's own with the names of Yubico, an attested key that is the record's key) passes every check except the pin of the root")
+  refused_by_check_2("a forged chain with a root that is not the pinned Yubico root", forged_record, "is not the Yubico PIV root certificate that this gate pins")
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain(derive_the_point_of_a_member_whose_private_key_nobody_knows(7))
+  refused_when_the_root_of_the_forger_is_pinned("a chain that attests another key than the key of the record", forged_record, hash_of_the_forged_root, "not the public key of the record")
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain(common_name_of_the_issuer_that_the_forged_leaf_names="Some Other Intermediate")
+  refused_when_the_root_of_the_forger_is_pinned("a leaf that names another issuer than its intermediate", forged_record, hash_of_the_forged_root, "the issuer of the attestation certificate of slot 9a is not the intermediate")
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain(common_name_of_the_issuer_that_the_forged_intermediate_names="Some Other Root")
+  refused_when_the_root_of_the_forger_is_pinned("an intermediate that names another issuer than the root", forged_record, hash_of_the_forged_root, "the issuer of the intermediate certificate is not the Yubico PIV root")
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain(common_name_of_the_forged_intermediate_certificate="Some Other Intermediate", common_name_of_the_issuer_that_the_forged_leaf_names="Some Other Intermediate")
+  refused_when_the_root_of_the_forger_is_pinned("an intermediate that does not have the common name of the Yubico intermediate", forged_record, hash_of_the_forged_root, "does not have the common name `Yubico PIV Attestation`")
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain(common_name_of_the_issuer_that_the_forged_root_names="Some Other Root")
+  refused_when_the_root_of_the_forger_is_pinned("a root that is not self-issued", forged_record, hash_of_the_forged_root, "is not self-issued")
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain(year_in_which_the_validity_of_the_forged_root_ends=2020)
+  refused_when_the_root_of_the_forger_is_pinned("a root that had expired when the device signed", forged_record, hash_of_the_forged_root, "Yubico PIV root certificate was not valid when the device signed")
+  # a control that must ACCEPT: a certificate that states a PIN policy of 2 and a touch policy of 3 (the real key states 1 and 1, so a reader that swaps the two octets could not be told apart by the real record)
+  forged_record, hash_of_the_forged_root = make_a_damaged_copy_with_a_forged_chain(pin_policy_octet_and_touch_policy_octet_when_they_are_not_those_of_the_record=(2, 3))
+  forged_record["device"]["attestation"]["facts_that_the_attestation_certificate_states"].update({
+    "personal_identification_number_policy_code": 2, "personal_identification_number_policy_text": "once per session", "touch_policy_code": 3, "touch_policy_text": "cached for 15 seconds"})
+  facts_read_from_the_forged_leaf = run_this_with_the_pin_of_the_yubico_root_temporarily_replaced_by(hash_of_the_forged_root, lambda: check_everything_that_check_2_asks_of_one_record_or_raise(forged_record))["attestation_facts"]["facts_that_the_attestation_certificate_states"]
+  require(facts_read_from_the_forged_leaf["personal_identification_number_policy_code"] == 2 and facts_read_from_the_forged_leaf["touch_policy_code"] == 3
+          and facts_read_from_the_forged_leaf["personal_identification_number_policy_text"] == "once per session" and facts_read_from_the_forged_leaf["touch_policy_text"] == "cached for 15 seconds",
+          f"the gate does not read the PIN policy and the touch policy of a certificate that states 2 and 3 as 2 and 3: {facts_read_from_the_forged_leaf}")
+  print("      a certificate that states PIN policy 2 and touch policy 3 is read as such (the real key states 1 and 1, which a reader that swaps the two could not be told apart by)")
+  return number_of_controls
+
+
 def run_check_6_negative_controls(evidence: Dict[str, Any]) -> None:
   print("[6/6] negative controls: planted damage to a record is refused by the check that must refuse it")
   records = get_the_records()
-  name, record_bytes, record = records[0]
+  name, record_bytes, record = next(entry for entry in records if entry[2]["device"]["kind"] == NAME_OF_THE_DEVICE_KIND_OF_THE_WINDOWS_TPM)
   evidence["negative_controls"] = {"record_damaged": name}
   number_of_controls = run_the_planted_damage_controls_on_checks_1_to_3_and_the_statement(record, record_bytes, name)
   number_of_controls += run_the_planted_damage_controls_on_the_statement_of_the_proofs(record)
+  name_of_the_yubikey_record, _bytes_of_the_yubikey_record, yubikey_record = next(entry for entry in records if entry[2]["device"]["kind"] == NAME_OF_THE_DEVICE_KIND_OF_A_YUBIKEY)
+  evidence["negative_controls"]["yubikey_record_damaged"] = name_of_the_yubikey_record
+  number_of_controls_on_the_yubikey_record = run_the_planted_damage_controls_on_a_yubikey_record(yubikey_record, name_of_the_yubikey_record)
+  evidence["negative_controls"]["number_of_planted_damages_to_the_yubikey_record_refused"] = number_of_controls_on_the_yubikey_record
+  number_of_controls += number_of_controls_on_the_yubikey_record
   evidence["negative_controls"]["number_of_planted_damages_refused"] = number_of_controls
   print(f"      {number_of_controls} planted damages were refused, each for the planted reason")
   print("      PASS")

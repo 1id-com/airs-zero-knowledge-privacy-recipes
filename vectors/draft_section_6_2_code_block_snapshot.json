@@ -2,7 +2,7 @@
  "code_block_sha256": "939a90097552db383ab8383a4a454a07f959f342c3593eff333c8146ce6f2997",
  "code_block_text": "const outcome = await verify_scoped_nickname_presentation({\n  presentation: request_body_json,\n  relying_party_origin: \"https://shop.example\",\n  nickname_period: \"2026-12\",\n  expected_challenge: challenge_sent_to_this_agent,\n  trusted_signed_list_roots: roots_cached_from_the_publisher,\n  maximum_root_age_in_seconds: 86400,\n  minimum_list_size: 100\n});\n\nif (!outcome.is_valid) {\n  return reject(outcome.reason_for_rejection);\n}\nremember_agent_by_nickname(outcome.nickname);",
  "draft_file_name": "draft-drake-agent-identity-privacy-00.xml",
- "draft_xml_sha256": "339b56af3c1a40f1c9aa429b07aabde054a6419d96666c332956f7b38ad08214",
+ "draft_xml_sha256": "084cdb121659c57fd07533aef784d2b336f4faaa5a2a089cfa6a0d87fb3df8ec",
  "snapshot_format": "airs-zkpr-draft-section-6-2-code-block-snapshot-v1",
  "what_this_file_is": "A frozen copy of the code block of Section 6.2 of the draft, written by tools/write_the_snapshot_of_the_section_6_2_code_block_of_the_draft.py from the draft's XML. Gate C2.4 executes the block unchanged against the library; it reads this copy when the draft's XML is not beside the repository, and compares it with the XML when it is. Do not edit it by hand: change the draft and run the tool."
 }

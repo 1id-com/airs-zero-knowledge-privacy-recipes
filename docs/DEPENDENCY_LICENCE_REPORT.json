@@ -13,7 +13,7 @@
       "circomlib/circuits/escalarmulany.circom"
     ]
   },
-  "contract_sentence_of_rc_18": "Licence is Apache-2.0 and every dependency licence is compatible.",
+  "contract_sentence_of_rc_18": "Licence is GPL-3.0-only and every dependency licence is compatible.",
   "copyleft_packages": [
     {
       "declared": "GPL-3.0",
@@ -149,14 +149,14 @@
     }
   ],
   "declared_licence_of_this_repository": {
-    "a_license_file_is_present": false,
+    "a_license_file_is_present": true,
     "files_of_its_own_code_with_a_licence_identifier_of_their_own": [],
-    "spdx_identifier": "Apache-2.0",
+    "spdx_identifier": "GPL-3.0-only",
     "stated_in": [
       "package.json",
       "pyproject.toml"
     ],
-    "the_decision_belongs_to": "the human (contract row D-3; DECISIONS F-Q4)"
+    "the_decision_belongs_to": "the human (contract row D-3; DECISIONS F-Q4), who has made it: option (a) of section 5 of the contract"
   },
   "format": "airs-zkpr-dependency-licence-report-v1",
   "icons": {
@@ -3431,15 +3431,17 @@
         },
         {
           "licence": {
-            "category": "unknown_or_unrecognised",
-            "declared_text": "UNKNOWN",
-            "joined_by": "none",
-            "reason": "the package declares no licence in the field that was read",
-            "spdx_tokens": []
+            "category": "permissive",
+            "declared_text": "MIT",
+            "joined_by": "single",
+            "reason": "only permissive tokens",
+            "spdx_tokens": [
+              "MIT"
+            ]
           },
           "name": "setuptools",
           "use": "development and build only (by name, from the environment of Python 3.12)",
-          "version": "53.0.0"
+          "version": "82.0.1"
         },
         {
           "licence": {
@@ -3505,16 +3507,16 @@
     "r8-invisible-reputation-presentation"
   ],
   "sha256_hexadecimal_of_each_input_file": {
-    "DEPENDENCIES.lock.json": "3944584301e0ce38c17ee13a3c0d997fdb4dbd68c744ebac7e78b592b6cd7864",
+    "DEPENDENCIES.lock.json": "3b22bd7a63c18ac020b07fd950470c6ffdff21ce545d9a7e210ecc0ba3eae007",
     "circuits/third_party/MANIFEST.json": "6c3137dfdf7a37de0a8b42bcd38f7e9f7030cbfd36daf28901c92c0f7b7d1327",
     "package-lock.json": "89f14f49516855f325107bbc80e23ae2c339ef8cfe021a2b08ebbc15d9611d8a",
-    "package.json": "316f52d08482fec204175e3bbb639cbec2744076ca7db17dec7bbe259d361794",
-    "pyproject.toml": "cbd286ddd329009b2fe154ec56bd7220d82ac6c92fbeaf69a7815a4df857b444",
+    "package.json": "8cab10200eff62fa8661e9c03dac1292edf5eff018148c7f4fcabbb86bdb3407",
+    "pyproject.toml": "7e38829b033b276f457eb2f8e82b30eab40bb371cfb18beca39e9d872120d5fd",
     "recipes/r10-same-subject/LINKED_LIBRARIES.json": "be332562381a2296ae274f4d49800a59c60e16ce0087762ba1120ec999b99c74",
     "recipes/r9-hidden-qualification/LINKED_LIBRARIES.json": "b9b8a93c65ff19835448625d2a8bc6ab776d934b353aad12e618d7cd9ffda9bc",
-    "requirements-dev.txt": "8f207f0c071b891513d2b3967faa2039469b50c126d0661e38c90a87290dddb3"
+    "requirements-dev.txt": "5c7a0c1c0e3fc83612d321c48e90fa910ac35250170aa06ce0bf8f97e77ecedb"
   },
-  "sha256_hexadecimal_of_the_lock_file": "3944584301e0ce38c17ee13a3c0d997fdb4dbd68c744ebac7e78b592b6cd7864",
+  "sha256_hexadecimal_of_the_lock_file": "3b22bd7a63c18ac020b07fd950470c6ffdff21ce545d9a7e210ecc0ba3eae007",
   "unknown_or_unrecognised_licences": [
     {
       "another_statement_in_this_repository": "recipes/r10-same-subject/LINKED_LIBRARIES.json states Apache-2.0; recipes/r9-hidden-qualification/LINKED_LIBRARIES.json states Apache-2.0",
@@ -3532,15 +3534,6 @@
       "reason": "the package declares no licence in the field that was read",
       "use": "optional extra: anoncreds (by name, from the environment of Python 3.12)",
       "version": "0.2.3",
-      "where": "python3_9"
-    },
-    {
-      "another_statement_in_this_repository": "none",
-      "declared": "UNKNOWN",
-      "name": "setuptools",
-      "reason": "the package declares no licence in the field that was read",
-      "use": "development and build only (by name, from the environment of Python 3.12)",
-      "version": "53.0.0",
       "where": "python3_9"
     }
   ],
@@ -3591,7 +3584,8 @@
     "The JavaScript library imports snarkjs (declared GPL-3.0) at run time, and 13 more packages declared GPL-3.0 come with it or with the build tools (see the list of copyleft packages).",
     "The circuit sources of this repository include templates of circomlib (declared GPL-3.0), so every compiled circuit is built from GPL-3.0 sources.",
     "The compiled Level B circuits also include vendored upstream sources (see the list of vendored circuits): one upstream states GPL-3.0 and one states MIT.",
-    "2 data files of this repository state that their values were taken from circomlibjs 0.1.7 (declared GPL-3.0): the round constants and matrices of Poseidon and the constants of Baby Jubjub (see the list of data files). Whether that matters is part of the licence decision.",
-    "No LICENSE file is present and the licence of the packages is the one that the draft states (Apache-2.0): the decision between the options of the contract's section 5 has not been made."
+    "2 data files of this repository state that their values were taken from circomlibjs 0.1.7 (declared GPL-3.0): the round constants and matrices of Poseidon and the constants of Baby Jubjub (see the list of data files).",
+    "The licence decision has been made: this repository is licensed GPL-3.0-only, which is option (a) of section 5 of the contract (the human's decision). package.json and pyproject.toml declare it, the LICENSE file holds its text and the draft states it.",
+    "What this report cannot establish is the rest of the contract sentence: it lists the licence that each dependency declares and how this repository uses it, it makes no statement about whether any combination of licences may be used together, it is not legal advice, and it still lists the packages whose licence is unknown or not recognised."
   ]
 }

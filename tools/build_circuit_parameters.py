@@ -135,26 +135,32 @@ def build_parameters_for_one_circuit(entry: Dict[str, object]) -> Dict[str, obje
 RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH = PROJECT_ROOT / "evidence" / "phase_c2_10_ptau_chain_verification_receipts.json"
 
 
-def render_the_chain_verification_lines(prepared_file_sha256: str) -> List[str]:
-  """The lines of PROVENANCE.md about `snarkjs powersoftau verify`. They quote the receipt that gate C2.10 keeps (and has checked against the public ceremony record); when there is
-  no such receipt for this exact file the page says so instead of staying silent."""
-  if not RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH.is_file():
-    receipts = []
-  else:
-    receipts = list(json.loads(RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH.read_text())["receipts_by_key"].values())
-  matching = sorted((item for item in receipts if item.get("file_sha256") == prepared_file_sha256 and item.get("facts_checked_against_the_public_record") is not None),
-                    key=lambda item: str(item["verified_at_utc"]))
-  if not matching:
+def render_the_chain_verification_lines(raw_file_sha256: str, prepared_file_sha256: str) -> List[str]:
+  """The lines of PROVENANCE.md about `snarkjs powersoftau verify` of the RAW file and about `snarkjs powersoftau prepare phase2` run again on it (DECISIONS F75). They quote the receipts that
+  gate C2.10 keeps (and has checked against the public ceremony record); when there is no such receipt for this exact file the page says so instead of staying silent. The lines hold ONLY facts
+  that stay the same when a receipt is made again (no date and no duration): the page must equal what this function renders in every tree where gate C2.10 may make its receipts again."""
+  receipts_file_content = json.loads(RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH.read_text()) if RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH.is_file() else {}
+  chain_receipts = sorted((item for item in receipts_file_content.get("receipts_by_key", {}).values()
+                           if item.get("file_sha256") == raw_file_sha256 and item.get("facts_checked_against_the_public_record") is not None), key=lambda item: str(item["verified_at_utc"]))
+  if not chain_receipts:
     return ["- The contribution chain recorded inside this file has NOT been verified and compared with the public ceremony record in this checkout (run gate C2.10, which keeps a receipt)."]
-  receipt = matching[-1]
+  receipt = chain_receipts[-1]
   facts = receipt["facts_checked_against_the_public_record"]
-  return [
-    f"- `snarkjs powersoftau verify` of the prepared file reported `Powers of Tau Ok!` (snarkjs {receipt['snarkjs_version']}, run at {receipt['verified_at_utc']}, {receipt['seconds_the_verification_took']:.0f} s; the full",
-    "  output is kept in `evidence/phase_c2_10_ptau_chain_verification_receipts.json`). The file records "
+  lines = [
+    f"- `snarkjs powersoftau verify` of the raw file as downloaded (SHA-256 `{raw_file_sha256}`) reported `Powers of Tau Ok!` (snarkjs {receipt['snarkjs_version']}; gate C2.10 keeps the full output as a",
+    "  receipt in `evidence/phase_c2_10_ptau_chain_verification_receipts.json` of the tree where it ran). The file records "
     f"{facts['contributions_recorded_in_the_file']} contributions. The one recorded as #{facts['number_under_which_the_file_records_ceremony_contribution_80']}",
     f"  has exactly the three hashes (its challenge, its response and the challenge after it) that the PSE project published for ceremony contribution 80, and the last one is the beacon with the",
     f"  published randao_reveal of slot 7,325,000 and 2^{facts['beacon_iterations_exponent']} iterations, applied to that challenge (comparison made by gate C2.10 against the public record copied from {facts['public_record_used']}).",
   ]
+  reproduction_receipts = sorted((item for item in receipts_file_content.get("prepare_phase2_reproduction_receipts_by_key", {}).values()
+                                  if item.get("raw_file_sha256") == raw_file_sha256 and item.get("reproduced_prepared_file_sha256") == prepared_file_sha256), key=lambda item: str(item["made_at_utc"]))
+  if reproduction_receipts:
+    lines.append(f"- The prepared file above (SHA-256 `{prepared_file_sha256}`) is exactly what `snarkjs powersoftau prepare phase2` makes of the raw file: gate C2.10 ran that command again (snarkjs "
+                 f"{reproduction_receipts[-1]['snarkjs_version']}) on the verified raw file and its output has that SHA-256. So the chain verified above is the chain of the file that the proving key was made from.")
+  else:
+    lines.append("- NOT shown in this checkout: that the prepared file above is what `snarkjs powersoftau prepare phase2` makes of the raw file that was verified (gate C2.10 keeps a receipt of that run).")
+  return lines
 
 
 def list_the_patterns_with_which_the_release_leaves_files_out() -> List["re.Pattern[str]"]:
@@ -215,8 +221,8 @@ def render_the_notice_lines_about_the_vendored_upstream_circuits(main_source_pat
     for nested in source["nested_repositories"]:
       lines.append(f"  - inside it, `{nested['path_relative_to_the_checkout']}`: {nested['upstream_repository_url']} at commit `{nested['upstream_commit']}`; licence as stated by that repository: "
                    f"{nested['licence_name_as_stated_by_the_repository']}.")
-  lines.append("The vendored files are listed with their hashes, and with what this project changed in them, in `circuits/third_party/MANIFEST.json`. This page states these facts; it takes no "
-               "decision about the licence of this repository, which is made before publication.")
+  lines.append("The vendored files are listed with their hashes, and with what this project changed in them, in `circuits/third_party/MANIFEST.json`. This page states these facts; "
+               "the licence of this repository is stated in the `LICENSE` file at its top.")
   return lines
 
 
@@ -243,7 +249,7 @@ def render_provenance_text(record: Dict[str, object]) -> str:
     phase_one_established_lines = [
       "- The PSE project publishes NO hash for this file (its README lists degree, link, number of points and size only; read 2026-12-15). The BLAKE2b-512 above is OUR pin: it was",
       "  recorded at the first download and is trusted on first use. Nobody else vouches for it.",
-      *render_the_chain_verification_lines(str(ptau["prepared_sha256"])),
+      *render_the_chain_verification_lines(str(ptau["raw_sha256"]), str(ptau["prepared_sha256"])),
       "- What this does NOT show: whoever could build a whole new chain could copy the published values, so the comparison is provenance, not authentication; and nothing here says that",
       "  the circuits are sound (gates C2.1, C2.2 and C2.8 and the planned independent review address that)."]
   lines = [

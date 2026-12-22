@@ -2,6 +2,7 @@
 # file that setup.py copies into the wheel, plus the files a reader needs. No proving key, no witness calculator, no circuit sources of the big
 # circuits, no tools or gates: those stay in the repository.
 include README.md
+include LICENSE
 include pyproject.toml
 include setup.py
 include requirements-dev.txt

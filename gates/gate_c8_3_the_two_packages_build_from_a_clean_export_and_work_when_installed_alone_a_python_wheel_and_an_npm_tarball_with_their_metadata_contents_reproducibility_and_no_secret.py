@@ -16,8 +16,8 @@ names that the repository's libraries export (read in a separate process) and wi
 tool (SECRET_RULES), and a scan for the home directory of this machine.
 
 Checks (all GATED, in this order):
-  1. METADATA of the BUILT files: name, version (the same in the wheel, the source distribution, the npm manifest and `__version__`), the licence (Apache-2.0, the licence that the draft states; the LICENSE
-     file and the licence decision are the human's, F-Q4, and the evidence says so), a description and keywords that say experimental for R5 and Level B, the project URL, `requires-python >=3.9`,
+  1. METADATA of the BUILT files: name, version (the same in the wheel, the source distribution, the npm manifest and `__version__`), the licence (GPL-3.0-only, the licence that the draft states) and the licence file
+     (`License-File: LICENSE` in the wheel and in the source distribution), a description and keywords that say experimental for R5 and Level B, the project URL, `requires-python >=3.9`,
      `engines.node >=20`, the runtime requirements equal to the exact pins of requirements-dev.txt (py_ecc, cryptography; `oneid` and `anoncreds` only as the OPTIONAL extras of those names), `snarkjs` for npm
      (equal to the version in the lock file), no install script in the npm manifest, the README as the long description.
   2. CONTENTS: the wheel, the source distribution and the tarball hold exactly the files that the rules say (every recipe directory, the specification, the verification keys with their records and
@@ -86,8 +86,8 @@ import build_the_two_packages_from_a_clean_export_and_install_each_alone as pack
 
 VERSION_OF_THE_PACKAGES = "0.1.0"
 URL_OF_THE_REPOSITORY = "https://github.com/1id-com/airs-zero-knowledge-privacy-recipes"
-EXPECTED_LICENCE_EXPRESSION = "Apache-2.0"
-LICENCE_EXPRESSIONS_BY_THE_LICENSING_STATEMENT_OF_THE_DRAFT = {"apache license 2.0": "Apache-2.0"}
+EXPECTED_LICENCE_EXPRESSION = "GPL-3.0-only"
+LICENCE_EXPRESSIONS_BY_THE_LICENSING_STATEMENT_OF_THE_DRAFT = {"gnu general public license, version 3 only": "GPL-3.0-only"}
 EXPECTED_REQUIRES_PYTHON = ">=3.9"
 EXPECTED_ENGINES_OF_NODE = ">=20"
 EXPECTED_RUNTIME_PYTHON_REQUIREMENTS = ("cryptography", "py-ecc")
@@ -321,6 +321,10 @@ def check_1_the_metadata_of_the_built_files_or_raise(run: TheRun, evidence: Dict
   for label, licence in (("the wheel METADATA", metadata.get("License-Expression")), ("the source distribution PKG-INFO", source_metadata.get("License-Expression")), ("the npm manifest", manifest.get("license"))):
     if licence != EXPECTED_LICENCE_EXPRESSION:
       problems.append(f"{label} says the licence {licence!r}, expected {EXPECTED_LICENCE_EXPRESSION!r} (the one that the draft states)")
+  # the licence file: PEP 639 metadata names the file that pyproject.toml lists in `license-files`; check 2 compares the archive member with the file of the export, byte for byte
+  for label, core_metadata in (("the wheel METADATA", metadata), ("the source distribution PKG-INFO", source_metadata)):
+    if core_metadata.get_all("License-File") != ["LICENSE"]:
+      problems.append(f"{label} names the licence file(s) {core_metadata.get_all('License-File')!r}, expected ['LICENSE'] (the file that pyproject.toml lists in license-files)")
   # the description and the keywords
   keywords_of_the_wheel = [keyword.strip().lower() for keyword in (metadata.get("Keywords") or "").split(",")]
   for word in WORDS_THAT_THE_DESCRIPTION_MUST_HOLD:
@@ -408,7 +412,7 @@ def check_1_the_metadata_of_the_built_files_or_raise(run: TheRun, evidence: Dict
     "the_draft_was_beside_this_checkout": built.licence_statement_of_the_draft is not None, "requires_python": metadata.get("Requires-Python"), "engines": manifest.get("engines"),
     "runtime_requirements_of_the_wheel": runtime, "extras_of_the_wheel": extras, "npm_dependencies": dependencies, "keywords": metadata.get("Keywords"), "summary": metadata.get("Summary"),
     "generator_of_the_wheel": next((line for line in wheel_file_text.splitlines() if line.startswith("Generator:")), None),
-    "the_licence_file_and_the_licence_decision_are_the_humans": "no LICENSE file is in the archives: the licence field says what the draft states, and DECISIONS F-Q4 leaves the licence decision and the LICENSE file to the human before publication"}
+    "licence_file_named_by_the_wheel_metadata": metadata.get_all("License-File"), "licence_file_named_by_the_source_distribution_metadata": source_metadata.get_all("License-File")}
   print(f"      name {metadata.get('Name')}, version {metadata.get('Version')}, licence {metadata.get('License-Expression')}, requirements {sorted(runtime)} + extras {sorted(extras)}, npm {sorted(dependencies)}")
 
 
@@ -1488,7 +1492,7 @@ PLANTED_MEMBERS_OF_THE_PLANTED_TARBALL = (
 )
 # the files of an export that the controls of the oracles use; the two archives and the list of files of npm are worked out from it
 PLANTED_FILES_OF_A_PLANTED_EXPORT = {
-  "MANIFEST.in": b"a manifest\n", "README.md": b"a readme\n", "pyproject.toml": b"a project\n", "requirements-dev.txt": b"a requirement\n", "setup.py": b"a setup\n", "package.json": b"{}\n",
+  "LICENSE": b"a licence\n", "MANIFEST.in": b"a manifest\n", "README.md": b"a readme\n", "pyproject.toml": b"a project\n", "requirements-dev.txt": b"a requirement\n", "setup.py": b"a setup\n", "package.json": b"{}\n",
   f"python/{PREFIX_OF_THE_PLANTED_PACKAGE}/__init__.py": b"a package\n", f"python/{PREFIX_OF_THE_PLANTED_PACKAGE}/a_module.py": b"a module\n", f"python/{PREFIX_OF_THE_PLANTED_PACKAGE}/a_data_file.json": b"{}\n",
   f"python/{PREFIX_OF_THE_PLANTED_PACKAGE}/sub/__init__.py": b"a subpackage\n", f"python/{PREFIX_OF_THE_PLANTED_PACKAGE}/proving/node_worker/worker.mjs": b"a worker\n",
   f"python/{PREFIX_OF_THE_PLANTED_PACKAGE}/proving/node_worker/deeper/worker_two.mjs": b"another worker\n", f"python/{PREFIX_OF_THE_PLANTED_PACKAGE}/proving/node_worker/notes.txt": b"notes\n",
@@ -1669,11 +1673,12 @@ def run_the_controls_of_the_readers_and_the_oracles_of_the_helpers_or_raise(run:
     f"{prefix}/_parameters/r1-a/verification_key.json": "parameters/r1-a/verification_key.json", f"{prefix}/_parameters/r1-a/parameter_files_record.json": "parameters/r1-a/parameter_files_record.json",
     f"{prefix}/_parameters/r1-a/PROVENANCE.md": "parameters/r1-a/PROVENANCE.md", f"{prefix}/specification_files/a_specification.json": "spec/a_specification.json",
     f"{prefix}/_vectors/v1.json": "vectors/v1.json", f"{prefix}/_vectors/README.md": "vectors/README.md",
-    f"{prefix}-0.1.0.dist-info/METADATA": None, f"{prefix}-0.1.0.dist-info/WHEEL": None, f"{prefix}-0.1.0.dist-info/RECORD": None, f"{prefix}-0.1.0.dist-info/top_level.txt": None}
+    f"{prefix}-0.1.0.dist-info/METADATA": None, f"{prefix}-0.1.0.dist-info/WHEEL": None, f"{prefix}-0.1.0.dist-info/RECORD": None, f"{prefix}-0.1.0.dist-info/top_level.txt": None,
+    f"{prefix}-0.1.0.dist-info/licenses/LICENSE": "LICENSE"}
   found_wheel = {name: (None if source is None else source.relative_to(planted_export).as_posix()) for name, source in helpers.expected_members_of_the_wheel(planted_export, "0.1.0").items()}
   require_equal("what the oracle says that the wheel must hold, for a planted export (member -> the file of the export that it must equal)", found_wheel, expected_wheel)
   expected_source_distribution = {name: name for name in (
-    "MANIFEST.in", "README.md", "pyproject.toml", "requirements-dev.txt", "setup.py",
+    "LICENSE", "MANIFEST.in", "README.md", "pyproject.toml", "requirements-dev.txt", "setup.py",
     f"python/{prefix}/__init__.py", f"python/{prefix}/a_module.py", f"python/{prefix}/a_data_file.json", f"python/{prefix}/sub/__init__.py", f"python/{prefix}/proving/node_worker/worker.mjs",
     f"python/{prefix}/proving/node_worker/deeper/worker_two.mjs", f"python/{prefix}/proving/node_worker/notes.txt",
     "recipes/r1-a/python/a.py", "recipes/r1-a/python/deeper/b.py", "recipes/r1-a/README.md", "recipes/r1-a/LINKED_LIBRARIES.json", "recipes/r1-a/javascript/a.mjs",
@@ -1992,6 +1997,7 @@ def run_the_negative_controls_or_raise(run: TheRun, evidence: Dict[str, Any]) ->
   wheel_damages_for_check_1 = (
     ("a wheel that says another version", {metadata_name: replace_the_line_of_the_metadata("Version:", "Version: 0.1.1")}, "says Version '0.1.1'"),
     ("a wheel that says another licence", {metadata_name: replace_the_line_of_the_metadata("License-Expression:", "License-Expression: MIT")}, "the licence 'MIT'"),
+    ("a wheel whose METADATA does not name the licence file", {metadata_name: replace_the_line_of_the_metadata("License-File:", "License-Note: LICENSE")}, "names the licence file(s)"),
     ("a wheel whose Requires-Python is 3.8", {metadata_name: replace_the_line_of_the_metadata("Requires-Python:", "Requires-Python: >=3.8")}, "Requires-Python is '>=3.8'"),
     ("a wheel with a pin that is not the pin of requirements-dev.txt", {metadata_name: replace_the_line_of_the_metadata("Requires-Dist: py_ecc==8.0.0", "Requires-Dist: py_ecc==8.0.1")}, "requirements-dev.txt pins py-ecc==8.0.0"),
     ("a wheel with a third runtime requirement", {metadata_name: replace_the_line_of_the_metadata("Provides-Extra: oneid", "Requires-Dist: requests==2.0.0\nProvides-Extra: oneid")}, "runtime requirements of the wheel are"),
@@ -2008,7 +2014,7 @@ def run_the_negative_controls_or_raise(run: TheRun, evidence: Dict[str, Any]) ->
     ("an npm manifest with a postinstall script", lambda edited: edited.__setitem__("scripts", {"postinstall": "node install.js"}), "which would run code when the package is installed"),
     ("an npm manifest that is private", lambda edited: edited.__setitem__("private", True), "marked private"),
     ("an npm manifest without the experimental keyword", lambda edited: edited.__setitem__("keywords", ["zero-knowledge"]), "keywords of the npm manifest do not include 'experimental'"),
-    ("an npm manifest with another licence", lambda edited: edited.__setitem__("license", "GPL-3.0-only"), "the npm manifest says the licence"))
+    ("an npm manifest with another licence", lambda edited: edited.__setitem__("license", "MIT"), "the npm manifest says the licence"))
   for damage_name, edit, fragment in tarball_damages_for_check_1:
     expect_a_refusal(refusals, damage_name, check_1_the_metadata_of_the_built_files_or_raise,
                      make_a_run_whose_first_tarball_is_damaged(run, next_directory(damage_name), replace_members={"package.json": edit_the_manifest(edit)}), fragment)
@@ -2019,6 +2025,7 @@ def run_the_negative_controls_or_raise(run: TheRun, evidence: Dict[str, Any]) ->
     ("a wheel without a verification key", {"drop_members": [a_verification_key]}, "files are missing from the wheel"),
     ("a wheel without the vectors of R1", {"drop_members": [a_vector_file]}, "files are missing from the wheel"),
     ("a wheel without a specification file", {"drop_members": [a_specification_file]}, "files are missing from the wheel"),
+    ("a wheel without the licence file", {"drop_members": [next(name for name in sorted(files_of_the_wheel) if name.endswith(".dist-info/licenses/LICENSE"))]}, "files are missing from the wheel"),
     ("a wheel with a proving key", {"add_members": {f"{prefix}/_parameters/r1-scoped-nickname-presentation/circuit_final.zkey": b"\x00" * 64}}, "a proving key, a witness calculator"),
     ("a wheel with bytecode", {"add_members": {f"{prefix}/__pycache__/recipe_modules_locator.cpython-312.pyc": b"\x00\x01"}}, "a directory that never belongs in an archive"),
     ("a wheel with a symbolic link", {"add_symbolic_links": {f"{prefix}/_vectors/a_link.json": "/etc/passwd"}}, "a symbolic link"),
@@ -2033,6 +2040,7 @@ def run_the_negative_controls_or_raise(run: TheRun, evidence: Dict[str, Any]) ->
   a_tarball_recipe_file = next(name for name in run.first.npm_tarball.files_by_name() if re.match(r"^recipes/r8-[^/]+/javascript/[^/]+\.mjs$", name))
   tarball_damages_for_check_2 = (
     ("a tarball without a recipe module", {"drop_members": [a_tarball_recipe_file]}, "files are missing from the npm tarball"),
+    ("a tarball without the licence file", {"drop_members": ["LICENSE"]}, "files are missing from the npm tarball"),
     ("a tarball with a proving key", {"add_members": {"parameters/r1-scoped-nickname-presentation/circuit_final.zkey": b"\x00" * 64}}, "a proving key, a witness calculator"),
     ("a tarball with a symbolic link", {"add_symbolic_links": {"vectors/a_link.json": "/etc/passwd"}}, "a symbolic link"),
     ("a tarball with a file outside the package directory", {"add_members_outside_the_top_directory": {"outside/escape.txt": b"x"}}, "outside its top directory"),

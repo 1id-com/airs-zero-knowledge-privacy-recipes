@@ -27,6 +27,16 @@ challenge, the nickname and the list root swapped, a replayed challenge not refu
 ENTRY c6_7: gate C6.7 (the frozen record of a proof signed by a real TPM key, checked again offline). The record, made once by the correct library, is the oracle; the defects planted are the functions that made a
 part of the record (the signed message and the digest, the reading of the device's signature, the key hash and the leaf, the tree node, the scoped nickname, the list entry, the signature of a signed root record) and
 the six defects of the verifiers of entry c6_6. Which check must fail first is where the defective function is first used (see the comment above the entry).
+ENTRY c6_7_gate_yubikey_checks: the same gate, but THE GATE'S OWN code that judges the record of a YubiKey (DECISIONS F76) is broken, not the library: its DER reader, its textbook RSA, the pin of the Yubico root,
+the names, issuers, validity, key and facts of the three certificates, the signature of the signer, the wiring of check 2, and each `require` of the form of the device member. The definitions are plain data in
+tools/mutation_definitions_of_gate_c6_7_yubikey_attestation_and_record_checks.py (its docstring lists what is NOT planted and why); the planted-damage controls of check 6 must see each one.
+
+ENTRY c6_3_gate_checks_1_to_4, c6_3_gate_check_5 and c6_3_gate_check_6: gate C6.3 (the Level B parameters: records, installed files, verification keys, ignore rules, release manifest, release tool, provenance pages,
+the parameter tool). The gate judges FILES, so what is broken is THE GATE ITSELF: the facts that it types by hand (a constraint count, a power of tau, an address, a hash, a number of lines of the tool), the comparisons
+that judge a record, a key, the ignore rules, the manifest and a page, and the places where the gate plants its own damage; the damaged copies of the controls must see each one. The definitions are plain data in
+tools/mutation_definitions_of_gate_c6_3_level_b_parameters_own_checks.py (its docstring lists what is NOT planted and why). The mutation meta-test of this gate was OWED since milestone 5 and was written on 2026-12-19;
+writing it added rows to the damaged copies of checks 1, 3 and 4 of the gate (marked "added 2026-12-19"), each of which isolates one comparison. A run against one copy costs the checks that come before the failing
+one: checks 1 to 4 take 7 s, so the entry c6_3_gate_checks_1_to_4 holds the defects that checks 1 to 4 see; check 5 (the parameter tool, both sets, about 8 minutes) and check 6 (its teeth, 1 minute more) have an entry each.
 
 ENTRY c6_5_python and c6_5_javascript: gate C6.5 (the prover and the verifier of the RSA-2048 recipe in both languages, with real proofs). The defects planted are those of the PROVER (what the device is given and how
 often it is asked, the nickname and the digest limbs of the circuit input, the signature check before any proof, the reason codes, every boundary of the cheap refusals, a refusal that repeats a message or a leaf),
@@ -50,7 +60,7 @@ planted damages of check 8). (The first calibration run of these entries, on 202
 gate; 8 expectations that named the wrong check; 2 mutants that crashed on a missing value instead of showing the planted defect; and 3 mutants that are EQUIVALENT: one was replaced by a mutant that differs,
 two were taken out and are named in the docstrings of the definition modules.)
 
-Usage:  .venv312/bin/python tools/mutation_checks_of_the_phase_6_gates.py --gate c6_1_python|c6_1_javascript|c6_4|c6_5_python|c6_5_javascript|c6_6_python|c6_6_javascript|c6_7|c6_8_python|c6_8_javascript
+Usage:  .venv312/bin/python tools/mutation_checks_of_the_phase_6_gates.py --gate c6_1_python|c6_1_javascript|c6_3_gate_checks_1_to_4|c6_3_gate_check_5|c6_3_gate_check_6|c6_4|c6_5_python|c6_5_javascript|c6_6_python|c6_6_javascript|c6_7|c6_7_gate_yubikey_checks|c6_8_python|c6_8_javascript
           |c6_9_python_library_facing|c6_9_python_device_facing_part_1|c6_9_python_device_facing_part_2|c6_9_javascript_library_facing|c6_9_javascript_device_facing_part_1|c6_9_javascript_device_facing_part_2
           |c6_9_gate_oracles|c6_9_gate_readers|c6_9_gate_record_checks [--only NAME ...]
         .venv312/bin/python tools/mutation_checks_of_the_phase_6_gates.py --check-the-mutation-texts-only
@@ -69,6 +79,9 @@ from typing import Dict, List, Set, Tuple
 TOOLS_DIRECTORY = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS_DIRECTORY))
 import mutation_checks_of_the_phase_2_gates as machinery  # noqa: E402  (the machinery of the phase 2 tool is reused as it is)
+from mutation_definitions_of_gate_c6_3_level_b_parameters_own_checks import (  # noqa: E402  (the planted defects of the gate C6.3 itself, entries c6_3_gate_checks_1_to_4, c6_3_gate_check_5 and c6_3_gate_check_6)
+  DEFINITIONS_OF_CHECK_5_OF_GATE_C6_3, DEFINITIONS_OF_CHECK_6_OF_GATE_C6_3, DEFINITIONS_OF_THE_CHECKS_1_TO_4_OF_GATE_C6_3)
+from mutation_definitions_of_gate_c6_7_yubikey_attestation_and_record_checks import DEFINITIONS_OF_THE_YUBIKEY_CHECKS_OF_GATE_C6_7  # noqa: E402  (the planted defects of the gate C6.7 itself, entry c6_7_gate_yubikey_checks)
 from mutation_definitions_of_gate_c6_9_files_and_checks import NUMBER_OF_CHECKS_OF_GATE_C6_9  # noqa: E402  (the planted defects of gate C6.9 are plain data in four modules next to this tool)
 from mutation_definitions_of_gate_c6_9_javascript_adapters import (  # noqa: E402
   DEFINITIONS_OF_THE_JAVASCRIPT_DEVICE_FACING_ADAPTER, DEFINITIONS_OF_THE_JAVASCRIPT_LIBRARY_FACING_ADAPTER)
@@ -605,6 +618,28 @@ def make_the_mutations_of_entry_c6_7() -> List[Mutation]:
 
 MUTATIONS_OF_ENTRY_C6_7: List[Mutation] = make_the_mutations_of_entry_c6_7()
 
+# the defects of the gate's own code that judges the record of a YubiKey (DECISIONS F76): plain data in tools/mutation_definitions_of_gate_c6_7_yubikey_attestation_and_record_checks.py
+MUTATIONS_OF_ENTRY_C6_7_GATE_YUBIKEY_CHECKS: List[Mutation] = [
+  Mutation(name, what_real_defect_it_stands_for, file_name, old_text, new_text, {check_number})
+  for name, what_real_defect_it_stands_for, file_name, old_text, new_text, check_number in DEFINITIONS_OF_THE_YUBIKEY_CHECKS_OF_GATE_C6_7]
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------------ entries c6_3_gate_checks_1_to_4, c6_3_gate_check_5, c6_3_gate_check_6
+# The defects of the gate C6.3 itself (see the docstring above and tools/mutation_definitions_of_gate_c6_3_level_b_parameters_own_checks.py), as plain data: each definition names the one check that must fail first.
+NUMBER_OF_CHECKS_OF_GATE_C6_3 = 6
+SECONDS_AFTER_WHICH_A_RUN_AGAINST_ONE_COPY_OF_GATE_C6_3_THAT_RUNS_THE_PARAMETER_TOOL_IS_CALLED_HUNG = 3600  # the honest run of check 5 took 487 s to 671 s on the shared machine; with the P-256 circuit recompiled in a copy and a busy machine, 900 s is too tight
+
+
+def make_the_mutations_of_a_gate_c6_3_entry_from_definitions(definitions: list) -> List[Mutation]:
+  gate_file_of_c6_3 = "gates/" + find_the_gate_file_name_that_starts_with("gate_c6_3_")
+  return [Mutation(name, what_real_defect_it_stands_for, gate_file_of_c6_3, old_text, new_text, {check_number}, further_replacements_in_the_same_file)
+          for name, what_real_defect_it_stands_for, old_text, new_text, check_number, further_replacements_in_the_same_file in definitions]
+
+
+MUTATIONS_OF_ENTRY_C6_3_GATE_CHECKS_1_TO_4: List[Mutation] = make_the_mutations_of_a_gate_c6_3_entry_from_definitions(DEFINITIONS_OF_THE_CHECKS_1_TO_4_OF_GATE_C6_3)
+MUTATIONS_OF_ENTRY_C6_3_GATE_CHECK_5: List[Mutation] = make_the_mutations_of_a_gate_c6_3_entry_from_definitions(DEFINITIONS_OF_CHECK_5_OF_GATE_C6_3)
+MUTATIONS_OF_ENTRY_C6_3_GATE_CHECK_6: List[Mutation] = make_the_mutations_of_a_gate_c6_3_entry_from_definitions(DEFINITIONS_OF_CHECK_6_OF_GATE_C6_3)
+
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------ entries c6_5_python and c6_5_javascript
 # Gate C6.5: the prover and the verifier of the RSA-2048 recipe in both languages, with real proofs (the P-256 recipe is the same code and is run by gate C6.8, which takes 16 minutes: a defect of this shared
@@ -928,6 +963,18 @@ machinery.GATES.update({
   "c6_6_python": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_6_"), NUMBER_OF_CHECKS_OF_GATE_C6_6, "phase_c6_6_python_gate_mutation_checks", MUTATIONS_OF_ENTRY_C6_6_PYTHON),
   "c6_6_javascript": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_6_"), NUMBER_OF_CHECKS_OF_GATE_C6_6, "phase_c6_6_javascript_gate_mutation_checks", MUTATIONS_OF_ENTRY_C6_6_JAVASCRIPT),
   "c6_7": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_7_"), NUMBER_OF_CHECKS_OF_GATE_C6_7, "phase_c6_7_gate_mutation_checks", MUTATIONS_OF_ENTRY_C6_7),
+  "c6_7_gate_yubikey_checks": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_7_"), NUMBER_OF_CHECKS_OF_GATE_C6_7, "phase_c6_7_gate_yubikey_checks_gate_mutation_checks",
+                                                       MUTATIONS_OF_ENTRY_C6_7_GATE_YUBIKEY_CHECKS),
+  "c6_3_gate_checks_1_to_4": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_3_"), 4, "phase_c6_3_gate_checks_1_to_4_gate_mutation_checks", MUTATIONS_OF_ENTRY_C6_3_GATE_CHECKS_1_TO_4,
+                                                      names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them=machinery.NAMES_OF_THE_EVIDENCE_FILES_THAT_THE_PROVENANCE_PAGES_ARE_RENDERED_FROM),
+  "c6_3_gate_check_5": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_3_"), 5, "phase_c6_3_gate_check_5_gate_mutation_checks", MUTATIONS_OF_ENTRY_C6_3_GATE_CHECK_5,
+                                                the_gate_compiles_circuits_so_the_copy_needs_a_compile_tree_without_links_out_of_it=True,
+                                                seconds_after_which_a_run_against_one_copy_of_this_gate_is_called_hung=SECONDS_AFTER_WHICH_A_RUN_AGAINST_ONE_COPY_OF_GATE_C6_3_THAT_RUNS_THE_PARAMETER_TOOL_IS_CALLED_HUNG,
+                                                names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them=machinery.NAMES_OF_THE_EVIDENCE_FILES_THAT_THE_PROVENANCE_PAGES_ARE_RENDERED_FROM),
+  "c6_3_gate_check_6": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_3_"), NUMBER_OF_CHECKS_OF_GATE_C6_3, "phase_c6_3_gate_check_6_gate_mutation_checks", MUTATIONS_OF_ENTRY_C6_3_GATE_CHECK_6,
+                                                the_gate_compiles_circuits_so_the_copy_needs_a_compile_tree_without_links_out_of_it=True,
+                                                seconds_after_which_a_run_against_one_copy_of_this_gate_is_called_hung=SECONDS_AFTER_WHICH_A_RUN_AGAINST_ONE_COPY_OF_GATE_C6_3_THAT_RUNS_THE_PARAMETER_TOOL_IS_CALLED_HUNG,
+                                                names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them=machinery.NAMES_OF_THE_EVIDENCE_FILES_THAT_THE_PROVENANCE_PAGES_ARE_RENDERED_FROM),
   "c6_1_python": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_1_"), NUMBER_OF_CHECKS_THAT_EVERY_ENTRY_RUNS_AGAINST_EACH_COPY,
                                           "phase_c6_1_python_gate_mutation_checks", MUTATIONS_OF_ENTRY_C6_1_PYTHON),
   "c6_1_javascript": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c6_1_"), NUMBER_OF_CHECKS_THAT_EVERY_ENTRY_RUNS_AGAINST_EACH_COPY,

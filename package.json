@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Reference implementations of the zero-knowledge privacy recipes R1 to R15 of draft-drake-agent-identity-privacy for the Agent Identity Registry System (AIRS). Alpha: development parameters, not independently reviewed; R5 (sealed identifier) and Level B (hardware-key proofs) are experimental.",
   "keywords": ["zero-knowledge", "privacy", "agent-identity", "AIRS", "groth16", "circom", "experimental"],
-  "license": "Apache-2.0",
+  "license": "GPL-3.0-only",
   "homepage": "https://github.com/1id-com/airs-zero-knowledge-privacy-recipes",
   "repository": { "type": "git", "url": "git+https://github.com/1id-com/airs-zero-knowledge-privacy-recipes.git" },
   "type": "module",

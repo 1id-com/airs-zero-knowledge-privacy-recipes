@@ -13,8 +13,7 @@
       "named_tests": [],
       "facts_read_from_evidence_files": [],
       "what_is_the_humans_to_do": [
-        "publish the repository at the URL of D-1 (the repository has not been published: that is the human's act, Q1 and DECISIONS F60)",
-        "choose the licence (D-3) and add the LICENSE file that the contract asks for (no LICENSE file exists: DECISIONS F-Q4 and F64)"
+        "push the tree of the final release to the public repository at the URL of D-1 (the first pushes by the human put the code there; the fixes of DECISIONS F78 and the final documents come with the next release of the tree, which the human pushes: Q1 and DECISIONS F60)"
       ],
       "what_the_repository_does_not_do_yet": [],
       "the_licence_report_decides_the_status": false,
@@ -94,7 +93,7 @@
         }
       ],
       "what_is_the_humans_to_do": [
-        "the workflow of gate C8.5 runs the vectors on GitHub only after the repository is published, so no CI log exists yet"
+        "the CI log that the contract asks for is a green run of the workflow of gate C8.5 on the pushed final tree: the first two runs on GitHub were red (the jobs that run the vectors with the JavaScript library alone passed in both; the jobs that build the repository and run the gates failed, a reproduction of them found four causes, DECISIONS F78, and this tree fixes them), so the human pushes this tree and reads the new run"
       ],
       "what_the_repository_does_not_do_yet": [],
       "the_licence_report_decides_the_status": false,
@@ -138,7 +137,7 @@
         }
       ],
       "what_is_the_humans_to_do": [
-        "the CI matrix of gate C8.5 runs on GitHub only after the repository is published, so no CI run exists yet (and the browser job of it has not run on a GitHub runner)"
+        "the CI matrix that the contract asks for is a green run of the workflow of gate C8.5 on the pushed final tree: the first two runs on GitHub were red, and the browser job of them failed on a GitHub runner (a reproduction found the cause, DECISIONS F78, and this tree fixes it), so the human pushes this tree and reads the new run"
       ],
       "what_the_repository_does_not_do_yet": [],
       "the_licence_report_decides_the_status": false,
@@ -242,7 +241,7 @@
       "named_tests": [],
       "facts_read_from_evidence_files": [],
       "what_is_the_humans_to_do": [
-        "the git tag of release 0.1.0 and a live CI badge exist only after the repository is published (the human's act)"
+        "the git tag and the release v0.1.0 of the public repository do not exist yet (the human creates them and attaches the proving key files, see RC-17), and the CI badge of the README shows the latest run, which is green only after the human pushes the final tree"
       ],
       "what_the_repository_does_not_do_yet": [],
       "the_licence_report_decides_the_status": false,
@@ -393,17 +392,22 @@
     },
     {
       "rc": "RC-18",
-      "claim_as_the_contract_states_it": "Licence is Apache-2.0 and every dependency licence is compatible.",
+      "claim_as_the_contract_states_it": "Licence is GPL-3.0-only and every dependency licence is compatible.",
       "evidence_asked_for_by_the_contract": "Dependency licence report. See section 5 below.",
       "gates": [
         "gate_c8_7_"
       ],
       "named_tests": [],
       "facts_read_from_evidence_files": [],
-      "what_is_the_humans_to_do": [],
+      "what_is_the_humans_to_do": [
+        "have the second half of the claim (every dependency licence is compatible with GPL-3.0-only) judged by a person who is qualified to judge licences: the licence report lists what each dependency declares and how this repository uses it, and does not make that judgement"
+      ],
       "what_the_repository_does_not_do_yet": [],
       "the_licence_report_decides_the_status": true,
-      "notes": []
+      "notes": [
+        "The licence of this repository is GPL-3.0-only (D-3, decided by the human: option (a) of section 5 of the contract). The LICENSE file at the top of the tree holds the text of the GNU General Public License, version 3, unmodified: gate C8.7 compares it with the text that the Free Software Foundation publishes.",
+        "The status of this row comes from the licence report and not from a gate that passes: the report states NOT MET for as long as it cannot show the second half of the claim."
+      ]
     },
     {
       "rc": "RC-19",

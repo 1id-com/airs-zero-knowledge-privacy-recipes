@@ -333,7 +333,8 @@ def derive_the_status_the_sentence_and_the_problems_of_one_row(row: Dict[str, An
     if status_text_of_the_licence_report is None:
       raise ContractTableInputProblem(f"{row['rc']}: the licence report decides this row and docs/DEPENDENCY_LICENCE_REPORT.json has no rc_18_status")
     if status_text_of_the_licence_report.startswith("NOT MET"):
-      return "NOT MET", f"the licence report (gate C8.7) says: {status_text_of_the_licence_report}; the choice of the licence is the human's decision", []
+      return "NOT MET", (f"the licence report (gate C8.7) says: {status_text_of_the_licence_report}; the licence of this repository was chosen by the human, and whether every dependency licence is compatible with it "
+                         f"is for a person who is qualified to judge licences"), []
     raise ContractTableInputProblem(f"{row['rc']}: the licence report states {status_text_of_the_licence_report!r}; this tool knows only the answer that begins with NOT MET")
   problems: List[str] = []
   number_of_gates_with_an_evidence_file = 0
@@ -434,7 +435,8 @@ HOW_THE_EVIDENCE_IS_JUDGED = (
     "while the gate was running). A mutation record holds the SHA-256 of every file that it tested and is CURRENT when those files are the files of the tree now.")
 WHAT_THIS_TABLE_DOES_NOT_SHOW = (
     "That the repository is public (RC-01), that the packages are published (RC-17), that the CI workflow has run on GitHub, that any circuit or hardware-key proof has been reviewed independently, "
-    "or that the licence is settled (RC-18 is not met until the human decides it). A row that says MET says that the gates which the contract's evidence column asks for have passed on the files of this tree.")
+    "or that every dependency licence is compatible with the licence of this repository (the licence is GPL-3.0-only; RC-18 stays NOT MET, because the licence report calls no combination of licences compatible and is not legal advice). "
+    "A row that says MET says that the gates which the contract's evidence column asks for have passed on the files of this tree.")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------ the Markdown text

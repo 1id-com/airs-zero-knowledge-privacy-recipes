@@ -17,6 +17,10 @@ the derivation, an exclusion of the times, a damaged input) is found by check 2 
 first depends on the tree at the time of the run (the final run is made when the tree is final, and then more rows are MET or READY). A defect of what the tool does with a DAMAGED input is found only by
 check 4. A defect of the gate's own checkers is found by check 5, and a defect of one of its typed facts by the first check that reads it. The first run of each entry showed whether the gate agrees; a
 defect found by an EARLIER check than expected, or by none, was examined and never relabelled blindly (notes in DECISIONS F65).
+The same holds for the gate's own typed words of something that only some trees have (found by the final queue of 2026-12-20, DECISIONS F79): the sentence of a PARTIAL row with problems and the introduction
+of its problems were typed as found by check 1 while the committed table had a row with problems (RC-10, while gate C2.10 failed); when gate C2.10 passed no committed row had problems, check 1 no longer read
+those words, and check 2 (the fresh table of the copy, in which every row has problems) came first. Their sets are now {1, 2}; checks 4 and 5 fail for both whatever the committed table holds (measured by
+running each check alone against the copy that holds the defect).
 
 EQUIVALENT DEFECTS, NOT PLANTED (each one examined; none is a hole in the gate):
   - `functools.lru_cache` around the hashing of a file: a speed-up, no change of any output.
@@ -245,8 +249,8 @@ DEFINITIONS_OF_THE_TOOL: List[Tuple] = [
    '"PARTIAL", "the gates have current evidence, and the repository does not yet do everything that the claim names", []', '"PARTIAL", "the gates have current evidence", []', {2, 4}),
   ("tool_words_the_sentence_of_a_not_met_row_in_another_way", "the sentence of NOT MET is not the typed one", TOOL_FILE,
    '"NOT MET", "no gate of this row has an evidence file", problems', '"NOT MET", "nothing was run", problems', {2, 4}),
-  ("tool_words_the_sentence_of_the_licence_row_in_another_way", "the sentence of the licence row does not say whose decision it is", TOOL_FILE,
-   "; the choice of the licence is the human's decision\"", "\"", {2}),
+  ("tool_words_the_sentence_of_the_licence_row_in_another_way", "the sentence of the licence row does not say who is to judge whether the dependency licences are compatible", TOOL_FILE,
+   'f"is for a person who is qualified to judge licences"), []', 'f"is for nobody to judge"), []', {2}),
   # ---- the whole table
   ("tool_writes_the_source_text_of_the_gate_files_into_the_table", "the table holds the text of every gate file", TOOL_FILE,
    '[{key: value for key, value in gate_facts.items() if not key.startswith("_")} for gate_facts in facts_of_the_gates]', "[dict(gate_facts) for gate_facts in facts_of_the_gates]", {2}),
@@ -386,8 +390,15 @@ DEFINITIONS_OF_THE_GATES_OWN_SIDE: List[Tuple] = [
   # ---- the typed sentences of the statuses
   ("oracle_words_the_sentence_of_a_not_met_row_in_another_way", "the typed sentence of NOT MET", HELPERS_FILE,
    'SENTENCE_OF_A_NOT_MET_ROW_WHOSE_GATES_HAVE_NO_EVIDENCE = "no gate of this row has an evidence file"', 'SENTENCE_OF_A_NOT_MET_ROW_WHOSE_GATES_HAVE_NO_EVIDENCE = "nothing was run"', {1, 4}),
+  # The typed check was {1} until the final queue of 2026-12-20 (DECISIONS F79). Check 1 reads the COMMITTED table, and the words of a PARTIAL row with problems are in what it reads only while some committed
+  # row has problems with its evidence. Until 2026-12-19 RC-10 was such a row (gate C2.10 failed); since gate C2.10 passes (DECISIONS F75) RC-10 is MET and no committed row has problems (the state of the
+  # finished repository), so check 1 passes against this mutant. Measured on 2026-12-20 by running each check alone against the copy that holds it (checks 1 and 3 pass; checks 2, 4 and 5 fail). The mutant
+  # damages a file of tools/, so in its copy the fresh table of check 2 holds problems in every row (the files that the tool compares look changed): check 2 sees the gate's own sentence differ from the
+  # tool's first ("RC-01: the sentence of a PARTIAL row is not the one that the rules give"). Checks 4 and 5 fail too, whatever the committed table holds (they work on planted projects and planted tables
+  # of their own, and a planted PARTIAL row with problems is among them): they, not check 2, are what keeps these words pinned in a tree that has no committed row with problems. The set is {1, 2}: check 1
+  # while the committed table has such a row, check 2 otherwise; check 4 cannot come first, because check 2 always fails in the copy of a mutated file of tools/.
   ("oracle_words_the_sentence_of_a_partial_row_with_problems_in_another_way", "the typed sentence of PARTIAL with problems", HELPERS_FILE,
-   'SENTENCE_OF_A_PARTIAL_ROW_WHOSE_EVIDENCE_HAS_A_PROBLEM = "the evidence is incomplete or not current"', 'SENTENCE_OF_A_PARTIAL_ROW_WHOSE_EVIDENCE_HAS_A_PROBLEM = "the evidence is incomplete"', {1}),
+   'SENTENCE_OF_A_PARTIAL_ROW_WHOSE_EVIDENCE_HAS_A_PROBLEM = "the evidence is incomplete or not current"', 'SENTENCE_OF_A_PARTIAL_ROW_WHOSE_EVIDENCE_HAS_A_PROBLEM = "the evidence is incomplete"', {1, 2}),
   ("oracle_words_the_sentence_of_a_partial_row_with_work_left_undone_in_another_way", "the typed sentence of PARTIAL with work left undone", HELPERS_FILE,
    'WORK_LEFT_UNDONE = "the gates have current evidence, and the repository does not yet do everything that the claim names"', 'WORK_LEFT_UNDONE = "the gates have current evidence"', {1, 4}),
   ("oracle_words_the_sentence_of_a_ready_row_in_another_way", "the typed sentence of READY", HELPERS_FILE,
@@ -395,7 +406,7 @@ DEFINITIONS_OF_THE_GATES_OWN_SIDE: List[Tuple] = [
   ("oracle_words_the_sentence_of_a_met_row_in_another_way", "the typed sentence of MET", HELPERS_FILE,
    'SENTENCE_OF_A_MET_ROW = "every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current"', 'SENTENCE_OF_A_MET_ROW = "every gate of this row has its evidence file"', {1, 4}),
   ("oracle_words_the_sentence_of_the_licence_row_in_another_way", "the typed sentence of the licence row", HELPERS_FILE,
-   "; the choice of the licence is the human's decision\"", "\"", {1}),
+   'f"is for a person who is qualified to judge licences")', 'f"is for nobody to judge")', {1}),
   # ---- the gate's own reading of a gate file, of the time, of the world
   ("oracle_does_not_find_the_calls_that_write_evidence", "the reader of a gate file does not know the name of the call", HELPERS_FILE, '      if called_name == "write_evidence_json":\n', a_condition_that_is_never_true('      if called_name == "write_evidence_json":\n'), {1}),
   ("oracle_does_not_see_the_calls_in_an_except_handler", "the reader of a gate file does not see a handler", HELPERS_FILE,
@@ -472,7 +483,11 @@ DEFINITIONS_OF_THE_GATES_OWN_SIDE: List[Tuple] = [
   ("oracle_words_the_text_of_a_missing_evidence_in_another_way", "the gate's own writer of the Markdown", HELPERS_FILE, 'evidence_text = "missing" if not gate["evidence_is_present"]', 'evidence_text = "absent" if not gate["evidence_is_present"]', {1, 4}),
   ("oracle_shows_zero_for_a_record_that_has_no_list_of_planted_defects", "the gate's own writer of the Markdown", HELPERS_FILE,
    "{'?' if record['planted_defects'] is None else record['planted_defects']}", "{'0' if record['planted_defects'] is None else record['planted_defects']}", {4}),
-  ("oracle_words_the_introduction_of_the_problems_in_another_way", "the gate's own writer of the Markdown", HELPERS_FILE, '"What is wrong with the evidence:"', '"Problems:"', {1, 4}),
+  # The typed checks were {1, 4} until the final queue of 2026-12-20 (DECISIONS F79): the same cause as for oracle_words_the_sentence_of_a_partial_row_with_problems_in_another_way, which is explained above. The
+  # line "What is wrong with the evidence:" is in the Markdown only for a row that has problems, and no committed row has problems any more, so check 1 passes against this mutant and check 2 fails first
+  # ("first difference at line 70: 'What is wrong with the evidence:' instead of 'Problems:'", measured on 2026-12-20: checks 1 and 3 pass, checks 2, 4 and 5 fail). Check 4 cannot come first (check 2 always
+  # fails in the copy of a mutated file of tools/), so the set is {1, 2}.
+  ("oracle_words_the_introduction_of_the_problems_in_another_way", "the gate's own writer of the Markdown", HELPERS_FILE, '"What is wrong with the evidence:"', '"Problems:"', {1, 2}),
   ("oracle_words_the_introduction_of_the_named_tests_in_another_way", "the gate's own writer of the Markdown", HELPERS_FILE, '"Named tests, each found by its text in the gate file that holds it:"', '"Named tests:"', {1, 4}),
   ("oracle_words_the_introduction_of_the_facts_in_another_way", "the gate's own writer of the Markdown", HELPERS_FILE, '"Numbers read from the evidence files:"', '"Numbers:"', {1, 4}),
   ("oracle_words_the_line_of_a_fact_in_another_way", "the gate's own writer of the Markdown", HELPERS_FILE, "(`{fact['read_from']}`)", "({fact['read_from']})", {1, 4}),

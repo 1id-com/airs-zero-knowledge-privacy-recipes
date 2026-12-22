@@ -6,7 +6,9 @@ Fixtures: gates/fixtures_for_runner_negative_controls/ (one good gate, one that 
 
 Checks (all GATED):
   1. the runner on the fixture directory prints exactly one line per fixture: PASS for the good one, FAIL for the one that raised, FAIL for
-     the one without the PASS line (with the reason), prints a tally of 1 passed, 2 failed, and exits with a NONZERO code.
+     the one without the PASS line (with the reason), prints a tally of 1 passed, 2 failed, and exits with a NONZERO code. Under each FAIL line it prints the last lines of that gate's log
+     (at most 40, each starting with four spaces and a bar, so that none counts as a verdict line), and nothing under a PASS line: the log of a continuous integration run holds only what the
+     runner prints. A gate that prints 100 lines and then fails shows its last 40 lines and not the 60 before them.
   2. the runner on a directory holding only the good fixture prints PASS, a tally of 1 passed, 0 failed, and exits 0.
   3. a gate tagged slow in a manifest is SKIPPED (and counted as skipped, never as passed) unless --include-slow is given.
   4. a directory without gates is refused with a nonzero exit code (an empty suite must never look like success).
@@ -61,6 +63,48 @@ def main():
   if not (any("TALLY: 1 passed, 2 failed, 0 skipped" in line for line in lines) and exit_code == 1):
     raise AssertionError(f"tally or exit code wrong: exit {exit_code}")
   results["fixtures"] = verdict_by_name
+  # The last lines of the log of a failed gate are printed under its FAIL line and under no other (the log of a continuous integration run holds only what the runner prints). Every printed
+  # line starts with the prefix below, so it is never one of the per_gate_lines counted above.
+  prefix_of_a_printed_line_of_the_log_of_a_failed_gate = "    | "
+
+  def lines_that_the_runner_printed_under_the_verdict_line_of(gate_file_name, lines_of_the_output):
+    index_of_the_verdict_line = next(index for index, line in enumerate(lines_of_the_output) if line.startswith(("PASS  ", "FAIL  ")) and line.split()[1] == gate_file_name)
+    collected_lines = []
+    for line in lines_of_the_output[index_of_the_verdict_line + 1:]:
+      if not line.startswith(prefix_of_a_printed_line_of_the_log_of_a_failed_gate):
+        break
+      collected_lines.append(line)
+    return collected_lines
+
+  printed_under_the_gate_that_raised = lines_that_the_runner_printed_under_the_verdict_line_of("gate_fixture_that_raises_an_error.py", lines)
+  printed_under_the_gate_without_the_pass_line = lines_that_the_runner_printed_under_the_verdict_line_of("gate_fixture_that_exits_zero_without_the_pass_line.py", lines)
+  printed_under_the_gate_that_passed = lines_that_the_runner_printed_under_the_verdict_line_of("gate_fixture_that_passes_properly.py", lines)
+  if not (printed_under_the_gate_that_passed == []):
+    raise AssertionError(f"nothing may be printed under a PASS line, found {printed_under_the_gate_that_passed}")
+  if not (len(printed_under_the_gate_that_raised) >= 2 and printed_under_the_gate_that_raised[0] == f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}the last {len(printed_under_the_gate_that_raised) - 1} lines of the log of gate_fixture_that_raises_an_error.py:"
+          and printed_under_the_gate_that_raised[-1] == f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}AssertionError: fixture failure on purpose"):
+    raise AssertionError(f"the end of the log of the gate that raised is not printed under its FAIL line: {printed_under_the_gate_that_raised}")
+  if not (printed_under_the_gate_without_the_pass_line == [f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}the last 1 lines of the log of gate_fixture_that_exits_zero_without_the_pass_line.py:",
+                                                          f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}fixture did some work but never printed the final line"]):
+    raise AssertionError(f"the log of the gate without the PASS line is not printed under its FAIL line: {printed_under_the_gate_without_the_pass_line}")
+  # a long log is cut to its last 40 lines: the lines printed are exactly the last 40 lines of the log file that the runner documents (build/gate_logs/<gate file name>.log), read here independently
+  with tempfile.TemporaryDirectory() as temporary_name_for_the_directory_with_the_long_log:
+    directory_with_the_gate_that_prints_a_hundred_lines = Path(temporary_name_for_the_directory_with_the_long_log)
+    name_of_the_gate_that_prints_a_hundred_lines = "gate_that_prints_a_hundred_lines_and_then_raises.py"
+    (directory_with_the_gate_that_prints_a_hundred_lines / name_of_the_gate_that_prints_a_hundred_lines).write_text(
+      "for number in range(1, 101):\n  print(f'line {number} of the log')\nraise AssertionError('the end of a long log')\n")
+    exit_code_of_the_run_with_the_long_log, output_of_the_run_with_the_long_log = run_runner(["--gates-directory", str(directory_with_the_gate_that_prints_a_hundred_lines)])
+    log_file_text_of_the_gate_that_prints_a_hundred_lines = (PROJECT_ROOT / "build" / "gate_logs" / f"{name_of_the_gate_that_prints_a_hundred_lines}.log").read_text(errors="replace")
+    printed_under_the_gate_with_the_long_log = lines_that_the_runner_printed_under_the_verdict_line_of(name_of_the_gate_that_prints_a_hundred_lines, output_of_the_run_with_the_long_log.splitlines())
+    expected_printed_lines = ([f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}the last 40 lines of the log of {name_of_the_gate_that_prints_a_hundred_lines}:"]
+                              + [f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}{line}" for line in log_file_text_of_the_gate_that_prints_a_hundred_lines.splitlines()[-40:]])
+    if not (exit_code_of_the_run_with_the_long_log == 1 and len(log_file_text_of_the_gate_that_prints_a_hundred_lines.splitlines()) >= 100 and printed_under_the_gate_with_the_long_log == expected_printed_lines
+            and f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}line 100 of the log" in printed_under_the_gate_with_the_long_log
+            and f"{prefix_of_a_printed_line_of_the_log_of_a_failed_gate}line 1 of the log" not in printed_under_the_gate_with_the_long_log):
+      raise AssertionError(f"a long log is not cut to its last 40 lines: exit {exit_code_of_the_run_with_the_long_log}, printed {len(printed_under_the_gate_with_the_long_log)} lines")
+  results["last_lines_of_the_log_of_a_failed_gate_printed_under_its_fail_line"] = {"gate_that_raised": printed_under_the_gate_that_raised, "gate_without_the_pass_line": printed_under_the_gate_without_the_pass_line,
+                                                                                    "lines_printed_for_a_log_of_more_than_100_lines": len(printed_under_the_gate_with_the_long_log) - 1}
+  print("      the end of the log of each failed gate is printed under its FAIL line, nothing under a PASS line, a long log is cut to its last 40 lines")
   print("      PASS")
 
   print("[2/5] runner on the good fixture alone exits 0 ...")

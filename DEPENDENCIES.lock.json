@@ -1248,7 +1248,7 @@
     },
     {
      "declared_license": "MIT",
-     "installed_record_sha256": "4639e8da265125f02a03211b9fe3167b328eef78a441ab588284212b308035cf",
+     "installed_record_sha256": "bc7092f051c8ce55f7c7e9ace93580656f495071c6581a975185f24f392b02f3",
      "name": "build",
      "published_release_files_sha256": [
       {
@@ -1264,7 +1264,7 @@
     },
     {
      "declared_license": "MIT-0",
-     "installed_record_sha256": "77943bd675a89c21ba8ed49e5f39176b502a738ff9df10218489e8cce238ad7e",
+     "installed_record_sha256": "25146ed1af74846b080613b6537efbe11bd173ef60bf3c0a931ae9352f1dffdb",
      "name": "cffi",
      "published_release_files_sha256": [
       {
@@ -2848,7 +2848,7 @@
     },
     {
      "declared_license": "MIT",
-     "installed_record_sha256": "7df290353ba32bb4672bed58cbb5e0e4305b3d266eb439518c0e7aa0a8d76600",
+     "installed_record_sha256": "b3a9294f4b87c2c237916b7153726efa6e54a8858497aaf054bffa39c4d3d937",
      "name": "pip",
      "published_release_files_sha256": [
       {
@@ -5434,7 +5434,7 @@
     },
     {
      "declared_license": "MIT",
-     "installed_record_sha256": "12c016369b2eba7622d8ae9b727095895aa925943c4df1d7b3e04eae94f54001",
+     "installed_record_sha256": "c5dc28dd7680bf19018c1297fdac6d697e68721a48624d0b38700d063423d48b",
      "name": "pip",
      "published_release_files_sha256": [
       {
@@ -6285,20 +6285,20 @@
      "version": "6.0.3"
     },
     {
-     "declared_license": "UNKNOWN",
-     "installed_record_sha256": "60fc68a426ced2a20b853ddfcc5dbe1326541ef1537a680e20e0837a195ed0df",
+     "declared_license": "MIT",
+     "installed_record_sha256": "8935731e96cc717b6a3018d5751bf4ddf234215529cbd8ed71a7d680140ca31a",
      "name": "setuptools",
      "published_release_files_sha256": [
       {
-       "filename": "setuptools-53.0.0-py3-none-any.whl",
-       "sha256": "0e86620d658c5ca87a71a283bd308fcaeb4c33e17792ef6f081aec17c171347f"
+       "filename": "setuptools-82.0.1-py3-none-any.whl",
+       "sha256": "a59e362652f08dcd477c78bb6e7bd9d80a7995bc73ce773050228a348ce2e5bb"
       },
       {
-       "filename": "setuptools-53.0.0.tar.gz",
-       "sha256": "1b18ef17d74ba97ac9c0e4b4265f123f07a8ae85d9cd093949fa056d3eeeead5"
+       "filename": "setuptools-82.0.1.tar.gz",
+       "sha256": "7d872682c5d01cfde07da7bccc7b65469d3dca203318515ada1de5eda35efbf9"
       }
      ],
-     "version": "53.0.0"
+     "version": "82.0.1"
     },
     {
      "declared_license": "BSD-3-Clause",
@@ -6365,7 +6365,7 @@
     "pycparser==2.23",
     "pydantic==2.13.5",
     "pydantic_core==2.46.5",
-    "setuptools==53.0.0",
+    "setuptools==82.0.1",
     "toolz==1.2.0",
     "typing-inspection==0.4.2",
     "typing_extensions==4.16.0"

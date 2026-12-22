@@ -12,6 +12,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import time
@@ -26,7 +27,29 @@ from guarded_long_run import GuardedRunResult, run_command_under_guardrails  # n
 PROJECT_ROOT = TOOLS_DIRECTORY.parent
 BUILD_DIRECTORY = PROJECT_ROOT / "build"
 EVIDENCE_DIRECTORY = PROJECT_ROOT / "evidence"
-NODE_EXECUTABLE = "/usr/bin/node"
+# The Node program that every guarded Node command of the gates and tools starts (DECISIONS F78). It was the fixed path "/usr/bin/node" of the development machine. A machine that keeps its Node
+# elsewhere then stopped at the first circuit compile with "could not start command: [Errno 2] No such file or directory: '/usr/bin/node'" (seen in an Ubuntu 24.04 container on 2026-12-19). The hosted
+# runner of the continuous integration keeps its Node elsewhere too: the script of its image installs the default Node with `n`, whose default prefix is /usr/local (so /usr/local/bin/node), and the Node
+# of the setup action is in a tool cache directory and first on the PATH; that neither is /usr/bin/node is inferred from those two facts (the log of the failing run needs a sign-in and was not read),
+# and the build step of that run did fail after about 20 s. The order now: the environment variable below (the name that the Python library's proving module reads too), else the
+# first `node` on the PATH, else the old fixed path (so that a machine without any Node still gets the message that names a path). The result is an absolute path whenever a Node was found,
+# so the guard starts exactly that program whatever the PATH is later. In the shell that runs the queue on the development machine the first `node` on the PATH IS /usr/bin/node (checked
+# 2026-12-19), so nothing changes there; a shell whose PATH puts another Node first now gets that Node for the guarded commands, where the fixed path always gave /usr/bin/node.
+ENVIRONMENT_VARIABLE_THAT_NAMES_THE_NODE_EXECUTABLE_OF_THE_GUARDED_NODE_COMMANDS = "AIRS_ZKPR_NODE_EXECUTABLE"
+PATH_OF_THE_NODE_EXECUTABLE_OF_THE_DEVELOPMENT_MACHINE_USED_ONLY_WHEN_NO_OTHER_NODE_IS_FOUND = "/usr/bin/node"
+
+
+def find_the_node_executable_from_the_environment_variable_or_the_first_node_on_the_path_or_the_path_of_the_development_machine() -> str:
+  node_executable_named_by_the_environment_variable = os.environ.get(ENVIRONMENT_VARIABLE_THAT_NAMES_THE_NODE_EXECUTABLE_OF_THE_GUARDED_NODE_COMMANDS)
+  if node_executable_named_by_the_environment_variable:
+    return node_executable_named_by_the_environment_variable
+  first_node_program_found_on_the_path = shutil.which("node")
+  if first_node_program_found_on_the_path is not None:
+    return first_node_program_found_on_the_path
+  return PATH_OF_THE_NODE_EXECUTABLE_OF_THE_DEVELOPMENT_MACHINE_USED_ONLY_WHEN_NO_OTHER_NODE_IS_FOUND
+
+
+NODE_EXECUTABLE = find_the_node_executable_from_the_environment_variable_or_the_first_node_on_the_path_or_the_path_of_the_development_machine()
 SNARKJS_COMMAND_LINE_SCRIPT = PROJECT_ROOT / "node_modules" / "snarkjs" / "build" / "cli.cjs"
 CIRCOM2_COMMAND_LINE_SCRIPT = (PROJECT_ROOT / "node_modules" / ".bin" / "circom2").resolve()
 THREAD_CAP_PRELOAD_SCRIPT = TOOLS_DIRECTORY / "node_cap_threads.mjs"

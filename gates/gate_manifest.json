@@ -99,7 +99,7 @@
     "gate_c2_10_parameter_provenance_of_the_proving_keys_and_their_powers_of_tau.py": {
       "tags": ["slow"],
       "timeout_seconds": 21600,
-      "why_slow": "without a stored receipt, `snarkjs powersoftau verify` of the prepared 2^13 file replays the 2^31 SHA-256 steps of the ceremony beacon (single threaded; measured 126 minutes 28.7 s unguarded and 7,816 s guarded on this shared machine). When a receipt for the same file exists, the gate reuses it and is quick"
+      "why_slow": "with the receipts of evidence/ the gate takes about 14 minutes (measured 856 s on 2026-12-19; 791 s of them are check 1, where the parameter tool recompiles the circuits of eight parameter sets and verifies seven proving keys). Without receipts (a clone does not carry evidence/) it first makes eleven itself: `snarkjs powersoftau verify` of the five raw PSE files (each replays the 2^31 SHA-256 steps of the ceremony beacon, single threaded: 7,117 to 8,850 s each on this shared machine), `snarkjs powersoftau prepare phase2` of the same five (90 to 3,393 s) and `snarkjs zkey verify` of the Level B P-256 proving key (1,824 s, about 9 GB); the gate runs them at the same time where it can, and that path was never measured as a whole"
     },
     "gate_c6_2_level_b_circuits_relation_oracle_with_real_rsa_and_p256_signatures_stub_builds_and_planted_circuit_defects.py": {
       "tags": ["slow"],

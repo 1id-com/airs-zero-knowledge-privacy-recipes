@@ -91,7 +91,8 @@ SENTENCE_OF_A_MET_ROW = "every gate of this row has its evidence file, newer tha
 
 
 def write_the_sentence_of_the_licence_row(status_text_of_the_licence_report: str) -> str:
-  return f"the licence report (gate C8.7) says: {status_text_of_the_licence_report}; the choice of the licence is the human's decision"
+  return (f"the licence report (gate C8.7) says: {status_text_of_the_licence_report}; the licence of this repository was chosen by the human, and whether every dependency licence is compatible with it "
+          f"is for a person who is qualified to judge licences")
 
 
 def require(condition: bool, message: str) -> None:

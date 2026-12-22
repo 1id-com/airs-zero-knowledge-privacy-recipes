@@ -91,6 +91,11 @@ class GateUnderMutationTesting(NamedTuple):
   # the first run of the entries of gate C6.8 was called "hung" at 900.1 s (2026-12-16 11:42Z) although it was only slow. The limit only protects against a gate that never ends; it never
   # makes a check easier to pass (every check of the gate must still pass in the baseline and the planted defect must still be caught in the named check).
   seconds_after_which_a_run_against_one_copy_of_this_gate_is_called_hung: int = SECONDS_AFTER_WHICH_A_RUN_AGAINST_ONE_COPY_IS_CALLED_HUNG
+  # Added 2026-12-19 (DECISIONS F77). The provenance pages of parameters/ are written by tools/build_circuit_parameters.py FROM the receipts of gate C2.10 (evidence/phase_c2_10_ptau_chain_verification_receipts.json),
+  # and a gate that compares a page with what the tool renders (C6.3 check 4, C8.6 check 5) reads that file through the copy's evidence/, which is empty on purpose (a gate must not read or write the results of
+  # the real one): the baseline of such a gate then fails ("the page is not what the tool renders") although nothing is wrong. The files named here are REAL COPIES (never links, so that nothing can write into
+  # the real file) of evidence files that are INPUTS of what the gate judges, made into the copy's evidence/ before the run. Empty for every gate that does not render a page.
+  names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them: Tuple[str, ...] = ()
 
 
 MUTATIONS_OF_THE_LIST_PUBLISHER_GATE_C2_6: List[Mutation] = [
@@ -287,6 +292,10 @@ NAMES_OF_THE_DIRECTORIES_THAT_EVERY_COPY_HOLDS_AS_REAL_COPIES = ("python", "tool
 # The subdirectories of evidence/ that hold FROZEN INPUTS of a gate (not results of one): linked, read only, into the otherwise empty evidence/ of every copy.
 NAMES_OF_THE_EVIDENCE_SUBDIRECTORIES_THAT_ARE_FROZEN_INPUTS_OF_GATES = ("level_b_hardware_key_records", "level_b_identity_signer_records")
 
+# The evidence FILES that tools/build_circuit_parameters.py renders the provenance pages of parameters/ from (DECISIONS F77; see the last field of GateUnderMutationTesting): a gate that compares a page with what that
+# tool renders (C6.3 check 4, C8.6 check 5) gets them as REAL copies in the copy's evidence/.
+NAMES_OF_THE_EVIDENCE_FILES_THAT_THE_PROVENANCE_PAGES_ARE_RENDERED_FROM = ("phase_c2_10_ptau_chain_verification_receipts.json",)
+
 # Where the private copies of a run are made FROM. It is the project itself until main() has taken ONE frozen snapshot at the start of the run: from then on the copies of every
 # mutation (and the baseline) come from that snapshot, so that the project can be worked on (library, tools, spec, the gate) while a run of 30 minutes or more is in progress, and the run
 # still tests exactly the project as it was when the run began. (Entries that are only symlinked -- parameters, node_modules, evidence -- are not part of the snapshot. circuits/ became a real
@@ -329,7 +338,7 @@ def make_the_compile_tree_of_a_copy_free_of_links_that_lead_out_of_it(copy_root:
 
 
 def copy_the_parts_of_the_project_that_a_run_needs_into_a_fresh_directory(
-    gate_file_name: str, the_copy_needs_a_compile_tree_without_links_out_of_it: bool = False) -> Path:
+    gate_file_name: str, the_copy_needs_a_compile_tree_without_links_out_of_it: bool = False, names_of_the_evidence_files_to_copy_as_real_copies: Tuple[str, ...] = ()) -> Path:
   copy_root = Path(tempfile.mkdtemp(prefix="airs_zkpr_gate_mutation_"))
   ignore_bytecode = shutil.ignore_patterns("__pycache__", "*.pyc")
   for real_copy_name in NAMES_OF_THE_DIRECTORIES_THAT_EVERY_COPY_HOLDS_AS_REAL_COPIES:
@@ -342,6 +351,11 @@ def copy_the_parts_of_the_project_that_a_run_needs_into_a_fresh_directory(
   for name_of_an_evidence_subdirectory_that_is_an_input_of_a_gate in NAMES_OF_THE_EVIDENCE_SUBDIRECTORIES_THAT_ARE_FROZEN_INPUTS_OF_GATES:
     if (PROJECT_ROOT / "evidence" / name_of_an_evidence_subdirectory_that_is_an_input_of_a_gate).is_dir():
       os.symlink(PROJECT_ROOT / "evidence" / name_of_an_evidence_subdirectory_that_is_an_input_of_a_gate, copy_root / "evidence" / name_of_an_evidence_subdirectory_that_is_an_input_of_a_gate)
+  for name_of_an_evidence_file_to_copy in names_of_the_evidence_files_to_copy_as_real_copies:  # see the field of GateUnderMutationTesting that names them (a real copy, never a link: nothing can write into the real file)
+    path_of_the_real_evidence_file_that_the_copy_holds_a_real_copy_of = PROJECT_ROOT / "evidence" / name_of_an_evidence_file_to_copy
+    if not path_of_the_real_evidence_file_that_the_copy_holds_a_real_copy_of.is_file():
+      raise SystemExit(f"the gate needs the evidence file {name_of_an_evidence_file_to_copy} in every copy, and {path_of_the_real_evidence_file_that_the_copy_holds_a_real_copy_of} does not exist")
+    shutil.copy2(path_of_the_real_evidence_file_that_the_copy_holds_a_real_copy_of, copy_root / "evidence" / name_of_an_evidence_file_to_copy)
   for entry in PROJECT_ROOT.iterdir():
     if entry.name in NAMES_OF_THE_DIRECTORIES_THAT_EVERY_COPY_HOLDS_AS_REAL_COPIES + ("gates", "evidence", ".git") or entry.name.startswith(".venv"):
       continue
@@ -420,7 +434,8 @@ def main() -> None:
 
   print(f"BASELINE: the unmutated copy must pass checks 1-{gate.number_of_checks_to_run_against_each_copy} of {gate.gate_file_name} ...", flush=True)
   baseline_root = copy_the_parts_of_the_project_that_a_run_needs_into_a_fresh_directory(
-    gate.gate_file_name, gate.the_gate_compiles_circuits_so_the_copy_needs_a_compile_tree_without_links_out_of_it)
+    gate.gate_file_name, gate.the_gate_compiles_circuits_so_the_copy_needs_a_compile_tree_without_links_out_of_it,
+    gate.names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them)
   try:
     baseline = run_the_checks_against_a_copy_and_report(baseline_root, gate)
   finally:
@@ -433,7 +448,8 @@ def main() -> None:
 
   for mutation in selected:
     copy_root = copy_the_parts_of_the_project_that_a_run_needs_into_a_fresh_directory(
-      gate.gate_file_name, gate.the_gate_compiles_circuits_so_the_copy_needs_a_compile_tree_without_links_out_of_it)
+      gate.gate_file_name, gate.the_gate_compiles_circuits_so_the_copy_needs_a_compile_tree_without_links_out_of_it,
+      gate.names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them)
     try:
       apply_the_mutation_to_a_copy(copy_root, mutation)
       report = run_the_checks_against_a_copy_and_report(copy_root, gate)

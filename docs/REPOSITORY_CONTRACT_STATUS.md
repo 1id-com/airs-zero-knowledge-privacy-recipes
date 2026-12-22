@@ -17,11 +17,11 @@ A gate writes its evidence file only after every one of its checks has passed, a
 
 ## What this table does not show
 
-That the repository is public (RC-01), that the packages are published (RC-17), that the CI workflow has run on GitHub, that any circuit or hardware-key proof has been reviewed independently, or that the licence is settled (RC-18 is not met until the human decides it). A row that says MET says that the gates which the contract's evidence column asks for have passed on the files of this tree.
+That the repository is public (RC-01), that the packages are published (RC-17), that the CI workflow has run on GitHub, that any circuit or hardware-key proof has been reviewed independently, or that every dependency licence is compatible with the licence of this repository (the licence is GPL-3.0-only; RC-18 stays NOT MET, because the licence report calls no combination of licences compatible and is not legal advice). A row that says MET says that the gates which the contract's evidence column asks for have passed on the files of this tree.
 
 ## Summary
 
-Rows by status: MET 18, READY 5, PARTIAL 3, NOT MET 1.
+Rows by status: MET 19, READY 5, PARTIAL 2, NOT MET 1.
 
 | Row | Status | In one sentence |
 |-----|--------|-----------------|
@@ -34,7 +34,7 @@ Rows by status: MET 18, READY 5, PARTIAL 3, NOT MET 1.
 | RC-07 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
 | RC-08 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
 | RC-09 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
-| RC-10 | PARTIAL | the evidence is incomplete or not current |
+| RC-10 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
 | RC-11 | READY | the gates have current evidence; what is left is the human's act |
 | RC-12 | PARTIAL | the gates have current evidence, and the repository does not yet do everything that the claim names |
 | RC-13 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
@@ -42,7 +42,7 @@ Rows by status: MET 18, READY 5, PARTIAL 3, NOT MET 1.
 | RC-15 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
 | RC-16 | PARTIAL | the gates have current evidence, and the repository does not yet do everything that the claim names |
 | RC-17 | READY | the gates have current evidence; what is left is the human's act |
-| RC-18 | NOT MET | the licence report (gate C8.7) says: NOT MET as the contract sentence states it; the choice of the licence is the human's decision |
+| RC-18 | NOT MET | the licence report (gate C8.7) says: NOT MET as the contract sentence states it; the licence of this repository was chosen by the human, and whether every dependency licence is compatible with it is for a person who is qualified to judge licences |
 | RC-19 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
 | RC-20 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
 | RC-21 | MET | every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current |
@@ -73,8 +73,7 @@ Status: **READY**, because the gates have current evidence; what is left is the 
 
 What is the human's to do:
 
-- publish the repository at the URL of D-1 (the repository has not been published: that is the human's act, Q1 and DECISIONS F60)
-- choose the licence (D-3) and add the LICENSE file that the contract asks for (no LICENSE file exists: DECISIONS F-Q4 and F64)
+- push the tree of the final release to the public repository at the URL of D-1 (the first pushes by the human put the code there; the fixes of DECISIONS F78 and the final documents come with the next release of the tree, which the human pushes: Q1 and DECISIONS F60)
 
 Notes:
 
@@ -150,7 +149,7 @@ Numbers read from the evidence files:
 
 What is the human's to do:
 
-- the workflow of gate C8.5 runs the vectors on GitHub only after the repository is published, so no CI log exists yet
+- the CI log that the contract asks for is a green run of the workflow of gate C8.5 on the pushed final tree: the first two runs on GitHub were red (the jobs that run the vectors with the JavaScript library alone passed in both; the jobs that build the repository and run the gates failed, a reproduction of them found four causes, DECISIONS F78, and this tree fixes them), so the human pushes this tree and reads the new run
 
 ### RC-05: MET
 
@@ -197,7 +196,7 @@ Numbers read from the evidence files:
 
 What is the human's to do:
 
-- the CI matrix of gate C8.5 runs on GitHub only after the repository is published, so no CI run exists yet (and the browser job of it has not run on a GitHub runner)
+- the CI matrix that the contract asks for is a green run of the workflow of gate C8.5 on the pushed final tree: the first two runs on GitHub were red, and the browser job of them failed on a GitHub runner (a reproduction found the cause, DECISIONS F78, and this tree fixes it), so the human pushes this tree and reads the new run
 
 ### RC-07: MET
 
@@ -261,7 +260,7 @@ Named tests, each found by its text in the gate file that holds it:
 
 - RC-09: no API by which a verifier can supply a scope (negative test) (gate C2.5)
 
-### RC-10: PARTIAL
+### RC-10: MET
 
 The claim, in the contract's words:
 
@@ -271,18 +270,14 @@ The evidence that the contract asks for:
 
 > `parameters/<circuit>/PROVENANCE.md` plus verify script.
 
-Status: **PARTIAL**, because the evidence is incomplete or not current.
-
-What is wrong with the evidence:
-
-- gate C2.10 has no evidence file (`phase_c2_10_parameter_provenance.json`)
+Status: **MET**, because every gate of this row has its evidence file, newer than every file it could see, and every mutation record of these gates is current.
 
 | Gate | Checks | Evidence file | Evidence | Mutation records (planted defects) |
 |------|--------|---------------|----------|------------------------------------|
-| C2.10 | not stated | `phase_c2_10_parameter_provenance.json` | missing | none |
+| C2.10 | not stated | `phase_c2_10_parameter_provenance.json` | current | none |
 | C4.0 | 5 | `phase_c4_0_r8_specification_and_parameters.json` | current | CURRENT (14) |
 | C5.0 | 5 | `phase_c5_0_r5_specification_grammar_and_parameters.json` | current | CURRENT (9) |
-| C6.3 | 6 | `phase_c6_3_level_b_parameters.json` | current | none |
+| C6.3 | 6 | `phase_c6_3_level_b_parameters.json` | current | CURRENT (7), CURRENT (6), CURRENT (76) |
 | C8.6 | 8 | `phase_c8_6_parameter_provenance_view.json` | current | CURRENT (61), CURRENT (77) |
 
 Notes:
@@ -317,7 +312,7 @@ Status: **READY**, because the gates have current evidence; what is left is the 
 
 What is the human's to do:
 
-- the git tag of release 0.1.0 and a live CI badge exist only after the repository is published (the human's act)
+- the git tag and the release v0.1.0 of the public repository do not exist yet (the human creates them and attaches the proving key files, see RC-17), and the CI badge of the README shows the latest run, which is green only after the human pushes the final tree
 
 Notes:
 
@@ -466,17 +461,26 @@ What is the human's to do:
 
 The claim, in the contract's words:
 
-> Licence is Apache-2.0 and every dependency licence is compatible.
+> Licence is GPL-3.0-only and every dependency licence is compatible.
 
 The evidence that the contract asks for:
 
 > Dependency licence report. See section 5 below.
 
-Status: **NOT MET**, because the licence report (gate C8.7) says: NOT MET as the contract sentence states it; the choice of the licence is the human's decision.
+Status: **NOT MET**, because the licence report (gate C8.7) says: NOT MET as the contract sentence states it; the licence of this repository was chosen by the human, and whether every dependency licence is compatible with it is for a person who is qualified to judge licences.
 
 | Gate | Checks | Evidence file | Evidence | Mutation records (planted defects) |
 |------|--------|---------------|----------|------------------------------------|
-| C8.7 | 6 | `phase_c8_7_dependency_licence_report.json` | current | CURRENT (27), CURRENT (45) |
+| C8.7 | 6 | `phase_c8_7_dependency_licence_report.json` | current | CURRENT (29), CURRENT (45) |
+
+What is the human's to do:
+
+- have the second half of the claim (every dependency licence is compatible with GPL-3.0-only) judged by a person who is qualified to judge licences: the licence report lists what each dependency declares and how this repository uses it, and does not make that judgement
+
+Notes:
+
+- The licence of this repository is GPL-3.0-only (D-3, decided by the human: option (a) of section 5 of the contract). The LICENSE file at the top of the tree holds the text of the GNU General Public License, version 3, unmodified: gate C8.7 compares it with the text that the Free Software Foundation publishes.
+- The status of this row comes from the licence report and not from a gate that passes: the report states NOT MET for as long as it cannot show the second half of the claim.
 
 ### RC-19: MET
 
@@ -613,7 +617,7 @@ Status: **MET**, because every gate of this row has its evidence file, newer tha
 |------|--------|---------------|----------|------------------------------------|
 | C6.1 | 7 | `phase_c6_1_level_b_specification_and_hardware_key_arithmetic.json` | current | CURRENT (36), CURRENT (44) |
 | C6.2 | 7 | `phase_c6_2_level_b_circuits_relation_oracle.json` | current | CURRENT (49) |
-| C6.3 | 6 | `phase_c6_3_level_b_parameters.json` | current | none |
+| C6.3 | 6 | `phase_c6_3_level_b_parameters.json` | current | CURRENT (7), CURRENT (6), CURRENT (76) |
 | C6.5 | 7 | `phase_c6_5_level_b_prover_and_verifier_rsa_2048.json` | current | CURRENT (33), CURRENT (33) |
 | C6.8 | 7 | `phase_c6_8_level_b_prover_and_verifier_p256.json` | current | CURRENT (6), CURRENT (6) |
 | C6.6 | 6 | `phase_c6_6_level_b_test_vectors_run_by_both_libraries.json` | current | CURRENT (42), CURRENT (43) |
@@ -673,7 +677,7 @@ Status: **MET**, because every gate of this row has its evidence file, newer tha
 | C7.5 | 8 | `phase_c7_5_r13_private_allowance.json` | current | CURRENT (87), CURRENT (99), CURRENT (38), CURRENT (33), CURRENT (29), CURRENT (77), CURRENT (99), CURRENT (37), CURRENT (34), CURRENT (25) |
 | C7.6 | 8 | `phase_c7_6_r14_sealed_evidence.json` | current | CURRENT (46), CURRENT (59), CURRENT (43), CURRENT (63) |
 | C7.7 | 8 | `phase_c7_7_r15_private_delegation.json` | current | CURRENT (46), CURRENT (41), CURRENT (44), CURRENT (45) |
-| C8.7 | 6 | `phase_c8_7_dependency_licence_report.json` | current | CURRENT (27), CURRENT (45) |
+| C8.7 | 6 | `phase_c8_7_dependency_licence_report.json` | current | CURRENT (29), CURRENT (45) |
 
 Notes:
 

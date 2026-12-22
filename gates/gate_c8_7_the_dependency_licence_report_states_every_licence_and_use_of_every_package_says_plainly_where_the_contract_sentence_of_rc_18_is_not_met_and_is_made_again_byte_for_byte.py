@@ -1,4 +1,4 @@
-"""Phase 8 gate C8.7 THE DEPENDENCY LICENCE REPORT (contract row RC-18 "Licence is Apache-2.0 and every dependency licence is compatible."; DECISIONS F64). Fast: a few small program runs.
+"""Phase 8 gate C8.7 THE DEPENDENCY LICENCE REPORT (contract row RC-18 "Licence is GPL-3.0-only and every dependency licence is compatible."; DECISIONS F64 and F80). Fast: a few small program runs.
 
 RUN PRECONDITIONS: DEPENDENCIES.lock.json, package.json, package-lock.json, pyproject.toml, requirements-dev.txt, circuits/third_party/MANIFEST.json, recipes/*/LINKED_LIBRARIES.json, the committed report
 (docs/DEPENDENCY_LICENCE_REPORT.json and .md), and an interpreter that has `packaging` and `tomllib` (Python 3.10 or later: this interpreter, or .venv312/bin/python when this gate runs under 3.9).
@@ -30,7 +30,7 @@ Checks (all GATED, in this order):
      library files that import each package are those that the gate's own scan finds; the circomlib includes, the two data files that say they hold circomlib values, the vendored circuits (with their
      licence files read here) and the linked libraries are those that the gate finds.
   3. THE CONTRACT SENTENCE IS NOT CLAIMED: RC-18 is stated as written and as NOT MET with its reasons, the three options of section 5 are quoted, the word "compatible" appears only inside the quoted
-     sentence, "not legal advice" is said; the repository's own licence is the draft's (package.json and pyproject.toml agree), a LICENSE file is reported as present only when it is, no file of the
+     sentence, "not legal advice" is said; the repository's own licence is the draft's (package.json and pyproject.toml agree), a LICENSE file is reported as present only when it is and it holds the unmodified text of the GNU General Public License, version 3 (the SHA-256 of that text is typed here), no file of the
      repository's own code carries another licence identifier, no icon needs a notice; the lock file is current (every pin of requirements-dev.txt and pyproject.toml is in it, every package of the lock
      file is in package-lock.json).
   4. THE REPORT IS MADE AGAIN BYTE FOR BYTE: the tool's own `--check` run says the files are identical, two fresh runs give the same bytes as the committed files, the lock file's SHA-256 and the hashes of
@@ -39,7 +39,7 @@ Checks (all GATED, in this order):
      that becomes a run-time dependency is reported as one, a linked library with an unrecognised licence is listed as unknown, a typed statement that is no longer true stops the report, two licences
      that disagree stop it, a LICENSE file, a licence header and an icon change the report; `--check` exits 0 for the files that the tool writes and exits 1, naming exactly the file that differs, for a
      letter changed or a file missing, and writes nothing. The classification of declared texts is tried on fifteen typed cases, and the gate's own oracle of the npm flags on a typed lock file (a `devOptional` entry, a nested one, an alias).
-  6. NEGATIVE CONTROLS: twenty-seven planted damages to the report, the lock file, the READMEs and the committed texts are each refused by the check named, for the reason named; the real files pass.
+  6. NEGATIVE CONTROLS: twenty-eight planted damages to the report, the lock file, the READMEs and the committed texts are each refused by the check named, for the reason named; the real files pass.
 
 The checks are listed in CHECKS, which is how the mutation meta-test (tools/mutation_checks_of_the_phase_8_gates.py) runs them against private copies of the files with one planted defect each.
 
@@ -73,13 +73,14 @@ FILE_NAME_OF_THE_MARKDOWN_REPORT = "DEPENDENCY_LICENCE_REPORT.md"
 RELATIVE_PATH_OF_THE_TOOL = "tools/write_the_dependency_licence_report.py"
 RELATIVE_PATH_OF_THE_SECOND_READING_SCRIPT = "tools/second_reading_of_the_installed_python_requirements_for_gate_c8_7.py"
 FORMAT_NAME_THAT_THE_REPORT_MUST_HAVE = "airs-zkpr-dependency-licence-report-v1"
-SENTENCE_OF_CONTRACT_ROW_RC_18 = "Licence is Apache-2.0 and every dependency licence is compatible."
+SENTENCE_OF_CONTRACT_ROW_RC_18 = "Licence is GPL-3.0-only and every dependency licence is compatible."
 OPTIONS_OF_SECTION_5_OF_THE_CONTRACT = (
     "(a) accept GPL-3.0 for the repository and change the draft;",
     "(b) find or write a permissively licensed verifier and keep circom/snarkjs as build-time tools only (needs a legal check that the compiled circuits are not encumbered);",
     "(c) choose another toolchain.")
 FILE_NAME_OF_THE_CONTRACT = "draft-drake-agent-identity-privacy-00_REPO_CONTRACT.md"
-LICENCE_THAT_THE_DRAFT_STATES = "Apache-2.0"
+LICENCE_THAT_THE_DRAFT_STATES = "GPL-3.0-only"
+SHA256_OF_THE_TEXT_OF_THE_GNU_GENERAL_PUBLIC_LICENSE_VERSION_3_THAT_THE_FREE_SOFTWARE_FOUNDATION_PUBLISHES = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"  # https://www.gnu.org/licenses/gpl-3.0.txt, 35149 bytes, read on 2026-12-20
 SPDX_MARKER_THAT_A_LICENCE_HEADER_LINE_HOLDS = "SPDX-" + "License-Identifier"  # joined here so that this file does not hold a header line of its own
 INPUT_FILES_THAT_ARE_HASHED_INTO_THE_REPORT = ("DEPENDENCIES.lock.json", "package.json", "package-lock.json", "pyproject.toml", "requirements-dev.txt", "circuits/third_party/MANIFEST.json")
 DIRECTORIES_OF_THE_REPOSITORYS_OWN_CODE_THAT_ARE_SCANNED_FOR_LICENCE_HEADERS = ("python", "javascript/src", "recipes", "tools", "gates", "circuits/shared", "circuits/generated", "circuits/level_b")
@@ -172,6 +173,7 @@ class View:
   sha256_of_each_input_file_computed_here: Dict[str, str]
   readme_texts: Dict[str, str]
   names_at_the_project_root: Tuple[str, ...]
+  sha256_of_the_file_named_license_at_the_project_root: Optional[str]
   library_texts_by_path: Dict[str, str]
   files_with_a_licence_header_line: Tuple[str, ...]
   circomlib_includes_found_here: Dict[str, List[str]]
@@ -272,6 +274,7 @@ def read_the_view_of_the_real_tree() -> View:
       third_party_manifest=read_a_json_file("circuits/third_party/MANIFEST.json"), linked_libraries_documents={path: read_a_json_file(path) for path in linked_libraries_paths},
       sha256_of_each_input_file_computed_here={path: sha256_hexadecimal_of_a_file(path) for path in list(INPUT_FILES_THAT_ARE_HASHED_INTO_THE_REPORT) + linked_libraries_paths},
       readme_texts={path: (PROJECT_ROOT / path).read_text(encoding="utf-8") for path in readme_paths}, names_at_the_project_root=tuple(sorted(path.name for path in PROJECT_ROOT.iterdir())),
+      sha256_of_the_file_named_license_at_the_project_root=(sha256_hexadecimal_of_a_file("LICENSE") if (PROJECT_ROOT / "LICENSE").is_file() else None),
       library_texts_by_path=library_texts, files_with_a_licence_header_line=find_the_files_with_a_licence_header_line(),
       circomlib_includes_found_here=find_the_circomlib_include_lines_of_the_circuit_sources(),
       spec_files_whose_text_says_values_were_taken_from_circomlib=tuple(path.relative_to(PROJECT_ROOT).as_posix() for path in spec_paths
@@ -494,7 +497,7 @@ def check_3_the_contract_sentence_is_not_claimed_and_the_licences_of_this_reposi
   require(report["rc_18_status"].startswith("NOT MET"), f"rc_18_status is {report['rc_18_status']!r}: the sentence of RC-18 is not met and the report must say so")
   reasons = " ".join(report["why_rc_18_is_not_met"])
   number_of_the_copyleft_npm_entries = sum(1 for entry in report["npm"]["packages"] if entry["licence"]["category"] == "copyleft")
-  for words in (("snarkjs", "GPL-3.0", f"{number_of_the_copyleft_npm_entries - 1} more packages"), ("circomlib", "built from GPL-3.0 sources"), ("vendored upstream sources",), ("data files", "circomlibjs"), ("No LICENSE file",)):
+  for words in (("snarkjs", "GPL-3.0", f"{number_of_the_copyleft_npm_entries - 1} more packages"), ("circomlib", "built from GPL-3.0 sources"), ("vendored upstream sources",), ("data files", "circomlibjs"), ("licence decision has been made", "GPL-3.0-only", "option (a)")):
     require(all(word in reasons for word in words), f"rc_18_status: the reasons do not say {words}: {reasons[:200]!r}")
   require(list(report["options_of_section_5_of_the_contract"]) == list(OPTIONS_OF_SECTION_5_OF_THE_CONTRACT), "the options of section 5 of the report are not the options of the contract")
   require("not legal advice" in report["what_this_report_is"] and "not legal advice" in view.report_markdown_text, "the report does not say that it is not legal advice")
@@ -510,6 +513,9 @@ def check_3_the_contract_sentence_is_not_claimed_and_the_licences_of_this_reposi
   a_licence_file_is_present = any(name.upper().startswith(("LICENSE", "LICENCE", "COPYING")) for name in view.names_at_the_project_root)
   require(declared["a_license_file_is_present"] == a_licence_file_is_present, f"the report says a LICENSE file is present: {declared['a_license_file_is_present']}; the project root says: {a_licence_file_is_present}")
   require(("A `LICENSE` file is present" if a_licence_file_is_present else "A `LICENSE` file is NOT present") in view.report_markdown_text, "the Markdown file does not say whether a LICENSE file is present")
+  require(view.sha256_of_the_file_named_license_at_the_project_root == SHA256_OF_THE_TEXT_OF_THE_GNU_GENERAL_PUBLIC_LICENSE_VERSION_3_THAT_THE_FREE_SOFTWARE_FOUNDATION_PUBLISHES,
+          f"the file LICENSE is not the unmodified text of the GNU General Public License, version 3 as the Free Software Foundation publishes it (its SHA-256 is {view.sha256_of_the_file_named_license_at_the_project_root}, "
+          f"the typed SHA-256 is {SHA256_OF_THE_TEXT_OF_THE_GNU_GENERAL_PUBLIC_LICENSE_VERSION_3_THAT_THE_FREE_SOFTWARE_FOUNDATION_PUBLISHES})")
   require(sorted(declared["files_of_its_own_code_with_a_licence_identifier_of_their_own"]) == sorted(view.files_with_a_licence_header_line),
           f"the files of the repository's own code with a licence identifier of their own are {sorted(view.files_with_a_licence_header_line)}, the report lists {declared['files_of_its_own_code_with_a_licence_identifier_of_their_own']}")
   require("human" in declared["the_decision_belongs_to"], "the report does not say that the licence decision belongs to the human")
@@ -529,7 +535,7 @@ def check_3_the_contract_sentence_is_not_claimed_and_the_licences_of_this_reposi
   require(lock_keys <= set(package_lock_keys), f"the lock file is out of date: it holds npm packages that package-lock.json does not: {sorted(lock_keys - set(package_lock_keys))[:4]}")
   require(all(package_lock_keys[key].get("optional") for key in set(package_lock_keys) - lock_keys), f"the lock file is out of date: package-lock.json holds packages that are installed (not optional) and that the lock file lacks: {sorted(key for key in set(package_lock_keys) - lock_keys if not package_lock_keys[key].get('optional'))[:4]}")
   evidence["check_3"] = {"contract_file_compared": contract_file_compared, "rc_18_status": report["rc_18_status"], "a_licence_file_is_present": a_licence_file_is_present,
-                         "files_with_a_licence_identifier_of_their_own": list(view.files_with_a_licence_header_line), "readmes_that_use_an_icon": icon_readmes}
+                         "sha256_of_the_licence_file": view.sha256_of_the_file_named_license_at_the_project_root, "files_with_a_licence_identifier_of_their_own": list(view.files_with_a_licence_header_line), "readmes_that_use_an_icon": icon_readmes}
   print(f"      RC-18 is stated as {report['rc_18_status']!r}; the licence is the draft's {LICENCE_THAT_THE_DRAFT_STATES} in both package files; a LICENSE file present: {a_licence_file_is_present}; "
         f"contract file compared: {contract_file_compared}; the lock file is current")
 
@@ -715,9 +721,9 @@ def make_the_cases_of_the_tool_on_damaged_inputs(view: View) -> List[Tuple[str, 
       ("a data file whose statement is no longer true stops the report (the version in the statement is another)",
        {"spec/poseidon_bn254_parameters.json": poseidon_text.replace("copied unmodified from circomlibjs 0.1.7", "copied unmodified from circomlibjs 0.1.6")}, {},
        lambda report, markdown, error: require_that_it_refuses(report, error, "says that spec/poseidon_bn254_parameters.json holds")),
-      ("two licences that disagree stop the report (package.json says MIT, pyproject.toml says Apache-2.0)",
-       {"package.json": package_json_text.replace('"license": "Apache-2.0"', '"license": "MIT"')}, {},
-       lambda report, markdown, error: require_that_it_refuses(report, error, "pyproject.toml states the licence 'Apache-2.0' and package.json states 'MIT'")),
+      ("two licences that disagree stop the report (package.json says MIT, pyproject.toml says GPL-3.0-only)",
+       {"package.json": package_json_text.replace('"license": "GPL-3.0-only"', '"license": "MIT"')}, {},
+       lambda report, markdown, error: require_that_it_refuses(report, error, "pyproject.toml states the licence 'GPL-3.0-only' and package.json states 'MIT'")),
       ("a linked library that states an unrecognised licence is listed as unknown, not accepted",
        {"recipes/r9-hidden-qualification/LINKED_LIBRARIES.json": linked_libraries_text_of_r9.replace('"licence_spdx_identifier": "Apache-2.0"', '"licence_spdx_identifier": "WTFPL"')}, {},
        lambda report, markdown, error: require(report is not None and any(item["where"] == "linked library of r9-hidden-qualification" and item["declared"] == "WTFPL" for item in report["unknown_or_unrecognised_licences"]),
@@ -863,10 +869,10 @@ def run_the_negative_controls_or_raise(view: View, evidence: Dict[str, Any]) -> 
     report["rc_18_status"] = "MET"
 
   def the_word_compatible_appears_in_a_reason(report: Dict[str, Any]) -> None:
-    report["why_rc_18_is_not_met"] = report["why_rc_18_is_not_met"] + ["All of these licences are compatible with Apache-2.0."]
+    report["why_rc_18_is_not_met"] = report["why_rc_18_is_not_met"] + ["All of these licences are compatible with GPL-3.0-only."]
 
   def the_contract_sentence_differs(report: Dict[str, Any]) -> None:
-    report["contract_sentence_of_rc_18"] = "Licence is Apache-2.0 and every dependency licence is fine."
+    report["contract_sentence_of_rc_18"] = "Licence is GPL-3.0-only and every dependency licence is fine."
 
   def a_licence_file_is_claimed_to_be_present(report: Dict[str, Any]) -> None:
     report["declared_licence_of_this_repository"]["a_license_file_is_present"] = not report["declared_licence_of_this_repository"]["a_license_file_is_present"]
@@ -909,6 +915,9 @@ def run_the_negative_controls_or_raise(view: View, evidence: Dict[str, Any]) -> 
                                                      "the contract sentence is changed", "the contract sentence of the report"))
   refusals.append(require_that_the_damage_is_refused(check_3_the_contract_sentence_is_not_claimed_and_the_licences_of_this_repository_are_consistent_or_raise, with_a_damaged_report(view, a_licence_file_is_claimed_to_be_present),
                                                      "the report says a LICENSE file is present when it is not", "a LICENSE file is present"))
+  refusals.append(require_that_the_damage_is_refused(check_3_the_contract_sentence_is_not_claimed_and_the_licences_of_this_repository_are_consistent_or_raise,
+                                                     dataclasses.replace(view, sha256_of_the_file_named_license_at_the_project_root="0" * 64),
+                                                     "the LICENSE file is not the text of the GNU General Public License", "unmodified text of the GNU General Public License"))
   refusals.append(require_that_the_damage_is_refused(check_3_the_contract_sentence_is_not_claimed_and_the_licences_of_this_repository_are_consistent_or_raise,
                                                      dataclasses.replace(view, files_with_a_licence_header_line=view.files_with_a_licence_header_line + ("python/planted_file.py",)),
                                                      "a file with a licence header is not listed in the report", "licence identifier of their own"))

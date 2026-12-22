@@ -1,4 +1,6 @@
-"""One-command regression runner: runs every gate file and prints exactly one PASS/FAIL (or SKIP) line per suite plus a final tally.
+"""One-command regression runner: runs every gate file and prints exactly one PASS/FAIL (or SKIP) line per suite plus a final tally. Under the FAIL line of a gate it also prints the last 40 lines
+of that gate's log, each starting with four spaces and a bar (so that none of them can be taken for a verdict line): the log of a continuous integration run holds only what this runner prints, and
+the log files named in the FAIL line are not kept by such a run.
 
 A gate PASSES only when BOTH hold: its process exits with code 0 AND its output contains a line matching ALL .* PASS (a gate that exits 0
 without that line, for example one that crashed silently or was gutted, FAILS). The exit code of this runner is 0 only when no gate FAILED.
@@ -33,6 +35,8 @@ DEFAULT_MANIFEST_PATH = DEFAULT_GATES_DIRECTORY / "gate_manifest.json"
 LOG_DIRECTORY = PROJECT_ROOT / "build" / "gate_logs"
 PASS_LINE_PATTERN = re.compile(r"ALL .* PASS")
 DEFAULT_TIMEOUT_SECONDS = 3600.0
+NUMBER_OF_LAST_LINES_OF_THE_LOG_OF_A_FAILED_GATE_THAT_THE_RUNNER_PRINTS = 40
+PREFIX_OF_EVERY_PRINTED_LINE_OF_THE_LOG_OF_A_FAILED_GATE = "    | "
 
 
 def load_manifest(manifest_path: Path) -> Dict[str, Dict[str, object]]:
@@ -73,7 +77,8 @@ def run_one_gate(gate_path: Path, timeout_seconds: float) -> Dict[str, object]:
     verdict, reason = "FAIL", "exit code 0 but no line matching 'ALL .* PASS'"
   else:
     verdict, reason = "PASS", ""
-  return {"verdict": verdict, "reason": reason, "seconds": seconds, "log_path": str(log_path)}
+  return {"verdict": verdict, "reason": reason, "seconds": seconds, "log_path": str(log_path),
+          "last_lines_of_the_log": log_text.splitlines()[-NUMBER_OF_LAST_LINES_OF_THE_LOG_OF_A_FAILED_GATE_THAT_THE_RUNNER_PRINTS:]}
 
 
 def main(argument_list: Optional[List[str]] = None) -> int:
@@ -123,6 +128,12 @@ def main(argument_list: Optional[List[str]] = None) -> int:
     result = run_one_gate(gate_path, float(entry.get("timeout_seconds", DEFAULT_TIMEOUT_SECONDS)))
     reason_text = f"  [{result['reason']}; log {result['log_path']}]" if result["verdict"] == "FAIL" else ""
     print(f"{result['verdict']}  {gate_path.name}  ({result['seconds']:.1f} s){reason_text}", flush=True)
+    if result["verdict"] == "FAIL":
+      # the log of a continuous integration run holds only what this runner prints, and the log file named above is not kept by such a run: the cause of the failure must be printed here
+      lines_of_the_log_of_the_failed_gate = result["last_lines_of_the_log"]
+      print(f"{PREFIX_OF_EVERY_PRINTED_LINE_OF_THE_LOG_OF_A_FAILED_GATE}the last {len(lines_of_the_log_of_the_failed_gate)} lines of the log of {gate_path.name}:", flush=True)
+      for line_of_the_log_of_the_failed_gate in lines_of_the_log_of_the_failed_gate:
+        print(f"{PREFIX_OF_EVERY_PRINTED_LINE_OF_THE_LOG_OF_A_FAILED_GATE}{line_of_the_log_of_the_failed_gate}", flush=True)
     (passed if result["verdict"] == "PASS" else failed).append(gate_path.name)
   print(f"TALLY: {len(passed)} passed, {len(failed)} failed, {len(skipped)} skipped (skipped gates are NOT counted as passed)")
   if skipped_for_missing_files:

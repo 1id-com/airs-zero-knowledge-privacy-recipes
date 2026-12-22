@@ -21,12 +21,16 @@ could forge proofs. Release 0.1.0 must not be used to protect anything until a p
 ## Upstream circuits inside this circuit
 This circuit includes files of other projects, copied into `circuits/third_party/` with their licence files. The facts below are those of `circuits/third_party/MANIFEST.json`:
 - `zk-email-verify` (RSAVerifier65537(121, 17): verification of an RSASSA-PKCS1-v1_5 signature with public exponent 65537 over a 2048-bit modulus): https://github.com/zkemail/zk-email-verify at commit `066c8742a5e60519597697e579333b703ffa6ad2`; licence as stated by that repository: MIT (the repository's LICENSE file and the `license` field of packages/circuits/package.json); its licence file is kept at `circuits/third_party/zk-email-verify/LICENSE`.
-The vendored files are listed with their hashes, and with what this project changed in them, in `circuits/third_party/MANIFEST.json`. This page states these facts; it takes no decision about the licence of this repository, which is made before publication.
+The vendored files are listed with their hashes, and with what this project changed in them, in `circuits/third_party/MANIFEST.json`. This page states these facts; the licence of this repository is stated in the `LICENSE` file at its top.
 
 ## What is and is not established about phase 1
 - The PSE project publishes NO hash for this file (its README lists degree, link, number of points and size only; read 2026-12-15). The BLAKE2b-512 above is OUR pin: it was
   recorded at the first download and is trusted on first use. Nobody else vouches for it.
-- The contribution chain recorded inside this file has NOT been verified and compared with the public ceremony record in this checkout (run gate C2.10, which keeps a receipt).
+- `snarkjs powersoftau verify` of the raw file as downloaded (SHA-256 `9693220206afab749e3d88d4ab5fdf5d36120ea102e7e587ccea0e7a5208e711`) reported `Powers of Tau Ok!` (snarkjs 0.8.0; gate C2.10 keeps the full output as a
+  receipt in `evidence/phase_c2_10_ptau_chain_verification_receipts.json` of the tree where it ran). The file records 62 contributions. The one recorded as #61
+  has exactly the three hashes (its challenge, its response and the challenge after it) that the PSE project published for ceremony contribution 80, and the last one is the beacon with the
+  published randao_reveal of slot 7,325,000 and 2^31 iterations, applied to that challenge (comparison made by gate C2.10 against the public record copied from README.md and 0080_carter_response/README.md of github.com/privacy-scaling-explorations/perpetualpowersoftau, copied into gate_c2_10 by hand on 2026-12-15).
+- The prepared file above (SHA-256 `ef40c9b20a3cc75767c91c77ad4fabf905c818b80a041e05112f1f5f4b0c2754`) is exactly what `snarkjs powersoftau prepare phase2` makes of the raw file: gate C2.10 ran that command again (snarkjs 0.8.0) on the verified raw file and its output has that SHA-256. So the chain verified above is the chain of the file that the proving key was made from.
 - What this does NOT show: whoever could build a whole new chain could copy the published values, so the comparison is provenance, not authentication; and nothing here says that
   the circuits are sound (gates C2.1, C2.2 and C2.8 and the planned independent review address that).
 - Phase 2 is the single local contribution described at the top of this page: not a ceremony.

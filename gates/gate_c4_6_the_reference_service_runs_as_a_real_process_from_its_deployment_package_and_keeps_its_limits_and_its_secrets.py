@@ -1,5 +1,7 @@
 """Phase 4 gate C4.6: the reference service (a SANDBOX for rep-u-tation.com, decision F48) as a REAL PROCESS, started from the deployment package that tools/build_reference_service_package_for_
 rep_u_tation_com.py builds, under the interpreter of the server (Python 3.9, no py_ecc), from a directory in which the development tree is not on the path.
+The interpreter: the one that AIRS_ZKPR_SERVICE_PYTHON names, else /usr/bin/python3.9 when that is like the server's, else one that this gate makes under build/ from a Python 3.9 on the path
+(a virtual environment with the package cryptography alone, which needs the network the first time; DECISIONS F78). A computer with none of the three fails the gate with what to do.
 
 The component under test is the running service. The gate acts as the people who will use it: a developer with the library's own HTTP clients (`ListPublisherHttpClient`, `MarkPublisherHttpClient`)
 and plain HTTP for what the library has no client for (the issuer key registration), and as an operator (data directory, signals, restart). Nothing here reaches into the service's code or
@@ -130,6 +132,95 @@ def require_that(condition, description_of_what_must_hold, details=""):
 def require_equal(description_of_what_is_compared, found_value, expected_value):
   if found_value != expected_value:
     raise AssertionError(f"{description_of_what_is_compared}: found {found_value!r}, expected {expected_value!r}")
+
+
+# ==========================================================================================================================================================================
+# The interpreter of the server (DECISIONS F78). The server runs Python 3.9 with the package `cryptography` and nothing else (no py_ecc). This gate needs an interpreter like that. It used to need
+# the fixed path /usr/bin/python3.9 of the development machine (or AIRS_ZKPR_SERVICE_PYTHON) and FAILED where there was none, which is every hosted runner of the continuous integration (its
+# Python 3.9 comes from a tool cache and has no packages at all) and most other computers. Now, in this order: (1) the interpreter that AIRS_ZKPR_SERVICE_PYTHON names, used as it is; (2) the
+# interpreter /usr/bin/python3.9 when it is what the server has (so on the development machine nothing changes); (3) an interpreter that this gate MAKES, from a Python 3.9 on the path (or the
+# one under .venv39), as a virtual environment under build/ that holds the one package `cryptography` at the version that requirements-dev.txt pins (it needs that package from the network the first
+# time; it is reused afterwards). When none of the three exists the gate fails and says what to do.
+
+NAME_OF_THE_ENVIRONMENT_VARIABLE_THAT_NAMES_THE_INTERPRETER_OF_THE_SERVER = "AIRS_ZKPR_SERVICE_PYTHON"
+PATH_OF_THE_INTERPRETER_OF_THE_SERVER_ON_THE_DEVELOPMENT_MACHINE = "/usr/bin/python3.9"
+DIRECTORY_OF_THE_INTERPRETER_OF_THE_SERVER_THAT_THIS_GATE_MAKES_WHEN_THE_COMPUTER_HAS_NONE = PROJECT_ROOT / "build" / "interpreter_of_the_server_made_by_gate_c4_6"
+SECONDS_AFTER_WHICH_THE_MAKING_OF_THE_INTERPRETER_OF_THE_SERVER_IS_CALLED_HUNG = 900
+
+
+def run_a_probe_in_an_interpreter_and_return_its_standard_output_or_none_when_it_could_not_run_or_failed(interpreter_path: str, probe_program_text: str) -> Optional[str]:
+  try:
+    finished = subprocess.run([interpreter_path, "-c", probe_program_text], capture_output=True, text=True, timeout=60)
+  except (OSError, subprocess.TimeoutExpired):
+    return None
+  return finished.stdout.strip() if finished.returncode == 0 else None
+
+
+def an_interpreter_is_python_3_9_with_the_cryptography_package_and_without_py_ecc(interpreter_path: str) -> bool:
+  version_text = run_a_probe_in_an_interpreter_and_return_its_standard_output_or_none_when_it_could_not_run_or_failed(interpreter_path, "import sys; print('%d.%d.%d' % sys.version_info[:3])")
+  if version_text is None or not version_text.startswith("3.9."):
+    return False
+  if run_a_probe_in_an_interpreter_and_return_its_standard_output_or_none_when_it_could_not_run_or_failed(interpreter_path, "import cryptography; print('imported')") != "imported":
+    return False
+  # `import py_ecc` prints nothing and ends with status 0 when the package is there (the probe then returns an empty text), and fails (the probe returns None) when it is not
+  return run_a_probe_in_an_interpreter_and_return_its_standard_output_or_none_when_it_could_not_run_or_failed(interpreter_path, "import py_ecc") is None
+
+
+def read_the_version_of_the_cryptography_package_that_requirements_dev_txt_pins() -> str:
+  for line_of_the_requirements in (PROJECT_ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines():
+    stripped_line = line_of_the_requirements.strip()
+    if stripped_line.startswith("cryptography=="):
+      return stripped_line.split("==", 1)[1].split(";")[0].split("#")[0].strip()
+  raise AssertionError("requirements-dev.txt has no line 'cryptography==VERSION': this gate makes the interpreter of the server with the version of cryptography that the development environment pins")
+
+
+def make_or_reuse_an_interpreter_of_the_server_from_a_python_3_9_with_the_cryptography_package_alone() -> Optional[str]:
+  """Returns the path of the made interpreter, or None when this computer has no Python 3.9 to make it from, or the making failed (the reason is printed)."""
+  path_of_the_made_interpreter = DIRECTORY_OF_THE_INTERPRETER_OF_THE_SERVER_THAT_THIS_GATE_MAKES_WHEN_THE_COMPUTER_HAS_NONE / "bin" / "python"
+  if an_interpreter_is_python_3_9_with_the_cryptography_package_and_without_py_ecc(str(path_of_the_made_interpreter)):
+    return str(path_of_the_made_interpreter)
+  for candidate_to_make_it_from in (shutil.which("python3.9"), str(PROJECT_ROOT / ".venv39" / "bin" / "python")):
+    if candidate_to_make_it_from is None or not Path(candidate_to_make_it_from).is_file():
+      continue
+    version_text_of_the_candidate = run_a_probe_in_an_interpreter_and_return_its_standard_output_or_none_when_it_could_not_run_or_failed(
+      candidate_to_make_it_from, "import sys; print('%d.%d.%d' % sys.version_info[:3])")
+    if version_text_of_the_candidate is None or not version_text_of_the_candidate.startswith("3.9."):
+      continue
+    shutil.rmtree(DIRECTORY_OF_THE_INTERPRETER_OF_THE_SERVER_THAT_THIS_GATE_MAKES_WHEN_THE_COMPUTER_HAS_NONE, ignore_errors=True)
+    commands_that_make_it = (
+      [candidate_to_make_it_from, "-m", "venv", str(DIRECTORY_OF_THE_INTERPRETER_OF_THE_SERVER_THAT_THIS_GATE_MAKES_WHEN_THE_COMPUTER_HAS_NONE)],
+      [str(path_of_the_made_interpreter), "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--only-binary=:all:",
+       f"cryptography=={read_the_version_of_the_cryptography_package_that_requirements_dev_txt_pins()}"])
+    every_command_succeeded = True
+    for command_that_makes_it in commands_that_make_it:
+      try:
+        finished = subprocess.run(command_that_makes_it, capture_output=True, text=True, timeout=SECONDS_AFTER_WHICH_THE_MAKING_OF_THE_INTERPRETER_OF_THE_SERVER_IS_CALLED_HUNG)
+      except (OSError, subprocess.TimeoutExpired) as problem:
+        print(f"      could not make an interpreter of the server from {candidate_to_make_it_from}: {' '.join(command_that_makes_it[:4])} ... did not run to its end ({problem})")
+        every_command_succeeded = False
+        break
+      if finished.returncode != 0:
+        print(f"      could not make an interpreter of the server from {candidate_to_make_it_from}: {' '.join(command_that_makes_it[:4])} ... failed with status {finished.returncode}: {finished.stderr[-600:]}")
+        every_command_succeeded = False
+        break
+    if every_command_succeeded and an_interpreter_is_python_3_9_with_the_cryptography_package_and_without_py_ecc(str(path_of_the_made_interpreter)):
+      return str(path_of_the_made_interpreter)
+  return None
+
+
+def choose_the_interpreter_of_the_server_and_say_how_it_was_obtained() -> Tuple[str, str]:
+  path_named_by_the_person_who_runs_the_gate = os.environ.get(NAME_OF_THE_ENVIRONMENT_VARIABLE_THAT_NAMES_THE_INTERPRETER_OF_THE_SERVER, "")
+  if path_named_by_the_person_who_runs_the_gate:
+    return path_named_by_the_person_who_runs_the_gate, f"named by the environment variable {NAME_OF_THE_ENVIRONMENT_VARIABLE_THAT_NAMES_THE_INTERPRETER_OF_THE_SERVER}"
+  if an_interpreter_is_python_3_9_with_the_cryptography_package_and_without_py_ecc(PATH_OF_THE_INTERPRETER_OF_THE_SERVER_ON_THE_DEVELOPMENT_MACHINE):
+    return PATH_OF_THE_INTERPRETER_OF_THE_SERVER_ON_THE_DEVELOPMENT_MACHINE, "the system interpreter of the development machine"
+  path_of_the_made_interpreter = make_or_reuse_an_interpreter_of_the_server_from_a_python_3_9_with_the_cryptography_package_alone()
+  if path_of_the_made_interpreter is not None:
+    return path_of_the_made_interpreter, f"made by this gate: a virtual environment of a Python 3.9 that holds the package cryptography=={read_the_version_of_the_cryptography_package_that_requirements_dev_txt_pins()} alone"
+  raise AssertionError(
+    f"this computer has no interpreter like the one of the server (Python 3.9 with the package cryptography and without py_ecc): {PATH_OF_THE_INTERPRETER_OF_THE_SERVER_ON_THE_DEVELOPMENT_MACHINE} is not one, "
+    f"and the gate could not make one (it needs a Python 3.9 on the path, or the one under .venv39, and the network for `pip install cryptography`). Put a Python 3.9 on the path, or set "
+    f"{NAME_OF_THE_ENVIRONMENT_VARIABLE_THAT_NAMES_THE_INTERPRETER_OF_THE_SERVER} to a Python 3.9 that has the cryptography package")
 
 
 # ==========================================================================================================================================================================
@@ -522,6 +613,9 @@ ARGUMENTS_OF_A_SERVICE_WHOSE_LIMITS_THE_GATE_NEVER_MEETS = ("--maximum-reading-r
 # Check 1: the service starts and describes itself
 
 def check_1_the_service_starts_from_an_empty_directory_and_describes_itself(material: Material, evidence: Dict[str, Any]) -> None:
+  # The interpreter is chosen (or made) here, once, before the first service process is started: every later start in this run uses the module variable that this assignment sets (DECISIONS F78).
+  global INTERPRETER_OF_THE_SERVER
+  INTERPRETER_OF_THE_SERVER, how_the_interpreter_of_the_server_was_obtained = choose_the_interpreter_of_the_server_and_say_how_it_was_obtained()
   try:
     version_probe = subprocess.run([INTERPRETER_OF_THE_SERVER, "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"], capture_output=True, text=True, timeout=60)
   except OSError as problem:  # a path that does not exist is not a returncode: it must fail with the reason, not with a bare traceback
@@ -532,7 +626,7 @@ def check_1_the_service_starts_from_an_empty_directory_and_describes_itself(mate
   require_that(interpreter_version_text.startswith("3.9."), f"the server runs Python 3.9 and this gate must too (found {interpreter_version_text} at {INTERPRETER_OF_THE_SERVER}; AIRS_ZKPR_SERVICE_PYTHON names another)")
   py_ecc_probe = subprocess.run([INTERPRETER_OF_THE_SERVER, "-c", "import py_ecc"], capture_output=True, text=True, timeout=60)
   require_that(py_ecc_probe.returncode != 0, "this interpreter can import py_ecc: it is not a clean test that the service needs nothing but the cryptography package (the server has no py_ecc)")
-  evidence["interpreter_of_the_server"] = {"path": INTERPRETER_OF_THE_SERVER, "version": interpreter_version_text, "py_ecc_importable": False}
+  evidence["interpreter_of_the_server"] = {"path": INTERPRETER_OF_THE_SERVER, "version": interpreter_version_text, "py_ecc_importable": False, "how_it_was_obtained": how_the_interpreter_of_the_server_was_obtained}
   evidence["package"] = {"number_of_files": len(material.build_result["files"]), "library_version": material.build_result["library_version"]}
   data_directory = material.scratch_directory / "main_data"
   data_directory.mkdir(mode=0o755)  # created with laxer modes than the service wants: the service must make it owner-only

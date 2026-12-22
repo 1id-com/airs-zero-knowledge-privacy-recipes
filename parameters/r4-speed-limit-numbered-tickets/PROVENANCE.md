@@ -21,7 +21,11 @@ could forge proofs. Release 0.1.0 must not be used to protect anything until a p
 ## What is and is not established about phase 1
 - The PSE project publishes NO hash for this file (its README lists degree, link, number of points and size only; read 2026-12-15). The BLAKE2b-512 above is OUR pin: it was
   recorded at the first download and is trusted on first use. Nobody else vouches for it.
-- The contribution chain recorded inside this file has NOT been verified and compared with the public ceremony record in this checkout (run gate C2.10, which keeps a receipt).
+- `snarkjs powersoftau verify` of the raw file as downloaded (SHA-256 `ccee28086e4b81d81a6e16fdee054d1dbd5276362e2662d4205d31de45cb930f`) reported `Powers of Tau Ok!` (snarkjs 0.8.0; gate C2.10 keeps the full output as a
+  receipt in `evidence/phase_c2_10_ptau_chain_verification_receipts.json` of the tree where it ran). The file records 62 contributions. The one recorded as #61
+  has exactly the three hashes (its challenge, its response and the challenge after it) that the PSE project published for ceremony contribution 80, and the last one is the beacon with the
+  published randao_reveal of slot 7,325,000 and 2^31 iterations, applied to that challenge (comparison made by gate C2.10 against the public record copied from README.md and 0080_carter_response/README.md of github.com/privacy-scaling-explorations/perpetualpowersoftau, copied into gate_c2_10 by hand on 2026-12-15).
+- The prepared file above (SHA-256 `349344a36954662f79b00c32584562925dff44a24d61bf18bf7b45387b5e0b4f`) is exactly what `snarkjs powersoftau prepare phase2` makes of the raw file: gate C2.10 ran that command again (snarkjs 0.8.0) on the verified raw file and its output has that SHA-256. So the chain verified above is the chain of the file that the proving key was made from.
 - What this does NOT show: whoever could build a whole new chain could copy the published values, so the comparison is provenance, not authentication; and nothing here says that
   the circuits are sound (gates C2.1, C2.2 and C2.8 and the planned independent review address that).
 - Phase 2 is the single local contribution described at the top of this page: not a ceremony.

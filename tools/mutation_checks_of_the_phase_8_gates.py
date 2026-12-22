@@ -681,9 +681,11 @@ machinery.GATES.update({
   "c8_4_gate_oracles": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c8_4_"), NUMBER_OF_CHECKS_OF_GATE_C8_4_RUN_AGAINST_A_COPY_WITH_A_DEFECT_ANYWHERE_ELSE,
                                                 "phase_c8_4_gate_oracles_gate_mutation_checks", MUTATIONS_OF_ENTRY_C8_4_GATE_ORACLES),
   "c8_6_fetch_tool": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c8_6_"), NUMBER_OF_CHECKS_OF_GATE_C8_6_RUN_AGAINST_EVERY_COPY,
-                                              "phase_c8_6_fetch_tool_gate_mutation_checks", MUTATIONS_OF_ENTRY_C8_6_FETCH_TOOL),
+                                              "phase_c8_6_fetch_tool_gate_mutation_checks", MUTATIONS_OF_ENTRY_C8_6_FETCH_TOOL,
+                                              names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them=machinery.NAMES_OF_THE_EVIDENCE_FILES_THAT_THE_PROVENANCE_PAGES_ARE_RENDERED_FROM),
   "c8_6_gate_oracles": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c8_6_"), NUMBER_OF_CHECKS_OF_GATE_C8_6_RUN_AGAINST_EVERY_COPY,
-                                                "phase_c8_6_gate_oracles_gate_mutation_checks", MUTATIONS_OF_ENTRY_C8_6_GATE_ORACLES),
+                                                "phase_c8_6_gate_oracles_gate_mutation_checks", MUTATIONS_OF_ENTRY_C8_6_GATE_ORACLES,
+                                                names_of_the_evidence_files_that_the_copy_holds_as_real_copies_because_the_gate_renders_a_provenance_page_from_them=machinery.NAMES_OF_THE_EVIDENCE_FILES_THAT_THE_PROVENANCE_PAGES_ARE_RENDERED_FROM),
   "c8_5_gate_decisions": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c8_5_"), NUMBER_OF_CHECKS_OF_GATE_C8_5_RUN_AGAINST_EVERY_COPY,
                                                   "phase_c8_5_gate_decisions_gate_mutation_checks", MUTATIONS_OF_ENTRY_C8_5_GATE_DECISIONS),
   "c8_5a_decisions_and_server": GateUnderMutationTesting(find_the_gate_file_name_that_starts_with("gate_c8_5a_"), NUMBER_OF_CHECKS_OF_GATE_C8_5A_RUN_AGAINST_EVERY_COPY,
@@ -764,8 +766,11 @@ def replace_every_link_of_the_copy_that_the_release_tool_can_reach_by_a_real_cop
       shutil.copy2(source, entry_of_the_copy)
 
 
-def make_a_private_copy_and_for_gate_c8_9_link_in_every_other_gate_file_and_every_evidence_entry(gate_file_name: str, the_copy_needs_a_compile_tree_without_links_out_of_it: bool = False) -> Path:
-  copy_root = function_of_the_machinery_that_makes_a_private_copy(gate_file_name, the_copy_needs_a_compile_tree_without_links_out_of_it)
+def make_a_private_copy_and_for_gate_c8_9_link_in_every_other_gate_file_and_every_evidence_entry(
+    gate_file_name: str, the_copy_needs_a_compile_tree_without_links_out_of_it: bool = False, names_of_the_evidence_files_to_copy_as_real_copies: Tuple[str, ...] = ()) -> Path:
+  # the third parameter was added to the function of the machinery on 2026-12-19 (DECISIONS F77: the evidence files that a gate which renders a provenance page needs as REAL copies); this wrapper passes it on
+  # (found by the probe of the baseline of the entry c8_6_gate_oracles the same day: "takes from 1 to 2 positional arguments but 3 were given", which would have failed every entry of this tool)
+  copy_root = function_of_the_machinery_that_makes_a_private_copy(gate_file_name, the_copy_needs_a_compile_tree_without_links_out_of_it, names_of_the_evidence_files_to_copy_as_real_copies)
   if gate_file_name.startswith(("gate_c8_9_", "gate_c8_2_", "gate_c8_10_")):  # gate C8.10 reads gates/ (the manifest and the names of the gate files: it checks the plan of the queue against them) and no evidence
     for directory_name in ("gates", "evidence"):
       for entry in sorted((machinery.PROJECT_ROOT / directory_name).iterdir()):

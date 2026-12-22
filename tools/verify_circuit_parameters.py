@@ -11,10 +11,13 @@ For each parameters/<directory>/parameter_files_record.json it prints one line p
 A set whose record says `routine_verification_runs_zkey_verify: false` (the Level B P-256 set: `zkey verify` takes about 34 minutes and 9 GB, measured by the builder) gets checks 1 to 3 and the powers of tau hash check in a
 routine run, and a SKIP line (never counted as a pass) for checks 4 and 5; `--include-the-heavy-zkey-verification` runs them too, with the snarkjs limits of its build-list entry.
 Usage: .venv312/bin/python tools/verify_circuit_parameters.py [--skip-powers-of-tau-check] [--include-the-heavy-zkey-verification] [parameters_directory_name ...]
+The recompiled circuits are written under build/circuits_for_parameter_verification/<circuit name>/; the environment variable AZPR_PARAMETER_TOOL_SCRATCH_DIRECTORY_NAME names another folder of build/ for
+them (gate C2.10 uses it, so that it cannot disturb another run of this tool).
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -25,6 +28,11 @@ sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 import dev_toolchain as toolchain  # noqa: E402
 
 PARAMETERS_ROOT_DIRECTORY = PROJECT_ROOT / "parameters"
+# The folder of build/ in which the circuits are recompiled. Several gates run this tool (C4.0, C5.0, C6.3 and C2.10), and the queue that runs the gates runs some of them at the same time: two runs that
+# recompile the same circuit into one folder would write the same files at the same time. Gate C2.10 runs the tool for all eight sets, so it names a folder of its own (DECISIONS F75) through this
+# environment variable; every other caller leaves it unset and gets the folder that this tool has always used.
+NAME_OF_THE_ENVIRONMENT_VARIABLE_THAT_NAMES_THE_BUILD_SUBDIRECTORY_FOR_THE_RECOMPILED_CIRCUITS = "AZPR_PARAMETER_TOOL_SCRATCH_DIRECTORY_NAME"
+NAME_OF_THE_BUILD_SUBDIRECTORY_FOR_THE_RECOMPILED_CIRCUITS = os.environ.get(NAME_OF_THE_ENVIRONMENT_VARIABLE_THAT_NAMES_THE_BUILD_SUBDIRECTORY_FOR_THE_RECOMPILED_CIRCUITS) or "circuits_for_parameter_verification"
 
 
 def read_the_heavy_stage_limits_of_a_circuit_from_the_build_list(circuit_name: str) -> Dict[str, object]:
@@ -55,12 +63,12 @@ def verify_one_parameter_directory(directory: Path, skip_powers_of_tau_check: bo
     report(f"SHA-256 of {file_name} equals the record", actual == recorded_hash, "" if actual == recorded_hash else f"recorded {recorded_hash[:16]}..., found {actual[:16]}...")
 
   compiled = toolchain.compile_circuit_with_circom2(
-    PROJECT_ROOT / record["main_source"], PROJECT_ROOT / "build" / "circuits_for_parameter_verification" / name, name, extra_circom_flags=record["circom_flags"])
+    PROJECT_ROOT / record["main_source"], PROJECT_ROOT / "build" / NAME_OF_THE_BUILD_SUBDIRECTORY_FOR_THE_RECOMPILED_CIRCUITS / name, name, extra_circom_flags=record["circom_flags"])
   recompiled_hash = toolchain.sha256_hex_of_file(Path(compiled["r1cs_path"]))
   report("the circuit recompiled from the source tree has the recorded constraint file", recompiled_hash == record["r1cs_sha256"],
          f"{compiled['constraint_count']} constraints")
 
-  derived_key_path = PROJECT_ROOT / "build" / "circuits_for_parameter_verification" / name / "verification_key_derived_from_the_installed_zkey.json"
+  derived_key_path = PROJECT_ROOT / "build" / NAME_OF_THE_BUILD_SUBDIRECTORY_FOR_THE_RECOMPILED_CIRCUITS / name / "verification_key_derived_from_the_installed_zkey.json"
   derive_result = toolchain.run_snarkjs_under_guardrails(
     ["zkey", "export", "verificationkey", str(directory / f"{name}.zkey"), str(derived_key_path)], f"derive_vkey_{name}")
   derived_matches = False

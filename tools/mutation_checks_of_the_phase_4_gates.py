@@ -12,7 +12,7 @@ The circuit itself (gate C4.1) has its own mutation tool: tools/mutation_checks_
 
 Usage:  .venv312/bin/python tools/mutation_checks_of_the_phase_4_gates.py --gate c4_0|c4_2|c4_3|c4_4|c4_5|c4_6 [--only NAME ...]
 Gate C4.6 (the reference service, run as a real process from its deployment package under Python 3.9): its mutants break the service's runner, its limits, its composite application, the sandbox's
-issuer directory and the builder of the deployment files; every mutant starts the gate's real service processes, so a run needs /usr/bin/python3.9 (or AIRS_ZKPR_SERVICE_PYTHON).
+issuer directory and the builder of the deployment files; every mutant starts the gate's real service processes, so a run needs /usr/bin/python3.9 (or AIRS_ZKPR_SERVICE_PYTHON; since DECISIONS F78 also a Python 3.9 on the path, from which the gate makes an interpreter of its own).
 Gate C4.0 (the specification files, the frozen snapshot, the parameters of both capacity classes, the parameter verification tool): checks 1-3 are tested by mutants of the specification files, of the
 library's recipe loader and of the snapshot tool; check 5 (the parameter verification tool reports damage) is tested by mutants of tools/verify_circuit_parameters.py itself, each switching off ONE of
 its steps. Checks 4 and 5 run that tool on the real parameter sets and on damaged scratch copies, so a run of this gate takes about ten minutes for the baseline and up to ten more for each mutant

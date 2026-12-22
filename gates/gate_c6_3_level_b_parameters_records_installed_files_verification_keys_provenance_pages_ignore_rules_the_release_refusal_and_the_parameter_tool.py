@@ -19,13 +19,20 @@ Checks -- GATED unless the text says REPORTED:
      do not match the files it finds": the tool is run (through its command line) on a temporary tree that holds the REAL records, verification keys, pages and witness calculators of both sets: unchanged -> exit 0 and
      the proving keys are not copied; one byte of a verification key changed -> exit 5 and the file is named.
   4. Each PROVENANCE.md equals what tools/build_circuit_parameters.py renders from its record (a page cannot go stale: tools/regenerate_provenance_pages.py), says DEVELOPMENT ONLY, NOT A CEREMONY, names the
-     powers of tau file and its BLAKE2b-512, and for P-256 says that the routine run skips `zkey verify`, why, and what the builder measured; a page with one changed word is reported.
+     powers of tau file and its BLAKE2b-512, and for P-256 says that the routine run skips `zkey verify`, why, and what the builder measured; a page with one changed word is reported. The page of a set made from a PSE
+     powers of tau file quotes the receipts of gate C2.10 (evidence/phase_c2_10_ptau_chain_verification_receipts.json, DECISIONS F75): in a tree that does not have that file (a checkout of the release carries no evidence/)
+     the rendering says that the chain was NOT verified there, so the page is reported, and the report says that the tree has no receipts and that gate C2.10 makes them (a control judges the same page that way).
   5. `tools/verify_circuit_parameters.py` for both sets: RSA-2048 8 OK lines (3 file hashes, the recompiled constraint file, the derived verification key, the powers of tau BLAKE2b-512, `ZKey Ok!`, exactly one phase-2
      contribution); P-256 6 OK lines and ONE SKIP line (the `zkey verify` and the contribution count, which take about 34 minutes and 9 GB: they are NOT counted as passed here; they are REPORTED as the builder's
      recorded run unless AZPR_RUN_THE_HEAVY_ZKEY_VERIFICATION=1 is set, in which case the tool runs them and 8 OK lines and no SKIP are required); no FAIL line; the recompiled circuits have the recorded constraint counts.
      This is the slow check (the P-256 circuit is recompiled: about 4 minutes).
   6. TEETH of the tool: on copies of the real RSA-2048 set (the proving key by symbolic link): one changed byte in the verification key, in the witness calculator and a changed hash of the proving key in the record are
      each reported by name (3 failures in one run), a changed `r1cs_sha256` in the record is reported as a recompiled circuit that does not have the recorded constraint file, and an unchanged copy reports nothing.
+
+MUTATION META-TEST (DECISIONS F77, 2026-12-19): tools/mutation_checks_of_the_phase_6_gates.py plants defects in THIS gate's own decisions, through three entries: c6_3_gate_checks_1_to_4 (checks 1 to 4, 7 s per copy), c6_3_gate_check_5 and
+c6_3_gate_check_6 (the parameter tool is run in every copy: about 10 minutes each). The definitions are plain data in tools/mutation_definitions_of_gate_c6_3_level_b_parameters_own_checks.py (each one names the check that must fail
+first). A gate that judges records, ignore rules and pages is only as good as the damaged copies that it is shown, so the checks above carry a row of "damaged copies of the facts" (check 1), of ignore rules and manifests (check 3) and
+of pages (check 4), and a mutation that switches off one comparison must fail one of those rows. The copies of the entries hold the receipts of gate C2.10 as a real copy (check 4 renders the pages from them).
 
 Artifact: evidence/phase_c6_3_level_b_parameters.json
 Approximate runtime: about 12 minutes (about 4 for the P-256 recompilation, 1 for each RSA tool run, `zkey verify` of the RSA set about 2); 50 minutes more when AZPR_RUN_THE_HEAVY_ZKEY_VERIFICATION=1.
@@ -219,6 +226,20 @@ def check_1_the_records_say_what_was_built(evidence: Dict[str, Any]) -> None:
     "peak_resident_memory_megabytes": records[NAME_OF_THE_P256_SET]["zkey_verify_run_by_the_builder_peak_resident_memory_megabytes"]}
   # TEETH: each damaged copy of the facts is reported (the comparison is the function above, run on changed copies of the real records)
   damaged_copies: List[Any] = []
+
+  def add_damaged_copies_of_the_facts(target_set_name: str, description: str, change_the_record: Callable[[Dict[str, Any]], None] | None = None,
+                                      change_the_build_list_entry: Callable[[Dict[str, Any]], None] | None = None) -> None:
+    """Added 2026-12-19 (the mutation meta-test of this gate, entries c6_3_*): damages a copy of the record, of its build list entry, or of BOTH, so that every single comparison of
+    `list_the_differences_between_a_record_and_the_design` is the only one that can see some damage here; without these rows a comparison could be switched off and no row would notice (a comparison
+    of the record with the typed facts and a comparison of the record with the build list both see a damage of the record alone, so each hid the other)."""
+    record_copy = copy.deepcopy(records[target_set_name])
+    entry_copy = copy.deepcopy(build_list_entries[EXPECTED_FACTS_OF_EACH_SET[target_set_name]["circuit_name"]])
+    if change_the_record is not None:
+      change_the_record(record_copy)
+    if change_the_build_list_entry is not None:
+      change_the_build_list_entry(entry_copy)
+    damaged_copies.append((f"{target_set_name}: {description}", target_set_name, record_copy, entry_copy))
+
   for set_name in (NAME_OF_THE_RSA_SET, NAME_OF_THE_P256_SET):
     base = records[set_name]
     entry = build_list_entries[EXPECTED_FACTS_OF_EACH_SET[set_name]["circuit_name"]]
@@ -236,6 +257,27 @@ def check_1_the_records_say_what_was_built(evidence: Dict[str, Any]) -> None:
     damage("another main source", lambda record: record.__setitem__("main_source", record["main_source"] + "x"))
     damage("a recorded source file with another hash", lambda record: record["source_files_sha256"].__setitem__("circuits/level_b/airs_level_b_scoped_nickname_core.circom", "0" * 64))
     damage("the circom flags without the library path", lambda record: record.__setitem__("circom_flags", ["--O2"]))
+    # Rows added 2026-12-19 for the mutation meta-test of this gate (each is the only damage that one comparison of the function above can see; see add_damaged_copies_of_the_facts):
+    damage("another record format", lambda record: record.__setitem__("record_format", "airs-zkpr-parameter-files-record-v0"))
+    damage("another circuit name", lambda record: record.__setitem__("circuit_name", record["circuit_name"] + "x"))
+    damage("a constraint file hash that is not a SHA-256", lambda record: record.__setitem__("r1cs_sha256", "not a hash"))
+    damage("a powers of tau hash that is not a BLAKE2b-512", lambda record: record["powers_of_tau"].__setitem__("raw_blake2b_512", "0" * 127))
+    damage("a circuit source file that the record no longer holds", lambda record: record["source_files_sha256"].pop("circuits/generated/airs_spec_constants.circom"))
+    damage("the main source missing from the recorded source files", lambda record: record["source_files_sha256"].pop(record["main_source"]))
+    damage("the main source file recorded with another hash", lambda record: record["source_files_sha256"].__setitem__(record["main_source"], "0" * 64))
+    add_damaged_copies_of_the_facts(set_name, "other circom flags in the record AND in the build list (only the flags typed in this gate can see it)",
+                                    lambda record: record.__setitem__("circom_flags", ["--O2"]), lambda build_list_entry: build_list_entry.__setitem__("circom_flags", ["--O2"]))
+    add_damaged_copies_of_the_facts(set_name, "another parameters directory in the record AND in the build list (only the directory typed in this gate can see it)",
+                                    lambda record: record.__setitem__("parameters_directory", record["parameters_directory"] + "x"),
+                                    lambda build_list_entry: build_list_entry.__setitem__("parameters_directory", build_list_entry["parameters_directory"] + "x"))
+    add_damaged_copies_of_the_facts(set_name, "the build list names another source", None, lambda build_list_entry: build_list_entry.__setitem__("source", build_list_entry["source"] + "x"))
+    add_damaged_copies_of_the_facts(set_name, "the build list has other circom flags", None, lambda build_list_entry: build_list_entry.__setitem__("circom_flags", ["--O2"]))
+    add_damaged_copies_of_the_facts(set_name, "the build list names another parameters directory", None,
+                                    lambda build_list_entry: build_list_entry.__setitem__("parameters_directory", build_list_entry["parameters_directory"] + "x"))
+    if EXPECTED_FACTS_OF_EACH_SET[set_name]["routine_verification_skips_zkey_verify"]:
+      add_damaged_copies_of_the_facts(set_name, "the build list has no heavy parameters build section", None, lambda build_list_entry: build_list_entry.pop("heavy_parameters_build"))
+    else:
+      add_damaged_copies_of_the_facts(set_name, "the build list has a heavy parameters build section", None, lambda build_list_entry: build_list_entry.__setitem__("heavy_parameters_build", {}))
   def add_a_damaged_copy_of_the_p256_record(description: str, change: Callable[[Dict[str, Any]], None]) -> None:
     record_copy = copy.deepcopy(records[NAME_OF_THE_P256_SET])
     change(record_copy)
@@ -248,6 +290,13 @@ def check_1_the_records_say_what_was_built(evidence: Dict[str, Any]) -> None:
   damaged_rsa_record_with_the_p256_exception["routine_verification_runs_zkey_verify"] = False
   damaged_copies.append((f"{NAME_OF_THE_RSA_SET}: the RSA record claims the P-256 exception", NAME_OF_THE_RSA_SET, damaged_rsa_record_with_the_p256_exception,
                          build_list_entries[EXPECTED_FACTS_OF_EACH_SET[NAME_OF_THE_RSA_SET]["circuit_name"]]))
+  # Rows added 2026-12-19 for the mutation meta-test of this gate: what only one set has to say about its `zkey verify`, and the kind of its powers of tau file.
+  add_damaged_copies_of_the_facts(NAME_OF_THE_P256_SET, "the record does not say that the builder's zkey verify reported ZKey Ok!", lambda record: record.__setitem__("zkey_verified_by", "nobody"))
+  add_damaged_copies_of_the_facts(NAME_OF_THE_P256_SET, "the builder's measured peak memory removed", lambda record: record.pop("zkey_verify_run_by_the_builder_peak_resident_memory_megabytes"))
+  add_damaged_copies_of_the_facts(NAME_OF_THE_P256_SET, "the reason for the routine skip removed", lambda record: record.pop("reason_the_routine_verification_skips_zkey_verify"))
+  add_damaged_copies_of_the_facts(NAME_OF_THE_P256_SET, "another kind of powers of tau file", lambda record: record.__setitem__("powers_of_tau_kind", "pse_perpetual_powers_of_tau_file_prepared_for_phase_2_here"))
+  add_damaged_copies_of_the_facts(NAME_OF_THE_RSA_SET, "the RSA record holds the reason that belongs to the P-256 exception", lambda record: record.__setitem__("reason_the_routine_verification_skips_zkey_verify", "x"))
+  add_damaged_copies_of_the_facts(NAME_OF_THE_RSA_SET, "the RSA record does not say that its zkey verify reported ZKey Ok!", lambda record: record.__setitem__("zkey_verified_by", "nobody"))
   for description, target_set_name, damaged_record, entry in damaged_copies:
     problems = list_the_differences_between_a_record_and_the_design(target_set_name, damaged_record, entry, readme_hash_of_the_hermez_file, sha256_of_a_source_file_of_the_project_or_a_marker)
     require_that(problems, f"control: the comparison did not report: {description}")
@@ -392,6 +441,10 @@ def check_3_git_the_release_manifest_and_the_release_tool_refusal(evidence: Dict
   rule_that_would_hide_every_first_recipe_parameter_file = git_ignore_text.replace(EXPECTED_GIT_IGNORE_RULE_FOR_THE_LEVEL_B_PROVING_KEYS, "/parameters/r1-*/*")
   text_without_the_wasm_rule = git_ignore_text.replace(EXPECTED_GIT_IGNORE_RULE_FOR_THE_P256_WITNESS_CALCULATOR + "\n", "")
   text_with_the_zkey_rule_twice = git_ignore_text + EXPECTED_GIT_IGNORE_RULE_FOR_THE_LEVEL_B_PROVING_KEYS + "\n"
+  # Added 2026-12-19 for the mutation meta-test of this gate: the first text above REPLACES the expected rule, so the count of the expected rule sees it first; this one keeps both expected rules
+  # and ADDS a broad one, so only the loop over the paths that git must not hide can see it.
+  text_with_one_more_rule_that_hides_every_first_recipe_parameter_file = git_ignore_text + "\n" + "/parameters/r1-*/*" + "\n"
+  text_with_one_more_rule_that_hides_the_verification_keys_of_the_level_b_sets = git_ignore_text + "\n" + "/parameters/r1-level-b-*/verification_key.json" + "\n"
   def make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(paths_that_must_stop_being_left_out: Sequence[str]) -> Dict[str, Any]:
     """Found 2026-12-17 (DECISIONS F61): the manifest no longer has the one pattern `**/*.zkey`, so the damaged manifests of the controls cannot remove a fixed pattern; they remove every pattern that covers
     the paths, whatever its shape, and the damaged manifest then really keeps them."""
@@ -402,13 +455,18 @@ def check_3_git_the_release_manifest_and_the_release_tool_refusal(evidence: Dict
   manifest_that_keeps_the_proving_keys = make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(zkey_paths)
   manifest_that_keeps_the_p256_witness_calculator = make_a_copy_of_the_manifest_without_the_exclude_patterns_that_cover_any_of_these_paths(p256_wasm_paths)
   manifest_that_takes_no_parameter_files = {**manifest, "include": [pattern for pattern in manifest["include"] if pattern != "parameters/**"]}
+  # Added 2026-12-19 for the mutation meta-test of this gate: a manifest that takes the parameter files and ALSO leaves the verification keys out (only the second half of the test of "taken" sees it).
+  manifest_that_takes_the_parameter_files_and_also_leaves_the_verification_keys_out = {**manifest, "exclude": list(manifest["exclude"]) + ["**/verification_key.json"]}
   for description, damaged_text, damaged_manifest in (
       ("a .gitignore rule that hides the records, keys and pages of every R1 set", rule_that_would_hide_every_first_recipe_parameter_file, manifest),
       ("a .gitignore without the rule for the P-256 witness calculator", text_without_the_wasm_rule, manifest),
       ("a .gitignore with the proving key rule twice", text_with_the_zkey_rule_twice, manifest),
+      ("a .gitignore that keeps the two expected rules and adds one that hides the records, keys and pages of every R1 set", text_with_one_more_rule_that_hides_every_first_recipe_parameter_file, manifest),
+      ("a .gitignore that keeps the two expected rules and adds one that hides the verification keys of the Level B sets", text_with_one_more_rule_that_hides_the_verification_keys_of_the_level_b_sets, manifest),
       ("a release manifest that does not leave the proving keys out", git_ignore_text, manifest_that_keeps_the_proving_keys),
       ("a release manifest that does not leave the P-256 witness calculator out", git_ignore_text, manifest_that_keeps_the_p256_witness_calculator),
-      ("a release manifest that takes no parameter files", git_ignore_text, manifest_that_takes_no_parameter_files)):
+      ("a release manifest that takes no parameter files", git_ignore_text, manifest_that_takes_no_parameter_files),
+      ("a release manifest that takes the parameter files and also leaves the verification keys out", git_ignore_text, manifest_that_takes_the_parameter_files_and_also_leaves_the_verification_keys_out)):
     require_that(list_the_problems_of_the_ignore_rules_and_the_release_manifest(damaged_text, damaged_manifest, zkey_paths + p256_wasm_paths, other_paths, paths_that_the_release_must_leave_out, paths_that_the_release_must_take),
                  f"control: the check did not report {description}")
   git_was_asked = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=PROJECT_ROOT, capture_output=True, text=True).stdout.strip() == "true"
@@ -448,7 +506,7 @@ def check_3_git_the_release_manifest_and_the_release_tool_refusal(evidence: Dict
       exit_codes_of_the_damaged_cases[set_name] = exit_code
   evidence["release_tool_exit_codes_for_a_verification_key_with_one_byte_more"] = exit_codes_of_the_damaged_cases
   print("      .gitignore: the two Level B rules appear once and hide both proving keys and the P-256 witness calculator, nothing else" + ("; git agrees" if git_was_asked else "; (git was not asked)"))
-  print("      release manifest: leaves the proving keys and the P-256 witness calculator out (fetched, F61), takes the records, verification keys and pages; 6 damaged rule/manifest texts each reported")
+  print("      release manifest: leaves the proving keys and the P-256 witness calculator out (fetched, F61), takes the records, verification keys and pages; 9 damaged rule/manifest texts each reported")
   print("      release tool on the REAL records: unchanged -> exit 0 and no proving key copied; one byte more in a verification key -> exit 5 for both sets, the file named, nothing written")
 
 
@@ -457,7 +515,13 @@ def list_the_problems_of_a_provenance_page(set_name: str, record: Dict[str, Any]
   problems: List[str] = []
   rendered = build_circuit_parameters.render_provenance_text(record)
   if page_text != rendered:
-    problems.append("the page is not what tools/build_circuit_parameters.py renders from the record (regenerate it with tools/regenerate_provenance_pages.py)")
+    # added 2026-12-19 (DECISIONS F77): the pages of the sets made from a PSE powers of tau file quote the receipts of gate C2.10, which live in evidence/ ... and a checkout of the release has no evidence/. There the
+    # rendering says that the chain was NOT verified in this tree, the page (made in the master tree) says that it was, and the report must say WHY instead of telling the reader to regenerate a page that
+    # cannot be regenerated there.
+    receipts_file = build_circuit_parameters.RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH
+    explanation_of_a_tree_that_has_no_receipts = "" if receipts_file.is_file() else (
+      f" (this tree has no {receipts_file.name}, which the pages of the PSE sets quote about the powers of tau chain: gate C2.10 makes it, and a checkout of the release carries no evidence/; run gate C2.10 first)")
+    problems.append("the page is not what tools/build_circuit_parameters.py renders from the record (regenerate it with tools/regenerate_provenance_pages.py)" + explanation_of_a_tree_that_has_no_receipts)
   for phrase in PHRASES_THAT_EVERY_PROVENANCE_PAGE_MUST_CONTAIN:
     if phrase not in page_text:
       problems.append(f"the page does not say {phrase!r}")
@@ -486,16 +550,31 @@ def check_4_the_provenance_pages_are_the_rendered_records(evidence: Dict[str, An
     directory = PROJECT_ROOT / "parameters" / expected["parameters_directory"]
     record = read_json_file(directory / "parameter_files_record.json")
     page_text = (directory / "PROVENANCE.md").read_text(encoding="utf-8")
+    the_page_of_this_set_quotes_the_receipts_of_gate_c2_10 = not str(record.get("powers_of_tau_kind", "")).startswith("hermez_final")  # the same test that tools/build_circuit_parameters.py makes
     problems = list_the_problems_of_a_provenance_page(set_name, record, page_text)
     require_that(not problems, f"the provenance page of the {set_name} set", json.dumps(problems, indent=1))
     # TEETH: a page with one changed word, a page without the warning, a page with another hash are each reported
     first_word_to_change = "DEVELOPMENT"
     for description, damaged_page in (("one changed word", page_text.replace(first_word_to_change, "PRODUCTION", 1)), ("a hash with one digit changed", page_text.replace(record["r1cs_sha256"], "0" + record["r1cs_sha256"][1:], 1)),
-                                      ("the page cut short", page_text[: len(page_text) // 2])):
+                                      ("the page cut short", page_text[: len(page_text) // 2]),
+                                      # added 2026-12-19 for the mutation meta-test of this gate: a page that every phrase check accepts and that is still not the rendering of the record
+                                      ("one line more that no phrase check reads", page_text + "\nOne line more that no phrase of this check names.\n")):
       require_that(list_the_problems_of_a_provenance_page(set_name, record, damaged_page), f"control: the check did not report a {set_name} page with {description}")
+    if the_page_of_this_set_quotes_the_receipts_of_gate_c2_10:
+      # added 2026-12-19 (DECISIONS F77): the same unchanged page judged in a tree that has no receipts of gate C2.10 (the receipts path of the page maker is pointed at a file that does not exist, then put back):
+      # the page quotes the receipts, so it is reported, and the report says that the tree has no receipts and that gate C2.10 makes them. (The page of the Hermez set quotes no receipt and is not judged this way.)
+      path_of_the_real_receipts_file = build_circuit_parameters.RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH
+      build_circuit_parameters.RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH = PROJECT_ROOT / "build" / "scratch_c6_3" / "a_directory_that_does_not_exist" / path_of_the_real_receipts_file.name
+      try:
+        problems_in_a_tree_without_receipts = list_the_problems_of_a_provenance_page(set_name, record, page_text)
+      finally:
+        build_circuit_parameters.RECEIPTS_OF_THE_POWERS_OF_TAU_CHAIN_VERIFICATION_PATH = path_of_the_real_receipts_file
+      require_that(any(f"this tree has no {path_of_the_real_receipts_file.name}" in problem and "run gate C2.10 first" in problem for problem in problems_in_a_tree_without_receipts),
+                   f"control: the check did not say, for the unchanged {set_name} page judged in a tree without the receipts of gate C2.10, that the tree has no receipts and that gate C2.10 makes them", json.dumps(problems_in_a_tree_without_receipts, indent=1))
     evidence[f"{set_name}_page_characters"] = len(page_text)
     print(f"      {set_name}: PROVENANCE.md equals the rendering of its record ({len(page_text)} characters), says DEVELOPMENT ONLY, NOT A CEREMONY"
-          + (", gives the reason for the routine skip of zkey verify and the builder's measurements" if expected["routine_verification_skips_zkey_verify"] else "") + "; 3 damaged pages each reported")
+          + (", gives the reason for the routine skip of zkey verify and the builder's measurements" if expected["routine_verification_skips_zkey_verify"] else "") + "; 4 damaged pages each reported"
+          + ("; the same page judged in a tree without the receipts of gate C2.10 is reported with the reason" if the_page_of_this_set_quotes_the_receipts_of_gate_c2_10 else ""))
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------ check 5

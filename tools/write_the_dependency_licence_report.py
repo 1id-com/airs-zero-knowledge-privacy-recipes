@@ -2,9 +2,9 @@
 (contract row RC-18; gate C8.7; DECISIONS F64).
 
 WHAT THIS REPORT IS AND IS NOT. It states, for every package of DEPENDENCIES.lock.json, the licence that the package DECLARES, what the package is used for here (computed from the manifests),
-and, for every copyleft and every unknown licence, what this repository's own files do with it. It then says in plain words where the contract sentence of RC-18 ("Licence is Apache-2.0 and every
-dependency licence is compatible") is NOT true as it stands. It does not choose a licence, it does not say that any combination of licences is compatible, and it is not legal advice: the licence is
-the human's decision (D-3, F-Q4).
+and, for every copyleft and every unknown licence, what this repository's own files do with it. It then says in plain words that the contract sentence of RC-18 ("Licence is GPL-3.0-only and every
+dependency licence is compatible") is NOT met as it stands: its first half is true (the human chose GPL-3.0-only, option (a) of section 5 of the contract: D-3, F-Q4, F80) and its second half is not
+established here. It does not choose a licence, it does not say that any combination of licences is compatible, and it is not legal advice.
 
 INPUTS (every one is a committed file, so a second run gives the same bytes; the SHA-256 of each is in the report): DEPENDENCIES.lock.json (made by tools/write_dependency_provenance.py), package.json,
 package-lock.json, pyproject.toml, requirements-dev.txt, recipes/*/LINKED_LIBRARIES.json, circuits/third_party/MANIFEST.json, the circuit sources (their `include` lines), the library files
@@ -39,7 +39,7 @@ FILE_NAME_OF_THE_JSON_REPORT = "DEPENDENCY_LICENCE_REPORT.json"
 FILE_NAME_OF_THE_MARKDOWN_REPORT = "DEPENDENCY_LICENCE_REPORT.md"
 FORMAT_NAME_OF_THE_REPORT = "airs-zkpr-dependency-licence-report-v1"
 
-SENTENCE_OF_CONTRACT_ROW_RC_18 = "Licence is Apache-2.0 and every dependency licence is compatible."
+SENTENCE_OF_CONTRACT_ROW_RC_18 = "Licence is GPL-3.0-only and every dependency licence is compatible."
 THE_THREE_OPTIONS_OF_SECTION_5_OF_THE_CONTRACT = (
     "(a) accept GPL-3.0 for the repository and change the draft;",
     "(b) find or write a permissively licensed verifier and keep circom/snarkjs as build-time tools only (needs a legal check that the compiled circuits are not encumbered);",
@@ -456,7 +456,7 @@ def build_the_report() -> Dict[str, Any]:
       "interpreter_that_read_the_installed_requirements": f"Python {sys.version_info[0]}.{sys.version_info[1]}",
       "declared_licence_of_this_repository": {
           "spdx_identifier": package_json["license"], "stated_in": ["package.json", "pyproject.toml"], "a_license_file_is_present": (PROJECT_ROOT / "LICENSE").exists(),
-          "files_of_its_own_code_with_a_licence_identifier_of_their_own": files_with_a_licence_identifier_of_their_own, "the_decision_belongs_to": "the human (contract row D-3; DECISIONS F-Q4)"},
+          "files_of_its_own_code_with_a_licence_identifier_of_their_own": files_with_a_licence_identifier_of_their_own, "the_decision_belongs_to": "the human (contract row D-3; DECISIONS F-Q4), who has made it: option (a) of section 5 of the contract"},
       "contract_sentence_of_rc_18": SENTENCE_OF_CONTRACT_ROW_RC_18,
       "rc_18_status": "NOT MET as the contract sentence states it",
       "why_rc_18_is_not_met": [
@@ -465,8 +465,11 @@ def build_the_report() -> Dict[str, Any]:
           "The compiled Level B circuits also include vendored upstream sources (see the list of vendored circuits): one upstream states GPL-3.0 and one states MIT.",
           f"{len(data_files_with_values_taken_from_a_copyleft_package)} data files of this repository state that their values were taken from {data_files_with_values_taken_from_a_copyleft_package[0]['package_name']} "
           f"{data_files_with_values_taken_from_a_copyleft_package[0]['package_version']} (declared {data_files_with_values_taken_from_a_copyleft_package[0]['licence_that_the_package_declares']}): the round constants and matrices of Poseidon "
-          "and the constants of Baby Jubjub (see the list of data files). Whether that matters is part of the licence decision.",
-          "No LICENSE file is present and the licence of the packages is the one that the draft states (Apache-2.0): the decision between the options of the contract's section 5 has not been made."],
+          "and the constants of Baby Jubjub (see the list of data files).",
+          "The licence decision has been made: this repository is licensed GPL-3.0-only, which is option (a) of section 5 of the contract (the human's decision). package.json and pyproject.toml declare it, "
+          "the LICENSE file holds its text and the draft states it.",
+          "What this report cannot establish is the rest of the contract sentence: it lists the licence that each dependency declares and how this repository uses it, it makes no statement about whether any "
+          "combination of licences may be used together, it is not legal advice, and it still lists the packages whose licence is unknown or not recognised."],
       "options_of_section_5_of_the_contract": list(THE_THREE_OPTIONS_OF_SECTION_5_OF_THE_CONTRACT),
       "python_environments": python_environments,
       "npm": {"number_of_packages": len(npm_packages), "packages": npm_packages},
@@ -504,7 +507,7 @@ def render_the_markdown(report: Dict[str, Any]) -> str:
   add("")
   add("## Contract row RC-18")
   add("")
-  add(f"The contract says: \"{report['contract_sentence_of_rc_18']}\" Status: **{report['rc_18_status']}**. Why:")
+  add(f"The contract says: \"{report['contract_sentence_of_rc_18']}\" Status: **{report['rc_18_status']}**. What the status rests on:")
   add("")
   for reason in report["why_rc_18_is_not_met"]:
     add(f"- {reason}")

@@ -22,8 +22,11 @@ dynamic = ["version"]
 description = "Reference implementations of the zero-knowledge privacy recipes R1 to R15 of draft-drake-agent-identity-privacy for the Agent Identity Registry System (AIRS). Alpha: development parameters, not independently reviewed; R5 (sealed identifier) and Level B (hardware-key proofs) are experimental."
 readme = "README.md"
 requires-python = ">=3.9"
-# DECISIONS F60: the draft states Apache License 2.0; the human confirms or changes this before publication (gate C8.7 reports the licences of the dependencies).
-license = "Apache-2.0"
+# The licence of this repository is GPL-3.0-only. The LICENSE file at the top of the repository is the text of the GNU General Public License, version 3, unmodified; it is named
+# here so that the wheel (in its dist-info/licenses/ directory) and the source distribution carry it. Gate C8.3 checks both archives, and that the draft states the same licence
+# (gate C8.7 reports the licences of the dependencies).
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 keywords = ["zero-knowledge", "privacy", "agent-identity", "AIRS", "groth16", "circom", "experimental"]
 classifiers = [
   "Development Status :: 3 - Alpha",

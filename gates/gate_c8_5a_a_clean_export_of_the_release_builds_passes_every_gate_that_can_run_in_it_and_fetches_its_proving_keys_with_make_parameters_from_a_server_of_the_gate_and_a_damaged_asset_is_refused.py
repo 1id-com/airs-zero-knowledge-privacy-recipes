@@ -114,7 +114,7 @@ PREFIX_OF_THE_NAMES_OF_THE_ENVIRONMENT_VARIABLES_THAT_POINT_THE_LIBRARIES_AT_A_T
 NAME_OF_THE_SENTINEL_OPTION_OF_THE_DRY_RUN = "--a-sentinel-option-that-the-fetch-tool-does-not-have"
 NAMES_THAT_AN_EXPORT_MUST_NOT_HOLD_AT_ITS_TOP = (".git", "node_modules", "build", "evidence", "release", "DECISIONS.md", "JOURNAL.md", "STATUS.md", "PHASE_GATES.md", "ENVIRONMENT.md", "readme.md",
                                                   "github-README.md", "Request_Decisions_from_Chris.md")
-NAMES_THAT_AN_EXPORT_MUST_HOLD = ("Makefile", "requirements-dev.txt", "package.json", "package-lock.json", "pyproject.toml", "setup.py", "MANIFEST.in", "DEPENDENCIES.lock.json", "README.md",
+NAMES_THAT_AN_EXPORT_MUST_HOLD = ("Makefile", "requirements-dev.txt", "package.json", "package-lock.json", "pyproject.toml", "setup.py", "MANIFEST.in", "LICENSE", "DEPENDENCIES.lock.json", "README.md",
                                   "tools/run_all_gates.py", "tools/fetch_the_proving_keys_of_the_circuits_from_the_release_assets.py", "gates/gate_manifest.json",
                                   ".github/workflows/continuous_integration.yml", "circuits/circuit_build_list.json", "spec", "vectors", "parameters", "python", "javascript", "recipes", "docs", "prototypes")
 STATE_OF_A_PROVING_FILE_THAT_IS_NOT_THERE = "ABSENT"

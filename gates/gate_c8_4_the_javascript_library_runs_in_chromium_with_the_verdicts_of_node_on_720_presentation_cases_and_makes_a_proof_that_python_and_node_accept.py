@@ -744,7 +744,8 @@ NAME_OF_THE_USER_AGENT_THAT_THE_EXTRA_FLAGS_CONTROL_GIVES_THE_BROWSER = "AirsZkp
 
 def prove_that_the_environment_names_the_browser_and_gives_it_extra_flags(program: str) -> Dict[str, Any]:
   """The environment variables are the only way a person (or the CI workflow, which passes --no-sandbox) changes how the browser is started, so each is shown to work: the variable that names the program
-  is honoured (and a name that is not an executable gives no browser), and a flag in the other variable reaches Chromium (a run with --user-agent shows it in what the page reports)."""
+  is honoured (and a name that is not an executable gives no browser), and a flag in the other variable reaches Chromium (a run with --user-agent shows it in what the page reports). The flag that the control
+  adds goes AFTER the flags that the variable already held, which stay (DECISIONS F78: the run with the flag of the workflow, --no-sandbox, must still be able to start the browser)."""
   name_of_the_variable_for_the_program = browser_helpers.ENVIRONMENT_VARIABLE_THAT_NAMES_THE_CHROMIUM_PROGRAM
   name_of_the_variable_for_the_flags = browser_helpers.ENVIRONMENT_VARIABLE_THAT_HOLDS_EXTRA_FLAGS_FOR_CHROMIUM
   kept = {name: os.environ.get(name) for name in (name_of_the_variable_for_the_program, name_of_the_variable_for_the_flags)}
@@ -754,8 +755,13 @@ def prove_that_the_environment_names_the_browser_and_gives_it_extra_flags(progra
     os.environ[name_of_the_variable_for_the_program] = str(PROJECT_ROOT / "a_program_that_does_not_exist")
     require(browser_helpers.find_the_chromium_program_or_none() is None, "a name that is not an executable gave a browser program")
     del os.environ[name_of_the_variable_for_the_program]
-    os.environ[name_of_the_variable_for_the_flags] = f"--user-agent={NAME_OF_THE_USER_AGENT_THAT_THE_EXTRA_FLAGS_CONTROL_GIVES_THE_BROWSER} --lang=en-US"
-    require(browser_helpers.read_the_extra_flags_for_chromium_from_the_environment() == [f"--user-agent={NAME_OF_THE_USER_AGENT_THAT_THE_EXTRA_FLAGS_CONTROL_GIVES_THE_BROWSER}", "--lang=en-US"],
+    # The flags of this control are ADDED to the flags that the environment already holds (DECISIONS F78). They used to REPLACE them, so when the environment held the flag that the CI workflow passes
+    # (--no-sandbox, without which the browser of the hosted runner does not start: Ubuntu 24.04 does not let an unprivileged browser make its sandbox, and a browser run as root refuses to start
+    # without it) this one run of the browser started without it and failed here, the only check of eight to fail, in a container of Ubuntu 24.04 that reproduced the job "the browser test".
+    flags_that_the_environment_held_before_this_control = (kept[name_of_the_variable_for_the_flags] or "").split()
+    flags_that_this_control_adds = [f"--user-agent={NAME_OF_THE_USER_AGENT_THAT_THE_EXTRA_FLAGS_CONTROL_GIVES_THE_BROWSER}", "--lang=en-US"]
+    os.environ[name_of_the_variable_for_the_flags] = " ".join(flags_that_the_environment_held_before_this_control + flags_that_this_control_adds)
+    require(browser_helpers.read_the_extra_flags_for_chromium_from_the_environment() == flags_that_the_environment_held_before_this_control + flags_that_this_control_adds,
             "the extra flags are not read from their variable as a list separated by spaces")
     run = run_the_page_in_one_mode("without_globals", "extra_flags_control")
     user_agent_reported = require_a_result_without_a_failure_of_the_page(run)["browser"]["user_agent"]

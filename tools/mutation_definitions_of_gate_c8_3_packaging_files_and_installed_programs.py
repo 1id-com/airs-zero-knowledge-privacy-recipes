@@ -81,7 +81,7 @@ MUTATIONS: List[Mutation] = [
 
   # ----- pyproject.toml: the metadata of the wheel and of the source distribution
   plant("pyproject_allows_python_3_8", "a wider python range than the library supports", PYPROJECT, 'requires-python = ">=3.9"', 'requires-python = ">=3.8"', 1),
-  plant("pyproject_names_another_licence", "a licence that is not the one that the draft states", PYPROJECT, 'license = "Apache-2.0"', 'license = "MIT"', 1),
+  plant("pyproject_names_another_licence", "a licence that is not the one that the draft states", PYPROJECT, 'license = "GPL-3.0-only"', 'license = "MIT"', 1),
   plant("pyproject_names_another_package_name", "the distribution has another name than the npm package", PYPROJECT, 'name = "airs-zero-knowledge-privacy-recipes"\n', 'name = "airs-zkpr"\n', 1),
   plant("pyproject_loosens_the_pin_of_py_ecc", "a requirement that is not the exact pin of requirements-dev.txt", PYPROJECT, '  "py_ecc==8.0.0",\n', '  "py_ecc>=8.0.0",\n', 1),
   plant("pyproject_loosens_the_pin_of_cryptography", "a requirement that is not the exact pin of requirements-dev.txt", PYPROJECT, '  "cryptography==51.0.1",\n', '  "cryptography>=51.0.1",\n', 1),
@@ -103,7 +103,7 @@ MUTATIONS: List[Mutation] = [
 
   # ----- package.json: the metadata and the file list of the npm tarball
   plant("npm_manifest_says_another_version", "the npm version differs from the wheel's", PACKAGE_JSON, '"version": "0.1.0",', '"version": "0.1.1",', 1),
-  plant("npm_manifest_names_another_licence", "the npm licence is not the wheel's", PACKAGE_JSON, '"license": "Apache-2.0",', '"license": "MIT",', 1),
+  plant("npm_manifest_names_another_licence", "the npm licence is not the wheel's", PACKAGE_JSON, '"license": "GPL-3.0-only",', '"license": "MIT",', 1),
   plant("npm_manifest_allows_node_18", "a wider Node range than the library supports", PACKAGE_JSON, '"engines": { "node": ">=20" },', '"engines": { "node": ">=18" },', 1),
   plant("npm_manifest_depends_on_another_snarkjs", "a dependency that is not the version of the lock file", PACKAGE_JSON, '"snarkjs": "0.8.0"', '"snarkjs": "0.7.0"', 1),
   plant("npm_manifest_is_commonjs", "a package type that is not module", PACKAGE_JSON, '"type": "module",', '"type": "commonjs",', 1),

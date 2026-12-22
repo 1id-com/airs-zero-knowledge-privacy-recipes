@@ -49,7 +49,7 @@ TREES_THAT_THE_WHEEL_COPIES_INTO_THE_PACKAGE = (
 )
 
 # The files that the source distribution holds besides the ones that the build writes, typed from MANIFEST.in: (directory of the export, patterns of the files kept; None keeps all)
-FILES_AT_THE_ROOT_THAT_THE_SOURCE_DISTRIBUTION_HOLDS = ("MANIFEST.in", "README.md", "pyproject.toml", "requirements-dev.txt", "setup.py")
+FILES_AT_THE_ROOT_THAT_THE_SOURCE_DISTRIBUTION_HOLDS = ("LICENSE", "MANIFEST.in", "README.md", "pyproject.toml", "requirements-dev.txt", "setup.py")
 DIRECTORIES_THAT_THE_SOURCE_DISTRIBUTION_HOLDS_WHOLE = ("python", "recipes", "spec", "vectors")
 PATTERNS_OF_THE_FILES_OF_THE_PARAMETER_DIRECTORIES_THAT_THE_SOURCE_DISTRIBUTION_HOLDS = ("*.json", "*.md")
 FILES_THAT_THE_BUILD_WRITES_INTO_THE_SOURCE_DISTRIBUTION = (
@@ -235,6 +235,8 @@ def expected_members_of_the_wheel(export_root: Path, version: str) -> Dict[str, 
   distribution_information = f"{NAME_OF_THE_PYTHON_PACKAGE_DIRECTORY}-{version}.dist-info"
   for name in ("METADATA", "WHEEL", "RECORD", "top_level.txt"):
     expected[f"{distribution_information}/{name}"] = None
+  # PEP 639: the build copies the file that `license-files` of pyproject.toml names (LICENSE) into the dist-info directory of the wheel, byte for byte.
+  expected[f"{distribution_information}/licenses/LICENSE"] = export_root / "LICENSE"
   return expected
 
 
@@ -314,7 +316,7 @@ def split_a_requires_dist_entry(entry: str) -> Tuple[str, str, str]:
 
 
 def read_the_licence_that_the_draft_states(draft_text: str) -> Optional[str]:
-  """The text of the `Licensing` entry of the implementation status of the draft (`<dt>Licensing</dt><dd>Apache License 2.0.</dd>`), or None when the draft has no such entry."""
+  """The text of the `Licensing` entry of the implementation status of the draft (`<dt>Licensing</dt><dd>GNU General Public License, version 3 only.</dd>`), or None when the draft has no such entry."""
   match = re.search(r"<dt>\s*Licensing\s*</dt>\s*<dd>(.*?)</dd>", draft_text, re.DOTALL)
   if not match:
     return None
